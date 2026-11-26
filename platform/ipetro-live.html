@@ -612,6 +612,7 @@ function myInbox(){
   }
   for(const [k,a] of Object.entries(S.asg||{})) if(a.doer===me&&a.selector&&a.selector!==me) items.push({id:"asg"+k+(a.updated||""),text:`«${a.title}» به شما واگذار شد توسط ${memberName(a.selector)}${a.task?": "+a.task.slice(0,120):""}`,task:{}});
   try{ for(const r of deadlineRisks(me)) items.push({id:"risk"+r.k+r.to,sticky:true,text:`هشدار ددلاین: «${r.title}» – ${riskWhen(r)}؛ ${r.left===0?"تا آن روز روز حضوری ندارید":"فقط "+faNum(r.left)+" روز حضور مانده"}. اگر نمی‌رسید، آن را بازگردانید تا دیگری انجام دهد.`,task:{}}); }catch(e){}
+  for(const p of schRefPending()) items.push({id:"schref"+p.id,sticky:true,text:`درخواست «${p.uni}» ثبت شد؛ ${SCH_REF_TASK} (Scholarship ← اقدام‌شده).`,task:{}});
   const soon=addDays(today(),1);
   for(const [k,tr] of Object.entries(S.tracking)) if(tr.owner===me&&tr.next_date&&tr.next_date<=soon&&!tr.outcome) items.push({id:"tn"+k+tr.next_date,sticky:tr.next_date<=today(),text:`اقدام بعدی «${tr.next_action||"پیگیری"}» برای «${trackTitle(k)}» ${relDay(tr.next_date)} است.`,task:{}});
   for(const t of S.m.tenders) { const tr=S.tracking[t.id]||{}; if(tr.owner===me&&!tr.outcome&&ACTIVE.has(t.status)&&t.days_left!=null&&t.days_left>=0&&t.days_left<=3) items.push({id:"dl"+t.id+t.days_left,sticky:true,text:`مهلت «${t.title}» ${t.days_left===0?"امروز":faNum(t.days_left)+" روز دیگر"} است.`,task:{}}); }
@@ -631,6 +632,7 @@ function myInbox(){
 function paintBell(){ const n=myInbox().filter(i=>i.sticky||!S.seenTasks.has(i.id)).length; const b=$("#bellN"); b.hidden=!n; b.textContent=faNum(n); }
 function renderBanners(){
   const out=[]; const me=S.members.find(m=>m.id===S.me.id);
+  { const w=schRefPending(); if(w.length) out.push(`<div class="banner bad"><b>پیگیری استعلام بورسیه:</b> ${SCH_REF_TASK}:<ul style="margin:4px 0">${w.map(p=>`<li>${esc(p.uni)} <button class="btn sm ghost" data-act="sch-ref" data-id="${esc(p.id)}">هماهنگی انجام شد</button></li>`).join("")}</ul></div>`); }
   for(const [pa,msg] of Object.entries(S.subErr||{})) out.push(`<div class="banner bad"><b>خواندن «${esc(pa)}» از پایگاه داده ناموفق بود؛ فهرست‌ها ممکن است خالی دیده شوند.</b> در حال تلاش مجدد… اگر ادامه یافت، صفحه را تازه کنید یا این متن را برای پشتیبانی بفرستید: <span class="mono">${esc(msg.slice(0,160))}</span></div>`);
   if(S.me.id && !me) out.push(`<div class="banner">هنوز در سامانه ثبت‌نام نکرده‌اید. از <b>BPMS ← اعضا و ثبت‌نام</b> مشخصات، روزهای حضور و تصویر امضای خود را ثبت کنید.</div>`);
   if(me){
@@ -2436,7 +2438,7 @@ function schCard(p,page){
   <tr><td style="color:var(--muted)">سایت رسمی</td><td>${link(p.url)}</td></tr></tbody></table>${p.warn?`<div class="banner bad" style="margin:6px 0">${esc(p.warn)}</div>`:""}
   ${page==="doing"&&pct>=100?`<div class="banner" style="margin:8px 0"><b>همه‌ی مراحل انجام شد.</b> برای بستن این بورسیه و آزادشدن شما برای بورسیه‌ی بعدی، «ثبت نهایی» را بزنید. <button class="btn sm sig" data-act="sch-final" data-id="${esc(p.id)}">ثبت نهایی – اقدام انجام شد</button></div>`:""}
   <div class="row" style="margin:8px 0;gap:10px;flex-wrap:wrap">${page==="doing"?`<button class="btn sm ${pct>=100?"sig":"ghost"}" data-act="sch-final" data-id="${esc(p.id)}" title="پس از انجام همه‌ی مراحل، بورسیه را ببندید تا بورسیه‌ی بعدی را بردارید">ثبت نهایی (اقدام انجام شد)</button>`:page!=="applied"?`<label><input type="checkbox" data-act="sch-set" data-id="${esc(p.id)}" data-st="applied"> قبلاً اقدام شده است</label>`:`<span class="pill p-ok">اقدام شده – در دست بررسی</span>${st.final?`<span class="meta">ثبت نهایی: ${esc(memberName(st.final.by))} · ${faDate(String(st.final.at).slice(0,10))}${st.final.ref?" · پیگیری: "+esc(st.final.ref):""}</span>`:""}`}${move}${failBtn}<button class="btn sm sig" data-act="sch-task" data-id="${esc(p.id)}">ثبت تسک برای Claude</button><button class="btn sm ghost" data-act="sch-copy" data-id="${esc(p.id)}">کپی دستور</button>${st.claude_task?`<span class="pill ${st.claude_task.status==="open"?"p-warn":"p-ok"}">${st.claude_task.status==="open"?"تسک Claude در انتظار انجام":"تسک Claude انجام شد"}</span>`:""}</div>
-  ${page==="doing"?schProgBox(p,st,items):""}${page==="failed"?`<div class="banner bad" style="margin:6px 0"><b>پروژه بسته شد (ناموفق):</b> ${esc(st.fail_reason||"دلیل ثبت نشده")}</div>`:""}
+  ${page==="applied"?schRefBox(p):""}${page==="doing"?schProgBox(p,st,items):""}${page==="failed"?`<div class="banner bad" style="margin:6px 0"><b>پروژه بسته شد (ناموفق):</b> ${esc(st.fail_reason||"دلیل ثبت نشده")}</div>`:""}
   <details open><summary><b>مدارک و کارها</b> – ${faNum(done)} از ${faNum(items.length)} (${faNum(pct)}٪)</summary>
    ${propBox(p)}
    <div class="grid2" style="margin-top:8px"><div><h4>Claude انجام می‌دهد</h4>${items.filter(i=>i.by==="ai").map(row).join("")}</div><div><h4>خودتان باید انجام دهید</h4>${items.filter(i=>i.by==="me").map(row).join("")}</div></div></details>${schSupBlock(p)}</div>`;
@@ -2629,6 +2631,25 @@ function schProfileForm(){
 async function schSave(id,patch){
   const {id:_,...cur}=schState(id); return save(`scholarships/${id}`,{...cur,...patch},"ذخیره شد");
 }
+// Every registered application needs a follow-up by the owner: two Iranian professors must be ready to answer that university's reference inquiry.
+const SCH_REF_TASK = "با دو استاد ایرانی هماهنگی لازم برای پاسخ به استعلام این دانشگاه را پیگیری کنید";
+const schRefDone = p => !!(schState(p.id).ref_follow||{}).done;
+const schRefPending = () => isOwnerOnly() ? SCH.filter(p=>schStatus(p)==="applied"&&!schRefDone(p)) : [];
+function schRefBox(p){
+  if(!isOwnerOnly()) return "";
+  const r=schState(p.id).ref_follow||{};
+  return r.done ? `<div class="meta" style="margin:6px 0">استعلام: هماهنگی با ${esc((r.profs||[]).join(" و "))} انجام شد · ${faDate(String(r.at).slice(0,10))} <button class="btn sm ghost" data-act="sch-ref" data-id="${esc(p.id)}">ویرایش</button></div>`
+    : `<div class="banner bad" style="margin:6px 0"><b>پیگیری استعلام:</b> ${SCH_REF_TASK}. <button class="btn sm sig" data-act="sch-ref" data-id="${esc(p.id)}">هماهنگی انجام شد</button></div>`;
+}
+function schRefForm(id){
+  const p=SCH.find(x=>x.id===id); if(!p||!isOwnerOnly()) return;
+  const r=schState(id).ref_follow||{}, pf=r.profs||[];
+  openForm({title:"هماهنگی استعلام: "+p.uni,fields:[{k:"p1",label:"نام استاد ایرانی اول"},{k:"p2",label:"نام استاد ایرانی دوم"},{k:"note",label:"یادداشت (اختیاری)",type:"textarea"}],values:{p1:pf[0]||"",p2:pf[1]||"",note:r.note||""},onSave:async o=>{
+    const a=String(o.p1||"").trim(), b=String(o.p2||"").trim();
+    if(!a||!b||a===b){ toast("نام دو استاد متفاوت را وارد کنید."); return false; }
+    return schSave(id,{ref_follow:{done:true,profs:[a,b],note:o.note||"",at:new Date().toISOString(),by:S.me.id}});
+  }});
+}
 // Final registration: the doer closes a scholarship after finishing the work; it moves to "applied" and the person is free to take the next one.
 async function schFinal(id){
   // prompt()/confirm() are blocked inside the artifact frame, so the final registration uses the page's own drawer form
@@ -2639,7 +2660,7 @@ async function schFinal(id){
   openForm({title:"ثبت نهایی: "+p.uni,extra,fields:[{k:"ref",label:"شماره‌ی پیگیری یا رسید ثبت‌نام (اختیاری)",dir:"ltr"},{k:"note",label:"یادداشت (اختیاری)",type:"textarea"}],values:{},onSave:async o=>{
     const now=new Date().toISOString(), st=schState(id), it=st.items||{}, left=items.filter(i=>!(it[i.k]||{}).done);
     const {id:_,...cur}=st;
-    const ok=await save(`scholarships/${id}`,{...cur,status:"applied",status_at:now,status_by:S.me.id,final:{at:now,by:S.me.id,ref:o.ref||"",note:o.note||"",done:items.length-left.length,total:items.length}},"ثبت نهایی شد");
+    const ok=await save(`scholarships/${id}`,{...cur,uni:p.uni,ref_follow:null,status:"applied",status_at:now,status_by:S.me.id,final:{at:now,by:S.me.id,ref:o.ref||"",note:o.note||"",done:items.length-left.length,total:items.length}},"ثبت نهایی شد");
     if(!ok) return false;
     const key="sch_"+id, a=asgOf(key);
     try{
@@ -4077,11 +4098,12 @@ const ART_REPO = {
   s_els_computers_in_biology_and_medicine:["HQCA","HQCA-Hybrid-Quantum-Classical-Drug-Discovery","ایمیل ثبت ارسال"],
   "c_tsp-iasc-healthcare-2027":["XAIClinic","articles-XAIClinic","ایمیل ثبت ارسال"],
   c_globalenergyshow_2027:["OGIM – NISOC","OGIM---NISOC","تسک نگارش"],
-  c_intellisys_2027:["DamOps","articles-DamOps","تسک نگارش"],
   s_els_information_sciences:["ClinCal","articles-ClinCal","منواسکریپت"]};
+const ART_REPO_FIX={c_intellisys_2027:["QKernelAudit","articles-QKernelAudit","منواسکریپت"]};
 function artRepos(vid){
   const out=[], seen=new Set(), add=(name,url,src)=>{ if(!url) return; if(!/^https:\/\//.test(url)) url=ABS_GH+url; const k=url.toLowerCase().replace(/\/+$/,""); if(seen.has(k)) return; seen.add(k); out.push({name:name||url.split("/").pop(),url,src}); };
   const prod=(pid,src)=>{ const p=(S.products||[]).find(x=>x.id===pid); if(p) add(p.name,p.github,src); };
+  const fix=ART_REPO_FIX[vid]; if(fix){ add(fix[0],fix[1],fix[2]); return out; }   // the manuscript was written on this product; older suggestions no longer apply
   for(const [pid,n] of Object.entries((S.artNom||{}).products||{})) if(n.venue===vid) prod(pid,n.state==="candidate"?"نامزد":"ثبت‌شده");
   prod((msOf(vid)||{}).pid,"منواسکریپت");
   const ab=absOf(vid); if(ab){ const p=absProd(ab); add(p.name,p.repo,"چکیده"); }
@@ -5747,7 +5769,8 @@ document.addEventListener("click", async e => {
     case "sch-task": await schClaudeTask(b.dataset.id); break;
     case "sch-fail": { const fid=b.dataset.id; openForm({title:"بستن پروژه (ناموفق)",fields:[{k:"reason",label:"دلیل (مثلاً: همه‌ی استادان مناسب پاسخ منفی دادند و استاد دیگری با پروژه همپوشانی ندارد)",type:"textarea"}],values:{},onSave:async o=>schSave(fid,{status:"failed",fail_reason:o.reason||"",status_at:new Date().toISOString(),status_by:S.me.id})}); break; }
     case "sch-final": await schFinal(b.dataset.id); break;
-    case "sch-set": { const st=b.dataset.st; if(b.type==="checkbox"&&!b.checked) break; await schSave(b.dataset.id,{status:st,status_at:new Date().toISOString(),status_by:S.me.id}); break; }
+    case "sch-set": { const st=b.dataset.st; if(b.type==="checkbox"&&!b.checked) break; await schSave(b.dataset.id,{status:st,status_at:new Date().toISOString(),status_by:S.me.id,...(st==="applied"?{uni:(SCH.find(x=>x.id===b.dataset.id)||{}).uni||"",ref_follow:null}:{})}); break; }
+    case "sch-ref": schRefForm(b.dataset.id); break;
     case "sch-done": { const cur=schState(b.dataset.id), it={...(cur.items||{})}; it[b.dataset.k]={...(it[b.dataset.k]||{}),done:b.checked}; await schSave(b.dataset.id,{items:it}); break; }
     case "sch-claim": { { const pp=SCH.find(x=>x.id===b.dataset.id), w=pp?schTaker(pp):""; if(w&&w!==S.me.id){ toast(rosterName(w)+" این بورسیه را برداشته است؛ برای نفر دوم باز نیست."); break; } } const cur=schState(b.dataset.id), it={...(cur.items||{})}; if(!S.me.id){toast("ابتدا وارد شوید.");break;} { const w=(it[b.dataset.k]||{}).owner; if(w&&w!==S.me.id&&!S.me.isOwner){ toast("این مرحله را "+memberName(w)+" برداشته است."); break; } } it[b.dataset.k]={...(it[b.dataset.k]||{}),owner:S.me.id}; await schSave(b.dataset.id,{items:it}); break; }
     case "risk-open": { const t=b.dataset.t, id=b.dataset.id;
@@ -5847,7 +5870,3 @@ async function boot(){
 boot();
 })();
 </script>
-
-
-
-

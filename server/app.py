@@ -18,7 +18,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, Up
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from psycopg.types.json import Jsonb
 
-from . import db, rules, sample, security
+from . import alerts, db, rules, sample, security
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
@@ -174,6 +174,7 @@ async def put_doc(request: Request, path: str, user=Depends(current_user)):
                   "ON CONFLICT (path) DO UPDATE SET data = EXCLUDED.data, updated = now(), updated_by = EXCLUDED.updated_by",
                   (path, rules.parent_of(path), path.split("/")[-1], Jsonb(data), user["id"]))
     publish({"path": path, "parent": rules.parent_of(path)})
+    alerts.on_write(path, old[0] if old else None, data)
     return {"ok": True}
 
 
