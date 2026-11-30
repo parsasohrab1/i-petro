@@ -76,7 +76,7 @@ jobs:
           cache: pip
           cache-dependency-path: server/requirements.txt
       - run: pip install -r server/requirements.txt pytest httpx
-      - run: python -m pytest -q tests/test_server.py
+      - run: python -m pytest -q tests/test_server.py tests/test_agent_scope.py tests/test_rules.py
 
   # CD: on main, keep a downloadable build of the dashboard and guide. Nothing is published publicly:
   # the repository holds private business data, so GitHub Pages is intentionally not used (see README).
