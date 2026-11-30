@@ -32,3 +32,23 @@ CREATE TABLE IF NOT EXISTS assets (
   owner   text,
   created timestamptz NOT NULL DEFAULT now()
 );
+-- who did what: logins and every change (kept 180 days)
+CREATE TABLE IF NOT EXISTS audit (
+  id      bigserial PRIMARY KEY,
+  at      timestamptz NOT NULL DEFAULT now(),
+  actor   text,
+  action  text NOT NULL,
+  path    text,
+  ip      text
+);
+CREATE INDEX IF NOT EXISTS audit_at ON audit (at);
+-- scoped tokens for external agents; only the hash is stored
+CREATE TABLE IF NOT EXISTS agent_tokens (
+  token_hash  text PRIMARY KEY,
+  name        text UNIQUE NOT NULL,
+  read_paths  text[] NOT NULL,
+  write_paths text[] NOT NULL,
+  created     timestamptz NOT NULL DEFAULT now(),
+  expires     timestamptz NOT NULL,
+  revoked     boolean NOT NULL DEFAULT false
+);

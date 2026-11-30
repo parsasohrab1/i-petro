@@ -6,7 +6,8 @@ RUN pip install -r server/requirements.txt
 COPY server server
 COPY platform/index.html platform/ipetro-live.html platform/
 ENV PLATFORM_HTML=/app/platform/index.html
-RUN useradd -r -u 10001 app && chown -R app /app
+# the code stays owned by root, so the running app cannot rewrite itself
+RUN useradd -r -u 10001 app
 USER app
 EXPOSE 8000
 # one worker on purpose: live updates are fanned out in-process

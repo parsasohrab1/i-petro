@@ -40,6 +40,19 @@ ACCESS_DOCS = {"article_access", "basket_access", "letters_access", "news_access
                "phonebook_access", "scholar_access", "task_assigners"}
 
 
+# values in a member's own record that grant access: only the owner or an admin may raise them
+PRIVILEGED_ROLES = {"office_manager", "manager", "ceo"}
+
+
+def _escalates(old, new) -> bool:
+    if new is None:
+        return False
+    old = old or {}
+    if new.get("role") in PRIVILEGED_ROLES and new.get("role") != old.get("role"):
+        return True
+    return bool(new.get("letters_access")) and not old.get("letters_access")
+
+
 def can_read(u, path: str, data=None) -> bool:
     s, uid = split(path), u["id"]
     top = s[0]
@@ -77,9 +90,14 @@ def can_write(u, path: str, old=None, new=None) -> bool:
     if top == "activity":
         return len(s) > 1 and s[1] == uid                              # a member writes only their own day log
     if top == "members":
-        return _admin(u) or (len(s) > 1 and s[1] == uid)
+        return _admin(u) or (len(s) > 1 and s[1] == uid and not _escalates(old, new))
     if top == "tasks":
-        return _admin(u) or _mine(old, uid) or _mine(new, uid)
+        if _admin(u):
+            return True
+        if old is None:
+            return _mine(new, uid)
+        # an existing task: your own one, or taking one nobody holds; never taking over a colleague's task
+        return _mine(old, uid) or (not old.get("assignee") and _mine(new, uid))
     if top == "settings" and len(s) > 1 and s[1] in ACCESS_DOCS:
         return u["role"] == "owner"
     if top == "taskclaims":                                            # a member proposes (pending); only the owner approves or rejects

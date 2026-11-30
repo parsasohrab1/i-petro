@@ -18,7 +18,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, Up
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from psycopg.types.json import Jsonb
 
-from . import alerts, db, rules, sample, security
+from . import agents, alerts, audit, db, rules, sample, security
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
@@ -42,6 +42,7 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(security.SecurityHeaders)
 
 
 def publish(event: dict):
@@ -57,11 +58,18 @@ def publish(event: dict):
 _fails: dict = {}
 
 
+# failed logins allowed in 10 minutes: for one address+email, for one address (password spraying), for one email
+LIMITS = {"pair": 5, "ip": 20, "email": 30}
+
+
 def _throttled(key):
     now = time.time()
     hits = [t for t in _fails.get(key, []) if now - t < 600]
-    _fails[key] = hits
-    return len(hits) >= 5
+    if hits:
+        _fails[key] = hits
+    else:
+        _fails.pop(key, None)
+    return len(hits) >= LIMITS[key[0]]
 
 
 def current_user(request: Request):
@@ -87,20 +95,25 @@ async def login(request: Request, response: Response):
     csrf(request)
     body = await request.json()
     email = str(body.get("email", "")).strip().lower()
-    key = (request.client.host if request.client else "?", email)
-    if _throttled(key):
+    ip = audit.client_ip(request)
+    keys = [("pair", ip, email), ("ip", ip), ("email", email)]
+    if any([_throttled(k) for k in keys]):
         raise HTTPException(429, "too many attempts, try again in 10 minutes")
     with db.pool().connection() as c:
         row = c.execute("SELECT id, pw_hash FROM users WHERE lower(email) = %s AND active", (email,)).fetchone()
         ok = security.verify_password(str(body.get("password", "")), row[1] if row else security.hash_password("x"))
         if not (row and ok):
-            _fails.setdefault(key, []).append(time.time())
+            for k in keys:
+                _fails.setdefault(k, []).append(time.time())
+            audit.log(None, "login_failed", email[:200], ip)       # own connection: kept although this one rolls back
             raise HTTPException(401, "wrong email or password")
         token = security.new_token()
         c.execute("INSERT INTO sessions (token_hash, user_id, expires) VALUES (%s, %s, %s)",
                   (security.token_hash(token), row[0], datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)))
         c.execute("DELETE FROM sessions WHERE expires < now()")
-    _fails.pop(key, None)
+        c.execute("DELETE FROM audit WHERE at < now() - interval '180 days'")
+        audit.record(c, row[0], "login", None, ip)
+    _fails.pop(keys[0], None)
     response.set_cookie(COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax", secure=SECURE, path="/")
     return {"ok": True}
 
@@ -173,6 +186,7 @@ async def put_doc(request: Request, path: str, user=Depends(current_user)):
         c.execute("INSERT INTO docs (path, parent, id, data, updated_by) VALUES (%s, %s, %s, %s, %s) "
                   "ON CONFLICT (path) DO UPDATE SET data = EXCLUDED.data, updated = now(), updated_by = EXCLUDED.updated_by",
                   (path, rules.parent_of(path), path.split("/")[-1], Jsonb(data), user["id"]))
+        audit.record(c, user["id"], "write", path, audit.client_ip(request))
     publish({"path": path, "parent": rules.parent_of(path)})
     alerts.on_write(path, old[0] if old else None, data)
     return {"ok": True}
@@ -189,6 +203,7 @@ def delete_doc(request: Request, path: str, user=Depends(current_user)):
         if not rules.can_write(user, path, old[0], None):
             raise HTTPException(403, "forbidden")
         c.execute("DELETE FROM docs WHERE path = %s", (path,))
+        audit.record(c, user["id"], "delete", path, audit.client_ip(request))
         segs = path.split("/")
         if segs[0] == "members" and len(segs) == 2 and user["role"] == "owner" and segs[1] != user["id"]:
             # a removed person loses access at once; "python -m server.manage activate-user" restores it
@@ -252,9 +267,18 @@ async def sample_call(request: Request, user=Depends(current_user)):
 
 
 # ------------------------------------------------------------------ files
+_uploads: dict = {}
+MAX_UPLOADS_PER_HOUR = int(os.environ.get("MAX_UPLOADS_PER_HOUR", "100"))
+
+
 @app.post("/api/assets")
 async def upload(request: Request, file: UploadFile = File(...), user=Depends(current_user)):
     csrf(request)
+    now = time.time()
+    recent = [t for t in _uploads.get(user["id"], []) if now - t < 3600]
+    if len(recent) >= MAX_UPLOADS_PER_HOUR:
+        raise HTTPException(429, "too many uploads")
+    _uploads[user["id"]] = recent + [now]
     data = await file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD:
         raise HTTPException(413, "file too large")
@@ -262,6 +286,7 @@ async def upload(request: Request, file: UploadFile = File(...), user=Depends(cu
     with db.pool().connection() as c:
         c.execute("INSERT INTO assets (id, name, mime, size, data, owner) VALUES (%s, %s, %s, %s, %s, %s)",
                   (aid, (file.filename or "")[:200], file.content_type or "application/octet-stream", len(data), data, user["id"]))
+        audit.record(c, user["id"], "upload", aid, audit.client_ip(request))
     return {"id": aid}
 
 
@@ -277,6 +302,7 @@ def delete_asset(request: Request, aid: str, user=Depends(current_user)):
         if user["role"] != "owner" and row[0] != user["id"]:
             raise HTTPException(403, "forbidden")
         c.execute("DELETE FROM assets WHERE id = %s", (aid,))
+        audit.record(c, user["id"], "delete_asset", aid, audit.client_ip(request))
     return {"ok": True}
 
 
@@ -295,6 +321,10 @@ def blob(aid: str, user=Depends(current_user)):
 
 SAFE_MIME = {"image/png", "image/jpeg", "image/gif", "image/webp", "application/pdf", "text/plain", "application/json",
              "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/zip"}
+
+
+# ------------------------------------------------------------------ external agents (bearer token, no cookies)
+app.include_router(agents.router(publish))
 
 
 # ------------------------------------------------------------------ pages
