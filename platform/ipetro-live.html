@@ -612,10 +612,11 @@ function myInbox(){
   }
   for(const [k,a] of Object.entries(S.asg||{})) if(a.doer===me&&a.selector&&a.selector!==me) items.push({id:"asg"+k+(a.updated||""),text:`«${a.title}» به شما واگذار شد توسط ${memberName(a.selector)}${a.task?": "+a.task.slice(0,120):""}`,task:{}});
   try{ for(const r of deadlineRisks(me)) items.push({id:"risk"+r.k+r.to,sticky:true,text:`هشدار ددلاین: «${r.title}» – ${riskWhen(r)}؛ ${r.left===0?"تا آن روز روز حضوری ندارید":"فقط "+faNum(r.left)+" روز حضور مانده"}. اگر نمی‌رسید، آن را بازگردانید تا دیگری انجام دهد.`,task:{}}); }catch(e){}
+  for(const p of schRefPending()) items.push({id:"schref"+p.id,sticky:true,text:`درخواست «${p.uni}» ثبت شد؛ ${SCH_REF_TASK} (Scholarship ← اقدام‌شده).`,task:{}});
   const soon=addDays(today(),1);
   for(const [k,tr] of Object.entries(S.tracking)) if(tr.owner===me&&tr.next_date&&tr.next_date<=soon&&!tr.outcome) items.push({id:"tn"+k+tr.next_date,sticky:tr.next_date<=today(),text:`اقدام بعدی «${tr.next_action||"پیگیری"}» برای «${trackTitle(k)}» ${relDay(tr.next_date)} است.`,task:{}});
   for(const t of S.m.tenders) { const tr=S.tracking[t.id]||{}; if(tr.owner===me&&!tr.outcome&&ACTIVE.has(t.status)&&t.days_left!=null&&t.days_left>=0&&t.days_left<=3) items.push({id:"dl"+t.id+t.days_left,sticky:true,text:`مهلت «${t.title}» ${t.days_left===0?"امروز":faNum(t.days_left)+" روز دیگر"} است.`,task:{}}); }
-  for(const a of (canSeeLetters()?S.lettersArchive:[])) if(a.owner===me&&a.status!=="closed"&&a.next_date&&a.next_date<=soon) items.push({id:"an"+a.id+a.next_date,sticky:a.next_date<=today(),text:`پیگیری نامه‌ی «${a.subject}»: ${a.next_action||"اقدام بعدی"} (${relDay(a.next_date)})`,task:{}});
+  try{ for(const x of fuMine()) items.push({id:"fu"+x.a.id+x.due+today(),sticky:true,text:"یادآور پیگیری نامه – "+fuText(x),task:{}}); }catch(e){ console.error("follow-up",e); }
   for(const t of S.tasks) if(t.assignee===me&&t.due&&t.due<=soon&&!["done","approved"].includes(t.status)) items.push({id:"td"+t.id+t.due,sticky:t.due<=today(),text:`مهلت تسک «${t.title}» ${relDay(t.due)} است.`,task:{}});
   if(canNotice()) for(const c of callsList()) if(!c.ack && artOpen(c) && callNoProduct(c)) items.push({id:"cfp"+c.id,sticky:true,text:`فراخوان جدید «${c.name}»${c.deadline?` (ددلاین ${c.deadline})`:""} محصول مرتبط ندارد؛ برای تعریف محصول جدید با هم‌فکری اقدام کنید (تب مقالات ← «محصول جدید»).`,task:{}});
   if(QUOTA.ids.includes(me)){ const n=quotaDone(me,tehDay()).length; if(n<QUOTA.n) items.push({id:"quota"+tehDay()+"_"+n,sticky:true,text:`سهمیه‌ی امروز: ${faNum(n)} از ${faNum(QUOTA.n)} مقاله‌ی جدید ثبت شده است. آموزش: Articles ← آموزش.`,task:{}}); }
@@ -631,6 +632,7 @@ function myInbox(){
 function paintBell(){ const n=myInbox().filter(i=>i.sticky||!S.seenTasks.has(i.id)).length; const b=$("#bellN"); b.hidden=!n; b.textContent=faNum(n); }
 function renderBanners(){
   const out=[]; const me=S.members.find(m=>m.id===S.me.id);
+  { const w=schRefPending(); if(w.length) out.push(`<div class="banner bad"><b>پیگیری استعلام بورسیه:</b> ${SCH_REF_TASK}:<ul style="margin:4px 0">${w.map(p=>`<li>${esc(p.uni)} <button class="btn sm ghost" data-act="sch-ref" data-id="${esc(p.id)}">هماهنگی انجام شد</button></li>`).join("")}</ul></div>`); }
   for(const [pa,msg] of Object.entries(S.subErr||{})) out.push(`<div class="banner bad"><b>خواندن «${esc(pa)}» از پایگاه داده ناموفق بود؛ فهرست‌ها ممکن است خالی دیده شوند.</b> در حال تلاش مجدد… اگر ادامه یافت، صفحه را تازه کنید یا این متن را برای پشتیبانی بفرستید: <span class="mono">${esc(msg.slice(0,160))}</span></div>`);
   if(S.me.id && !me) out.push(`<div class="banner">هنوز در سامانه ثبت‌نام نکرده‌اید. از <b>BPMS ← اعضا و ثبت‌نام</b> مشخصات، روزهای حضور و تصویر امضای خود را ثبت کنید.</div>`);
   if(me){
@@ -656,6 +658,7 @@ function renderBanners(){
   if(canNotice()&&S.got.has("members")&&(!S.settings.last_backup||dayDiff(S.settings.last_backup)<=-7)) out.push(`<div class="banner">${S.settings.last_backup?"بیش از ۷ روز از آخرین پشتیبان گذشته است.":"هنوز پشتیبان‌گیری نشده است."} از <b>ERP ← پشتیبان‌گیری</b> فایل کامل را دریافت کنید.</div>`);
   try{ if(S.me.id){ const rs=deadlineRisks(S.me.id); if(rs.length) out.push(riskBanner(rs)); }
     if(canNotice()&&S.got.has("members")){ const tb=teamRiskBanner(); if(tb) out.push(tb); } }catch(e){ console.error("risk",e); }
+  try{ const f=fuMine(); if(f.length) out.unshift(fuBanner(f)); }catch(e){ console.error("follow-up",e); }
   $("#banners").innerHTML = out.join("");
 }
 
@@ -2274,7 +2277,7 @@ const SCH = [
  {id:"netherlands",field:"Petroleum/Geoscience & Engineering (TU Delft)، Electrical Engineering, Mathematics & Computer Science، Data Science/AI",uni:"Delft University of Technology (TU Delft)، University of Twente، Eindhoven University of Technology (TU/e)",country:"هلند",city:"دلفت، انسخده، آیندهوون",levels:["phd"],kind:"Salaried PhD position (employee contract)",support:"حقوق ماهیانه (حدود ۳٬۰۰۰ تا ۴٬۰۰۰ یورو ناخالص) + بیمه + بدون شهریه",deadline:"2027-01-31",dl_note:"آگهی‌ها مستمر؛ هر موقعیت مهلت جدا دارد",url:"https://www.academictransfer.com",diff:4,ielts:6.5,extra:[{t:"پیدا کردن موقعیت باز دکتری و ارسال به همان آگهی",by:"me"}]},
  {id:"crick",field:"علوم زیستی و پزشکی (زیست‌شناسی محاسباتی، سرطان، نوروساینس، ژنومیک)",uni:"The Francis Crick Institute (مدرک از طریق UCL / Imperial / King's College London)",country:"بریتانیا",city:"لندن",levels:["phd"],kind:"Fully funded PhD studentship",support:"شهریه کامل + حقوق ماهیانه (حدود ۲۷ هزار پوند در سال) + هزینه‌ی پژوهش",deadline:"2026-11-03",dl_note:"اوایل نوامبر؛ تأیید شود",url:"https://www.crick.ac.uk/study-and-train/phd-programme",diff:5,ielts:7,extra:[{t:"گرفتن ۲ توصیه‌نامه و انتخاب آزمایشگاه‌های هدف",by:"me"}]},
  {id:"commonwealth",field:"همه‌ی رشته‌ها (برای شهروندان کشورهای مشترک‌المنافع)",uni:"دانشگاه‌های بریتانیا (از طریق Commonwealth Scholarship Commission)",country:"بریتانیا",city:"شهرهای مختلف",levels:["master","phd"],kind:"Full scholarship (Commonwealth)",support:"شهریه کامل + حقوق ماهیانه + سفر",deadline:"2026-12-01",dl_note:"معمولاً پاییز",url:"https://cscuk.fcdo.gov.uk",diff:5,ielts:6.5,warn:"ایران عضو کشورهای مشترک‌المنافع نیست؛ احتمالاً شما واجد شرایط نیستید. پیش از هر اقدامی در سایت رسمی تأیید کنید.",extra:[]},
- {id:"eskas",field:"پژوهش در همه‌ی رشته‌ها (دکتری و پسادکتری): مهندسی، علوم کامپیوتر، علوم زیستی",uni:"ETH Zurich، EPFL، University of Zurich، University of Bern و سایر دانشگاه‌های سوئیس (Swiss Government Excellence Scholarships – FCS)",country:"سوئیس",city:"زوریخ، لوزان، برن",levels:["phd"],kind:"Swiss Government Excellence Scholarship (Research)",support:"حقوق ماهیانه (حدود ۱٬۹۲۰ فرانک) + بدون شهریه + بیمه + مسکن + سفر",deadline:"2026-11-15",dl_note:"مهلت بر اساس کشور مبدأ؛ از طریق سفارت سوئیس در تهران تأیید شود",url:"https://www.sbfi.admin.ch/scholarships-eng",diff:4,ielts:6.5,extra:[{t:"گرفتن پذیرش/ موافقت استاد در دانشگاه سوئیس",by:"me"},{t:"پیش‌نویس Research Proposal",by:"ai"}]},
+ {id:"eskas",field:"پژوهش در همه‌ی رشته‌ها (دکتری و پسادکتری): مهندسی، علوم کامپیوتر، علوم زیستی",uni:"ETH Zurich، EPFL، University of Zurich، University of Bern و سایر دانشگاه‌های سوئیس (Swiss Government Excellence Scholarships – FCS)",country:"سوئیس",city:"زوریخ، لوزان، برن",levels:["phd"],kind:"Swiss Government Excellence Scholarship (Research)",support:"حقوق ماهیانه (۲٬۴۵۰ فرانک)؛ شرایط شهریه، بیمه و سفر را در صفحه‌ی رسمی تأیید کنید",deadline:"2026-11-10",dl_note:"مهلت ایران ۱۰ نوامبر ۲۰۲۶ بود (فهرست رسمی SBFI)؛ فراخوان بعدی حدود اوت ۲۰۲۷",url:"https://www.sbfi.admin.ch/scholarships-eng",diff:4,ielts:6.5,extra:[{t:"گرفتن پذیرش/ موافقت استاد در دانشگاه سوئیس",by:"me"},{t:"پیش‌نویس Research Proposal",by:"ai"}]},
  {id:"singa",field:"Engineering Science، Computing & Data/AI، علوم زیستی و پزشکی (مؤسسات A*STAR)",uni:"A*STAR Graduate Academy (SINGA) با National University of Singapore (NUS)، Nanyang Technological University (NTU)، SUTD، SMU",country:"سنگاپور",city:"سنگاپور",levels:["phd"],kind:"SINGA Award (fully funded PhD)",support:"شهریه کامل + حقوق ماهیانه (حدود ۲٬۷۰۰ دلار سنگاپور) + کمک‌هزینه‌ی مسکن و سفر",deadline:"2026-12-01",dl_note:"دوره‌ی اوت؛ ۱ دسامبر (دوره‌ی ژانویه: ۱ ژوئن)",url:"https://www.a-star.edu.sg/Scholarships/for-graduate-studies/singapore-international-graduate-award-singa",diff:4,ielts:6.5,extra:[]},
  {id:"aus_awards",field:"همه‌ی رشته‌ها (برای کشورهای هدف DFAT)",uni:"دانشگاه‌های استرالیا (از طریق Australia Awards – DFAT)",country:"استرالیا",city:"شهرهای مختلف",levels:["master","phd"],kind:"Full scholarship (Australia Awards)",support:"شهریه کامل + حقوق ماهیانه + سفر + بیمه",deadline:"2027-04-30",dl_note:"معمولاً فوریه تا آوریل",url:"https://www.dfat.gov.au/people-to-people/australia-awards",diff:5,ielts:6.5,warn:"ایران جزو کشورهای هدف Australia Awards نیست؛ احتمالاً واجد شرایط نیستید. در سایت رسمی تأیید کنید.",extra:[]},
  {id:"monash",field:"Faculty of Engineering (Chemical, Civil & Petroleum-related)، Faculty of Information Technology (AI)",uni:"Monash University",country:"استرالیا",city:"ملبورن (Clayton)",levels:["phd","master"],kind:"Monash Graduate Research Scholarship + International Tuition Scholarship (MGRS + MITS)",support:"شهریه کامل + حقوق ماهیانه (حدود ۴۰ هزار دلار استرالیا در سال) + بیمه سلامت",deadline:"2026-10-31",dl_note:"دو دوره‌ی سالانه؛ تأیید شود",url:"https://www.monash.edu/graduate-research/future-students/scholarships",diff:4,ielts:6.5,extra:[{t:"گرفتن موافقت استاد راهنما (supervisor) پیش از اقدام",by:"me"}]},
@@ -2436,9 +2439,9 @@ function schCard(p,page){
   <tr><td style="color:var(--muted)">سایت رسمی</td><td>${link(p.url)}</td></tr></tbody></table>${p.warn?`<div class="banner bad" style="margin:6px 0">${esc(p.warn)}</div>`:""}
   ${page==="doing"&&pct>=100?`<div class="banner" style="margin:8px 0"><b>همه‌ی مراحل انجام شد.</b> برای بستن این بورسیه و آزادشدن شما برای بورسیه‌ی بعدی، «ثبت نهایی» را بزنید. <button class="btn sm sig" data-act="sch-final" data-id="${esc(p.id)}">ثبت نهایی – اقدام انجام شد</button></div>`:""}
   <div class="row" style="margin:8px 0;gap:10px;flex-wrap:wrap">${page==="doing"?`<button class="btn sm ${pct>=100?"sig":"ghost"}" data-act="sch-final" data-id="${esc(p.id)}" title="پس از انجام همه‌ی مراحل، بورسیه را ببندید تا بورسیه‌ی بعدی را بردارید">ثبت نهایی (اقدام انجام شد)</button>`:page!=="applied"?`<label><input type="checkbox" data-act="sch-set" data-id="${esc(p.id)}" data-st="applied"> قبلاً اقدام شده است</label>`:`<span class="pill p-ok">اقدام شده – در دست بررسی</span>${st.final?`<span class="meta">ثبت نهایی: ${esc(memberName(st.final.by))} · ${faDate(String(st.final.at).slice(0,10))}${st.final.ref?" · پیگیری: "+esc(st.final.ref):""}</span>`:""}`}${move}${failBtn}<button class="btn sm sig" data-act="sch-task" data-id="${esc(p.id)}">ثبت تسک برای Claude</button><button class="btn sm ghost" data-act="sch-copy" data-id="${esc(p.id)}">کپی دستور</button>${st.claude_task?`<span class="pill ${st.claude_task.status==="open"?"p-warn":"p-ok"}">${st.claude_task.status==="open"?"تسک Claude در انتظار انجام":"تسک Claude انجام شد"}</span>`:""}</div>
-  ${page==="doing"?schProgBox(p,st,items):""}${page==="failed"?`<div class="banner bad" style="margin:6px 0"><b>پروژه بسته شد (ناموفق):</b> ${esc(st.fail_reason||"دلیل ثبت نشده")}</div>`:""}
+  ${page==="applied"?schRefBox(p):""}${page==="doing"?schProgBox(p,st,items):""}${page==="failed"?`<div class="banner bad" style="margin:6px 0"><b>پروژه بسته شد (ناموفق):</b> ${esc(st.fail_reason||"دلیل ثبت نشده")}</div>`:""}
   <details open><summary><b>مدارک و کارها</b> – ${faNum(done)} از ${faNum(items.length)} (${faNum(pct)}٪)</summary>
-   ${propBox(p)}
+   ${schFitBox(p)}${propBox(p)}
    <div class="grid2" style="margin-top:8px"><div><h4>Claude انجام می‌دهد</h4>${items.filter(i=>i.by==="ai").map(row).join("")}</div><div><h4>خودتان باید انجام دهید</h4>${items.filter(i=>i.by==="me").map(row).join("")}</div></div></details>${schSupBlock(p)}</div>`;
 }
 function schPublicCard(p){ const items=schItems(p), pubRow=i=>`<div class="row" style="align-items:center;gap:8px;padding:3px 0"><span class="meta">☐</span> <span>${esc(i.t)}</span></div>`;
@@ -2449,7 +2452,7 @@ function schPublicCard(p){ const items=schItems(p), pubRow=i=>`<div class="row" 
   <tr><td style="color:var(--muted)">شرایط حمایت</td><td><b>${esc(p.kind)}</b> · ${esc(p.support)}</td></tr>
   <tr><td style="color:var(--muted)">مهلت ثبت‌نام</td><td>${schDeadline(p)}</td></tr>
   <tr><td style="color:var(--muted)">سایت رسمی</td><td>${link(p.url)}</td></tr></tbody></table>${p.warn?`<div class="banner bad" style="margin:6px 0">${esc(p.warn)}</div>`:""}
-  ${propBox(p)}<details open><summary><b>مدارک و کارها</b> – ${faNum(items.length)} مورد</summary>
+  ${schFitBox(p)}${propBox(p)}<details open><summary><b>مدارک و کارها</b> – ${faNum(items.length)} مورد</summary>
    <div class="grid2" style="margin-top:8px"><div><h4>Claude انجام می‌دهد</h4>${items.filter(i=>i.by==="ai").map(pubRow).join("")}</div><div><h4>خودتان باید انجام دهید</h4>${items.filter(i=>i.by==="me").map(pubRow).join("")}</div></div>
    <p class="meta">تیک «انجام شد» و ثبت وضعیت را مالک سامانه انجام می‌دهد؛ اطلاعات شخصی و رزومه‌ی او برای مسئول نمایش داده نمی‌شود.</p></details></div>`; }
 const schOrder = (a,b) => { const t=new Date().toISOString().slice(0,10), ka=!a.deadline?2:a.deadline<t?1:0, kb=!b.deadline?2:b.deadline<t?1:0;   // open deadlines first (soonest first), then past, then rolling
@@ -2629,6 +2632,25 @@ function schProfileForm(){
 async function schSave(id,patch){
   const {id:_,...cur}=schState(id); return save(`scholarships/${id}`,{...cur,...patch},"ذخیره شد");
 }
+// Every registered application needs a follow-up by the owner: two Iranian professors must be ready to answer that university's reference inquiry.
+const SCH_REF_TASK = "با دو استاد ایرانی هماهنگی لازم برای پاسخ به استعلام این دانشگاه را پیگیری کنید";
+const schRefDone = p => !!(schState(p.id).ref_follow||{}).done;
+const schRefPending = () => isOwnerOnly() ? SCH.filter(p=>schStatus(p)==="applied"&&!schRefDone(p)) : [];
+function schRefBox(p){
+  if(!isOwnerOnly()) return "";
+  const r=schState(p.id).ref_follow||{};
+  return r.done ? `<div class="meta" style="margin:6px 0">استعلام: هماهنگی با ${esc((r.profs||[]).join(" و "))} انجام شد · ${faDate(String(r.at).slice(0,10))} <button class="btn sm ghost" data-act="sch-ref" data-id="${esc(p.id)}">ویرایش</button></div>`
+    : `<div class="banner bad" style="margin:6px 0"><b>پیگیری استعلام:</b> ${SCH_REF_TASK}. <button class="btn sm sig" data-act="sch-ref" data-id="${esc(p.id)}">هماهنگی انجام شد</button></div>`;
+}
+function schRefForm(id){
+  const p=SCH.find(x=>x.id===id); if(!p||!isOwnerOnly()) return;
+  const r=schState(id).ref_follow||{}, pf=r.profs||[];
+  openForm({title:"هماهنگی استعلام: "+p.uni,fields:[{k:"p1",label:"نام استاد ایرانی اول"},{k:"p2",label:"نام استاد ایرانی دوم"},{k:"note",label:"یادداشت (اختیاری)",type:"textarea"}],values:{p1:pf[0]||"",p2:pf[1]||"",note:r.note||""},onSave:async o=>{
+    const a=String(o.p1||"").trim(), b=String(o.p2||"").trim();
+    if(!a||!b||a===b){ toast("نام دو استاد متفاوت را وارد کنید."); return false; }
+    return schSave(id,{ref_follow:{done:true,profs:[a,b],note:o.note||"",at:new Date().toISOString(),by:S.me.id}});
+  }});
+}
 // Final registration: the doer closes a scholarship after finishing the work; it moves to "applied" and the person is free to take the next one.
 async function schFinal(id){
   // prompt()/confirm() are blocked inside the artifact frame, so the final registration uses the page's own drawer form
@@ -2636,10 +2658,11 @@ async function schFinal(id){
   if(schLockedForMe(p)){ toast("این بورسیه را "+rosterName(schTaker(p))+" برداشته است؛ ثبت نهایی فقط با خود او یا مالک است."); return; }
   const st0=schState(id), items=schItems(p), it0=st0.items||{}, left0=items.filter(i=>!(it0[i.k]||{}).done);
   const extra=left0.length?`<div class="banner bad" style="margin:6px 0"><b>${faNum(left0.length)} مرحله هنوز انجام نشده است:</b><ul style="margin:4px 0">${left0.slice(0,6).map(i=>`<li>${esc(i.t)}</li>`).join("")}</ul>اگر با این حال ذخیره کنید، بورسیه «اقدام‌شده» می‌شود.</div>`:`<div class="banner" style="margin:6px 0"><b>همه‌ی مراحل انجام شده است.</b> با ذخیره، بورسیه به «اقدام‌شده» می‌رود و شما می‌توانید بورسیه‌ی بعدی را بردارید.</div>`;
-  openForm({title:"ثبت نهایی: "+p.uni,extra,fields:[{k:"ref",label:"شماره‌ی پیگیری یا رسید ثبت‌نام (اختیاری)",dir:"ltr"},{k:"note",label:"یادداشت (اختیاری)",type:"textarea"}],values:{},onSave:async o=>{
+  openForm({title:"ثبت نهایی: "+p.uni,extra:(schFitMissing(p).length?`<div class="banner bad" style="margin:6px 0"><b>تا تطبیق محتوا کامل نشود، ثبت نهایی انجام نمی‌شود:</b> ${esc(schFitMissing(p).join("، "))}</div>`:"")+extra,fields:[{k:"ref",label:"شماره‌ی پیگیری یا رسید ثبت‌نام (اختیاری)",dir:"ltr"},{k:"note",label:"یادداشت (اختیاری)",type:"textarea"}],values:{},onSave:async o=>{
+    const miss=schFitMissing(p); if(miss.length){ toast("ثبت نهایی ممکن نیست؛ ابتدا تطبیق محتوا را کامل کنید: "+miss.join("، ")); return false; }
     const now=new Date().toISOString(), st=schState(id), it=st.items||{}, left=items.filter(i=>!(it[i.k]||{}).done);
     const {id:_,...cur}=st;
-    const ok=await save(`scholarships/${id}`,{...cur,status:"applied",status_at:now,status_by:S.me.id,final:{at:now,by:S.me.id,ref:o.ref||"",note:o.note||"",done:items.length-left.length,total:items.length}},"ثبت نهایی شد");
+    const ok=await save(`scholarships/${id}`,{...cur,uni:p.uni,ref_follow:null,status:"applied",status_at:now,status_by:S.me.id,final:{at:now,by:S.me.id,ref:o.ref||"",note:o.note||"",done:items.length-left.length,total:items.length}},"ثبت نهایی شد");
     if(!ok) return false;
     const key="sch_"+id, a=asgOf(key);
     try{
@@ -2652,9 +2675,39 @@ async function schFinal(id){
   }});
 }
 const SCH_CONTACT = "موبایل ایران 09123344295 و تلفن ایران 02188918530";   // the only numbers to give institutions (verification codes and WhatsApp may come from them)
+// Owner's rule: besides general facts, the CV, proposal and motivation letter are written for this program, this supervisor and the supervisor's published papers.
+const SCH_FIT_RULE = "رزومه، پروپوزال و انگیزه‌نامه، جدا از اطلاعات کلی، باید متناسب با برنامه‌ی همین بورسیه، همین استاد راهنما و مقالات ثبت‌شده‌ی او باشد";
+const SCH_FIT_DOCS = {cv:"رزومه",prop:"پروپوزال",mot:"انگیزه‌نامه"};
+const schFitOf = id => schState(id).fit||{};
+const schFitDocs = p => (p.levels||[]).includes("phd") ? ["cv","prop","mot"] : ["cv","mot"];   // supervisor, papers and proposal are required for doctoral programs
+const schFitBase = (p,f) => [["program","برنامه‌ی بورسیه"],...((p.levels||[]).includes("phd")?[["sup","استاد راهنما"],["pubs","مقالات ثبت‌شده‌ی استاد"]]:[])].filter(([k])=>!String(f[k]||"").trim()).map(x=>x[1]);
+const schFitMissing = p => { const f=schFitOf(p.id); return [...schFitBase(p,f),...schFitDocs(p).filter(k=>!(f.ok||{})[k]).map(k=>"تطبیق "+SCH_FIT_DOCS[k])]; };
+function schFitBox(p){
+  const f=schFitOf(p.id), miss=schFitMissing(p);
+  const info=[f.program?`برنامه: <b>${esc(f.program)}</b>${f.program_url?" "+link(f.program_url):""}`:"",f.sup?`استاد: <b>${esc(f.sup)}</b>${f.sup_url?" "+link(f.sup_url):""}`:""].filter(Boolean).join(" · ");
+  const pubs=String(f.pubs||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  return `<div class="banner${miss.length?" bad":""}" style="margin:8px 0"><b>تطبیق محتوا با برنامه و استاد:</b> ${SCH_FIT_RULE}.${info?`<div>${info}</div>`:""}${pubs.length?`<details><summary class="meta">مقالات استاد (${faNum(pubs.length)})</summary><ul style="direction:ltr;text-align:left">${pubs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">${miss.length?`<span class="pill p-bad">مانده: ${esc(miss.join("، "))}</span>`:`<span class="pill p-ok">تطبیق کامل شده است</span>`}${schLockedForMe(p)?"":`<button class="btn sm ghost" data-act="sch-fit" data-id="${esc(p.id)}">ثبت برنامه، استاد و مقالات</button>`}</div></div>`;
+}
+function schFitForm(id){
+  const p=SCH.find(x=>x.id===id); if(!p||schLockedForMe(p)) return;
+  const f=schFitOf(id), yn={no:"هنوز نه",yes:"بله، برای همین برنامه و استاد نوشته شد"};
+  openForm({title:"تطبیق محتوا: "+p.uni,extra:`<div class="banner">${SCH_FIT_RULE}. اگر برنامه، استاد یا مقالات تغییر کند، تأییدها دوباره لازم است.</div>`,
+    fields:[{k:"program",label:"نام دقیق برنامه و محورهای آن",type:"textarea"},{k:"program_url",label:"نشانی صفحه‌ی برنامه",dir:"ltr"},{k:"sup",label:"استاد راهنما"},{k:"sup_url",label:"صفحه‌ی رسمی استاد",dir:"ltr"},
+      {k:"pubs",label:"مقالات ثبت‌شده‌ی مرتبط استاد (هر خط: عنوان، سال، DOI یا نشانی)",type:"textarea"},
+      ...schFitDocs(p).map(k=>({k:"ok_"+k,label:SCH_FIT_DOCS[k]+" متناسب با برنامه و مقالات استاد نوشته شده است؟",type:"select",options:yn}))],
+    values:{program:f.program||"",program_url:f.program_url||"",sup:f.sup||"",sup_url:f.sup_url||"",pubs:f.pubs||"",...Object.fromEntries(schFitDocs(p).map(k=>["ok_"+k,(f.ok||{})[k]?"yes":"no"]))},
+    onSave:async o=>{
+      const nf={program:o.program||"",program_url:o.program_url||"",sup:o.sup||"",sup_url:o.sup_url||"",pubs:o.pubs||""};
+      const changed=["program","sup","pubs"].some(k=>f[k]&&String(f[k]).trim()!==String(nf[k]).trim());
+      const ok=Object.fromEntries(schFitDocs(p).map(k=>[k,!changed&&o["ok_"+k]==="yes"]));
+      if(Object.values(ok).some(Boolean)&&schFitBase(p,nf).length){ toast("پیش از تأیید، این موارد را ثبت کنید: "+schFitBase(p,nf).join("، ")); return false; }
+      return schSave(id,{fit:{...nf,ok,at:new Date().toISOString(),by:S.me.id}});
+    }});
+}
+const schFitPrompt = p => { const f=schFitOf(p.id); return `\nقاعده‌ی الزامی: ${SCH_FIT_RULE}. متن واحد برای چند دانشگاه یا استاد پذیرفته نیست. پیش از نگارش، صفحه‌ی رسمی برنامه و مقالات استاد را بررسی کن، در هر سه سند به محور برنامه و دست‌کم دو مقاله‌ی واقعی استاد با عنوان و سال اشاره کن و هیچ مقاله، نتیجه یا مهارتی را از خودت نساز.\nبرنامه: ${f.program||"ثبت نشده؛ از صفحه‌ی رسمی پیدا کن"} ${f.program_url||""}\nاستاد: ${f.sup||"ثبت نشده"} ${f.sup_url||""}\nمقالات استاد:\n${f.pubs||"ثبت نشده؛ از منابع معتبر پیدا و تأیید کن"}`; };
 function schPromptText(id){
   const p=SCH.find(x=>x.id===id), q=S.sp||{};
-  return `برای بورسیه «${p.kind}» در ${p.uni} (${p.country}) رشته‌ی ${p.field} برنامه‌ی اقدام بساز: رزومه‌ی آکادمیک، پیش‌نویس SOP و ایمیل به استاد. مشخصات من: رشته ${q.field||"—"}، مقطع ${q.target||"—"}، معدل ${q.gpa||"—"}، IELTS ${q.ielts||"—"}، مقاله ${q.pubs||"—"}. مهلت تقریبی: ${p.deadline}. در همه‌ی فرم‌ها، رزومه و ایمیل‌ها فقط از شماره‌های ایران استفاده کن: ${SCH_CONTACT}؛ شماره‌ی دیگری ننویس، چون کد تأیید یا پیام واتس‌اپ نهادها به همین شماره‌ها می‌رسد. در ایمیل به استادان و همه‌ی مکاتبات برای برنامه‌های هوش مصنوعی، علوم کامپیوتر، IT و رشته‌های غیر از کسب‌وکار هرگز مدرک دکترای مدیریت کسب‌وکار یا DBA را ذکر نکن؛ فقط کارشناسی ارشد مهندسی نفت (حفاری) و سوابق صنعتی و پژوهشی. فقط اگر برنامه بیزنس‌اسکول یا مدیریت است، دکترای حرفه‌ای مدیریت کسب‌وکار، منتورینگ استارتاپ، تدریس بوم مدل کسب‌وکار و ارزش پیشنهادی، مشاوره‌ی ثبت اختراع و دانش‌بنیان و توسعه‌ی بازار و بنیان‌گذاری پتروپالاتوس (ایران) و پارسا اینترنشنال گروپ (ترکیه) را به‌عنوان امتیاز بنویس.`;
+  return `برای بورسیه «${p.kind}» در ${p.uni} (${p.country}) رشته‌ی ${p.field} برنامه‌ی اقدام بساز: رزومه‌ی آکادمیک، پیش‌نویس SOP و ایمیل به استاد. مشخصات من: رشته ${q.field||"—"}، مقطع ${q.target||"—"}، معدل ${q.gpa||"—"}، IELTS ${q.ielts||"—"}، مقاله ${q.pubs||"—"}. مهلت تقریبی: ${p.deadline}. در همه‌ی فرم‌ها، رزومه و ایمیل‌ها فقط از شماره‌های ایران استفاده کن: ${SCH_CONTACT}؛ شماره‌ی دیگری ننویس، چون کد تأیید یا پیام واتس‌اپ نهادها به همین شماره‌ها می‌رسد. در ایمیل به استادان و همه‌ی مکاتبات برای برنامه‌های هوش مصنوعی، علوم کامپیوتر، IT و رشته‌های غیر از کسب‌وکار هرگز مدرک دکترای مدیریت کسب‌وکار یا DBA را ذکر نکن؛ فقط کارشناسی ارشد مهندسی نفت (حفاری) و سوابق صنعتی و پژوهشی. فقط اگر برنامه بیزنس‌اسکول یا مدیریت است، دکترای حرفه‌ای مدیریت کسب‌وکار، منتورینگ استارتاپ، تدریس بوم مدل کسب‌وکار و ارزش پیشنهادی، مشاوره‌ی ثبت اختراع و دانش‌بنیان و توسعه‌ی بازار و بنیان‌گذاری پتروپالاتوس (ایران) و پارسا اینترنشنال گروپ (ترکیه) را به‌عنوان امتیاز بنویس.${schFitPrompt(p)}`;
 }
 function schShowText(t){ // clipboard API is blocked inside the artifact frame: show the text selected so Ctrl+C always works
   $("#layer").innerHTML=`<div class="scrim" data-act="close-scrim"><div class="drawer"><h3>دستور برای Claude</h3><p class="note">متن انتخاب شده است؛ با Ctrl+C کپی کنید و در گفتگو با Claude بچسبانید.</p><textarea id="schTxt" style="width:100%;min-height:180px" readonly>${esc(t)}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="close">بستن</button></div></div></div>`;
@@ -3269,7 +3322,7 @@ const archView = (sector0, ident, grp) => {
 // ---------- PETRO PALA LETTERS TREE: group tabs (Shasta, Persian Gulf Holding, NIOC, NIGC, Mapna, refining and distribution, petrochemicals)
 // with a company sub-tab inside each group. Letters are drafted on demand from a per-company-type template (Petro Pala letterhead, sector oil);
 // the company lists come from the user's brief or from public knowledge and the names must be confirmed against each company's own website.
-const PP_GROUPS = [["shasta","هلدینگ شستا"],["hpc","هلدینگ خلیج فارس"],["pic","سرمایه‌گذاری صنایع پتروشیمی"],["nioc","شرکت ملی نفت ایران"],["nigc","شرکت ملی گاز ایران"],["mapna","مپنا"],["niordc","پخش و پالایش"],["npc","پتروشیمی (شرکت ملی صنایع پتروشیمی)"],["other","سایر"]];
+const PP_GROUPS = [["shasta","هلدینگ شستا"],["drillsvc","سرویس کمپانی‌های حفاری"],["hpc","هلدینگ خلیج فارس"],["pic","سرمایه‌گذاری صنایع پتروشیمی"],["nioc","شرکت ملی نفت ایران"],["nigc","شرکت ملی گاز ایران"],["mapna","مپنا"],["niordc","پخش و پالایش"],["npc","پتروشیمی (شرکت ملی صنایع پتروشیمی)"],["other","سایر"]];
 const PP_GRP_NAME = Object.fromEntries(PP_GROUPS);
 const archGrp = a => { if(a.grp) return a.grp; const t=`${a.recipient||""} ${a.subject||""}`;
   if(/ستاره خلیج فارس|پالایش نفت|پخش فرآورده/.test(t)) return "niordc";
@@ -3296,6 +3349,41 @@ const TAX_BLOCK = [
 const CERT_PARA = "در کنار تأمین هزینه‌ی این خدمت از محل اعتبار مالیاتی، برای مجموعه‌هایی که مصرف گاز و انرژی بالایی دارند، هوشمندسازی خط تولید می‌تواند دستاورد مالی دیگری هم داشته باشد: کاهش مصرف سوخت (گاز و برق) که پس از اندازه‌گیری و راستی‌آزمایی مستقل و در صورت احراز شرایط، مطابق سازوکار «گواهی صرفه‌جویی انرژی» (بند «پ» ماده ۴۶ قانون برنامه هفتم؛ برق از طریق توانیر و سازمان بهینه‌سازی و مدیریت راهبردی انرژی، گاز از طریق شرکت ملی گاز ایران) قابلیت صدور گواهی و عرضه در بورس انرژی ایران را دارد و درآمد حاصل از فروش آن می‌تواند بخشی از هزینه‌ی طرح را جبران کند. تذکر: این گواهی‌ها اوراق قابل معامله در بورس انرژی هستند و سهم یا سهام شرکت نیستند؛ شمول و نرخ آن‌ها تابع مقررات روز و تأیید مراجع ذی‌ربط است.";
 
 const CO_T = {
+ wsvc:{n:"خدمات فنی حفاری و چاه (سرویس کمپانی)",product:"سامانه هوشمند برنامه‌ریزی خدمات چاه، پایش تجهیزات و تحلیل داده‌ی عملیات",
+  intro:"این سامانه داده‌ی عملیات سیمان‌کاری، اسیدکاری، لوله‌مغزی سیار، نمودارگیری، چاه‌آزمایی و سیال حفاری را یکپارچه می‌کند، خرابی پمپ‌ها و تجهیزات سیار را پیش‌بینی می‌کند و طراحی و گزارش هر کار را پشتیبانی می‌نماید.",
+  energy:["کاهش مصرف سوخت پمپ‌ها و تجهیزات سیار با برنامه‌ریزی بهینه‌ی عملیات و کار بی‌بار کمتر","کاهش دوباره‌کاری و اعزام‌های اضافی و سوخت حمل‌ونقل","پایش و گزارش خودکار مصرف مواد شیمیایی، پسماند و انتشار هر عملیات"],
+  mods:[["تحلیل هوشمند داده‌ی عملیات چاه","داده‌ی هر کار پراکنده است و تجربه‌ی کارهای قبلی کمتر استفاده می‌شود.","بانک داده‌ی عملیات و مدل پیشنهاد طراحی و هشدار ناهنجاری حین کار."],["نگهداری پیش‌بینانه‌ی پمپ‌ها و تجهیزات سیار","خرابی تجهیز حین عملیات، کار و دکل را متوقف می‌کند.","پایش ارتعاش، فشار و دما و پیش‌بینی خرابی پیش از اعزام."],["برنامه‌ریزی اعزام، موجودی و گزارش","تخصیص نیرو، تجهیز و مواد دستی و گزارش‌نویسی زمان‌بر است.","بهینه‌ساز اعزام و موجودی و تولید خودکار گزارش کار."]],
+  gains:["کاهش زمان غیرمولد ناشی از خدمات","کاهش خرابی و دوباره‌کاری","کاهش مصرف سوخت و مواد"]},
+ pharma:{n:"دارو و مواد اولیه دارویی",product:"سامانه هوشمند کنترل کیفیت، نگهداری پیش‌بینانه و مدیریت انرژی خط تولید دارو",
+  intro:"این سامانه داده‌ی خط تولید و تأسیسات (HVAC، بخار و آب خالص) را تحلیل می‌کند، انحراف کیفیت را زود هشدار می‌دهد، توقف تجهیزات را کاهش می‌دهد و در کنار الزامات GMP، مصرف انرژی را مدیریت می‌کند.",
+  energy:["بهینه‌سازی مصرف برق و گاز تهویه‌ی اتاق تمیز و دیگ‌های بخار با حفظ شرایط الزامی","کاهش دورریز بچ و انرژی هدررفته","پایش و گزارش خودکار مصرف انرژی و آب"],
+  mods:[["پایش کیفیت و فرایند","انحراف بچ دیر و پس از آزمایش دیده می‌شود.","تحلیل داده‌ی فرایند و هشدار زودهنگام انحراف."],["نگهداری پیش‌بینانه‌ی تجهیزات و تأسیسات","خرابی تجهیز تولید و شرایط محیطی را مختل می‌کند.","پایش وضعیت و پیش‌بینی خرابی."],["مدیریت انرژی تأسیسات","تأسیسات تهویه و بخار بیشتر با تنظیم ثابت کار می‌کنند.","داشبورد مصرف و پیشنهاد نقطه‌ی کار در محدوده‌ی مجاز."]],
+  gains:["کاهش دورریز بچ","کاهش توقف تولید","کاهش مصرف انرژی تأسیسات"]},
+ cement:{n:"سیمان",product:"سامانه هوشمند بهینه‌سازی کوره و آسیاب، نگهداری پیش‌بینانه و مدیریت انرژی کارخانه سیمان",
+  intro:"این سامانه با حسگر مجازی و تحلیل داده‌ی کوره و آسیاب‌ها، پایداری پخت را بهبود می‌دهد، خرابی تجهیزات دوار را پیش‌بینی می‌کند و مصرف سوخت و برق به‌ازای هر تن را کاهش می‌دهد.",
+  energy:["پایدارسازی کوره و کاهش مصرف گاز و مازوت به‌ازای هر تن کلینکر","کاهش برق ویژه‌ی آسیاب‌ها و زمان‌بندی بار","پایش غبار، NOx و CO₂ و گزارش خودکار"],
+  mods:[["بهینه‌سازی کوره","تنظیم پخت بیشتر بر پایه‌ی تجربه‌ی اپراتور است.","حسگر مجازی آهک آزاد و توصیه‌ی نقطه‌ی کار."],["بهینه‌سازی آسیاب‌ها","برق مصرفی آسیاب سهم بزرگی از هزینه است.","مدل خوراک و جداکننده برای کم‌ترین برق ویژه."],["نگهداری پیش‌بینانه","توقف کوره و آسیاب بسیار پرهزینه است.","تحلیل ارتعاش و دما و پیش‌بینی خرابی."]],
+  gains:["کاهش مصرف سوخت و برق ویژه","کاهش توقف کوره","کاهش انتشار"]},
+ metal:{n:"معدن، فلزات و مواد معدنی",product:"سامانه هوشمند بهینه‌سازی فرایند معدنی و فلزی، نگهداری پیش‌بینانه و مدیریت انرژی",
+  intro:"این سامانه داده‌ی معدن، خردایش، فرآوری و کوره‌ها را تحلیل می‌کند، بازیابی و یکنواختی محصول را بهبود می‌دهد، خرابی تجهیزات را پیش‌بینی می‌کند و مصرف انرژی را کاهش می‌دهد.",
+  energy:["بهینه‌سازی مصرف گاز کوره‌ها و برق خردایش و آسیا","کاهش توقف و راه‌اندازی مجدد خطوط","پایش آلایندگی و گزارش خودکار"],
+  mods:[["بهینه‌سازی فرایند و کیفیت","نوسان خوراک بازیابی و کیفیت را تغییر می‌دهد.","حسگر مجازی و توصیه‌ی تنظیمات."],["نگهداری پیش‌بینانه","خرابی سنگ‌شکن، آسیا و فن خط را متوقف می‌کند.","پایش وضعیت و پیش‌بینی خرابی."],["مدیریت انرژی","شدت مصرف انرژی هر مرحله دیده نمی‌شود.","داشبورد مصرف ویژه و هشدار انحراف."]],
+  gains:["افزایش بازیابی و یکنواختی","کاهش توقف","کاهش مصرف انرژی"]},
+ ship:{n:"کشتیرانی و حمل‌ونقل دریایی",product:"سامانه هوشمند بهینه‌سازی سوخت ناوگان، مسیر و نگهداری پیش‌بینانه",
+  intro:"این سامانه داده‌ی سفر، موتور و بندر را تحلیل می‌کند، سرعت و مسیر کم‌مصرف را پیشنهاد می‌دهد، خرابی ماشین‌آلات شناور را پیش‌بینی می‌کند و گزارش مصرف و انتشار می‌سازد.",
+  energy:["بهینه‌سازی سرعت و مسیر و کاهش سوخت دریایی","کاهش انتظار در لنگرگاه و بندر","گزارش خودکار مصرف و انتشار هر سفر"],
+  mods:[["بهینه‌سازی سفر","سرعت و مسیر بدون مدل مصرف انتخاب می‌شود.","مدل مصرف سوخت و پیشنهاد سرعت و مسیر."],["نگهداری پیش‌بینانه‌ی ماشین‌آلات","خرابی در سفر پرهزینه است.","پایش موتور و تجهیزات و پیش‌بینی خرابی."],["داشبورد ناوگان","عملکرد شناورها قابل مقایسه نیست.","شاخص‌های یکپارچه‌ی مصرف، توقف و بهره‌وری."]],
+  gains:["کاهش مصرف سوخت","کاهش خرابی در سفر","شفافیت عملکرد ناوگان"]},
+ tele:{n:"خدمات ارتباطی",product:"سامانه هوشمند مدیریت انرژی سایت‌ها و نگهداری پیش‌بینانه‌ی شبکه",
+  intro:"این سامانه داده‌ی سایت‌های مخابراتی و مراکز داده را تحلیل می‌کند، مصرف برق و سوخت دیزل‌ژنراتورها را کاهش می‌دهد و خرابی تجهیزات شبکه و سرمایش را پیش‌بینی می‌کند.",
+  energy:["بهینه‌سازی سرمایش و خاموشی هوشمند ظرفیت کم‌بار","کاهش سوخت دیزل‌ژنراتور سایت‌ها","گزارش خودکار مصرف انرژی هر سایت"],
+  mods:[["مدیریت انرژی سایت‌ها","مصرف هر سایت دقیق پایش نمی‌شود.","داشبورد مصرف و پیشنهاد تنظیمات کم‌مصرف."],["نگهداری پیش‌بینانه","خرابی باتری، ژنراتور و سرمایش سایت را قطع می‌کند.","پایش وضعیت و پیش‌بینی خرابی."],["پیش‌بینی بار و اولویت اعزام","اعزام تعمیرات واکنشی است.","پیش‌بینی بار و اولویت‌بندی بازدیدها."]],
+  gains:["کاهش مصرف برق و سوخت","کاهش قطعی سایت","کاهش اعزام غیرضروری"]},
+ fin:{n:"خدمات مالی و سرمایه‌گذاری",product:"داشبورد هوشمند پایش پرتفوی، عملکرد و ریسک شرکت‌های سرمایه‌پذیر",
+  intro:"این داشبورد داده‌ی عملکرد، مالی و انرژی شرکت‌های سرمایه‌پذیر را یکپارچه می‌کند، انحراف‌ها را زود هشدار می‌دهد و گزارش مدیریتی می‌سازد.",
+  energy:["مقایسه‌ی شدت مصرف انرژی شرکت‌های سرمایه‌پذیر","اولویت‌بندی سرمایه‌گذاری‌های بهینه‌سازی انرژی","یکپارچه‌سازی گزارش‌های زیست‌محیطی"],
+  mods:[["داشبورد پرتفوی","گزارش شرکت‌ها پراکنده و دیرهنگام است.","مدل داده‌ی مشترک و داشبورد."],["هشدار ریسک عملکرد","افت عملکرد دیر آشکار می‌شود.","مدل ناهنجاری و پیش‌بینی روی شاخص‌ها."],["گزارش‌ساز هوشمند","تهیه‌ی گزارش مدیریتی زمان‌بر است.","تولید خودکار گزارش و خلاصه."]],
+  gains:["دید یکپارچه","هشدار زودهنگام","کاهش زمان گزارش‌دهی"]},
  up:{n:"تولید نفت و گاز (بالادست)",product:"سامانه هوشمند بهینه‌سازی تولید و کاهش مصرف سوخت میادین",
   intro:"این سامانه با یکپارچه‌سازی داده‌های چاه، تأسیسات سرچاهی و واحدهای بهره‌برداری، پایش لحظه‌ای تولید، نگهداری پیش‌بینانه‌ی تجهیزات دوار و کنترل مصرف سوخت و گاز مشعل را فراهم می‌کند.",
   energy:["بهینه‌سازی مصرف گاز سوخت توربین‌ها و کمپرسورها و کاهش گاز مشعل (فلر)","پایش انتشار متان و آلاینده‌ها و گزارش خودکار برای الزامات زیست‌محیطی","نگهداری پیش‌بینانه‌ی تجهیزات دوار و کاهش توقف ناخواسته و سوخت‌سوزی ناشی از راه‌اندازی مجدد"],
@@ -3379,7 +3467,8 @@ const CO_T = {
 };
 // [name, type] per company; parent companies first. Names are as written in the user's brief (NIOC, NIGC, Mapna) or public knowledge (refining and petrochemicals).
 const PP_CO = {
- shasta:{label:"سایر شرکت‌های شستا",parent:null,list:[["شرکت صنایع کاغذ سازی بیستون تامین","mfg","بیستون"]]},
+ drillsvc:{label:"سرویس کمپانی‌های حفاری (بالادست نفت و گاز)",parent:null,list:[["شرکت ملی حفاری ایران","drill","ملی حفاری","پیمانکار حفاری"],["شرکت حفاری شمال","drill","حفاری شمال","پیمانکار حفاری"],["شرکت حفاری دانا","drill","حفاری دانا","پیمانکار حفاری"],["شرکت دانا پتروریگ","drill","پتروریگ","پیمانکار حفاری"],["شرکت پترو صنعت حفار","drill","صنعت حفار","پیمانکار حفاری"],["شرکت حفاری استوان کیش","drill","استوان کیش","پیمانکار حفاری"],["شرکت حفاری و اکتشاف انرژی گستر پارس (پدکس)","drill","انرژی گستر پارس","پیمانکار حفاری"],["شرکت کند و کاو انرژی پارس","drill","کند و کاو","پیمانکار حفاری"],["شرکت حفاری مپنا","drill","حفاری مپنا","پیمانکار حفاری"],["شرکت گلوبال پتروتک کیش","wsvc","پتروتک","خدمات فنی چاه"],["شرکت پیراحفاری ایران","wsvc","پیراحفاری","خدمات فنی چاه"],["شرکت پترو دانیال کیش","wsvc","دانیال کیش","خدمات فنی چاه"],["شرکت مهندسی و خدمات چاه‌پیمایی مهران","wsvc","پیمایی مهران","خدمات فنی چاه"],["شرکت پترو فراساحل نیام کیش (IPON)","wsvc","فراساحل نیام","خدمات فنی چاه"],["شرکت خدمات چاه ایران (WSI)","wsvc","خدمات چاه ایران","خدمات فنی چاه"]]},
+ shasta:{label:"هلدینگ‌ها و سایر شرکت‌های شستا",parent:["شرکت سرمایه‌گذاری تأمین اجتماعی (شستا)","hold"],list:[["شرکت سرمایه‌گذاری دارویی تأمین (تیپیکو)","hold","دارویی تأمین","هلدینگ"],["شرکت سرمایه‌گذاری صدر تأمین (تاصیکو)","hold","صدر تأمین (تاصیکو)","هلدینگ"],["شرکت سرمایه‌گذاری سیمان تأمین (سیتا)","hold","سیمان تأمین","هلدینگ"],["شرکت سرمایه‌گذاری صبا تأمین","fin","صبا تأمین","هلدینگ"],["هلدینگ کشتیرانی تأمین","ship","کشتیرانی","هلدینگ"],["شرکت سرمایه‌گذاری صنایع عمومی تأمین","hold","صنایع عمومی تأمین","هلدینگ"],["شرکت مدیریت توسعه انرژی تأمین","pow","توسعه انرژی تأمین","هلدینگ"],["شرکت خدمات ارتباطی رایتل","tele","رایتل","هلدینگ"],["شرکت داروپخش","pharma","داروپخش","دارو (تیپیکو)"],["شرکت پارس دارو","pharma","پارس دارو","دارو (تیپیکو)"],["شرکت داروسازی فارابی","pharma","فارابی","دارو (تیپیکو)"],["شرکت داروسازی اکسیر","pharma","داروسازی اکسیر","دارو (تیپیکو)"],["شرکت داروسازی زهراوی","pharma","زهراوی","دارو (تیپیکو)"],["شرکت داروسازی ابوریحان","pharma","ابوریحان","دارو (تیپیکو)"],["شرکت داروسازی رازک","pharma","رازک","دارو (تیپیکو)"],["شرکت داروسازی کاسپین تأمین","pharma","کاسپین تأمین","دارو (تیپیکو)"],["شرکت داروسازی شهید قاضی","pharma","شهید قاضی","دارو (تیپیکو)"],["شرکت زاگرس فارمد پارس","pharma","زاگرس فارمد","دارو (تیپیکو)"],["شرکت کلر پارس","mfg","کلر پارس","دارو (تیپیکو)"],["شرکت صنایع مس شهید باهنر","metal","شهید باهنر","معدن و فلز (صدر تأمین)"],["شرکت ذوب آهن اصفهان","metal","ذوب آهن","معدن و فلز (صدر تأمین)"],["شرکت فولاد اکسین خوزستان","metal","فولاد اکسین","معدن و فلز (صدر تأمین)"],["شرکت توسعه معادن پارس تأمین","metal","معادن پارس تأمین","معدن و فلز (صدر تأمین)"],["شرکت پشم شیشه ایران","metal","پشم شیشه","معدن و فلز (صدر تأمین)"],["شرکت املاح ایران","metal","املاح ایران","معدن و فلز (صدر تأمین)"],["شرکت فرآورده‌های نسوز ایران","metal","نسوز ایران","معدن و فلز (صدر تأمین)"],["شرکت زغال‌سنگ پروده طبس","metal","پروده طبس","معدن و فلز (صدر تأمین)"],["شرکت خاک چینی ایران","metal","خاک چینی","معدن و فلز (صدر تأمین)"],["شرکت صنایع تولید پودر بندر امام","metal","پودر بندر امام","معدن و فلز (صدر تأمین)"],["شرکت لعابیران","mfg","لعابیران","معدن و فلز (صدر تأمین)"],["شرکت کاشی و سرامیک الوند","mfg","سرامیک الوند","معدن و فلز (صدر تأمین)"],["شرکت سرام‌آرا","mfg","سرام‌آرا","معدن و فلز (صدر تأمین)"],["شرکت کاشی سعدی","mfg","کاشی سعدی","معدن و فلز (صدر تأمین)"],["شرکت اکتشاف و حفاری صدر تأمین","drill","حفاری صدر تأمین","معدن و فلز (صدر تأمین)"],["شرکت سیمان فارس و خوزستان","cement","سیمان فارس","سیمان و عمران (سیتا)"],["شرکت سیمان آبیک","cement","سیمان آبیک","سیمان و عمران (سیتا)"],["شرکت سیمان خوزستان","cement","شرکت سیمان خوزستان","سیمان و عمران (سیتا)"],["شرکت سیمان شاهرود","cement","سیمان شاهرود","سیمان و عمران (سیتا)"],["شرکت سیمان ارومیه","cement","سیمان ارومیه","سیمان و عمران (سیتا)"],["کارخانجات سیمان صوفیان","cement","سیمان صوفیان","سیمان و عمران (سیتا)"],["شرکت سیمان زنجان","cement","سیمان زنجان","سیمان و عمران (سیتا)"],["شرکت سیمان قاین","cement","سیمان قاین","سیمان و عمران (سیتا)"],["شرکت سیمان بجنورد","cement","سیمان بجنورد","سیمان و عمران (سیتا)"],["شرکت ایران‌سازه","eng","ایران‌سازه","سیمان و عمران (سیتا)"],["شرکت سابیر","eng","سابیر","سیمان و عمران (سیتا)"],["شرکت دورال","mfg","دورال","سیمان و عمران (سیتا)"],["شرکت افق تأمین انرژی پارس","pow","افق تأمین انرژی پارس","انرژی"],["شرکت افق تأمین انرژی سبز","ren","تأمین انرژی سبز","انرژی"],["شرکت افق تأمین انرژی توس","pow","تأمین انرژی توس","انرژی"],["شرکت صنایع کاغذ سازی بیستون تامین","mfg","بیستون","سایر"]]},
  tapico:{label:"تاپیکو (زیرمجموعه شستا)",parent:["شرکت سرمایه‌گذاری نفت و گاز و پتروشیمی تأمین (تاپیکو)","hold"],list:[["شرکت پرسی ایران گاز","mfg","پرسی ایران گاز"],["شرکت نفت ایرانول","mfg","ایرانول"],["شرکت نفت پاسارگاد","mfg","پاسارگاد"],["شرکت ایران یاسا و رابر","mfg","ایران یاسا"],["سرمایه‌گذاری و توسعه صنایع لاستیک","hold","توسعه صنایع لاستیک"],["شرکت گروه صنعتی بارز","mfg","بارز"],["شرکت یزد تایر","mfg","یزد تایر"],["شرکت حریر خوزستان","mfg","حریر خوزستان"],["شرکت صنایع چوب خزر کاسپین","mfg","چوب خزر"],["شرکت صنایع چوب و کاغذ ایران (چوکا)","mfg","چوکا"],["شرکت صنایع چوب و کاغذ مازندران","mfg","چوب و کاغذ مازندران"],["شرکت صنایع کاغذسازی کاوه","mfg","کاغذسازی کاوه"],["شرکت محصولات کاغذی لطیف","mfg","کاغذی لطیف"],["هلدینگ سلولزی تامین اجتماعی","hold","تامین گستر نوین"],["بازرسی فنی و کنترل خوردگی تکین کو","ops","تکین"],["شرکت حفاری شمال","drill","حفاری شمال"],["شرکت ماشین‌سازی پارس","mfg","ماشین‌سازی پارس"],["شرکت مهندسی و نصب فیرمکو پارس","eng","فیرمکو"],["شرکت فنی مهندسی نگهداشت کاران","ops","نگهداشت کاران"]]},   // names as listed by the user; the third item is the text used to find that company's letters
  pic:{label:"شرکت سرمایه‌گذاری صنایع پتروشیمی",parent:["شرکت سرمایه‌گذاری صنایع پتروشیمی","hold"],list:[["شرکت شیمیایی فرآورد قشم","mfg","فرآورد قشم","لوله‌سازی"],["شرکت تولیدی لوله‌های دوجداره قدر","mfg","قدر","لوله‌سازی"],["شرکت تولیدی گازلوله","mfg","گازلوله","لوله‌سازی"],["شرکت سلسله آب حیات کرمان","mfg","سلسله آب","لوله‌سازی"],["شرکت فنی مهندسی نگهداشت کاران","ops","نگهداشت کاران","خدمات فنی مهندسی"],["شرکت مهندسی و نصب فیرمکو پارس","eng","فیرمکو","خدمات فنی مهندسی"],["بازرسی فنی و کنترل خوردگی تکین کو","ops","تکین","خدمات فنی مهندسی"],["شرکت کربن ایران","mfg","کربن ایران","دوده"],["شرکت صنایع لاستیکی سهند","mfg","لاستیکی سهند","دوده"],["شرکت دوده صنعتی پارس","mfg","دوده صنعتی پارس","دوده"],["شرکت سرمایه‌گذاری هامون کیش","hold","هامون","سایر"],["صندوق سرمایه‌گذاری خطرپذیر رادیناس","hold","رادیناس","سایر"],["شرکت پتروشیمی شیمی‌بافت","petro","شیمی‌بافت","سایر"],["شرکت فرآورده‌های شیمیایی تامین باختر","mfg","تامین باختر","سایر"]]},   // fourth item = category (pipes, engineering services, carbon black, other)
  nioc:{label:"شرکت ملی نفت ایران",parent:["شرکت ملی نفت ایران","hold"],list:[["شرکت نفت مناطق مرکزی ایران","up"],["شرکت ملی مناطق نفت‌خیز جنوب","up"],["شرکت نفت فلات قاره ایران","up"],["شرکت نفت و گاز پارس","up"],["شرکت نفت خزر","up"],["شرکت نفت و گاز اروندان","up"],["شرکت ملی حفاری ایران","drill"],["شرکت مهندسی و توسعه نفت","eng"],["شرکت پشتیبانی ساخت و تهیه کالای نفت","supply"],["شرکت پایانه‌های نفتی ایران","term"]]},
@@ -3397,7 +3486,11 @@ const PP_CO = {
 const ppCos = gk => { const g=PP_CO[gk]; if(!g) return []; return [...(g.parent?[[g.parent[0],g.parent[1],"",true,""]]:[]),...g.list.map(([n,t,m,cat])=>[n,t,m||"",false,cat||""])].map(([n,t,m,p,cat],i)=>({k:`${gk}_${i}`,n,t,m,parent:p,cat,g:gk})); };
 const ppNorm = s => String(s||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[أإآ]/g,"ا").replace(/[\u200c\s]/g,"");
 const ppCoKey = c => c.m||c.n.replace(/^شرکت\s+/,"").replace(/\s*\(.*\)\s*$/,"");
-const ppCoLetters = c => S.lettersArchive.filter(a=>archIdent(a)==="ir"&&ppNorm(`${a.recipient||""} ${a.subject||""}`).includes(ppNorm(ppCoKey(c))));
+const ppCoLetters = c => S.lettersArchive.filter(a=>(archIdent(a)==="ir"||(coIdent(c)==="soshiant"&&archIdent(a)==="soshiant"))&&ppNorm(`${a.recipient||""} ${a.subject||""}`).includes(ppNorm(ppCoKey(c))));
+// Letterhead rule: oil and gas companies go out under Petro Pala Toos, every other Shasta company and holding under Soshiant.
+const PP_OIL_TAPICO = /نفت|گاز|حفاری|خوردگی|فیرمکو|نگهداشت|ماشین‌سازی پارس/;
+const coIdent = c => c.g==="shasta"||(c.g==="tapico"&&!PP_OIL_TAPICO.test(c.n)) ? "soshiant" : "ir";
+const coHead = c => coIdent(c)==="soshiant" ? "سوشیانت" : "پترو پالا توس";
 function coLetter(c){
   const T=CO_T[c.t], L=a=>a.map(x=>"•\t"+x);
   const body=[
@@ -3413,33 +3506,34 @@ function coLetter(c){
    "2- دستاوردهای کلان مورد انتظار",...T.gains,"کاهش مصرف سوخت (گاز و برق) و کنترل آلایندگی‌های زیست‌محیطی","امکان مستندسازی صرفه‌جویی برای صدور گواهی صرفه‌جویی انرژی و بهره‌مندی از اعتبار مالیاتی تحقیق و توسعه"].join("\n");
   return {recipient:`جناب آقای / سرکار خانم ........................ (نام مدیرعامل)\nمدیرعامل محترم ${c.n}`,
    subject:"اعلام آمادگی جهت پیاده سازی محصول هوشمند به همراه ساز کار تامین بودجه از محل مالیات پرداختی ( اعتبار مالیاتی )",
-   body,annex,attachments:`معرفی ${T.product}`};
+   body:coIdent(c)==="soshiant"?body.replace("شرکت پتروپالاتوس","شرکت سوشیانت"):body,annex,attachments:`معرفی ${T.product}`};
 }
 const ppDraft = c => { const L=coLetter(c);
-  S.draft={identity:"ir",sector:"oil",date:today(),numAuto:true,number:nextLetterNo("ir",today()),recipient:L.recipient,subject:L.subject,body:L.body,attachments:L.attachments,cc:"",annex:L.annex,signer:""};
-  S.mod="letters"; S.sub="new"; S.forceFull=true; render(); toast("پیش‌نویس نامه با سربرگ پترو پالا توس آماده شد؛ نام مدیرعامل را تکمیل و ذخیره کنید."); };
+  const ident=coIdent(c);
+  S.draft={identity:ident,sector:ident==="soshiant"?"shasta":"oil",date:today(),numAuto:true,number:nextLetterNo(ident,today()),recipient:L.recipient,subject:L.subject,body:L.body,attachments:L.attachments,cc:"",annex:L.annex,signer:""};
+  S.mod="letters"; S.sub="new"; S.forceFull=true; render(); toast(`پیش‌نویس نامه با سربرگ ${coHead(c)} آماده شد؛ نام مدیرعامل را تکمیل و ذخیره کنید.`); };
 const ppGroupCount = gk => gk==="hpc"?HPC_PLANTS.length:gk==="niordc"?REFINERIES.length+1+PP_CO.niordc.list.length:PP_CO[gk]&&gk!=="shasta"?ppCos(gk).length:S.lettersArchive.filter(a=>archIdent(a)==="ir"&&archGrp(a)===gk).length;
 function ppCoView(gk,quiet){
   const list=ppCos(gk), g=PP_CO[gk], hasCat=list.some(c=>c.cat), sel=S.ppSub&&list.find(c=>c.k===S.ppSub);
   const chips=`<div class="toolbar"><span class="meta">شرکت:</span><button class="btn sm ${sel?"ghost":""}" data-act="pp-sub" data-k="">همه (${faNum(list.length)})</button>${list.map(c=>`<button class="btn sm ${sel&&sel.k===c.k?"":"ghost"}" data-act="pp-sub" data-k="${esc(c.k)}">${esc(c.n.replace(/^شرکت\s+/,"")+(c.parent?" (مادر)":""))}</button>`).join("")}</div>`;
   const row=c=>{ const sent=ppCoLetters(c), T=CO_T[c.t];
-   return `<tr>${td("شرکت",`<b>${esc(c.n)}</b>${c.parent?` <span class="pill p-info">شرکت مادر</span>`:""}`,"t")}${hasCat?td("دسته",esc(c.cat||"—")):""}${td("حوزه",esc(T.n))}${td("محصول پیشنهادی",esc(T.product))}${td("وضعیت",sent.length?`<span class="pill p-ok">${faNum(sent.length)} نامه ثبت شده</span>`:'<span class="pill p-mute">نامه‌ای ارسال نشده</span>')}${td("",`<button class="btn sm sig" data-act="pp-letter" data-id="${esc(c.k)}">ساخت نامه (سربرگ پترو پالا توس)</button><details><summary class="meta">متن نامه</summary><pre style="white-space:pre-wrap;font:inherit;max-width:520px">${esc(coLetter(c).body)}</pre></details>`+asgCell("co_"+hashKey(c.n),"نامه و پیگیری: "+c.n,"letters"))}</tr>`; };
+   return `<tr>${td("شرکت",`<b>${esc(c.n)}</b>${c.parent?` <span class="pill p-info">شرکت مادر</span>`:""}`,"t")}${hasCat?td("دسته",esc(c.cat||"—")):""}${td("حوزه",esc(T.n))}${td("محصول پیشنهادی",esc(T.product))}${td("وضعیت",sent.length?`<span class="pill p-ok">${faNum(sent.length)} نامه ثبت شده</span>`:'<span class="pill p-mute">نامه‌ای ارسال نشده</span>')}${td("",`<button class="btn sm sig" data-act="pp-letter" data-id="${esc(c.k)}">ساخت نامه (سربرگ ${coHead(c)})</button><details><summary class="meta">متن نامه</summary><pre style="white-space:pre-wrap;font:inherit;max-width:520px">${esc(coLetter(c).body)}</pre></details>`+asgCell("co_"+hashKey(c.n),"نامه و پیگیری: "+c.n,"letters"))}</tr>`; };
   const banner=`<div class="banner bad"><b>ملاحظه‌ی تحریم:</b> بسیاری از شرکت‌های این گروه در فهرست‌های تحریمی هستند. همکاری فقط از سوی شرکت ایرانی پترو پالاتوس باشد و پارسا اینت (استانبول) نقشی نداشته باشد؛ پیش از همکاری مشورت حقوقی بگیرید. نام شرکت‌ها از فهرست شما یا منابع عمومی است و باید با سایت رسمی هر شرکت تأیید شود. نام مدیرعامل در نامه خالی است.</div>`;
-  const note=`<p class="note">برای هر شرکت یک نامه‌ی «اعلام آمادگی» متناسب با حوزه‌ی کاری‌اش نوشته شده است: محصول هوشمند مبتنی بر هوش مصنوعی، با محور کاهش مصرف سوخت (برق و گاز) و کنترل آلایندگی، سازوکار گواهی صرفه‌جویی انرژی و اعتبار مالیاتی R&D. «ساخت نامه» پیش‌نویس را در «نامه‌ی جدید» با سربرگ پترو پالا توس باز می‌کند.</p>`;
+  const note=`<p class="note">برای هر شرکت یک نامه‌ی «اعلام آمادگی» متناسب با حوزه‌ی کاری‌اش نوشته شده است: محصول هوشمند مبتنی بر هوش مصنوعی، با محور کاهش مصرف سوخت (برق و گاز) و کنترل آلایندگی، سازوکار گواهی صرفه‌جویی انرژی و اعتبار مالیاتی R&D. «ساخت نامه» پیش‌نویس را در «نامه‌ی جدید» ${list.some(c=>coIdent(c)==="soshiant")?"باز می‌کند: شرکت‌های نفت و گاز با سربرگ پترو پالا توس و بقیه با سربرگ سوشیانت (نامه‌ی ذخیره‌شده‌ی سوشیانت در «نامه‌های سوشیانت» پیگیری می‌شود).":"با سربرگ پترو پالا توس باز می‌کند."}</p>`;
   const body = sel
-   ? `<div class="card"><h3 style="margin-top:0">${esc(sel.n)}</h3><p class="meta">${esc(CO_T[sel.t].n)} · محصول پیشنهادی: ${esc(CO_T[sel.t].product)}</p><div class="row"><button class="btn sig" data-act="pp-letter" data-id="${esc(sel.k)}">ساخت نامه (سربرگ پترو پالا توس)</button></div>${asgCell("co_"+hashKey(sel.n),"نامه و پیگیری: "+sel.n,"letters")}<h3>متن نامه‌ی اعلام آمادگی</h3><pre style="white-space:pre-wrap;font:inherit">${esc(coLetter(sel).body)}</pre><h3>نامه‌های ثبت‌شده برای این شرکت</h3>${ppCoLetters(sel).length?ppCoLetters(sel).map(a=>`<p>${esc(a.number||"—")} · ${esc(ARCH_STAGES[a.stage]||"")} · ${esc(a.subject||"")}</p>`).join(""):'<p class="meta">نامه‌ای ثبت نشده است.</p>'}</div>`
+   ? `<div class="card"><h3 style="margin-top:0">${esc(sel.n)}</h3><p class="meta">${esc(CO_T[sel.t].n)} · محصول پیشنهادی: ${esc(CO_T[sel.t].product)}</p><div class="row"><button class="btn sig" data-act="pp-letter" data-id="${esc(sel.k)}">ساخت نامه (سربرگ ${coHead(sel)})</button></div>${asgCell("co_"+hashKey(sel.n),"نامه و پیگیری: "+sel.n,"letters")}<h3>متن نامه‌ی اعلام آمادگی</h3><pre style="white-space:pre-wrap;font:inherit">${esc(coLetter(sel).body)}</pre><h3>نامه‌های ثبت‌شده برای این شرکت</h3>${ppCoLetters(sel).length?ppCoLetters(sel).map(a=>`<p>${esc(a.number||"—")} · ${esc(ARCH_STAGES[a.stage]||"")} · ${esc(a.subject||"")}</p>`).join(""):'<p class="meta">نامه‌ای ثبت نشده است.</p>'}</div>`
    : table(["شرکت",...(hasCat?["دسته"]:[]),"حوزه","محصول پیشنهادی","وضعیت",""],list.filter(c=>match(c.n,CO_T[c.t].n)).map(row),"شرکتی با این جست‌وجو نیست.");
   return `${quiet?"":`<h2>${esc(g.label)}</h2>`}${note}${quiet?"":banner}${kpis([["شرکت (با شرکت مادر)",faNum(list.length)],["نامه‌ی ثبت‌شده",faNum(list.filter(c=>ppCoLetters(c).length).length)],["بدون نامه",faNum(list.filter(c=>!ppCoLetters(c).length).length)]])}${chips}${body}`;
 }
 VIEWS["letters.pp"] = () => {
   const gk=S.ppGrp||"shasta";
   const bar=`<div class="toolbar" role="tablist">${PP_GROUPS.map(([k,l])=>`<button class="btn ${gk===k?"":"ghost"}" role="tab" aria-selected="${gk===k}" data-act="pp-grp" data-k="${k}">${esc(l)} (${faNum(ppGroupCount(k))})</button>`).join("")}</div>`;
-  const head=`<h2>نامه‌های پترو پالا توس</h2><div class="banner" style="border-color:var(--signal)"><b>شرکت پترو پالا توس</b> — حوزه‌ی نفت، گاز و پتروشیمی با سربرگ پترو پالا توس. زیرگروه‌ها: هلدینگ شستا، هلدینگ خلیج فارس، شرکت ملی نفت، شرکت ملی گاز، مپنا، پخش و پالایش و پتروشیمی.</div>`;
+  const head=`<h2>نامه‌های پترو پالا توس</h2><div class="banner" style="border-color:var(--signal)"><b>شرکت پترو پالا توس</b> — حوزه‌ی نفت، گاز و پتروشیمی با سربرگ پترو پالا توس. زیرگروه‌ها: هلدینگ شستا، سرویس کمپانی‌های حفاری، هلدینگ خلیج فارس، شرکت ملی نفت، شرکت ملی گاز، مپنا، پخش و پالایش و پتروشیمی.</div>`;
   let inner="";
   if(gk==="hpc") inner=VIEWS["letters.hpc"]()+`<h3>نامه‌های ثبت‌شده‌ی این گروه</h3>`+archView(null,"ir","hpc");
   else if(gk==="niordc"){ const ex=ppCos("niordc"); inner=VIEWS["letters.refinery"]()+`<h3>شرکت مادر و توزیع</h3>`+ppCoView("niordc")+`<h3>نامه‌های ثبت‌شده‌ی این گروه</h3>`+archView(null,"ir","niordc"); }
   else if(gk==="shasta"){ const sh=S.ppSh||"track", nA=S.lettersArchive.filter(a=>archIdent(a)==="ir"&&archGrp(a)==="shasta").length;
-    const tabs=[["track","ردیابی نامه تا جلسه",nA],["arch","فهرست و بایگانی نامه‌های شستا",nA],["tapico","تاپیکو و شرکت‌های زیرمجموعه",ppCos("tapico").length],["other","سایر شرکت‌های شستا",ppCos("shasta").length]];
+    const tabs=[["track","ردیابی نامه تا جلسه",nA],["arch","فهرست و بایگانی نامه‌های شستا",nA],["tapico","تاپیکو و شرکت‌های زیرمجموعه",ppCos("tapico").length],["other","هلدینگ‌ها و سایر شرکت‌های شستا",ppCos("shasta").length]];
     inner=`<div class="toolbar" role="tablist"><span class="meta">زیرگروه:</span>${tabs.map(([k,l,n])=>`<button class="btn sm ${sh===k?"":"ghost"}" role="tab" aria-selected="${sh===k}" data-act="pp-sh" data-k="${k}">${esc(l)} (${faNum(n)})</button>`).join("")}</div>`+(sh==="tapico"?ppCoView("tapico",true):sh==="other"?ppCoView("shasta",true):sh==="arch"?archView(null,"ir","shasta"):shTrackView()); }
   else if(PP_CO[gk]) inner=ppCoView(gk)+(gk==="npc"||gk==="pic"||gk==="nioc"||gk==="nigc"||gk==="mapna"?`<h3>نامه‌های ثبت‌شده‌ی این گروه</h3>`+archView(null,"ir",gk):"");
   else inner=archView(null,"ir",gk);
@@ -3691,6 +3785,72 @@ function pgNextStep(a){
   if(!d[6]) return `برگزاری جلسه${a.meeting_date?` (${faDate(a.meeting_date)})`:""}`;
   return "ارسال خلاصه‌ی جلسه و پیشنهاد گام بعدی (پایلوت یا تفاهم‌نامه)";
 }
+// ---------- follow-up reminders: from 3 days before an agreed follow-up date, a daily notice to the person doing it
+function fuNorm(v){ return String(v||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[‌\s]+/g," "); }
+// first date on or after `from` that falls on this Persian month and day
+function fuJalali(month,day,from){
+  const f=new Intl.DateTimeFormat("en-US-u-ca-persian",{month:"numeric",day:"numeric"});
+  for(let i=0;i<=366;i++){ const d=addDays(from,i), p=Object.fromEntries(f.formatToParts(new Date(d+"T12:00:00")).map(x=>[x.type,x.value])); if(Number(p.month)===month&&Number(p.day)===day) return d; }
+  return "";
+}
+// the follow-up date said in a free-text note, counted from the day it was written ("" when none is said)
+function fuParse(text,base){
+  const t=fuNorm(String(text||"").split(/(?:—\s*)?به‌روزرسانی(?: از[^:]*)?:/)[0]);
+  if(!base||!/پیگیر|تماس|هماهنگ|اطلاع|جلسه/.test(t)) return "";
+  const MONTHS=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  const said=[];
+  for(const m of t.matchAll(new RegExp(`(\\d{1,2}|اول) ?(${MONTHS.join("|")})(?![\\u0600-\\u06FF])`,"g"))){
+    const d=fuJalali(MONTHS.indexOf(m[2])+1,m[1]==="اول"?1:Number(m[1]),base);
+    if(d&&d>base&&daysBetween(base,d)<=180) said.push(d);
+  }
+  if(said.length) return said.sort()[0];
+  const N={"یک":1,"دو":2,"سه":3,"چهار":4,"پنج":5,"شش":6,"هفت":7,"ده":10};
+  const rel=t.match(/(\d{1,2}|یک|دو|سه|چهار|پنج|شش|هفت|ده) ?(روز|هفته|ماه) ?(?:ی |ای |ایی )?(?:دیگر|دیگه|[آا]ینده|بعد|زمان|وقت|نیاز)/);
+  if(rel) return addDays(base,(N[rel[1]]||Number(rel[1]))*{"روز":1,"هفته":7,"ماه":30}[rel[2]]);
+  const dow=(new Date(base+"T12:00:00").getDay()+1)%7;   // Saturday = 0
+  if(/هفته ?(?:ی )?(?:[آا]ینده|بعد)/.test(t)){
+    const w=t.match(/(یک ?شنبه|دو ?شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|جمعه|شنبه)/), names=["شنبه","یکشنبه","دوشنبه","سهشنبه","چهارشنبه","پنجشنبه","جمعه"];
+    return addDays(base,7-dow+(w?Math.max(0,names.indexOf(w[1].replace(/ /g,""))):0));
+  }
+  if(/(?:[آا]خر|پایان) ?(?:این )?هفته/.test(t)) return addDays(base,dow<=4?4-dow:11-dow);
+  if(/پس ?فردا/.test(t)) return addDays(base,2);
+  if(/فردا/.test(t)) return addDays(base,1);
+  if(/ماه ?(?:[آا]ینده|بعد)/.test(t)) return addDays(base,30);
+  return "";
+}
+// name of the employer as it would appear inside a report
+function fuOrgKey(a){ return fuNorm(trkOrg(a).split("\n").pop()).replace(/^.*?محترم /,"").replace(/^(?:شرکت|سازمان|هلدینگ) /,"").trim(); }
+// the follow-up this letter is waiting for: {due, who} or null. Sources: the next-action date, the latest progress note, my performance reports.
+function fuInfo(a){
+  if(!archOpen(a)) return null;
+  const me=S.me.id, log=a.log||[];
+  const human=[...log].reverse().find(e=>fuNorm(String(e.note||"").split(/(?:—\s*)?به‌روزرسانی/)[0]).trim());
+  const at=human?String(human.at||"").slice(0,10):"";
+  let due=a.next_date||"", from=at||String((log[log.length-1]||{}).at||"").slice(0,10);
+  const said=human?fuParse(human.note,at):"";
+  if(said&&(!due||due<at)) due=said;
+  const hold=typeof holdOf==="function"?holdOf("let_"+a.id):null, lastBy=[...log].reverse().find(e=>e.by);
+  let who=(hold&&hold.who)||a.owner||(lastBy&&lastBy.by)||"";
+  const key=fuOrgKey(a);
+  if(me&&key.length>=5) for(const r of (S.myReports||[])){
+    const day=r.date||r.id||""; if(!day||day<=from) continue;
+    for(const line of [r.study,r.product,r.project,r.tomorrow,r.blockers].filter(Boolean).join("\n").split(/[\n.!؟]+/)){
+      if(!fuNorm(line).includes(key)) continue;
+      const d=fuParse(line,day); if(d){ due=d; who=me; from=day; }
+    }
+  }
+  return due?{due,who,left:daysBetween(today(),due)}:null;
+}
+const FU_LEAD = 3;   // days before the date on which the daily reminder starts
+function fuMine(){
+  if(!S.me.id||!canSeeLetters()) return [];
+  const out=[];
+  for(const a of S.lettersArchive){ const f=fuInfo(a); if(f&&f.who===S.me.id&&f.left<=FU_LEAD) out.push({a,...f}); }
+  return out.sort((x,y)=>x.due.localeCompare(y.due));
+}
+function fuText(x){ const when=x.left>0?`${faNum(x.left)} روز تا موعد پیگیری مانده است`:x.left===0?"امروز موعد پیگیری است":`${faNum(-x.left)} روز از موعد پیگیری گذشته است`;
+  return `${trkOrg(x.a)}: ${when} (${faDate(x.due)}) – ${x.a.next_action||pgNextStep(x.a)}`; }
+function fuBanner(list){ return `<div class="banner bad"><b>یادآور روزانه‌ی پیگیری نامه (${faNum(list.length)}):</b> پس از انجام، «ثبت پیشرفت» را بزنید و تاریخ اقدام بعدی را به‌روز کنید.<ul style="margin:4px 0">${list.slice(0,8).map(x=>`<li>${esc(fuText(x))} <button class="btn sm sig" data-act="arch-progress" data-id="${esc(x.a.id)}">ثبت پیشرفت</button></li>`).join("")}</ul>${list.length>8?`<span class="meta">و ${faNum(list.length-8)} مورد دیگر در زنگ اعلان‌ها.</span>`:""}</div>`; }
 // smart alerts: each has a severity (2 = act now, 1 = soon) and a plain sentence
 function pgAlerts(a){
   if(!archOpen(a)) return [];
@@ -3707,6 +3867,7 @@ function pgAlerts(a){
     if(a.meeting_mode==="online"&&!a.meeting_place) out.push([1,"لینک یا پلتفرم جلسه‌ی آنلاین ثبت نشده است"]);
   }
   if(archOverdue(a)) out.push([2,`اقدام بعدی سررسیده است: ${a.next_action||"—"}`]);
+  const f=fuInfo(a); if(f&&f.left>0&&f.left<=FU_LEAD) out.push([1,`${faNum(f.left)} روز تا پیگیری؛ یادآور روزانه برای ${f.who?memberName(f.who):"— (مسئول مشخص نیست)"}`]);
   return out;
 }
 function archProgress(a){ if(!a) return;
@@ -3737,6 +3898,7 @@ function archProgress(a){ if(!a) return;
      if(d[0]) up("sent"); if(d[2]) up("received"); if(d[3]) up("review"); if(d[4]) up("reply"); if(b2.meeting_status==="planned") up("scheduled"); if(b2.meeting_status==="held") up("meeting");
      if(b2.meeting_status==="cancelled"&&at(cand)>at("reply")) cand="reply";
      b2.stage=a.stage==="done"?"done":cand; b2.status=b2.stage==="done"?"closed":(a.status==="closed"?"active":(a.status||"active"));
+     const told=v.note?fuParse(v.note,today()):""; if(told&&(!v.next_date||v.next_date===(a.next_date||""))) b2.next_date=told;
      if(!b2.next_action){ b2.next_action=pgNextStep(b2); if(!b2.next_date) b2.next_date=addDays(today(),3); }
      const lab={send_channel:"روش ارسال",send_date:"تاریخ ارسال",contact_tel:"تلفن رابط",contact_name:"نام رابط",contact_role:"سمت رابط",employer_no:"شماره‌ی ثبت",reg_date:"تاریخ ثبت",ref_unit:"واحد ارجاع",ref_name:"مسئول ارجاع",ref_role:"سمت مسئول",ref_tel:"تلفن مسئول",ref_date:"تاریخ ارجاع",mreq_date:"تاریخ درخواست جلسه",mreq_time:"ساعت درخواستی",meeting_status:"وضعیت جلسه",meeting_mode:"نوع جلسه",meeting_date:"تاریخ جلسه",meeting_time:"ساعت جلسه",meeting_place:"نشانی/لینک جلسه",meeting_with:"طرف جلسه",meeting_purpose:"هدف جلسه"};
      const prev={send_channel:a.send_channel||a.channel||"fax",send_date:a.send_date||a.date||"",contact_tel:pgTel(a),contact_name:pgName(a),employer_no:a.employer_no||t.reg_no||"",meeting_mode:a.meeting_mode||"in_person",meeting_purpose:a.meeting_purpose||"ارائه‌ی محصول تکاملی"};
@@ -4055,7 +4217,14 @@ function artCredForm(a){
 async function artCredCopy(id,k){ const c=(S.portal||{})[id]; if(!c||!c[k]) return; try{ await navigator.clipboard.writeText(c[k]); toast(k==="pass"?"رمز کپی شد.":"نام کاربری کپی شد."); }catch(e){ toast("کپی انجام نشد؛ دکمه‌ی «حساب» را بزنید."); } }
 async function artSetStatus(id,st){
   if(!isAdmin()){ toast("تغییر وضعیت فقط با owner است."); return; }
-  if(st==="applied"){ const gc=callsList().find(x=>x.id===id); if(gc&&gc.fit_gate&&!fgPassed(gc)){ if(!S.me.isOwner){ toast("دروازه‌ی تناسب ژورنال (بندهای ۱ تا ۵) کامل نیست؛ ارسال قفل است."); return; } if(!(await askConfirm("بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). با این حال «ارسال‌شده» ثبت شود؟"))) return; } }
+  const gateOpen=st==="applied"&&fgOpen(id);
+  if(gateOpen){
+    if(!S.me.isOwner){ render(); const cur0=artAllAll().find(x=>x.id===id);
+      if(cur0&&artStatus(cur0)==="doing"){ toast("دروازه‌ی تناسب ژورنال کامل نیست؛ ارسال واقعی را با شماره‌ی ثبت و رسید وارد کنید."); artRegisterForm(id); }
+      else toast("دروازه‌ی تناسب ژورنال کامل نیست؛ اول «شروع اقدام» و سپس «ثبت ارسال مقاله» را با شماره‌ی ثبت و رسید بزنید.");
+      return; }
+    if(!(await askConfirm(FG_WARN))){ render(); return; }
+  }
   // Read the latest map first so two people never overwrite each other, and refuse to start work somebody else already claimed.
   let map=S.artSt; try{ const d=await S.db.doc("settings/article_status").get(); map=d.exists?(d.data().map||{}):{}; }catch(e){}
   const cur=map[id]||{}, held=holdOf("art_"+id);
@@ -4068,7 +4237,7 @@ async function artSetStatus(id,st){
     if(!(await askConfirm(`این مقاله را ${memberName(cur.by)} ${what}. وضعیت را تغییر می‌دهید؟`))) return;
   }
   const by=(held&&st!=="todo")?held.who:S.me.id;
-  const okS=await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by}}},"وضعیت ذخیره شد");
+  const okS=await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by,...(gateOpen?{gate_open:true}:{})}}},"وضعیت ذخیره شد");
   if(okS&&!held&&st==="doing"){ const v=artAllAll().find(x=>x.id===id); await asgApply("art_"+id,(v&&v.name)||id,"articles",{},{doer:S.me.id,task:""}); }   // starting work also creates the task and locks the venue
 }
 // product repository recorded in a submission e-mail, a writing task or the built manuscript, for venues no other record covers
@@ -4077,11 +4246,12 @@ const ART_REPO = {
   s_els_computers_in_biology_and_medicine:["HQCA","HQCA-Hybrid-Quantum-Classical-Drug-Discovery","ایمیل ثبت ارسال"],
   "c_tsp-iasc-healthcare-2027":["XAIClinic","articles-XAIClinic","ایمیل ثبت ارسال"],
   c_globalenergyshow_2027:["OGIM – NISOC","OGIM---NISOC","تسک نگارش"],
-  c_intellisys_2027:["DamOps","articles-DamOps","تسک نگارش"],
   s_els_information_sciences:["ClinCal","articles-ClinCal","منواسکریپت"]};
+const ART_REPO_FIX={c_intellisys_2027:["QKernelAudit","articles-QKernelAudit","منواسکریپت"]};
 function artRepos(vid){
   const out=[], seen=new Set(), add=(name,url,src)=>{ if(!url) return; if(!/^https:\/\//.test(url)) url=ABS_GH+url; const k=url.toLowerCase().replace(/\/+$/,""); if(seen.has(k)) return; seen.add(k); out.push({name:name||url.split("/").pop(),url,src}); };
   const prod=(pid,src)=>{ const p=(S.products||[]).find(x=>x.id===pid); if(p) add(p.name,p.github,src); };
+  const fix=ART_REPO_FIX[vid]; if(fix){ add(fix[0],fix[1],fix[2]); return out; }   // the manuscript was written on this product; older suggestions no longer apply
   for(const [pid,n] of Object.entries((S.artNom||{}).products||{})) if(n.venue===vid) prod(pid,n.state==="candidate"?"نامزد":"ثبت‌شده");
   prod((msOf(vid)||{}).pid,"منواسکریپت");
   const ab=absOf(vid); if(ab){ const p=absProd(ab); add(p.name,p.repo,"چکیده"); }
@@ -4155,7 +4325,7 @@ function artApplied(a){
   if(isAdmin()){ const c=(S.portal||{})[a.id];
     b.push(`<button class="btn sm ghost" data-act="art-out" data-st="success" data-id="${id}">ثبت موفقیت</button>`,`<button class="btn sm ghost" data-act="art-reject" data-id="${id}">رد شد – برگشت به انجام‌دهنده</button>`,`<button class="btn sm ghost" data-act="art-st" data-id="${id}" data-st="doing">بازگردانی به در دست اقدام</button>`,`<button class="btn sm ghost" data-act="art-cred" data-id="${id}">${c&&(c.user||c.pass)?"حساب سامانه ✓":"حساب سامانه"}</button>`); }
   const repos=artRepos(a.id).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join(" · ");
-  return `<div>${artStPill("applied")}${who?` <span class="meta">ثبت‌کننده: ${esc(memberName(who))}</span>`:""}${cl.at?` <span class="meta">· ${faDate(String(cl.at).slice(0,10))}</span>`:""}</div>
+  return `<div>${artStPill("applied")}${fgFlagged(a.id)?FG_MARK:""}${who?` <span class="meta">ثبت‌کننده: ${esc(memberName(who))}</span>`:""}${cl.at?` <span class="meta">· ${faDate(String(cl.at).slice(0,10))}</span>`:""}</div>
    ${rejectedMail?`<div class="banner">ایمیل «رد شد» ثبت شده است؛ مدیر دکمه‌ی «رد شد» را بزند تا به کارتابل انجام‌دهنده برگردد.</div>`:""}
    ${mail?`<div class="meta">اطلاعات ثبت (از ایمیل):</div><ul style="margin:4px 0;padding-inline-start:18px">${mail}</ul>`:""}
    <div class="meta">روند پیشرفت ژورنال:</div>${prog.length?`<ul style="margin:4px 0;padding-inline-start:18px">${prog.slice().reverse().map(line).join("")}</ul>`:`<div class="meta">هنوز موردی ثبت نشده است.</div>`}
@@ -4477,6 +4647,11 @@ const FG_PILL={ok:["p-ok","✓"],fail:["p-bad","✗"],weak:["p-warn","ضعیف"]
 const FG_NEXT={pending:"ok",ok:"weak",weak:"fail",fail:"pending"};
 const FG_LVL={blocked:["p-bad","مسدود"],high:["p-risk","خطر بالا"],medium:["p-warn","نیازمند کار"],clear:["p-ok","عبور"]};
 const fgPassed = c => !!(c&&c.fit_gate) && FG_BLOCK.every(k=>((c.fit_gate.checks)||{})[k]==="ok");
+// An incomplete gate no longer blocks recording a real submission (owner, 2026-11-30): it warns and marks the record.
+const fgOpen = id => { const c=callsList().find(x=>x.id===id); return !!(c&&c.fit_gate)&&!fgPassed(c); };
+const fgFlagged = id => !!(((S.artSt||{})[id]||{}).gate_open||(S.tasks||[]).some(x=>x.kind==="submit"&&x.venue===id&&x.gate_open));
+const FG_WARN = "هشدار: بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). فقط اگر مقاله واقعاً ارسال شده است ادامه دهید؛ این ثبت با نشان «دروازه کامل نبوده» علامت می‌خورد. «ارسال‌شده» ثبت شود؟";
+const FG_MARK = ' <span class="pill p-risk">دروازه کامل نبوده</span>';
 
 // ---------- Product pool: products that are in no journal, were rejected, or lack novelty; they wait here for a free journal slot (data: settings/product_pool, edited by Claude or the owner).
 const POOL_ST={rejected:["p-bad","ردشده"],unplaced:["p-warn","بدون ژورنال"],paid_or_inperson:["p-risk","ژورنال هزینه‌دار یا کنفرانس حضوری"],closed_venue:["p-mute","فراخوان بسته"],low_novelty:["p-bad","نوآوری کم"]};
@@ -4499,8 +4674,8 @@ VIEWS["articles.fitgate"] = () => {
   const n=l=>cs.filter(c=>c.fit_gate.level===l).length;
   const row=c=>{ const g=c.fit_gate, lv=FG_LVL[g.level]||FG_LVL.medium, ck=g.checks||{};
     const cells=FG_CHECKS.map(([k,l])=>{ const p=FG_PILL[ck[k]||"pending"]; return isAdmin()?`<button class="pill ${p[0]}" style="background:none;cursor:pointer" data-act="fg-set" data-id="${esc(c.id)}" data-k="${k}" title="${esc(l)} — کلیک برای تغییر">${p[1]}</button>`:`<span class="pill ${p[0]}" title="${esc(l)}">${p[1]}</span>`; }).join(" ");
-    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
-  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. تا بندهای ۱ تا ۵ همگی «✓» نشوند، وضعیت «ارسال‌شده» برای اعضا قفل است و مالک فقط با تأیید صریح می‌تواند عبور کند. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
+    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}${artStatusId(c.id)==="applied"&&fgFlagged(c.id)?FG_MARK:""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
+  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. اگر بندهای ۱ تا ۵ همگی «✓» نباشند، ثبت ارسال واقعی هشدار می‌دهد و ردیف با «دروازه کامل نبوده» علامت می‌خورد؛ اعضا و ادیتورها فقط با «ثبت ارسال مقاله» (شماره‌ی ثبت و رسید) می‌توانند ثبت کنند. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
    kpis([["فراخوان بررسی‌شده",faNum(cs.length),false],["مسدود",faNum(n("blocked")),n("blocked")>0],["خطر بالا",faNum(n("high")),n("high")>0],["نیازمند کار",faNum(n("medium")),false],["عبور از ۱ تا ۵",faNum(cs.filter(fgPassed).length),false]])+
    `<div class="tablewrap rows"><table><thead><tr><th>فراخوان</th><th>سطح</th><th>۱۰ بند (کلیک: — ← ✓ ← ضعیف ← ✗)</th><th>یادداشت</th></tr></thead><tbody>${cs.map(row).join("")||'<tr><td colspan="4" class="empty">هنوز فراخوانی بررسی نشده است.</td></tr>'}</tbody></table></div>`+
    `<p class="meta">بندها: ${FG_CHECKS.map(([k,l])=>esc(l)).join("؛ ")}.</p>`;
@@ -5321,14 +5496,15 @@ function artRegisterForm(id){
 async function artRegisterApply(id,v){
   const a=artAllAll().find(x=>x.id===id); if(!a) return false;
   const held=holdOf("art_"+id), who=(held&&held.who)||S.me.id, ref=String(v.ref||"").trim();
-  const gc=callsList().find(x=>x.id===id); if(gc&&gc.fit_gate&&!fgPassed(gc)&&!S.me.isOwner){ toast("دروازه‌ی تناسب ژورنال (بندهای ۱ تا ۵) کامل نیست؛ ارسال قفل است."); return false; }
+  const gateOpen=fgOpen(id);
   const dup=(S.tasks||[]).find(t=>t.kind==="submit"&&t.venue!==id&&t.submit_ref===ref); if(dup){ toast("این شماره‌ی ثبت پیش‌تر برای مقاله‌ی دیگری وارد شده است."); return false; }
-  const now=new Date().toISOString(), e={at:now,by:S.me.id,stage:"received",date:v.date||tehDay(),ref,note:v.note||""};
+  if(gateOpen&&!(await askConfirm(FG_WARN))) return false;
+  const now=new Date().toISOString(), e={at:now,by:S.me.id,stage:"received",date:v.date||tehDay(),ref,note:v.note||"",...(gateOpen?{gate_open:true}:{})};
   try{ if(v.file){ toast(`در حال بارگذاری «${v.file.name}»…`); e.file={...(await artStoreFile(id,v.file)),name:v.file.name,size:v.file.size,type:v.file.type||""}; } else e.file={store:"link",link:v.link,name:v.link}; }
   catch(er){ console.error(er); toast("بارگذاری انجام نشد: "+(er.message||er.code||"")); return false; }
   if(!await artProgAdd(id,e)) return false;
   const ex=submitTaskOf(id), tid=ex?ex.id:("submit_"+id).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150), m=(S.members||[]).find(x=>x.id===who)||{}, {id:_i,...old}=ex||{};
-  return save(`tasks/${tid}`,{title:`ثبت چکیده و ثبت‌نام – ${a.name.split("–")[0].trim()}`,desc:"",type:"task",points:null,sprint:"",priority:"high",team:m.team||"ai",due:a.deadline||tehDay(),blocked:false,blocker_note:"",created_by:S.me.id,created:now,...old,kind:"submit",venue:id,assignee:who,status:"done",done_at:now,updated:now,archived:false,submit_ref:ref},"ارسال ثبت شد");
+  return save(`tasks/${tid}`,{title:`ثبت چکیده و ثبت‌نام – ${a.name.split("–")[0].trim()}`,desc:"",type:"task",points:null,sprint:"",priority:"high",team:m.team||"ai",due:a.deadline||tehDay(),blocked:false,blocker_note:"",created_by:S.me.id,created:now,...old,kind:"submit",venue:id,assignee:who,status:"done",done_at:now,updated:now,archived:false,submit_ref:ref,gate_open:gateOpen},"ارسال ثبت شد");
 }
 const ARTREG=[
  {h:"۰) سهمیه و قاعده‌ها",s:["پارسا بابایی، کیانوش و نرگس فراهانی هر کدام روزانه دو مقاله‌ی جدید ثبت می‌کنند.","«ثبت» یعنی ارسال واقعی چکیده یا مقاله در سامانه‌ی مقصد و وارد کردن شماره‌ی ثبت و رسید در iPetro؛ برداشتن مقاله یا آماده کردن فایل به‌تنهایی ثبت نیست.","هر محصول فقط در یک مقاله. یک متن هم‌زمان به دو مقصد فرستاده نمی‌شود.","داده‌ی مقاله باید واقعی و عمومی باشد؛ هر مقدار اندازه‌گیری‌نشده [to be measured] می‌ماند و نتیجه‌ی منفی صادقانه گزارش می‌شود.","اگر امروز مقاله‌ای با شرایط کامل ندارید، کمبود سهمیه را با دلیل در گزارش عملکرد بنویسید و به مدیر خبر دهید؛ برای پر کردن سهمیه مقاله‌ی ناقص نفرستید."]},
@@ -5747,7 +5923,9 @@ document.addEventListener("click", async e => {
     case "sch-task": await schClaudeTask(b.dataset.id); break;
     case "sch-fail": { const fid=b.dataset.id; openForm({title:"بستن پروژه (ناموفق)",fields:[{k:"reason",label:"دلیل (مثلاً: همه‌ی استادان مناسب پاسخ منفی دادند و استاد دیگری با پروژه همپوشانی ندارد)",type:"textarea"}],values:{},onSave:async o=>schSave(fid,{status:"failed",fail_reason:o.reason||"",status_at:new Date().toISOString(),status_by:S.me.id})}); break; }
     case "sch-final": await schFinal(b.dataset.id); break;
-    case "sch-set": { const st=b.dataset.st; if(b.type==="checkbox"&&!b.checked) break; await schSave(b.dataset.id,{status:st,status_at:new Date().toISOString(),status_by:S.me.id}); break; }
+    case "sch-set": { const st=b.dataset.st; if(b.type==="checkbox"&&!b.checked) break; await schSave(b.dataset.id,{status:st,status_at:new Date().toISOString(),status_by:S.me.id,...(st==="applied"?{uni:(SCH.find(x=>x.id===b.dataset.id)||{}).uni||"",ref_follow:null}:{})}); break; }
+    case "sch-ref": schRefForm(b.dataset.id); break;
+    case "sch-fit": schFitForm(b.dataset.id); break;
     case "sch-done": { const cur=schState(b.dataset.id), it={...(cur.items||{})}; it[b.dataset.k]={...(it[b.dataset.k]||{}),done:b.checked}; await schSave(b.dataset.id,{items:it}); break; }
     case "sch-claim": { { const pp=SCH.find(x=>x.id===b.dataset.id), w=pp?schTaker(pp):""; if(w&&w!==S.me.id){ toast(rosterName(w)+" این بورسیه را برداشته است؛ برای نفر دوم باز نیست."); break; } } const cur=schState(b.dataset.id), it={...(cur.items||{})}; if(!S.me.id){toast("ابتدا وارد شوید.");break;} { const w=(it[b.dataset.k]||{}).owner; if(w&&w!==S.me.id&&!S.me.isOwner){ toast("این مرحله را "+memberName(w)+" برداشته است."); break; } } it[b.dataset.k]={...(it[b.dataset.k]||{}),owner:S.me.id}; await schSave(b.dataset.id,{items:it}); break; }
     case "risk-open": { const t=b.dataset.t, id=b.dataset.id;
@@ -5847,7 +6025,3 @@ async function boot(){
 boot();
 })();
 </script>
-
-
-
-
