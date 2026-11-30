@@ -50,3 +50,26 @@ def test_owner_may_delete_but_not_edit_a_removed_members_records():
         assert not rules.can_write(_u("admin", "a"), p, {"x": 1}, None)
         assert not rules.can_write(_u("member", "u2"), p, {"x": 1}, None)
 
+
+
+def test_member_cannot_take_over_a_colleagues_task():
+    bobs = {"assignee": "u2", "created_by": "a"}
+    mine = {"assignee": "u1", "created_by": "a"}
+    free = {"assignee": "", "created_by": "a"}
+    m = _u("member", "u1")
+    assert not rules.can_write(m, "tasks/t", bobs, {**bobs, "assignee": "u1"})
+    assert not rules.can_write(m, "tasks/t", bobs, None)
+    assert rules.can_write(m, "tasks/t", free, {**free, "assignee": "u1"})
+    assert rules.can_write(m, "tasks/t", mine, {**mine, "status": "done"})
+    assert rules.can_write(m, "tasks/t", None, {"assignee": "u2", "created_by": "u1"})
+    assert rules.can_write(_u("admin", "a"), "tasks/t", bobs, mine)
+
+
+def test_member_cannot_raise_own_access():
+    m, p = _u("member", "u1"), "members/u1"
+    assert rules.can_write(m, p, None, {"full_name": "A", "role": "member", "team": "ai"})
+    assert not rules.can_write(m, p, None, {"role": "ceo"})
+    assert not rules.can_write(m, p, {"role": "member"}, {"role": "office_manager"})
+    assert not rules.can_write(m, p, {}, {"letters_access": True})
+    assert rules.can_write(m, p, {"role": "manager"}, {"role": "manager", "phone": "1"})
+    assert rules.can_write(_u("admin", "a"), p, {"role": "member"}, {"role": "manager"})

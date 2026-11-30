@@ -7,6 +7,11 @@
   list-members                                 (member documents: id, name, email)
   import-backup ppt-backup-YYYY-MM-DD.json     (the backup file the dashboard's ERP -> backup page produces)
   import-export data/platform_export/manifest.json   (the folder written by `python -m agent export-platform`)
+  create-agent-token --name N --read a,b --write c [--days 30]   (token for an external agent, shown once)
+  list-agent-tokens
+  revoke-agent-token --name N
+  logout-all                                   (ends every login and revokes every agent token: use after a break-in)
+  audit [--limit 100]                          (latest logins and changes)
 """
 import argparse
 import getpass
@@ -14,11 +19,12 @@ import json
 import re
 import secrets
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from psycopg.types.json import Jsonb
 
-from . import db, rules, security
+from . import agents, audit, db, rules, security
 
 # dashboard backup collection name -> Firestore-style collection path
 BACKUP_PATHS = {
@@ -125,6 +131,57 @@ def import_export(args):
     print(f"imported {n} documents")
 
 
+def create_agent_token(args):
+    read = [p.strip() for p in (args.read or "").split(",") if p.strip()]
+    write = [p.strip() for p in (args.write or "").split(",") if p.strip()]
+    if not read and not write:
+        sys.exit("give --read and/or --write path prefixes")
+    for p in read + write:
+        if not agents.grantable(p):
+            sys.exit(f"'{p}' is private and cannot be given to an agent")
+    if not 1 <= args.days <= 90:
+        sys.exit("--days must be between 1 and 90")
+    token = agents.TOKEN_PREFIX + security.new_token()
+    with db.pool().connection() as c:
+        c.execute("DELETE FROM agent_tokens WHERE name = %s AND (revoked OR expires < now())", (args.name,))
+        if c.execute("SELECT 1 FROM agent_tokens WHERE name = %s", (args.name,)).fetchone():
+            sys.exit("a live token with this name exists; revoke it first")
+        c.execute("INSERT INTO agent_tokens (token_hash, name, read_paths, write_paths, expires) VALUES (%s, %s, %s, %s, %s)",
+                  (security.token_hash(token), args.name, sorted(set(read + write)), write,
+                   datetime.now(timezone.utc) + timedelta(days=args.days)))
+        audit.record(c, "manage", "agent_token_created", args.name)
+    print("token (shown once, keep it secret):")
+    print(token)
+
+
+def list_agent_tokens(_):
+    with db.pool().connection() as c:
+        for r in c.execute("SELECT name, read_paths, write_paths, expires, revoked FROM agent_tokens ORDER BY created"):
+            print("\t".join(map(str, r)))
+
+
+def revoke_agent_token(args):
+    with db.pool().connection() as c:
+        n = c.execute("UPDATE agent_tokens SET revoked = true WHERE name = %s", (args.name,)).rowcount
+        if n:
+            audit.record(c, "manage", "agent_token_revoked", args.name)
+    print("revoked" if n else "no such token")
+
+
+def logout_all(_):
+    with db.pool().connection() as c:
+        s = c.execute("DELETE FROM sessions").rowcount
+        t = c.execute("UPDATE agent_tokens SET revoked = true WHERE NOT revoked").rowcount
+        audit.record(c, "manage", "logout_all")
+    print(f"ended {s} sessions, revoked {t} agent tokens")
+
+
+def show_audit(args):
+    with db.pool().connection() as c:
+        for r in c.execute("SELECT at, actor, action, path, ip FROM audit ORDER BY id DESC LIMIT %s", (args.limit,)):
+            print("\t".join("" if v is None else str(v) for v in r))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="server.manage")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -136,6 +193,12 @@ def main(argv=None):
     sub.add_parser("list-members").set_defaults(f=list_members)
     p = sub.add_parser("import-backup"); p.add_argument("file"); p.set_defaults(f=import_backup)
     p = sub.add_parser("import-export"); p.add_argument("file"); p.set_defaults(f=import_export)
+    p = sub.add_parser("create-agent-token"); p.add_argument("--name", required=True); p.add_argument("--read", default="")
+    p.add_argument("--write", default=""); p.add_argument("--days", type=int, default=30); p.set_defaults(f=create_agent_token)
+    sub.add_parser("list-agent-tokens").set_defaults(f=list_agent_tokens)
+    p = sub.add_parser("revoke-agent-token"); p.add_argument("--name", required=True); p.set_defaults(f=revoke_agent_token)
+    sub.add_parser("logout-all").set_defaults(f=logout_all)
+    p = sub.add_parser("audit"); p.add_argument("--limit", type=int, default=100); p.set_defaults(f=show_audit)
     args = ap.parse_args(argv)
     db.init_schema()
     args.f(args)

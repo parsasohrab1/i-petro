@@ -2,6 +2,7 @@
 # Daily PostgreSQL backup. Cron:  15 2 * * *  /opt/ipetro/deploy/backup.sh
 # Keeps 14 days locally; set REMOTE (user@host:/path) to copy each dump to a second machine as well.
 set -euo pipefail
+umask 077                                  # dumps hold personal data: readable by this user only
 cd "$(dirname "$0")"
 DIR="${BACKUP_DIR:-/var/backups/ipetro}"
 mkdir -p "$DIR"

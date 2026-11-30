@@ -20,7 +20,7 @@ def env(tmp_path_factory):
     db.close()
     db.init_schema()
     with db.pool().connection() as c:
-        c.execute("TRUNCATE users, sessions, docs, assets CASCADE")
+        c.execute("TRUNCATE users, sessions, docs, assets, audit, agent_tokens CASCADE")
     for uid, role in (("boss", "owner"), ("adm", "admin"), ("ann", "member"), ("bob", "member")):
         from server import security
         with db.pool().connection() as c:
@@ -189,3 +189,37 @@ def test_import_backup_maps_collections(env, tmp_path):
     assert boss.get("/api/doc", params={"path": "reports/carl/items/2026-10-01"}).json()["data"] == {"text": "t"}
     assert boss.get("/api/doc", params={"path": "market/data/tenders/T1"}).json()["exists"]
     assert boss.get("/api/doc", params={"path": "settings/company"}).json()["data"] == {"name_fa": "ش"}
+
+
+def test_security_headers(env):
+    boss = client_as(env, "boss")
+    assert "frame-ancestors 'self'" in boss.get("/").headers["content-security-policy"]
+    assert boss.get("/api/me").headers["cache-control"] == "no-store"
+    assert boss.get("/healthz").headers["x-content-type-options"] == "nosniff"
+
+
+def test_agent_token_scope_audit_and_revoke(env, capsys):
+    from fastapi.testclient import TestClient
+    from server import manage
+    from server.app import app
+    adm = client_as(env, "adm")
+    adm.put("/api/doc", params={"path": "tasks/ag1"}, json={"assignee": "ann", "status": "todo", "title": "T"}, headers=H)
+    capsys.readouterr()
+    manage.create_agent_token(type("A", (), {"name": "bot", "read": "products", "write": "tasks", "days": 5}))
+    token = capsys.readouterr().out.split()[-1]
+    bot = TestClient(app)
+    auth = {"Authorization": "Bearer " + token}
+    q = {"path": "tasks/ag1"}
+    assert bot.get("/api/agent/doc", params=q).status_code == 401
+    assert bot.get("/api/col", params={"path": "tasks"}, headers=auth).status_code == 401     # not a person's login
+    assert bot.patch("/api/agent/doc", params=q, json={"status": "doing"}, headers=auth).status_code == 200
+    data = bot.get("/api/agent/doc", params=q, headers=auth).json()["data"]
+    assert data["status"] == "doing" and data["title"] == "T"
+    assert bot.patch("/api/agent/doc", params=q, json={"status": "approved"}, headers=auth).status_code == 403
+    assert bot.patch("/api/agent/doc", params={"path": "products/p"}, json={"a": 1}, headers=auth).status_code == 403
+    assert bot.get("/api/agent/col", params={"path": "members"}, headers=auth).status_code == 403
+    assert bot.delete("/api/agent/doc", params=q, headers=auth).status_code == 405
+    manage.show_audit(type("A", (), {"limit": 20}))
+    assert "agent:bot" in capsys.readouterr().out
+    manage.revoke_agent_token(type("A", (), {"name": "bot"}))
+    assert bot.get("/api/agent/doc", params=q, headers=auth).status_code == 401
