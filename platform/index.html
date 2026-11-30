@@ -4501,7 +4501,8 @@ function artCredForm(a){
 async function artCredCopy(id,k){ const c=(S.portal||{})[id]; if(!c||!c[k]) return; try{ await navigator.clipboard.writeText(c[k]); toast(k==="pass"?"رمز کپی شد.":"نام کاربری کپی شد."); }catch(e){ toast("کپی انجام نشد؛ دکمه‌ی «حساب» را بزنید."); } }
 async function artSetStatus(id,st){
   if(!isAdmin()){ toast("تغییر وضعیت فقط با owner است."); return; }
-  if(st==="applied"){ const gc=callsList().find(x=>x.id===id); if(gc&&gc.fit_gate&&!fgPassed(gc)){ if(!S.me.isOwner){ toast("دروازه‌ی تناسب ژورنال (بندهای ۱ تا ۵) کامل نیست؛ ارسال قفل است."); return; } if(!confirm("بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). با این حال «ارسال‌شده» ثبت شود؟")) return; } }
+  const gc=st==="applied"?callsList().find(x=>x.id===id):null, gateOpen=!!(gc&&gc.fit_gate)&&!fgPassed(gc);
+  if(gateOpen&&!confirm("هشدار: بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). فقط اگر مقاله واقعاً ارسال شده است ادامه دهید؛ این ثبت علامت می‌خورد. «ارسال‌شده» ثبت شود؟")){ render(); return; }
   // Read the latest map first so two people never overwrite each other, and refuse to start work somebody else already claimed.
   let map=S.artSt; try{ const d=await S.db.doc("settings/article_status").get(); map=d.exists?(d.data().map||{}):{}; }catch(e){}
   const cur=map[id]||{}, other=cur.by&&cur.by!==S.me.id, what=cur.status==="doing"?"در دست اقدام دارد":"ارسال کرده است";
@@ -4509,7 +4510,7 @@ async function artSetStatus(id,st){
     if(!S.me.isOwner){ toast(`این مقاله را ${memberName(cur.by)} ${what}؛ موازی‌کاری نکنید.`); return; }
     if(!confirm(`این مقاله را ${memberName(cur.by)} ${what}. وضعیت را تغییر می‌دهید؟`)) return;
   }
-  await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by:S.me.id}}},"وضعیت ذخیره شد");
+  await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by:S.me.id,...(gateOpen?{gate_open:true}:{})}}},"وضعیت ذخیره شد");
 }
 function artActions(a){
   const st=artStatus(a), id=esc(a.id), b=[];
@@ -4837,8 +4838,8 @@ VIEWS["articles.fitgate"] = () => {
   const n=l=>cs.filter(c=>c.fit_gate.level===l).length;
   const row=c=>{ const g=c.fit_gate, lv=FG_LVL[g.level]||FG_LVL.medium, ck=g.checks||{};
     const cells=FG_CHECKS.map(([k,l])=>{ const p=FG_PILL[ck[k]||"pending"]; return isAdmin()?`<button class="pill ${p[0]}" style="background:none;cursor:pointer" data-act="fg-set" data-id="${esc(c.id)}" data-k="${k}" title="${esc(l)} — کلیک برای تغییر">${p[1]}</button>`:`<span class="pill ${p[0]}" title="${esc(l)}">${p[1]}</span>`; }).join(" ");
-    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
-  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. تا بندهای ۱ تا ۵ همگی «✓» نشوند، وضعیت «ارسال‌شده» برای اعضا قفل است و مالک فقط با تأیید صریح می‌تواند عبور کند. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
+    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}${((S.artSt||{})[c.id]||{}).gate_open?' <span class="pill p-risk">دروازه کامل نبوده</span>':""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
+  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. اگر بندهای ۱ تا ۵ همگی «✓» نباشند، ثبت «ارسال‌شده» هشدار می‌دهد و ردیف با «دروازه کامل نبوده» علامت می‌خورد. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
    kpis([["فراخوان بررسی‌شده",faNum(cs.length),false],["مسدود",faNum(n("blocked")),n("blocked")>0],["خطر بالا",faNum(n("high")),n("high")>0],["نیازمند کار",faNum(n("medium")),false],["عبور از ۱ تا ۵",faNum(cs.filter(fgPassed).length),false]])+
    `<div class="tablewrap rows"><table><thead><tr><th>فراخوان</th><th>سطح</th><th>۱۰ بند (کلیک: — ← ✓ ← ضعیف ← ✗)</th><th>یادداشت</th></tr></thead><tbody>${cs.map(row).join("")||'<tr><td colspan="4" class="empty">هنوز فراخوانی بررسی نشده است.</td></tr>'}</tbody></table></div>`+
    `<p class="meta">بندها: ${FG_CHECKS.map(([k,l])=>esc(l)).join("؛ ")}.</p>`;

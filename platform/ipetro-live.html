@@ -4217,7 +4217,14 @@ function artCredForm(a){
 async function artCredCopy(id,k){ const c=(S.portal||{})[id]; if(!c||!c[k]) return; try{ await navigator.clipboard.writeText(c[k]); toast(k==="pass"?"رمز کپی شد.":"نام کاربری کپی شد."); }catch(e){ toast("کپی انجام نشد؛ دکمه‌ی «حساب» را بزنید."); } }
 async function artSetStatus(id,st){
   if(!isAdmin()){ toast("تغییر وضعیت فقط با owner است."); return; }
-  if(st==="applied"){ const gc=callsList().find(x=>x.id===id); if(gc&&gc.fit_gate&&!fgPassed(gc)){ if(!S.me.isOwner){ toast("دروازه‌ی تناسب ژورنال (بندهای ۱ تا ۵) کامل نیست؛ ارسال قفل است."); return; } if(!(await askConfirm("بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). با این حال «ارسال‌شده» ثبت شود؟"))) return; } }
+  const gateOpen=st==="applied"&&fgOpen(id);
+  if(gateOpen){
+    if(!S.me.isOwner){ render(); const cur0=artAllAll().find(x=>x.id===id);
+      if(cur0&&artStatus(cur0)==="doing"){ toast("دروازه‌ی تناسب ژورنال کامل نیست؛ ارسال واقعی را با شماره‌ی ثبت و رسید وارد کنید."); artRegisterForm(id); }
+      else toast("دروازه‌ی تناسب ژورنال کامل نیست؛ اول «شروع اقدام» و سپس «ثبت ارسال مقاله» را با شماره‌ی ثبت و رسید بزنید.");
+      return; }
+    if(!(await askConfirm(FG_WARN))){ render(); return; }
+  }
   // Read the latest map first so two people never overwrite each other, and refuse to start work somebody else already claimed.
   let map=S.artSt; try{ const d=await S.db.doc("settings/article_status").get(); map=d.exists?(d.data().map||{}):{}; }catch(e){}
   const cur=map[id]||{}, held=holdOf("art_"+id);
@@ -4230,7 +4237,7 @@ async function artSetStatus(id,st){
     if(!(await askConfirm(`این مقاله را ${memberName(cur.by)} ${what}. وضعیت را تغییر می‌دهید؟`))) return;
   }
   const by=(held&&st!=="todo")?held.who:S.me.id;
-  const okS=await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by}}},"وضعیت ذخیره شد");
+  const okS=await save("settings/article_status",{map:{...map,[id]:{status:st,at:new Date().toISOString(),by,...(gateOpen?{gate_open:true}:{})}}},"وضعیت ذخیره شد");
   if(okS&&!held&&st==="doing"){ const v=artAllAll().find(x=>x.id===id); await asgApply("art_"+id,(v&&v.name)||id,"articles",{},{doer:S.me.id,task:""}); }   // starting work also creates the task and locks the venue
 }
 // product repository recorded in a submission e-mail, a writing task or the built manuscript, for venues no other record covers
@@ -4318,7 +4325,7 @@ function artApplied(a){
   if(isAdmin()){ const c=(S.portal||{})[a.id];
     b.push(`<button class="btn sm ghost" data-act="art-out" data-st="success" data-id="${id}">ثبت موفقیت</button>`,`<button class="btn sm ghost" data-act="art-reject" data-id="${id}">رد شد – برگشت به انجام‌دهنده</button>`,`<button class="btn sm ghost" data-act="art-st" data-id="${id}" data-st="doing">بازگردانی به در دست اقدام</button>`,`<button class="btn sm ghost" data-act="art-cred" data-id="${id}">${c&&(c.user||c.pass)?"حساب سامانه ✓":"حساب سامانه"}</button>`); }
   const repos=artRepos(a.id).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>`).join(" · ");
-  return `<div>${artStPill("applied")}${who?` <span class="meta">ثبت‌کننده: ${esc(memberName(who))}</span>`:""}${cl.at?` <span class="meta">· ${faDate(String(cl.at).slice(0,10))}</span>`:""}</div>
+  return `<div>${artStPill("applied")}${fgFlagged(a.id)?FG_MARK:""}${who?` <span class="meta">ثبت‌کننده: ${esc(memberName(who))}</span>`:""}${cl.at?` <span class="meta">· ${faDate(String(cl.at).slice(0,10))}</span>`:""}</div>
    ${rejectedMail?`<div class="banner">ایمیل «رد شد» ثبت شده است؛ مدیر دکمه‌ی «رد شد» را بزند تا به کارتابل انجام‌دهنده برگردد.</div>`:""}
    ${mail?`<div class="meta">اطلاعات ثبت (از ایمیل):</div><ul style="margin:4px 0;padding-inline-start:18px">${mail}</ul>`:""}
    <div class="meta">روند پیشرفت ژورنال:</div>${prog.length?`<ul style="margin:4px 0;padding-inline-start:18px">${prog.slice().reverse().map(line).join("")}</ul>`:`<div class="meta">هنوز موردی ثبت نشده است.</div>`}
@@ -4640,6 +4647,11 @@ const FG_PILL={ok:["p-ok","✓"],fail:["p-bad","✗"],weak:["p-warn","ضعیف"]
 const FG_NEXT={pending:"ok",ok:"weak",weak:"fail",fail:"pending"};
 const FG_LVL={blocked:["p-bad","مسدود"],high:["p-risk","خطر بالا"],medium:["p-warn","نیازمند کار"],clear:["p-ok","عبور"]};
 const fgPassed = c => !!(c&&c.fit_gate) && FG_BLOCK.every(k=>((c.fit_gate.checks)||{})[k]==="ok");
+// An incomplete gate no longer blocks recording a real submission (owner, 2026-11-30): it warns and marks the record.
+const fgOpen = id => { const c=callsList().find(x=>x.id===id); return !!(c&&c.fit_gate)&&!fgPassed(c); };
+const fgFlagged = id => !!(((S.artSt||{})[id]||{}).gate_open||(S.tasks||[]).some(x=>x.kind==="submit"&&x.venue===id&&x.gate_open));
+const FG_WARN = "هشدار: بندهای ۱ تا ۵ دروازه‌ی تناسب ژورنال هنوز «✓» نشده‌اند (احتمال ردِ فوری). فقط اگر مقاله واقعاً ارسال شده است ادامه دهید؛ این ثبت با نشان «دروازه کامل نبوده» علامت می‌خورد. «ارسال‌شده» ثبت شود؟";
+const FG_MARK = ' <span class="pill p-risk">دروازه کامل نبوده</span>';
 
 // ---------- Product pool: products that are in no journal, were rejected, or lack novelty; they wait here for a free journal slot (data: settings/product_pool, edited by Claude or the owner).
 const POOL_ST={rejected:["p-bad","ردشده"],unplaced:["p-warn","بدون ژورنال"],paid_or_inperson:["p-risk","ژورنال هزینه‌دار یا کنفرانس حضوری"],closed_venue:["p-mute","فراخوان بسته"],low_novelty:["p-bad","نوآوری کم"]};
@@ -4662,8 +4674,8 @@ VIEWS["articles.fitgate"] = () => {
   const n=l=>cs.filter(c=>c.fit_gate.level===l).length;
   const row=c=>{ const g=c.fit_gate, lv=FG_LVL[g.level]||FG_LVL.medium, ck=g.checks||{};
     const cells=FG_CHECKS.map(([k,l])=>{ const p=FG_PILL[ck[k]||"pending"]; return isAdmin()?`<button class="pill ${p[0]}" style="background:none;cursor:pointer" data-act="fg-set" data-id="${esc(c.id)}" data-k="${k}" title="${esc(l)} — کلیک برای تغییر">${p[1]}</button>`:`<span class="pill ${p[0]}" title="${esc(l)}">${p[1]}</span>`; }).join(" ");
-    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
-  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. تا بندهای ۱ تا ۵ همگی «✓» نشوند، وضعیت «ارسال‌شده» برای اعضا قفل است و مالک فقط با تأیید صریح می‌تواند عبور کند. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
+    return `<tr>${td("فراخوان",`<b>${esc(c.name)}</b><div class="meta">${esc(c.product_name||"بدون محصول")}${c.deadline?" · ددلاین "+esc(c.deadline):""}</div>`,"t")}${td("سطح",`<span class="pill ${lv[0]}">${lv[1]}</span>${fgPassed(c)?' <span class="pill p-ok">۱ تا ۵ ✓</span>':""}${artStatusId(c.id)==="applied"&&fgFlagged(c.id)?FG_MARK:""}`)}${td("۱۰ بند",cells)}${td("یادداشت",`<span class="meta">${esc(g.note||"")}</span>`)}</tr>`; };
+  return `<p class="note">پس از ردِ مقاله‌ی StratGuard در Energy Geoscience (ویژه‌شماره‌ی AI؛ دلیل: «محتوا و جذابیت در سطح لازم نیست») این دروازه افزوده شد. دلایل محتمل، نه گفته‌ی سردبیر: ناهمخوانی با حوزه‌ی فراخوان، اهمیت پایین یافته، نبود ارزش زمین‌شناختی و نبود بررسی تناسب پیش از ارسال. اگر بندهای ۱ تا ۵ همگی «✓» نباشند، ثبت ارسال واقعی هشدار می‌دهد و ردیف با «دروازه کامل نبوده» علامت می‌خورد؛ اعضا و ادیتورها فقط با «ثبت ارسال مقاله» (شماره‌ی ثبت و رسید) می‌توانند ثبت کنند. بندهای ۳، ۴، ۸، ۹ و ۱۰ را رکورد داشبورد نمی‌تواند داوری کند و «—» می‌مانند تا فرد انسانی بررسی کند. متن کامل: docs/VENUE_FIT_GATE.md در ریپوی پلتفرم.</p>`+
    kpis([["فراخوان بررسی‌شده",faNum(cs.length),false],["مسدود",faNum(n("blocked")),n("blocked")>0],["خطر بالا",faNum(n("high")),n("high")>0],["نیازمند کار",faNum(n("medium")),false],["عبور از ۱ تا ۵",faNum(cs.filter(fgPassed).length),false]])+
    `<div class="tablewrap rows"><table><thead><tr><th>فراخوان</th><th>سطح</th><th>۱۰ بند (کلیک: — ← ✓ ← ضعیف ← ✗)</th><th>یادداشت</th></tr></thead><tbody>${cs.map(row).join("")||'<tr><td colspan="4" class="empty">هنوز فراخوانی بررسی نشده است.</td></tr>'}</tbody></table></div>`+
    `<p class="meta">بندها: ${FG_CHECKS.map(([k,l])=>esc(l)).join("؛ ")}.</p>`;
@@ -5484,14 +5496,15 @@ function artRegisterForm(id){
 async function artRegisterApply(id,v){
   const a=artAllAll().find(x=>x.id===id); if(!a) return false;
   const held=holdOf("art_"+id), who=(held&&held.who)||S.me.id, ref=String(v.ref||"").trim();
-  const gc=callsList().find(x=>x.id===id); if(gc&&gc.fit_gate&&!fgPassed(gc)&&!S.me.isOwner){ toast("دروازه‌ی تناسب ژورنال (بندهای ۱ تا ۵) کامل نیست؛ ارسال قفل است."); return false; }
+  const gateOpen=fgOpen(id);
   const dup=(S.tasks||[]).find(t=>t.kind==="submit"&&t.venue!==id&&t.submit_ref===ref); if(dup){ toast("این شماره‌ی ثبت پیش‌تر برای مقاله‌ی دیگری وارد شده است."); return false; }
-  const now=new Date().toISOString(), e={at:now,by:S.me.id,stage:"received",date:v.date||tehDay(),ref,note:v.note||""};
+  if(gateOpen&&!(await askConfirm(FG_WARN))) return false;
+  const now=new Date().toISOString(), e={at:now,by:S.me.id,stage:"received",date:v.date||tehDay(),ref,note:v.note||"",...(gateOpen?{gate_open:true}:{})};
   try{ if(v.file){ toast(`در حال بارگذاری «${v.file.name}»…`); e.file={...(await artStoreFile(id,v.file)),name:v.file.name,size:v.file.size,type:v.file.type||""}; } else e.file={store:"link",link:v.link,name:v.link}; }
   catch(er){ console.error(er); toast("بارگذاری انجام نشد: "+(er.message||er.code||"")); return false; }
   if(!await artProgAdd(id,e)) return false;
   const ex=submitTaskOf(id), tid=ex?ex.id:("submit_"+id).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150), m=(S.members||[]).find(x=>x.id===who)||{}, {id:_i,...old}=ex||{};
-  return save(`tasks/${tid}`,{title:`ثبت چکیده و ثبت‌نام – ${a.name.split("–")[0].trim()}`,desc:"",type:"task",points:null,sprint:"",priority:"high",team:m.team||"ai",due:a.deadline||tehDay(),blocked:false,blocker_note:"",created_by:S.me.id,created:now,...old,kind:"submit",venue:id,assignee:who,status:"done",done_at:now,updated:now,archived:false,submit_ref:ref},"ارسال ثبت شد");
+  return save(`tasks/${tid}`,{title:`ثبت چکیده و ثبت‌نام – ${a.name.split("–")[0].trim()}`,desc:"",type:"task",points:null,sprint:"",priority:"high",team:m.team||"ai",due:a.deadline||tehDay(),blocked:false,blocker_note:"",created_by:S.me.id,created:now,...old,kind:"submit",venue:id,assignee:who,status:"done",done_at:now,updated:now,archived:false,submit_ref:ref,gate_open:gateOpen},"ارسال ثبت شد");
 }
 const ARTREG=[
  {h:"۰) سهمیه و قاعده‌ها",s:["پارسا بابایی، کیانوش و نرگس فراهانی هر کدام روزانه دو مقاله‌ی جدید ثبت می‌کنند.","«ثبت» یعنی ارسال واقعی چکیده یا مقاله در سامانه‌ی مقصد و وارد کردن شماره‌ی ثبت و رسید در iPetro؛ برداشتن مقاله یا آماده کردن فایل به‌تنهایی ثبت نیست.","هر محصول فقط در یک مقاله. یک متن هم‌زمان به دو مقصد فرستاده نمی‌شود.","داده‌ی مقاله باید واقعی و عمومی باشد؛ هر مقدار اندازه‌گیری‌نشده [to be measured] می‌ماند و نتیجه‌ی منفی صادقانه گزارش می‌شود.","اگر امروز مقاله‌ای با شرایط کامل ندارید، کمبود سهمیه را با دلیل در گزارش عملکرد بنویسید و به مدیر خبر دهید؛ برای پر کردن سهمیه مقاله‌ی ناقص نفرستید."]},
