@@ -1,5 +1,33 @@
 {
  "investors": {
+  "212": {
+   "id": "212",
+   "name": "212 VC",
+   "type": "vc",
+   "hq": "ترکیه (استانبول)",
+   "domains": [
+    "ai_cross_cutting"
+   ],
+   "stage_fa": "سری A",
+   "ticket_fa": "۷۵۰ هزار تا ۵ میلیون یورو",
+   "fund_fa": "حدود ۸۶ میلیون یورو تعهد؛ Fund III با هدف ۷۰ میلیون یورو",
+   "investments_fa": "Insider، Iyzico (خروج)، Chooch و …",
+   "focus_fa": "B2B فناوری در ترکیه، اروپای مرکزی و شرقی، و منطقه‌ی MENA",
+   "website": "https://212.vc",
+   "apply": "https://212.vc",
+   "email": "",
+   "compliance_fa": "",
+   "source": "https://tech.eu/brief/212-second-fund/",
+   "status": "new",
+   "origin": "seed",
+   "draft": {
+    "to": "",
+    "subject": "B2B industrial AI from Istanbul – Parsa International Group introduction",
+    "body": "Dear 212 Team,\n\nI am Narges Farahani from Parsa International Group in Istanbul. We build B2B AI software for industrial operators, mainly in energy and process industries, and I would like to introduce us given 212's focus on B2B technology companies from Türkiye with regional reach.\n\nWhat we do:\n- AI monitoring and predictive maintenance for oil and gas fields, plants and storage terminals;\n- Digital twins for gas turbines and process units;\n- Energy, carbon and sustainability management with real-time optimisation;\n- Selected healthcare AI products (diagnostic-data analytics, neurology risk assessment).\n\nOur software is at advanced-prototype stage (TRL 4-5) and we are now looking for first pilot customers in Türkiye, the Gulf and Central Asia, together with seed funding to take two products to production. We know 212 typically leads Series A rounds, so our aim at this stage is to start a relationship, hear your view on what makes an industrial AI company investable for 212, and keep you updated as pilots progress.\n\nWould a short introductory call suit you?\n\nBest regards,\n\nNarges Farahani\nAI Sector\nParsa International Group\nIstanbul, Türkiye\ninfo@parsaint.group\nparsaint.group",
+    "channel_fa": "از فرم تماس سایت 212.vc"
+   },
+   "draft_saved_to": "outputs/investors (webmail not configured)"
+  },
   "novo-holdings": {
    "id": "novo-holdings",
    "name": "Novo Holdings – Venture Investments",
@@ -761,42 +789,14 @@
    },
    "draft_saved_to": "outputs/investors (webmail not configured)"
   },
-  "212": {
-   "id": "212",
-   "name": "212 VC",
-   "type": "vc",
-   "hq": "ترکیه (استانبول)",
-   "domains": [
-    "ai_cross_cutting"
-   ],
-   "stage_fa": "سری A",
-   "ticket_fa": "۷۵۰ هزار تا ۵ میلیون یورو",
-   "fund_fa": "حدود ۸۶ میلیون یورو تعهد؛ Fund III با هدف ۷۰ میلیون یورو",
-   "investments_fa": "Insider، Iyzico (خروج)، Chooch و …",
-   "focus_fa": "B2B فناوری در ترکیه، اروپای مرکزی و شرقی، و منطقه‌ی MENA",
-   "website": "https://212.vc",
-   "apply": "https://212.vc",
-   "email": "",
-   "compliance_fa": "",
-   "source": "https://tech.eu/brief/212-second-fund/",
-   "status": "new",
-   "origin": "seed",
-   "draft": {
-    "to": "",
-    "subject": "B2B industrial AI from Istanbul – Parsa International Group introduction",
-    "body": "Dear 212 Team,\n\nI am Narges Farahani from Parsa International Group in Istanbul. We build B2B AI software for industrial operators, mainly in energy and process industries, and I would like to introduce us given 212's focus on B2B technology companies from Türkiye with regional reach.\n\nWhat we do:\n- AI monitoring and predictive maintenance for oil and gas fields, plants and storage terminals;\n- Digital twins for gas turbines and process units;\n- Energy, carbon and sustainability management with real-time optimisation;\n- Selected healthcare AI products (diagnostic-data analytics, neurology risk assessment).\n\nOur software is at advanced-prototype stage (TRL 4-5) and we are now looking for first pilot customers in Türkiye, the Gulf and Central Asia, together with seed funding to take two products to production. We know 212 typically leads Series A rounds, so our aim at this stage is to start a relationship, hear your view on what makes an industrial AI company investable for 212, and keep you updated as pilots progress.\n\nWould a short introductory call suit you?\n\nBest regards,\n\nNarges Farahani\nAI Sector\nParsa International Group\nIstanbul, Türkiye\ninfo@parsaint.group\nparsaint.group",
-    "channel_fa": "از فرم تماس سایت 212.vc"
-   },
-   "draft_saved_to": "outputs/investors (webmail not configured)"
-  },
   "qatar-development-bank": {
    "id": "qatar-development-bank",
    "name": "Qatar Development Bank",
    "type": "public_fund",
-   "hq": "Qatar",
+   "hq": "قطر (دوحه)",
    "domains": [
-    "oilgas",
-    "oil_gas"
+    "oil_gas",
+    "ai_cross_cutting"
    ],
    "stage_fa": "Seed to growth",
    "ticket_fa": "START up to US$1.1M; GROW up to US$5.5M",
@@ -808,10 +808,10 @@
    "email": "",
    "compliance_fa": "No eligibility confirmed. Screen founder residency, company, beneficial owners, recipient, banks, end use, and applicable UN/EU/UK/US/local sanctions; obtain qualified legal review before transaction or technical disclosure. Establish or expand operations in Qatar; milestone-tranched",
    "source": "https://www.qdb.qa/en/financing-and-funding/equity-and-investment/startup-qatar-investment-program",
-   "best_candidate_product": "inno-medical-telecare",
-   "product_url": "https://github.com/parsasohrab1/inno-medical-telecare",
-   "estimated_maturity": "Unassessed: inventory metadata only; no TRL claim",
-   "match_rationale": "Chronic-patient remote care fits HealthTech and local service deployment. Provisional focus fit, not investment readiness or eligibility confirmation.",
+   "best_candidate_product": "khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
+   "product_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
+   "estimated_maturity": "TRL 5 (برآورد داخلی؛ نیازمند راستی‌آزمایی مستقل)",
+   "match_rationale": "iEMS is the strongest current fit in the inventoried portfolio for QDB because it combines an AI-enabled industrial energy-management platform, 1 Hz energy-data streaming, carbon and sustainability KPIs, an operator console, and RL-based energy optimisation. Internal product inventory estimates TRL 5 and records a working platform; independent validation, customer evidence, IP ownership and commercial readiness still require due diligence. Aligns with QDB priority areas AI/ML, Energy Tech and B2B SaaS. Provisional fit only; no funding eligibility or award is confirmed.",
    "goal": "funding / team-building / local deployment",
    "status": "new",
    "origin": "seed"
