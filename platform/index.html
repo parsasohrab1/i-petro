@@ -5737,6 +5737,8 @@ document.addEventListener("click", async e => {
     case "pool-take": await poolTake(id); break;
     case "pool-assign": poolAssignForm(id); break;
     case "pool-add": poolAddForm(); break;
+    case "universal-task-new": universalTaskForm(); break;
+    case "universal-task-pool": S.mod="market"; S.sub="taskpool"; render(); break;
     case "fu-stage": await fuMark(id,b.dataset.stage); break;
     case "fu-undo": { const r=(S.m.requests||[]).find(x=>x.id===id); if(!r) break; const fu={...(r.fu||{})}; delete fu[b.dataset.stage]; await save(`market/data/requests/${id}`,{...r,fu,updated:nowIso()},"گام باز شد"); break; }
     case "fu-next": fuNextForm(id); break;
