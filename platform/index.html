@@ -1183,6 +1183,7 @@ function countryOpportunityView(key){
   <p><b>محصول پیشنهادی:</b> ${esc(o.suggested_product||o.suggest||"تخصیص محصول تا احراز تناسب انجام نشده است.")}</p>
   <p><b>مهلت:</b> ${esc(o.deadline||"اعلام نشده")} · <b>اقدام بعدی:</b> ${esc(o.action_next||o.next_step||"بررسی شرایط رسمی و eligibility.")}</p>
   <p>${link(o.source||o.url||o.channel||"", "صفحه منبع / برگزارکننده")}</p>
+  ${asgCell("opportunity_"+hashKey(o.id),o.investor||"پیگیری فرصت","market")}
  </article>`}).join("");
  const all=rows.length?rows.length:data.length;
  return `<div class="banner"><b>میز فرصت‌های ${esc(cfg.label)}</b><br>وضعیت‌ها از هم تفکیک شده‌اند: «باز» به معنی بازبودن طبق منبع فهرست‌شده است و پیش از اقدام باید در صفحه رسمی دوباره بررسی شود؛ «پیگیری دوره بعد» فراخوان بسته/مهلت‌گذشته را نشان می‌دهد. هیچ درخواست خارجی ارسال نشده است.</div>`+
