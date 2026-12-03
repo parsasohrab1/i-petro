@@ -1258,7 +1258,6 @@ function poolAddForm(){
     if(!o.title){toast("عنوان تسک را بنویسید.");return false}
     return save(`market/data/pool/${newId()}`,{id:newId(),title:o.title,investor:o.investor||"",investor_id:"",product:o.product||"",country:"",channel:"",desc:o.desc||"",priority:o.priority||"normal",due:o.due||"",created_by:S.me.id,created:nowIso()},"تسک به فهرست انتخاب اضافه شد"); }});
 }
-
 // ---------- Universal task actions: available from every iPetro workspace
 function universalTaskToolbar(){
  if(!S.me.id||!S.db) return "";
@@ -1296,6 +1295,7 @@ function universalTaskForm(){
   return save("tasks/"+id,{...base,assignee:doer,assignee_name:m.full_name||memberName(doer),team:m.team||"ai",status:"todo",type:"task",blocked:false,points:null,sprint:""},"تسک در BPMS ثبت شد.");
  }});
 }
+
 
 VIEWS["market.taskpool"] = () => {
   const items=poolItems(), taken=poolTaken();
@@ -5736,7 +5736,7 @@ document.addEventListener("click", async e => {
     case "req-status-filter": S.reqStatusFilter=b.dataset.st; render(); break;
     case "pool-take": await poolTake(id); break;
     case "pool-assign": poolAssignForm(id); break;
-    case "pool-add": poolAddForm(); break;\n    case "universal-task-new": universalTaskForm(); break;\n    case "universal-task-pool": S.mod="market"; S.sub="taskpool"; render(); break;
+    case "pool-add": poolAddForm(); break;
     case "fu-stage": await fuMark(id,b.dataset.stage); break;
     case "fu-undo": { const r=(S.m.requests||[]).find(x=>x.id===id); if(!r) break; const fu={...(r.fu||{})}; delete fu[b.dataset.stage]; await save(`market/data/requests/${id}`,{...r,fu,updated:nowIso()},"گام باز شد"); break; }
     case "fu-next": fuNextForm(id); break;
