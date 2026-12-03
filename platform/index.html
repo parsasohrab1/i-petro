@@ -1256,7 +1256,45 @@ function poolAddForm(){
     if(!o.title){toast("عنوان تسک را بنویسید.");return false}
     return save(`market/data/pool/${newId()}`,{id:newId(),title:o.title,investor:o.investor||"",investor_id:"",product:o.product||"",country:"",channel:"",desc:o.desc||"",priority:o.priority||"normal",due:o.due||"",created_by:S.me.id,created:nowIso()},"تسک به فهرست انتخاب اضافه شد"); }});
 }
-VIEWS["market.taskpool"] = () => {
+
+// ---------- Universal task actions: available from every iPetro workspace
+function universalTaskToolbar(){
+ if(!S.me.id||!S.db) return "";
+ return `<div class="toolbar" style="margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:12px">
+  <b>مدیریت تسک این بخش</b>
+  <button class="btn sm sig" data-act="universal-task-new">تعریف تسک جدید</button>
+  <button class="btn sm ghost" data-act="universal-task-pool">برداشتن تسک از صف / واگذاری</button>
+  <span class="meta">این امکان در تمام بخش‌های سامانه در دسترس است.</span>
+ </div>`;
+}
+function universalTaskForm(){
+ if(!S.me.id){toast("برای تعریف یا برداشتن تسک وارد شوید.");return;}
+ const modLabel=(MODULES.find(x=>x[0]===S.mod)||[S.mod,S.mod])[1];
+ const subLabel=((SUBS[S.mod]||[]).find(x=>x[0]===S.sub)||[S.sub,S.sub])[1];
+ const context="بخش سامانه: "+modLabel+" / "+subLabel;
+ const opts={"pool":"افزودن به صف عمومی (قابل برداشتن یا واگذاری)","self":"ثبت مستقیم برای خودم","member":"واگذاری مستقیم به عضو دیگر"};
+ const members=Object.fromEntries((S.roster&&S.roster.length?S.roster:(S.members||[])).map(m=>[m.id,m.full_name||m.id]));
+ openForm({title:"تعریف تسک در iPetro",fields:[
+  {k:"title",label:"عنوان کار / تسک"},
+  {k:"desc",label:"شرح، خروجی مورد انتظار و مراحل انجام",type:"textarea",value:context},
+  {k:"mode",label:"نحوه تخصیص",type:"select",options:opts,value:"pool"},
+  {k:"doer",label:"انجام‌دهنده (برای تخصیص مستقیم)",type:"select",options:{"": "— انتخاب کنید —",...members}},
+  {k:"priority",label:"اولویت",type:"select",options:PRIORITY,value:"normal"},
+  {k:"due",label:"مهلت",type:"date",value:addDays(today(),7)}
+ ],onSave:async o=>{
+  if(!o.title){toast("عنوان تسک الزامی است.");return false;}
+  const id="task_"+newId(), now=nowIso(), base={id,title:o.title,desc:(o.desc||"")+"\n\n"+context,priority:o.priority||"normal",due:o.due||"",created_by:S.me.id,created:now,updated:now,source_module:S.mod,source_sub:S.sub};
+  if(o.mode==="pool"){
+   const ok=await save("market/data/pool/"+id,{...base,investor:"",investor_id:"",product:"",country:"",channel:"",note:base.desc,src:"universal"},"تسک به صف عمومی اضافه شد؛ از «انتخاب تسک / واگذاری» قابل برداشتن است.");
+   return ok;
+  }
+  const doer=o.mode==="self"?S.me.id:o.doer;
+  if(!doer){toast("برای واگذاری مستقیم، انجام‌دهنده را انتخاب کنید.");return false;}
+  const m=(S.members||[]).find(x=>x.id===doer)||(S.roster||[]).find(x=>x.id===doer)||{};
+  return save("tasks/"+id,{...base,assignee:doer,assignee_name:m.full_name||memberName(doer),team:m.team||"ai",status:"todo",type:"task",blocked:false,points:null,sprint:""},"تسک در BPMS ثبت شد.");
+ }});
+}
+\nVIEWS["market.taskpool"] = () => {
   const items=poolItems(), taken=poolTaken();
   const customTasks=S.tasks.filter(t=>t.pool_ref&&t.assignee).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")));
   const row=x=>`<tr>${td("تسک",`<b>${esc(x.title)}</b>${x.note?`<br><span class="meta" style="white-space:pre-wrap">${esc(x.note).substring(0,160)}${x.note.length>160?"…":""}</span>`:""}`,"t")}
@@ -5695,7 +5733,7 @@ document.addEventListener("click", async e => {
     case "req-status-filter": S.reqStatusFilter=b.dataset.st; render(); break;
     case "pool-take": await poolTake(id); break;
     case "pool-assign": poolAssignForm(id); break;
-    case "pool-add": poolAddForm(); break;
+    case "pool-add": poolAddForm(); break;\n    case "universal-task-new": universalTaskForm(); break;\n    case "universal-task-pool": S.mod="market"; S.sub="taskpool"; render(); break;
     case "fu-stage": await fuMark(id,b.dataset.stage); break;
     case "fu-undo": { const r=(S.m.requests||[]).find(x=>x.id===id); if(!r) break; const fu={...(r.fu||{})}; delete fu[b.dataset.stage]; await save(`market/data/requests/${id}`,{...r,fu,updated:nowIso()},"گام باز شد"); break; }
     case "fu-next": fuNextForm(id); break;
