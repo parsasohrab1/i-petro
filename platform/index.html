@@ -1295,7 +1295,8 @@ function universalTaskForm(){
   return save("tasks/"+id,{...base,assignee:doer,assignee_name:m.full_name||memberName(doer),team:m.team||"ai",status:"todo",type:"task",blocked:false,points:null,sprint:""},"تسک در BPMS ثبت شد.");
  }});
 }
-\nVIEWS["market.taskpool"] = () => {
+
+VIEWS["market.taskpool"] = () => {
   const items=poolItems(), taken=poolTaken();
   const customTasks=S.tasks.filter(t=>t.pool_ref&&t.assignee).sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")));
   const row=x=>`<tr>${td("تسک",`<b>${esc(x.title)}</b>${x.note?`<br><span class="meta" style="white-space:pre-wrap">${esc(x.note).substring(0,160)}${x.note.length>160?"…":""}</span>`:""}`,"t")}
