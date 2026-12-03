@@ -540,7 +540,7 @@ function renderView(){
   S.forceFull=false;
   const fn = VIEWS[S.mod+"."+S.sub] || VIEWS[S.mod];
   let html; try{ html = fn ? fn() : ""; }catch(e){ html = `<p class="empty">نمایش این بخش با خطا روبه‌رو شد: ${esc(e.message)}</p>`; console.error(e); }
-  $("#view").innerHTML = html;
+  html=universalTaskToolbar()+html;\n  $("#view").innerHTML = html;
 }
 
 // ------------------------------------------------------------------ deadline risk: office days vs. deadlines
