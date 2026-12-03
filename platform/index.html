@@ -178,7 +178,7 @@ const SUBS = {
   content:[["hamraz","همراز"],["ppt","پترو پالاتوس"],["ithub","آیتی هاب"],["pig","پارسا اینترنشنال گروپ"],["all","همه‌ی برندها"]],
   basket:[["list","محصولات سبد"],["data","داده‌ها و آپلود"],["trl","داده‌ی واقعی و ارتقای TRL ۴ به ۵"],["ideas","محصولات پیشنهادی نو"],["access","دسترسی افراد"]],
   news:[["feed","اخبار هوش مصنوعی"],["access","دسترسی افراد"]],
-  market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
+  market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["qatar","قطر · Qatar"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
   events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
   erp:[["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
   bpms:[["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
@@ -1120,6 +1120,38 @@ VIEWS["market.investors"] = () => {
   return kpis([["کل",faNum(list.length)],["صندوق خطرپذیر",faNum(list.filter(v=>v.type==="vc").length)],["سرمایه‌گذار شرکتی",faNum(list.filter(v=>v.type==="cvc").length)],["شتاب‌دهنده",faNum(list.filter(v=>v.type==="accelerator").length)]])+
   table(["سرمایه‌گذار","مقر","مرحله و مبلغ","اندازه‌ی صندوق","سرمایه‌گذاری‌ها","علاقه‌مندی","ارتباط","ملاحظات","واگذاری"], list.map(v=>`<tr>${td("نام",esc(v.name),"t")}${td("مقر",esc(v.hq))}${td("مرحله",`${esc(v.stage_fa)}<br><span class="meta">${esc(v.ticket_fa)}</span>`)}${td("صندوق",esc(v.fund_fa))}${td("سرمایه‌گذاری‌ها",esc(v.investments_fa))}${td("علاقه‌مندی",esc(v.focus_fa))}${td("ارتباط",`${link(v.website,"وب‌سایت")}${v.apply&&v.apply!==v.website?" · "+link(v.apply,"ارائه‌ی طرح"):""}${v.email?`<br><span class="mono">${esc(v.email)}</span>`:""}`)}${td("ملاحظات",esc(v.compliance_fa||"—"))}${td("واگذاری",asgCell("inv_"+(v.id||hashKey(v.name)),"تماس با سرمایه‌گذار: "+v.name,"market"))}</tr>`));
 };
+
+// ---------- Qatar country workspace: compact country tab with nested sections
+VIEWS["market.qatar"] = () => {
+  const qReqs=(S.m.requests||[]).filter(r=>/qatar|قطر/i.test([r.country,r.investor,r.city].join(" ")));
+  const qdb=qReqs.find(r=>r.investor_id==="qatar-development-bank"||/Qatar Development Bank/i.test(r.investor||""));
+  const qrdi=[
+    {name:"GWC · 3-Minute Express — Container Damage Intelligence",area:"بینایی ماشین، LiDAR و بازسازی سه‌بعدی برای تشخیص خودکار آسیب کانتینر",support:"تا ۱۰۰ هزار دلار؛ داده و مسیر آزمایشی",trl:"TRL 5+",state:"مهلت اولیه ۱۸ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/3-minute-express-automated-gate-intelligence-for-damage-container-challenge"},
+    {name:"KAHRAMAA · Aqua-Intelligence — Smart Water Quality",area:"پایش ۲۴/۷ و پیش‌بینی کیفیت آب با pH، EC، کدورت، کلر و دما",support:"تا ۱۰۰ هزار دلار؛ دسترسی به داده و سایت پایلوت",trl:"TRL 5+",state:"بازه‌ی scouting اعلام‌شده تا ۳۰ آوریل ۲۰۲۶ گذشته است؛ زمان‌بندی POC نیازمند تأیید مجدد",url:"https://qoi.qrdi.org.qa/en/challenges/aqua-intelligence-the-smart-water-quality-innovation-challenge"},
+    {name:"GWC · Seamless Multi-channel Communication",area:"دستیار هوشمند لجستیک برای دسته‌بندی ایمیل و تماس، استخراج شناسه‌ی سفارش/محموله و مدیریت SLA؛ پشتیبانی عربی و انگلیسی",support:"تا ۱۰۰ هزار دلار",trl:"TRL 5+",state:"زمان‌بندی POC اعلام‌شده Q3–Q4 2026؛ وضعیت پذیرش فعلی باید بررسی شود. شرط IP: حقوق انحصاری فروش/مجوزدهی Foreground IP در GCC برای GWC ذکر شده است",url:"https://qoi.qrdi.org.qa/en/challenges/seamless-multi-channel-communication-for-customer-engagement-and-supply-chain-excellence-challenge"},
+    {name:"KAHRAMAA · Revive & Recharge — Second-Life EV Battery",area:"ارزیابی و استفاده‌ی مجدد از باتری خودروهای برقی برای ذخیره‌سازی متصل به شبکه",support:"تا ۱۰۰ هزار دلار؛ استانداردها، متخصصان و سایت پایلوت",trl:"TRL 4+",state:"مهلت اولیه ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/revive-and-recharge-the-second-life-ev-battery-challenge"},
+    {name:"KAHRAMAA · Beyond the Panel — BeSolar",area:"آموزش و آگاهی‌بخشی نصب و بازرسی خورشیدی با VR/XR/AR، عربی و انگلیسی",support:"تا ۱۰۰ هزار دلار؛ داده‌ی فنی و سایت پایلوت",trl:"TRL 5+",state:"مهلت اولیه ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/beyond-the-panel-the-besolar-immersive-awareness-challenge"},
+    {name:"MoECC · Smart SEAstems for Marine Reclamation",area:"پایش و حفاظت محیط دریایی و احیای ساحلی",support:"تا ۱۰۰ هزار دلار؛ داده، سایت آزمایش و منتورینگ",trl:"طبق صفحه‌ی فرصت",state:"ثبت‌نام در فهرست بررسی‌شده بسته اعلام شده است",url:"https://qoi.qrdi.org.qa/web/en/challenges"}
+  ];
+  const reqRows=qReqs.map(r=>{
+    const st=r.status==="not sent"?"ارسال‌نشده":r.status||"—";
+    return `<tr>${td("نهاد",esc(r.investor),"t")}${td("محصول",r.product_url?link(r.product_url,r.product):esc(r.product||"بدون تطبیق"))}${td("نوع درخواست",esc(r.request_type||"—"))}${td("وضعیت",`<span class="pill p-warn">${esc(st)}</span>`)}${td("اقدام بعدی",esc(r.next_step||"—"))}</tr>`;
+  }).join("");
+  const qdbCard=qdb?`<div class="card"><h3>${esc(qdb.investor)}</h3><p class="meta">دوحه، قطر · درخواست ثبت‌شده در i-petro · <span class="pill p-warn">ارسال نشده</span></p>
+    <p><b>محصول پیشنهادی:</b> ${qdb.product_url?link(qdb.product_url,"Gas Turbine Digital Twin & Predictive Maintenance"):esc(qdb.product||"—")}</p>
+    <p><b>برنامه:</b> Startup Qatar Investment Program — مسیر START تا ۱.۱ میلیون دلار؛ مسیر GROW تا ۵.۵ میلیون دلار (مشروط به احراز شرایط برنامه).</p>
+    <p><b>اقدام بعدی:</b> ${esc(qdb.next_step||"اعتبارسنجی MVP، شواهد پایلوت و برنامه‌ی استقرار در قطر")}</p>
+    <p class="meta">${esc(qdb.notes||"")} </p><p>${link(qdb.channel||"https://www.qdb.qa/en/Financing-And-Funding/Equity-And-Investment/Startup-Qatar-Investment-Program","صفحه رسمی QDB")}</p></div>`
+    :'<p class="empty">رکورد QDB در داده‌های فعلی پیدا نشد.</p>';
+  const qrdiCards=qrdi.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(x.name)}</b><span class="pill p-warn">نیازمند بررسی فعال بودن فراخوان</span></div><p>${esc(x.area)}</p><p class="meta"><b>حمایت:</b> ${esc(x.support)} · <b>بلوغ:</b> ${esc(x.trl)}</p><p class="meta">${esc(x.state)}</p><p>${link(x.url,"صفحه فرصت در QRDI")}</p></div>`).join("");
+  return `<div class="banner"><b>میز کار کشور قطر</b><br>اطلاعات سرمایه‌گذاری، برنامه‌های حمایتی و فرصت‌های پایلوت قطر در بخش‌های جداگانه قرار گرفته‌اند تا نمای اصلی بازار شلوغ نشود. هیچ درخواست خارجی از طریق این داشبورد ارسال نشده است.</div>`+
+    kpis([["درخواست‌های ثبت‌شده قطر",faNum(qReqs.length)],["فرصت‌های QRDI برای بررسی",faNum(qrdi.length)],["درخواست QDB",qdb?"ثبت داخلی":"یافت نشد"]])+
+    `<details class="card" open><summary><b>۱. سرمایه‌گذاری و تأمین مالی · Qatar Development Bank</b></summary>${qdbCard}</details>`+
+    `<details class="card"><summary><b>۲. فرصت‌های پایلوت و نوآوری · QRDI</b> <span class="pill p-warn">وضعیت پذیرش نیازمند تأیید</span></summary><p class="note">این فرصت‌ها به‌عنوان مسیرهای بالقوه‌ی همکاری نگهداری می‌شوند، نه فراخوان‌های قطعیِ باز. پورتال بررسی‌شده در زمان تحقیق Live programs: 0 نشان می‌داد و چند مهلت اولیه گذشته بود.</p>${qrdiCards}</details>`+
+    `<details class="card"><summary><b>۳. سایر نهادها و درخواست‌های قطر در سامانه</b> · ${faNum(qReqs.length)} مورد</summary>${table(["نهاد","محصول","نوع درخواست","وضعیت","اقدام بعدی"],reqRows,"درخواست دیگری برای قطر ثبت نشده است.")}</details>`+
+    `<div class="card"><h3>منابع رسمی</h3><p>${link("https://www.qdb.qa/en/Financing-And-Funding/Equity-And-Investment/Startup-Qatar-Investment-Program","QDB · Startup Qatar Investment Program")}<br>${link("https://startupqatar.qa/en/faq","Startup Qatar · FAQ")}<br>${link("https://qoi.qrdi.org.qa/web/en/challenges","QRDI · Qatar Open Innovation Challenges")}</p></div>`;
+};
+
 
 // ---------- Outreach task pool (انتخاب تسک / تعریف برای شخص دیگر) + 4-step follow-up (پیگیری روند پیشرفت)
 // Pool sources: (a) investor requests with status "not sent" (one matched product per investor),
