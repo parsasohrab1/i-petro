@@ -75,9 +75,16 @@ def docx_paragraphs(path):
     return [p.text.strip() for p in doc.paragraphs if p.text.strip()]
 
 def blocks_from_paras(paras):
-    """Plain paragraphs -> structured blocks; numbered/section lines become headings."""
+    """Convert Word paragraphs to blocks and remove internal authoring notes."""
     blocks = []
     for t in paras:
+        t = t.strip()
+        if not t:
+            continue
+        if re.match(r"^(DRAFT\. System at|Submitting team member:)", t, re.I):
+            continue
+        if "Mohammad Parsa Sohrabi" in t and ("Petro Pala Toos" in t or "Parsa International Group" in t):
+            continue
         if re.match(r"^(\d+\.\d*|\d+\s+[A-Z]|Abstract$|References$|Keywords$|Acknowledg)", t):
             blocks.append({"t": "h", "x": t})
         else:
@@ -127,7 +134,7 @@ for k, d in DRAFTS.items():
         "product_name": d.get("product_full_name") or d["product"],
         "repo_url": GH + d["product"], "abstract": d["abstract"]["text"],
         "keywords": d["abstract"].get("keywords", []), "profile": "—",
-        "author": d.get("submitting_team_member", "Parsa Babaei"),
+        "author": "Mohammad Parsa Sohrabi",
         "ms_file": SUB_FAM + f"artifacts/{k}-manuscript.docx",
         "ms_blocks": blocks_from_paras(docx_paragraphs(f)),
         "status": "ms", "trl": str(d.get("trl", "")),
@@ -142,10 +149,29 @@ for vid, v in VENUES.items():
         "kind": "paper", "id": vid, "venue": v.get("name", ""), "deadline": v.get("deadline", ""),
         "url": v.get("url", ""), "title": (m.group(1).strip() if m else ""),
         "product_key": "", "product_name": "—", "repo_url": "", "abstract": "", "keywords": [],
-        "profile": "—", "author": "", "ms_file": "", "ms_blocks": [], "status": "abs", "trl": "",
+        "profile": "—", "author": "Mohammad Parsa Sohrabi", "ms_file": "", "ms_blocks": [], "status": "abs", "trl": "",
     })
 
 STATUS_FA = {"ms": "ثبت منواسکریپت", "abs": "ثبت خلاصه", "none": "بی‌اقدام"}
+
+# Affiliations are assigned by the paper's research domain, not copied across all articles.
+ENERGY_IDS = {
+    "s_eg", "s_pet", "s_jpse", "s_iai", "s_iqicsa", "s_mimar",
+    "s_front_nuc", "s_icqe", "s_ps", "applied_energy_elsevier",
+    "global_energy_show_2027", "eign_2027_gas", "p_ccus", "p_spe"
+}
+MEDICAL_IDS = {
+    "s_iqim", "s_icmhi", "s_aimh", "s_jimg", "s_cmi", "s_mie", "s_npj",
+    "p_gs", "p_aimed", "p_ioch", "p_healthinfo", "p_isct"
+}
+
+def affiliation_for(article_id):
+    if article_id in ENERGY_IDS:
+        return "Petro Pala Toos, Tehran, Iran"
+    if article_id in MEDICAL_IDS:
+        return "Parsa International Group, Istanbul, Türkiye"
+    return ""  # other disciplines need the author's confirmation; do not invent an affiliation
+
 
 # ---------------------------------------------------------------- docx helpers
 def set_style(doc):
@@ -250,65 +276,51 @@ def ms_table(doc, head, data_rows):
     return table
 
 def article_docx(row, fname):
+    """Create a clean submission-style manuscript, not an internal registry dossier."""
     doc = Document()
     set_style(doc)
     sec = doc.sections[0]
     sec.top_margin = sec.bottom_margin = Pt(72)
-    sec.left_margin = Pt(85); sec.right_margin = Pt(71)
+    sec.left_margin = sec.right_margin = Pt(72)
     add_page_number(doc)
-    # title + author
-    para(doc, row["title"], align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, size=16, space_after=4)
-    if row["author"]:
-        para(doc, row["author"] + "  ·  Parsa International Group, Istanbul, Türkiye  ·  oil.ms.sohrabi@gmail.com",
-             align=WD_ALIGN_PARAGRAPH.CENTER, italic=True, size=10, space_after=10)
-    # registry sheet: the four requested values first
-    ms_words = count_words(row["ms_blocks"]) if row["ms_blocks"] else 0
-    files = ["فایل ورد این مقاله: " + fname]
-    if row["ms_file"]:
-        files.append("متن منواسکریپت از: " + row["ms_file"] + (f" (~{ms_words} کلمه)" if ms_words else ""))
-    pairs = [
-        ("نام مقاله", row["title"]),
-        ("نام محصول", row["product_name"]),
-        ("آدرس ریپو", row["repo_url"]),
-        ("وضعیت مقاله", STATUS_FA[row["status"]]),
-        ("مقصد (venue)", row["venue"]),
-        ("مهلت", row["deadline"] or "—"),
-        ("پروفایل چکیده", row["profile"]),
-    ]
-    if row.get("trl"):
-        pairs.append(("TRL", row["trl"]))
-    pairs.append(("فایل‌ها", "  ·  ".join(files) if files else "—"))
-    kv_table(doc, pairs)
-    para(doc, "", space_after=2)
-    # abstract section
-    doc.add_heading("خلاصه مقاله (Abstract)", level=1)
-    if row["abstract"]:
-        para(doc, row["abstract"], align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-        if row["keywords"]:
-            p = para(doc, "", space_after=0)
-            r = p.add_run("Keywords: "); r.bold = True
-            p.add_run("; ".join(row["keywords"]))
-    else:
-        para(doc, "متن خلاصه در ریپو ذخیره نشده است؛ فقط عنوان مقاله‌ی ارسالی ثبت شده است.", italic=True)
-    # manuscript section
-    doc.add_heading("منواسکریپت (Manuscript)", level=1)
+
+    para(doc, row["title"], align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, size=16, space_after=8)
+    author = row.get("author") or "Mohammad Parsa Sohrabi"
+    para(doc, author, align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, size=11, space_after=2)
+    affiliation = affiliation_for(row["id"])
+    if affiliation:
+        para(doc, affiliation, align=WD_ALIGN_PARAGRAPH.CENTER, size=10, space_after=2)
+    para(doc, "Corresponding author: oil.ms.sohrabi@gmail.com",
+         align=WD_ALIGN_PARAGRAPH.CENTER, size=10, space_after=12)
+
     if row["ms_blocks"]:
-        blocks = row["ms_blocks"]
-        if blocks and blocks[0]["t"] == "title":
-            blocks = blocks[1:]
-        for b in blocks:
-            if b["t"] == "h":
-                doc.add_heading(b["x"], level=2)
-            elif b["t"] == "p":
-                para(doc, b["x"], align=WD_ALIGN_PARAGRAPH.JUSTIFY)
-            elif b["t"] == "ul":
-                for item in b["x"]:
-                    para(doc, "• " + item, space_after=3)
-            elif b["t"] == "table":
+        for b in row["ms_blocks"]:
+            kind = b.get("t")
+            value = b.get("x", "")
+            if kind == "title" or (isinstance(value, str) and value.strip() == row["title"].strip()):
+                continue
+            if kind == "p" and isinstance(value, str) and "Mohammad Parsa Sohrabi" in value:
+                continue
+            if kind == "h":
+                doc.add_heading(value, level=1 if value in ("Abstract", "References", "Acknowledgments", "Declarations") else 2)
+            elif kind == "p":
+                para(doc, value, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+            elif kind == "ul":
+                for item in value:
+                    para(doc, "• " + str(item), space_after=3)
+            elif kind == "table":
                 ms_table(doc, b["head"], b["rows"])
                 para(doc, "", space_after=2)
     else:
-        para(doc, "منواسکریپت برای این مقاله هنوز تهیه نشده است؛ در وضعیت فعلی فقط خلاصه ثبت شده است.", italic=True)
+        doc.add_heading("Abstract", level=1)
+        if row.get("abstract"):
+            para(doc, row["abstract"], align=WD_ALIGN_PARAGRAPH.JUSTIFY)
+        if row.get("keywords"):
+            p = para(doc, "", space_after=0)
+            r = p.add_run("Keywords: "); r.bold = True
+            p.add_run("; ".join(row["keywords"]))
+        para(doc, "Full manuscript not yet prepared. This is an abstract-only record and is not a submission-ready manuscript.",
+             italic=True, size=10, space_after=8)
     return doc
 
 def index_docx(all_rows):
@@ -382,7 +394,8 @@ def main():
     ms_seed = {}
     for row in rows:
         if row["ms_file"] and row["status"] == "ms":
-            ms_seed[row["id"]] = {"title": row["title"], "file": row["ms_file"],
+            final_file = f"outputs/article_word_files/{row['id']}__{slug(row['product_key'])}.docx"
+            ms_seed[row["id"]] = {"title": row["title"], "file": final_file,
                                   "words": count_words(row["ms_blocks"])}
     (OUT / "ms_seed.json").write_text(json.dumps(ms_seed, ensure_ascii=False), encoding="utf-8")
     # platform import snapshot (settings/article_registry)
@@ -392,7 +405,7 @@ def main():
          "product_name": r["product_name"], "repo_url": r["repo_url"],
          "status_key": r["status"], "status_fa": STATUS_FA[r["status"]],
          "abstract_words": len(r["abstract"].split()) if r["abstract"] else 0,
-         "manuscript_file": r["ms_file"], "manuscript_words": count_words(r["ms_blocks"]) if r["ms_blocks"] else 0}
+         "manuscript_file": (f"outputs/article_word_files/{r['id']}__{slug(r['product_key'])}.docx" if r["status"] == "ms" else ""), "manuscript_words": count_words(r["ms_blocks"]) if r["ms_blocks"] else 0}
         for r in rows]}
     (EXPORT / "article_registry.json").write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
     manifest = {"batches": [[{"collection": "settings", "doc_id": "article_registry",
