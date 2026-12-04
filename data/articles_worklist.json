@@ -1,239 +1,101 @@
 {
-  "updated": "2026-12-04T12:25",
-  "source_excel": "C:/Users/asus/Documents/articles/گزارش_آخرین_وضعیت_مقالات.xlsx",
-  "archive_folder": "فایل مقالات اصلاح شده/نسخه-ارسالی-الزویر",
-  "reject_pipeline_stages": [
-    {
-      "key": "rejected",
-      "fa": "رد شد",
-      "rule": "Extract rejection reason from portal/email and store in reason field"
-    },
-    {
-      "key": "fixing",
-      "fa": "در حال رفع باگ",
-      "rule": "Fix manuscript/bugs in system after reject reason is recorded"
-    },
-    {
-      "key": "ready_reupload",
-      "fa": "آماده بارگذاری مجدد",
-      "rule": "Corrected file ready; upload to journal portal next"
-    },
-    {
-      "key": "fixed_reuploaded",
-      "fa": "رفع باگ شده",
-      "rule": "Bug fixed and re-uploaded / transferred / resubmitted on portal"
-    }
-  ],
+  "updated": "2026-12-04T14:15",
+  "email_sync": "oil.ms.sohrabi@gmail.com",
+  "email_status_file": "data/articles_email_status.json",
+  "overview_buckets": {
+    "todo": "اقدام‌نشده — رد شده؛ باید نگارش درست، رفع عیب، بارگذاری نسخه جدید، ثبت در ژورنال میزبان",
+    "doing": "در دست انجام — اقدام پورتال / آماده بارگذاری / انتقال",
+    "done": "انجام‌شده — در ژورنال میزبان ثبت و در بررسی"
+  },
+  "reject_rule": "If submitted then rejected → extract reason from email/portal → rewrite correctly → upload new version → register new article at host journal",
   "queue": [
     {
       "order": 1,
       "id": "CISESI-2026-12-0189",
-      "journal": "Computing in Science and Engineering (IEEE)",
+      "bucket": "doing",
       "stage": "ready_reupload",
-      "action": "portal_upload",
+      "action": "portal_reupload_same_log",
       "file": "CISESI-2026-12-0189-CalDrift.pdf",
-      "portal": "ieee.atyponrex.com / ieee-rex.scienceconnect.io",
-      "deadline": "2026-12-05 (14 Azar)",
-      "blocker": "Cloudflare Turnstile",
+      "deadline": "2026-12-05",
+      "email": "manuscript submitted; blank PDF return",
       "status": "pending"
     },
     {
       "order": 2,
-      "id": "MEDIA-D-26-04616",
-      "journal": "Medical Image Analysis",
-      "stage": "ready_reupload",
-      "action": "portal_upload_if_requested",
-      "file": "MEDIA-D-26-04616-author-corrected.docx",
-      "note": "Author-correction email already sent 2026-12-04",
+      "id": "JMS-TeleCare",
+      "bucket": "doing",
+      "stage": "action",
+      "action": "amendment_then_upload",
+      "email": "Journal of Medical Systems-Amendment required",
       "status": "pending"
     },
     {
       "order": 3,
-      "id": "ESWA-D-26-47625",
-      "journal": "Expert Systems with Applications",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "نوآوری ناکافی",
-      "file": "ESWA-D-26-47625.pdf",
+      "id": "MEDIA-D-26-04616",
+      "bucket": "doing",
+      "stage": "ready_reupload",
+      "action": "upload_author_corrected_if_requested",
+      "file": "MEDIA-D-26-04616-author-corrected.docx",
       "status": "pending"
     },
     {
       "order": 4,
-      "id": "ADVEI-D-26-13719",
-      "journal": "Advanced Engineering Informatics (DamOps)",
+      "id": "ESWA-D-26-47625",
+      "bucket": "todo",
       "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "پیشنهاد انتقال، بدون تأیید مقصد",
+      "action": "rewrite_and_register_host",
+      "reason": "نوآوری ناکافی",
+      "host_journal": "applied water/leak journal",
       "status": "pending"
     },
     {
       "order": 5,
-      "id": "GEOEN47559",
-      "journal": "Geoenergy Science and Engineering (EOR families)",
+      "id": "ADVEI-rejects-batch",
+      "bucket": "todo",
       "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "پیشنهاد انتقال، بدون تأیید مقصد",
+      "ids": ["ADVEI-D-26-13719", "ADVEI-D-26-14095", "ADVEI-D-26-14089", "ADVEI-D-26-14033"],
+      "action": "rewrite_and_register_host",
+      "host_journal": "applied (non-Informatics) venue per reject letter",
       "status": "pending"
     },
     {
       "order": 6,
-      "id": "CIBM-D-26-07889",
-      "journal": "Computers in Biology and Medicine (HQCA)",
+      "id": "APEN-EGY-ADWR",
+      "bucket": "todo",
       "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "پیشنهاد انتقال، بدون تأیید مقصد",
-      "note": "Do not disclose HQCA quantum architecture",
+      "ids": ["APEN-D-26-30105", "APEN-D-26-30617", "EGY-D-26-28952", "ADWR-D-26-02170"],
+      "action": "rewrite_and_register_host",
       "status": "pending"
     },
     {
       "order": 7,
-      "id": "APEN-D-26-30105",
-      "journal": "Applied Energy",
+      "id": "MDPI-JIMH-rejects",
+      "bucket": "todo",
       "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "هر دو پرونده رد؛ انتقال بدون تأیید مقصد",
+      "ids": ["hydrology-4687792", "machines-4711156", "ai-4753624", "97649", "97690", "97692", "97653"],
+      "action": "rewrite_and_register_host",
       "status": "pending"
     },
     {
       "order": 8,
-      "id": "EGY-D-26-28952",
-      "journal": "Energy",
+      "id": "GEOEN47559-CIBM-ENB10504-ENGEOS",
+      "bucket": "todo",
       "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "خارج از دامنه؛ موضوع بیش از حد خاص",
-      "status": "pending"
-    },
-    {
-      "order": 9,
-      "id": "ADVEI-D-26-14095",
-      "journal": "Advanced Engineering Informatics (Propeller-Fault)",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "نوآوری کافی برای Informatics نیست",
-      "status": "pending"
-    },
-    {
-      "order": 10,
-      "id": "ADVEI-D-26-14089",
-      "journal": "Advanced Engineering Informatics (PI Tuning)",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "نوآوری کافی برای Informatics نیست",
-      "status": "pending"
-    },
-    {
-      "order": 11,
-      "id": "ADVEI-D-26-14033",
-      "journal": "Advanced Engineering Informatics (CO2 Storage)",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "پیشنهاد انتقال، بدون تأیید مقصد",
-      "status": "pending"
-    },
-    {
-      "order": 12,
-      "id": "ADWR-D-26-02170",
-      "journal": "Advances in Water Resources",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "خارج از دامنه؛ ژورنال کار بنیادی می‌خواهد",
-      "status": "pending"
-    },
-    {
-      "order": 13,
-      "id": "ENB-D-26-10504",
-      "journal": "Energy & Buildings (Previous-Year Forecast)",
-      "stage": "fixing",
-      "action": "fix_then_retarget",
-      "reason": "عدم انطباق با استاندارد کیفی ژورنال",
-      "status": "pending"
-    },
-    {
-      "order": 14,
-      "id": "hydrology-4687792",
-      "journal": "Hydrology (MDPI)",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 15,
-      "id": "machines-4711156",
-      "journal": "Machines (MDPI)",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 16,
-      "id": "ENGEOS-D-26-00436",
-      "journal": "Energy Geoscience",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "reason": "سطح علمی و جذابیت کافی دانسته نشد",
-      "status": "pending"
-    },
-    {
-      "order": 17,
-      "id": "ai-4753624",
-      "journal": "AI (MDPI)",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 18,
-      "id": "JIMH-97649",
-      "journal": "Journal of Intelligent Medicine and Healthcare",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 19,
-      "id": "JIMH-97690",
-      "journal": "Journal of Intelligent Medicine and Healthcare",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 20,
-      "id": "JIMH-97692",
-      "journal": "Journal of Intelligent Medicine and Healthcare",
-      "stage": "fixing",
-      "action": "fix_rewrite",
-      "status": "pending"
-    },
-    {
-      "order": 21,
-      "id": "JIMH-97653",
-      "journal": "Journal of Intelligent Medicine and Healthcare",
-      "stage": "fixing",
-      "action": "fix_rewrite",
+      "action": "rewrite_and_register_host",
       "status": "pending"
     }
   ],
-  "completed_recently": [
-    {
-      "id": "amiajnl-2026-021633",
-      "stage": "fixed_reuploaded",
-      "note": "JAMIA main MS uploaded and submitted 2026-12-04"
-    },
-    {
-      "id": "ENB-S-26-11055",
-      "stage": "fixed_reuploaded",
-      "note": "CEP→ENB author approve 2026-12-04"
-    },
-    {
-      "id": "CR-METHODS-D-26-00833",
-      "stage": "fixed_reuploaded",
-      "note": "CRMETH submitted 2026-12-04"
-    },
-    {
-      "id": "EAAI-S-26-47311",
-      "stage": "fixed_reuploaded",
-      "note": "EAAI transfer approved"
-    }
+  "done_active": [
+    "amiajnl-2026-021633",
+    "ENB-D-26-10731",
+    "CR-METHODS-D-26-00833",
+    "EAAI-S-26-47311",
+    "JPSE-D-26-00829",
+    "GEOEN47720",
+    "pr-2026-011017",
+    "ADVEI-D-26-14005",
+    "ADVEI-D-26-14006",
+    "ADVEI-D-26-14021",
+    "ADVEI-D-26-13970"
   ]
 }

@@ -42,6 +42,8 @@ img.logo{border:0;background:none}
 .subs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 12px}
 .subs button{font:500 13.5px var(--f-ui);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:6px;cursor:pointer}
 .subs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.subs.nested{display:none;margin-top:0}
+.subs.nested.on{display:flex}
 h2{font-size:19px;margin:6px 0 4px;text-wrap:balance}
 h3{font-size:15.5px;margin:14px 0 6px}
 .note{color:var(--muted);font-size:12.5px;margin:2px 0 10px;max-width:90ch}
@@ -160,6 +162,7 @@ th.rownum,td.rownum{width:44px;min-width:44px;text-align:center;color:var(--mute
 <main class="wrap">
   <div id="banners"></div>
   <div class="subs" id="subs" role="tablist"></div>
+  <div class="subs nested" id="invsubs" role="tablist"></div>
   <div id="view"><p class="empty">در حال بارگذاری داده‌ها از پایگاه مشترک…</p></div>
 </main>
 <div id="layer"></div>
@@ -178,15 +181,18 @@ const SUBS = {
   content:[["hamraz","همراز"],["ppt","پترو پالاتوس"],["ithub","آیتی هاب"],["pig","پارسا اینترنشنال گروپ"],["all","همه‌ی برندها"]],
   basket:[["list","محصولات سبد"],["data","داده‌ها و آپلود"],["trl","داده‌ی واقعی و ارتقای TRL ۴ به ۵"],["ideas","محصولات پیشنهادی نو"],["access","دسترسی افراد"]],
   news:[["feed","اخبار هوش مصنوعی"],["access","دسترسی افراد"]],
-  market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["qatar","قطر · Qatar"],["uae","امارات · UAE"],["saudi","عربستان · Saudi"],["oman","عمان · Oman"],["bahrain","بحرین · Bahrain"],["egypt","مصر · Egypt"],["tunisia","تونس · Tunisia"],["kuwait","کویت · Kuwait"],["azerbaijan","آذربایجان · Azerbaijan"],["kazakhstan","قزاقستان · Kazakhstan"],["uzbekistan","ازبکستان · Uzbekistan"],["singapore","سنگاپور · Singapore"],["asean","سایر ASEAN"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
+  market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
   events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
   erp:[["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
   bpms:[["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["applied","اقدام‌شده و در دست بررسی"],["human","مسئول انسانی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
-  articles:[["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
+  articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
   patent:[["home","پتنت‌ها"],["human","مسئول انسانی"],["ops","فرصت‌های ثبت اختراع"],["products","محصولات ریپو"],["access","دسترسی افراد"]]
 };
+// Country workspaces sit under AI Investors, not on the main market tab row.
+const INV_SUBS = [["investors","فهرست"],["qatar","قطر · Qatar"],["uae","امارات · UAE"],["saudi","عربستان · Saudi"],["oman","عمان · Oman"],["bahrain","بحرین · Bahrain"],["egypt","مصر · Egypt"],["tunisia","تونس · Tunisia"],["kuwait","کویت · Kuwait"],["azerbaijan","آذربایجان · Azerbaijan"],["kazakhstan","قزاقستان · Kazakhstan"],["uzbekistan","ازبکستان · Uzbekistan"],["singapore","سنگاپور · Singapore"],["asean","سایر ASEAN"]];
+const INV_SUB_KEYS = new Set(INV_SUBS.map(x=>x[0]));
 const TEAMS = {finance:"مالی",admin:"اداری",ai:"هوش مصنوعی"};
 const STAFF_FORM = {ai_trainee:"هوش مصنوعی – کارآموز",ai_junior:"هوش مصنوعی – جونیور",ai_senior:"هوش مصنوعی – سنیور",fin_trainee:"مالی – کارآموز",fin_assistant:"مالی – کمک حسابدار",fin_accountant:"مالی – حسابدار",adm_trainee:"امور اداری – کارآموز",adm_employee:"امور اداری – کارمند",product:"سبد محصولات هوشمند"};
 const STAFF = {...STAFF_FORM,trainee_ai:"کارآموز هوش مصنوعی",admin:"اداری و دفتری",finance:"مالی (بیمه، مالیات، حقوق)"};
@@ -219,7 +225,7 @@ const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, samp
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
   settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, ct:[], artF:{field:"",mode:"",type:"",past:false},
   myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:""};
-try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0]}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=(SUBS[v.mod].some(x=>x[0]===v.sub)||(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)))?v.sub:SUBS[v.mod][0][0]}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
 loadLetterPeople();
 
@@ -302,6 +308,8 @@ async function loadRepoData(){
   if(emb.art_registry) S.artReg=emb.art_registry;
   await Promise.all(Object.values(REPO_BASE).filter(c=>!emb[c.name]).map(cfg => fetch(cfg.url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{REPO_DATA[cfg.url]=d;}).catch(()=>{})));
   if(!emb.art_registry) fetch("/data/articles_export/article_registry.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.artReg=d||{list:[]};render();}).catch(()=>{});
+  fetch("/data/articles_email_status.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artEmailSync=d;render();}}).catch(()=>{});
+  fetch("/data/articles_worklist.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artWorklist=d;render();}}).catch(()=>{});
   for(const key of Object.keys(REPO_BASE)) mergeRepo(key);
   render();
 }
@@ -525,16 +533,19 @@ VIEWS["patent.mine"]=()=>areaMineView("patent"); VIEWS["scholar.mine"]=()=>areaM
 function paintNav(){
   if(!S.repoView&&((AREA_KINDS[S.mod]&&areaAccess(S.mod)==="none")||(S.mod==="news"&&!newsOpen())||(S.mod==="letters"&&!canSeeLetters())||(S.mod==="basket"&&!S.me.isOwner&&!basAcc()&&!asgMine("basket").length))){ S.mod="market"; S.sub=SUBS.market[0][0]; }
   else if(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine") S.sub="mine";
-  { const vs=visibleSubs(S.mod); if(vs.length&&!vs.some(x=>x[0]===S.sub)&&!(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")) S.sub=vs[0][0]; }
+  { const vs=visibleSubs(S.mod); if(vs.length&&!vs.some(x=>x[0]===S.sub)&&!(S.mod==="market"&&INV_SUB_KEYS.has(S.sub))&&!(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")) S.sub=vs[0][0]; }
   $("#mods").innerHTML = visibleModules().map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
   { let subs=(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")?[["mine","تسک‌های من"]]:visibleSubs(S.mod), more="";
     if(S.mod==="bpms"&&!S.subsAll){   // BPMS has 16 sections; show the daily ones and fold the rest behind one button
       const core=new Set(["home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
       if(rest.length){ subs=subs.filter(([k])=>core.has(k)||k===S.sub); more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="false">بیشتر (${faNum(rest.length)}) ▾</button>`; } }
     else if(S.mod==="bpms") more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="true">کمتر ▴</button>`;
-    S.subsHtml=subs.map(([k,l])=>`<button role="tab" aria-selected="${k===S.sub}" data-act="sub" data-k="${k}">${esc(l)}</button>`).join("")+more; }
+    const onInv=S.mod==="market"&&INV_SUB_KEYS.has(S.sub);
+    S.subsHtml=subs.map(([k,l])=>`<button role="tab" aria-selected="${k===S.sub||(onInv&&k==="investors")}" data-act="sub" data-k="${k}">${esc(l)}</button>`).join("")+more; }
   $("#subs").innerHTML = S.subsHtml
     + `<input id="search" placeholder="جست‌وجو…" value="${esc(S.q)}" style="margin-inline-start:auto;min-width:160px">`;
+  { const bar=$("#invsubs"), show=S.mod==="market"&&INV_SUB_KEYS.has(S.sub);
+    if(bar){ bar.classList.toggle("on", show); bar.innerHTML=show?INV_SUBS.map(([k,l])=>`<button role="tab" aria-selected="${k===S.sub}" data-act="sub" data-k="${k}">${esc(l)}</button>`).join(""):""; } }
   $("#search").oninput = e => { S.q = e.target.value.trim().toLowerCase(); renderView(); };
   try{localStorage.setItem("ppt-view",JSON.stringify({mod:S.mod,sub:S.sub}))}catch(e){}
   if(S.tour) tourHighlight();
@@ -4785,7 +4796,7 @@ const SENT_ROWS = [
  {no:9,journal:"Journal of Biomedical Informatics",title:"A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries",stage:"fixed_reuploaded",reason:"JBI رد شد (۲۳ نوامبر ۲۰۲۶): خارج از سیاست پذیرش یادگیری ماشین.",status:"رد JBI؛ سپس در JAMIA بارگذاری مجدد و ثبت نهایی شد",reg:"JBI-26-4453",next:"پرونده‌ی فعال در JAMIA است",pdf:"JBI-26-4453.pdf",local:"نسخه-ارسالی-الزویر/JBI-26-4453.pdf"},
  {no:10,journal:"JAMIA",title:"A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries",stage:"fixed_reuploaded",reason:"",status:"ثبت نهایی ScholarOne — amiajnl-2026-021633 (۴ آذر ۱۴۰۵ / ۲۰۲۶-۱۲-۰۴)؛ Word اصلی بارگذاری شد (Parsa International Group, Istanbul)",reg:"amiajnl-2026-021633",next:"منتظر بررسی ژورنال",pdf:"JAMIA-JBI-26-4453-Persian-Clinical-NLP.docx",local:"JAMIA-JBI-26-4453-Persian-Clinical-NLP.docx"},
  {no:11,journal:"Artificial Intelligence in Medicine",title:"TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework",stage:"fixed_reuploaded",reason:"رد شد؛ ۱۸ نوامبر ۲۰۲۶. نوآوری روش‌شناختی کافی برای این ژورنال دیده نشد.",status:"رد AIIM؛ سپس در Journal of Medical Systems ثبت مجدد شد",reg:"AIIM-D-26-07903",next:"پرونده‌ی فعال در JMS است",pdf:"AIIM-D-26-07903.pdf",local:"نسخه-ارسالی-الزویر/AIIM-D-26-07903.pdf"},
- {no:12,journal:"Journal of Medical Systems",title:"TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework",stage:"review",reason:"",status:"ثبت شده و در حال بررسی؛ Word آرشیو شد",reg:"—",next:"منتظر تصمیم ژورنال",pdf:"TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx",local:"نسخه-ارسالی-الزویر/TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx"},
+ {no:12,journal:"Journal of Medical Systems",title:"TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework",stage:"action",reason:"",status:"ایمیل Springer: Amendment required (همگام با oil.ms.sohrabi@gmail.com)",reg:"—",next:"اعمال اصلاحات درخواستی و بارگذاری نسخه جدید در Journal of Medical Systems",pdf:"TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx",local:"نسخه-ارسالی-الزویر/TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx"},
  {no:13,journal:"AI (MDPI)",title:"Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts",stage:"fixing",reason:"رد شد؛ ۵ آذر ۱۴۰۵ (MDPI)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"ai-4753624",next:"رفع باگ و بازنویسی از ریپوی محصول",pdf:"ai-4753624.docx",local:"نسخه-ارسالی-الزویر/ai-4753624.docx"},
  {no:14,journal:"International Journal of Medical Informatics",title:"Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts",stage:"review",reason:"",status:"به سردبیر ارجاع شده",reg:"IJMEDI-D-26-07110",next:"منتظر تصمیم سردبیر",pdf:"IJMEDI-D-26-07110.pdf",local:"نسخه-ارسالی-الزویر/IJMEDI-D-26-07110.pdf"},
  {no:15,journal:"Journal of Proteome Research",title:"OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery",stage:"action",reason:"",status:"ثبت موفق؛ PDF پورتال ACS هنوز مسدود",reg:"pr-2026-011017",next:"دانلود/آرشیو PDF پورتال در صورت دسترسی",pdf:"pr-2026-011017-OmicsGuard-local.docx",local:"نسخه-ارسالی-الزویر/pr-2026-011017-OmicsGuard-local.docx"},
@@ -4802,7 +4813,7 @@ const SENT_ROWS = [
  {no:26,journal:"Journal of Intelligent Medicine and Healthcare",title:"Smart Triage: Emergency Severity Index Decision Support with Hourly Arrival Forecasting",stage:"fixing",reason:"رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97653)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"97653",next:"رفع باگ از ریپوی محصول",pdf:"JIMH-97653.docx",local:"نسخه-ارسالی-الزویر/JIMH-97653.docx"},
  {no:27,journal:"Energy & Buildings",title:"Previous-Year Hourly Electricity Forecasts the Next Year",stage:"fixing",reason:"رد شد؛ ۷ آذر ۱۴۰۵. عدم انطباق با استاندارد کیفی ژورنال.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ENB-D-26-10504",next:"رفع باگ از ریپوی محصول",pdf:"ENB-D-26-10504.pdf",local:"نسخه-ارسالی-الزویر/ENB-D-26-10504.pdf"},
  {no:28,journal:"Control Engineering Practice",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"fixed_reuploaded",reason:"رد CEP؛ انتقال به Energy & Buildings",status:"انتقال CEP→ENB تکمیل؛ Approve شد؛ ENB-S-26-11055 (۲۰۲۶-۱۲-۰۴)",reg:"CONENGPRAC-D-26-04646",next:"پرونده‌ی فعال ENB است",pdf:"CONENGPRAC-D-26-04646.pdf",local:"نسخه-ارسالی-الزویر/CONENGPRAC-D-26-04646.pdf"},
- {no:28.1,journal:"Energy & Buildings",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"fixed_reuploaded",reason:"",status:"Author Decision تأیید ۲۰۲۶-۱۲-۰۴؛ شناسه ENB-S-26-11055؛ PDF آرشیو شد",reg:"ENB-S-26-11055",next:"منتظر بررسی ژورنال",pdf:"ENB-S-26-11055.pdf",local:"نسخه-ارسالی-الزویر/ENB-S-26-11055.pdf"},
+ {no:28.1,journal:"Energy & Buildings",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"review",reason:"",status:"ایمیل EM: ENB-D-26-10731 Confirming submission + handling editor (۲۰۲۶-۱۲-۰۴)؛ انتقال HVAC تأیید شد",reg:"ENB-D-26-10731 / ENB-S-26-11055",next:"در دست بررسی ژورنال Energy & Buildings",pdf:"ENB-S-26-11055.pdf",local:"نسخه-ارسالی-الزویر/ENB-S-26-11055.pdf"},
  {no:29,journal:"Applied Energy",title:"Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",stage:"fixing",reason:"هر دو پرونده رد شده‌اند؛ پیشنهاد انتقال بدون تأیید مقصد.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"APEN-D-26-30105 · APEN-D-26-30617",next:"رفع باگ و ثبت مقصد جدید",pdf:"APEN-D-26-30105.pdf",local:"نسخه-ارسالی-الزویر/APEN-D-26-30105.pdf"},
  {no:30,journal:"Energy",title:"Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",stage:"fixing",reason:"رد شد؛ ۲۹ نوامبر ۲۰۲۶. خارج از دامنه: موضوع برای ENERGY بیش از حد خاص است.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"EGY-D-26-28952",next:"رفع باگ و انتقال به ژورنال کاربردی‌تر",pdf:"EGY-D-26-28952.pdf",local:"نسخه-ارسالی-الزویر/EGY-D-26-28952.pdf"},
  {no:31,journal:"Geoenergy Science and Engineering",title:"When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier",stage:"review",reason:"",status:"دریافت مقاله تأیید شده",reg:"GEOEN47720",next:"منتظر تصمیم ژورنال",pdf:"GEOEN47720.pdf",local:"نسخه-ارسالی-الزویر/GEOEN47720.pdf"},
@@ -4816,8 +4827,61 @@ const SENT_ROWS = [
  {no:39,journal:"Advanced Engineering Informatics",title:"Auditing and Local Calibration of Conformal Screening Intervals for CO2 Storage Capacity",stage:"fixing",reason:"رد شد؛ ۲ دسامبر ۲۰۲۶. پیشنهاد انتقال، بدون تأیید مقصد.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADVEI-D-26-14033",next:"رفع باگ و ثبت مقصد جدید",pdf:"ADVEI-D-26-14033.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14033.pdf"},
  {no:40,journal:"Advances in Water Resources",title:"Where Do Conformal Streamflow Forecast Intervals Fail?",stage:"fixing",reason:"رد شد؛ ۱ دسامبر ۲۰۲۶. خارج از دامنه: ژورنال کار بنیادی می‌خواهد و این کار کاربردی است.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADWR-D-26-02170",next:"رفع باگ و انتقال به ژورنال کاربردی آب",pdf:"ADWR-D-26-02170.pdf",local:"نسخه-ارسالی-الزویر/ADWR-D-26-02170.pdf"},
  {no:41,journal:"Journal of Pipeline Science and Engineering",title:"Conformal Forecast Intervals for Crude-Oil Inventories",stage:"review",reason:"",status:"PDF تأیید شده؛ JPSE-D-26-00829؛ ارسال در حال پردازش",reg:"JPSE-D-26-00829",next:"منتظر تصمیم ژورنال",pdf:"JPSE-D-26-00829.pdf",local:"نسخه-ارسالی-الزویر/JPSE-D-26-00829.pdf"},
- {no:42,journal:"Computing in Science and Engineering (IEEE)",title:"How Well Can the Next Qubit Calibration Be Forecast?",stage:"ready_reupload",reason:"PDF اصلی خالی بوده؛ پرونده ۱۱ آذر برگشت خورده",status:"PDF اصلاح‌شده محلی آماده؛ بارگذاری در IEEE REX هنوز با Cloudflare Turnstile مسدود",reg:"CISESI-2026-12-0189",next:"بارگذاری CISESI-2026-12-0189-CalDrift.pdf در همان پرونده؛ مهلت ۱۴ آذر ۱۴۰۵",pdf:"CISESI-2026-12-0189-CalDrift.pdf",local:"نسخه-ارسالی-الزویر/CISESI-2026-12-0189-CalDrift.pdf"}
+ {no:42,journal:"Computing in Science and Engineering (IEEE)",title:"How Well Can the Next Qubit Calibration Be Forecast?",stage:"ready_reupload",reason:"PDF اصلی خالی؛ پرونده برگشت خورده",status:"ایمیل: manuscript submitted — ولی PDF خالی بوده؛ نسخه اصلاح‌شده آماده بارگذاری مجدد",reg:"CISESI-2026-12-0189",next:"بارگذاری PDF اصلاح‌شده در همان پرونده IEEE؛ مهلت ۱۴ آذر ۱۴۰۵",pdf:"CISESI-2026-12-0189-CalDrift.pdf",local:"نسخه-ارسالی-الزویر/CISESI-2026-12-0189-CalDrift.pdf"}
 ];
+
+// overall buckets for Articles tab: اقدام‌نشده / در دست انجام / انجام‌شده
+// synced with oil.ms.sohrabi@gmail.com journal emails (data/articles_email_status.json)
+const OVERALL = {
+  todo:["اقدام‌نشده","p-bad"],
+  doing:["در دست انجام","p-warn"],
+  done:["انجام‌شده","p-ok"]
+};
+const overallOf = r => {
+  if(r.overall) return r.overall;
+  // انجام‌شده: در ژورنال میزبان ثبت و در بررسی / پس از رفع‌عیب دوباره ثبت شده
+  if(["review","fixed_reuploaded"].includes(r.stage)) return "done";
+  // در دست انجام: بارگذاری/اقدام پورتال در جریان
+  if(["ready_reupload","action","transfer"].includes(r.stage)) return "doing";
+  // اقدام‌نشده: رد شده یا هنوز رفع‌عیب+ثبت میزبان کامل نشده
+  if(["rejected","fixing"].includes(r.stage)) return "todo";
+  return "todo";
+};
+// host-journal retarget after reject (rewrite → upload new version → register at host)
+const HOST_NEXT = {
+  "Hydrology (MDPI)":"ژورنال کاربردی آب (مثلاً Journal of Hydrology / Water Resources Management) — بازنویسی منفی‌نتیجه با نگارش درست",
+  "Machines (MDPI)":"ژورنال نگهداری/هیدرولیک کاربردی — بازنویسی و ثبت جدید",
+  "Energy Geoscience":"ژورنال زمین‌شناسی نفت کاربردی‌تر — بازنویسی StratGuard و ثبت جدید",
+  "Expert Systems with Applications":"ژورنال کاربردی نشت/آب — تقویت نوآوری و ثبت جدید",
+  "Computers in Biology and Medicine":"مقصد زیست‌پزشکی هم‌تراز (بدون افشای معماری HQCA) — بازنویسی و ثبت جدید",
+  "AI (MDPI)":"International Journal of Medical Informatics یا ژورنال موجودی/سلامت — بازنویسی و ثبت جدید",
+  "Journal of Intelligent Medicine and Healthcare":"ژورنال پزشکی/اطلاعات سلامت جایگزین — بازنویسی و ثبت جدید",
+  "Energy & Buildings":"ژورنال انرژی ساختمان جایگزین برای Previous-Year Forecast — بازنویسی و ثبت جدید",
+  "Applied Energy":"ژورنال کاربردی انرژی/شبکه — بازنویسی و ثبت مقصد جدید",
+  "Energy":"ژورنال کاربردی گاز/توزیع — بازنویسی و ثبت مقصد جدید",
+  "Advanced Engineering Informatics":"ژورنال کاربردی‌تر (نه Informatics خالص) — بازنویسی و ثبت جدید",
+  "Advances in Water Resources":"ژورنال کاربردی آب/هیدرولوژی — بازنویسی و ثبت جدید",
+  "Geoenergy Science and Engineering":"ژورنال نفت کاربردی جایگزین — بازنویسی و ثبت جدید"
+};
+VIEWS["articles.overview"] = () => {
+  const f = (S.ovF||"");
+  const rows = SENT_ROWS.map(r=>({...r, overall:overallOf(r), host:HOST_NEXT[r.journal]||""}))
+    .filter(r=>!f||r.overall===f)
+    .filter(r=>match(r.journal,r.title,r.status,r.reg,r.next,r.reason,r.host));
+  const cnt = k => SENT_ROWS.filter(r=>overallOf(r)===k).length;
+  const chip = (v,l) => `<button class="btn sm ${f===v?"":"ghost"}" data-act="ov-f" data-v="${v}">${l}</button>`;
+  const needFix = SENT_ROWS.filter(r=>["fixing","rejected","ready_reupload"].includes(r.stage));
+  const syncAt = (S.artEmailSync&&S.artEmailSync.updated)||"—";
+  return `<p class="note">وضعیت کلی همه مقالات ارسال‌شده، همگام با ایمیل <span class="mono" dir="ltr">oil.ms.sohrabi@gmail.com</span> (آخرین همگام‌سازی: <span class="mono">${esc(syncAt)}</span>). <b>اقدام‌نشده</b> = رد شده و هنوز رفع‌عیب/ثبت میزبان کامل نیست. <b>در دست انجام</b> = بارگذاری/اقدام پورتال. <b>انجام‌شده</b> = در ژورنال میزبان ثبت و در بررسی. منبع: <span class="mono">data/articles_email_status.json</span>.</p>`+
+   `<div class="banner"><b>قانون ریجکت:</b> اگر مقاله انجام شده و رد شد → ۱) استخراج دلیل از ایمیل/سامانه ۲) نگارش درست و رفع عیب ۳) بارگذاری نسخه جدید در پورتال ۴) ثبت آرتیکل جدید در ژورنال میزبان. الان ${faNum(needFix.length)} مورد در صف رفع‌عیب/بارگذاری مجدد است.</div>`+
+   kpis([["اقدام‌نشده",faNum(cnt("todo")),cnt("todo")>0],["در دست انجام",faNum(cnt("doing")),cnt("doing")>0],["انجام‌شده",faNum(cnt("done"))],["جمع پرونده",faNum(SENT_ROWS.length)]])+
+   `<div class="toolbar">${chip("","همه")}${chip("todo","اقدام‌نشده")}${chip("doing","در دست انجام")}${chip("done","انجام‌شده")}</div>`+
+   table(["وضعیت کلی","ژورنال","عنوان","مرحله جزئی","دلیل رد / ایمیل","شماره","اقدام بعدی / ژورنال میزبان"], rows.map(r=>{
+     const ov=OVERALL[r.overall]||OVERALL.doing, st=SENT_ST[r.stage]||SENT_ST.review;
+     const next = (r.overall!=="done" && r.host) ? `${r.next} → میزبان: ${r.host}` : r.next;
+     return `<tr>${td("کلی",`<span class="pill ${ov[1]}">${ov[0]}</span>`)}${td("ژورنال",`<b>${esc(r.journal)}</b>`,"t")}${td("عنوان",`<span dir="ltr">${esc(r.title)}</span>`,"t")}${td("مرحله",`<span class="pill ${st[1]}">${st[0]}</span><br><span class="meta">${esc(r.status)}</span>`)}${td("دلیل",r.reason?`<span class="meta">${esc(r.reason)}</span>`:`<span class="meta">—</span>`)}${td("شماره",r.reg&&r.reg!=="—"?`<span class="mono" dir="ltr">${esc(r.reg)}</span>`:`<span class="meta">—</span>`)}${td("اقدام",`<span class="meta">${esc(next)}</span>`)}</tr>`;
+   }), "موردی با این فیلتر نیست.");
+};
 VIEWS["articles.sent"] = () => {
   const f = (S.sentF||"");
   const rows = SENT_ROWS.filter(r=>!f||r.stage===f).filter(r=>match(r.journal,r.title,r.status,r.reg,r.next,r.reason));
@@ -5614,7 +5678,7 @@ const TOUR = [
  {mod:"market",sub:"iran",title:"Iran AI Projects",text:"مناقصه‌ها و فراخوان‌های هوش مصنوعی و پژوهشی داخل ایران. هر ردیف مهلت، قیمت، ضمانت‌نامه، شرط رزومه و ستون Go/No-Go دارد. دکمه‌ی «مسئولیت را می‌گیرم» مورد را به نام شما ثبت می‌کند و از فهرست باز بر می‌دارد."},
  {mod:"market",sub:"overseas",title:"Overseas AI Projects",text:"همان فهرست برای مناقصه‌های بین‌المللی. پیشنهاد به نام Parsa International Group (استانبول) ارسال می‌شود. زیر «دلایل» ستون Go/No-Go می‌بینید چرا ایجنت پیشنهاد «برو» یا «نرو» داده است."},
  {mod:"market",sub:"web",title:"Web Design & SEO",text:"درخواست‌های طراحی سایت و سئو، و تولیدکنندگانی که سایت ندارند و می‌توان با آن‌ها تماس گرفت. آنچه کسی برداشته در پایین صفحه، بخش «در دست پیگیری» است."},
- {mod:"market",sub:"investors",title:"AI Investors & Accelerators",text:"فهرست صندوق‌های سرمایه‌گذاری و شتاب‌دهنده‌های هوش مصنوعی همراه با مرحله، مبلغ، حوزه‌ی علاقه، راه ارتباط و ملاحظات انطباق."},
+ {mod:"market",sub:"investors",title:"AI Investors & Accelerators",text:"فهرست صندوق‌های سرمایه‌گذاری و شتاب‌دهنده‌های هوش مصنوعی همراه با مرحله، مبلغ، حوزه‌ی علاقه، راه ارتباط و ملاحظات انطباق. زیر همین تب، میز فرصت هر کشور (قطر، امارات، عربستان، عمان، بحرین، مصر، تونس، کویت، آذربایجان، قزاقستان، ازبکستان، سنگاپور و سایر ASEAN) جدا آمده است."},
  {mod:"market",sub:"taskpool",title:"انتخاب تسک / واگذاری",text:"فهرست تسک‌های تماس با سرمایه‌گذار. هر تسک را می‌توانید برای خودتان بردارید یا برای شخص دیگری تعریف کنید؛ به‌محض انتخاب یا واگذاری، تسک از این فهرست حذف و در BPMS برای انجام‌دهنده ثبت می‌شود."},
  {mod:"market",sub:"followup",title:"پیگیری روند پیشرفت",text:"چهار گام پیگیری هر سرمایه‌گذار: ارسال ایمیل، ارسال پیچ دک، ارائه یا جلسه‌ی آنلاین، و اقدام بعدی. وضعیت اتصال Outlook / وب‌میل parsaint.group و پیش‌نمایش درفت ایمیل هر سرمایه‌گذار با پیوست پیچ دک همین‌جاست."},
  {mod:"market",sub:"tracking",title:"Project Tracking",text:"پیگیری همه‌ی پروژه‌ها. برای هر پروژه مسئول، مرحله، اقدام بعدی و تاریخ آن را از «ویرایش» وارد کنید تا برای همه ذخیره شود. اقدام‌های سررسیده قرمز می‌شوند و در زنگ اعلان شما می‌آیند."},
@@ -5782,6 +5846,7 @@ document.addEventListener("click", async e => {
     case "cc-cat": S.ccCat=b.dataset.k||""; render(); break;
     case "sec-f": (S.secF=S.secF||{})[b.dataset.k]=b.dataset.v; render(); break;
     case "sent-f": S.sentF=b.dataset.v||""; render(); break;
+    case "ov-f": S.ovF=b.dataset.v||""; render(); break;
     case "wp-f": (S.wpF=S.wpF||{area:"",kind:""})[b.dataset.k]=b.dataset.v; render(); break;
     case "product-edit": productForm(S.products.find(p=>p.id===id)); break;
     case "fin-new": finForm(); break;
