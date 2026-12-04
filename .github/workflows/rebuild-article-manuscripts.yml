@@ -30,13 +30,15 @@ jobs:
         run: pip install python-docx
       - name: Validate builder syntax
         run: python -m py_compile scripts/build_article_word_files.py scripts/generate_unique_manuscripts.py
+      - name: Regenerate clean artifact manuscripts
+        run: python scripts/generate_unique_manuscripts.py
       - name: Rebuild article Word files and registry
         run: python scripts/build_article_word_files.py
       - name: Commit generated submission files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add outputs/article_word_files data/articles_export platform/index.html
+          git add outputs/manuscripts/artifacts outputs/article_word_files data/articles_export platform/index.html
           if git diff --cached --quiet; then
             echo "No generated manuscript changes."
           else
