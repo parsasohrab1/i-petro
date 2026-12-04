@@ -223,3 +223,76 @@ def test_agent_token_scope_audit_and_revoke(env, capsys):
     assert "agent:bot" in capsys.readouterr().out
     manage.revoke_agent_token(type("A", (), {"name": "bot"}))
     assert bot.get("/api/agent/doc", params=q, headers=auth).status_code == 401
+
+
+# ---- Shared task pool: authorization, atomic consumption and BPMS creation
+
+def test_member_can_add_to_pool_and_claim_once(env):
+    ann, bob = client_as(env, "ann"), client_as(env, "bob")
+    created = ann.post("/api/tasks/pool", json={"title": "Prepare pilot brief", "desc": "Collect evidence", "priority": "high"}, headers=H)
+    assert created.status_code == 200, created.text
+    item_id = created.json()["id"]
+    pool_path = f"market/data/pool/{item_id}"
+    assert bob.get("/api/doc", params={"path": pool_path}).json()["exists"] is True
+    claimed = bob.post("/api/tasks/claim", json={"source": "pool", "id": item_id,
+        "task": {"title": "Prepare pilot brief", "desc": "Collect evidence", "priority": "high"}}, headers=H)
+    assert claimed.status_code == 200, claimed.text
+    task_id = claimed.json()["id"]
+    assert bob.get("/api/doc", params={"path": f"tasks/{task_id}"}).json()["data"]["assignee"] == "bob"
+    assert ann.get("/api/doc", params={"path": f"tasks/{task_id}"}).status_code == 403
+    assert bob.get("/api/doc", params={"path": pool_path}).json() == {"exists": False}
+    duplicate = ann.post("/api/tasks/claim", json={"source": "pool", "id": item_id,
+        "task": {"title": "Duplicate", "desc": ""}}, headers=H)
+    assert duplicate.status_code == 404
+
+
+def test_task_delegation_requires_explicit_permission(env):
+    ann, bob, boss = client_as(env, "ann"), client_as(env, "bob"), client_as(env, "boss")
+    item_id = ann.post("/api/tasks/pool", json={"title": "Delegated task"}, headers=H).json()["id"]
+    payload = {"source": "pool", "id": item_id, "assignee": "bob", "task": {"title": "Delegated task", "desc": ""}}
+    assert ann.post("/api/tasks/claim", json=payload, headers=H).status_code == 403
+    assert boss.post("/api/tasks/claim", json=payload, headers=H).status_code == 200
+    docs = bob.get("/api/col", params={"path": "tasks"}).json()["docs"]
+    assert any(d["data"]["title"] == "Delegated task" for d in docs)
+
+
+def test_owner_can_authorize_member_task_delegation(env):
+    boss, ann, bob = client_as(env, "boss"), client_as(env, "ann"), client_as(env, "bob")
+    assert boss.put("/api/doc", params={"path": "settings/task_assigners"}, json={"ids": ["ann"]}, headers=H).status_code == 200
+    item_id = ann.post("/api/tasks/pool", json={"title": "Authorized delegation"}, headers=H).json()["id"]
+    result = ann.post("/api/tasks/claim", json={"source": "pool", "id": item_id, "assignee": "bob",
+        "task": {"title": "Authorized delegation", "desc": "A delegated task"}}, headers=H)
+    assert result.status_code == 200, result.text
+    docs = bob.get("/api/col", params={"path": "tasks"}).json()["docs"]
+    assert any(d["data"]["title"] == "Authorized delegation" for d in docs)
+
+
+def test_request_claim_updates_source_and_creates_bpms_task(env):
+    adm, ann = client_as(env, "adm"), client_as(env, "ann")
+    rid, path = "req-atomic-test", "market/data/requests/req-atomic-test"
+    assert adm.put("/api/doc", params={"path": path}, json={"id": rid, "investor": "Example", "product": "P1", "status": "not sent"}, headers=H).status_code == 200
+    result = ann.post("/api/tasks/claim", json={"source": "request", "id": rid,
+        "task": {"title": "Contact Example", "desc": "Send intro", "due": "2026-12-10"}}, headers=H)
+    assert result.status_code == 200, result.text
+    source = adm.get("/api/doc", params={"path": path}).json()["data"]
+    assert source["status"] == "taken" and source["taken_by"] == "ann"
+    task = ann.get("/api/doc", params={"path": f"tasks/{result.json()['id']}"}).json()["data"]
+    assert task["status"] == "todo" and task["assignee"] == "ann"
+
+
+def test_direct_task_creation_respects_delegation_policy(env):
+    ann, bob, boss = client_as(env, "ann"), client_as(env, "bob"), client_as(env, "boss")
+    own = ann.post("/api/tasks/create", json={"title": "Self task", "desc": "Do work"}, headers=H)
+    assert own.status_code == 200, own.text
+    assert ann.get("/api/doc", params={"path": f"tasks/{own.json()['id']}"}).status_code == 200
+    assert ann.post("/api/tasks/create", json={"title": "Self task", "assignee": "bob"}, headers=H).status_code == 403
+    delegated = boss.post("/api/tasks/create", json={"title": "Delegated", "assignee": "bob"}, headers=H)
+    assert delegated.status_code == 200
+    assert bob.get("/api/doc", params={"path": f"tasks/{delegated.json()['id']}"}).status_code == 200
+
+
+def test_task_pool_endpoints_require_csrf(env):
+    ann = client_as(env, "ann")
+    assert ann.post("/api/tasks/pool", json={"title": "No CSRF"}).status_code == 403
+    assert ann.post("/api/tasks/create", json={"title": "No CSRF"}).status_code == 403
+    assert ann.post("/api/tasks/claim", json={"source": "pool", "id": "x"}).status_code == 403
