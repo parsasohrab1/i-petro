@@ -60,7 +60,7 @@ def can_read(u, path: str, data=None) -> bool:
         return u["role"] == "owner"                                   # the owner's personal applications
     if top in ("finance", "clients"):
         return _admin(u)                                               # includes finance/_portal (submission-portal logins)
-    if top in ("reports", "mindtest"):                                 # /<member>/items/*: the person and the owner only
+    if top in ("reports", "mindtest", "iqtest"):                       # /<member>/items/*: the person and the owner only
         return len(s) < 2 or s[1] == uid or u["role"] == "owner"
     if top == "attendance":
         return len(s) < 2 or s[1] == uid or _admin(u)
@@ -81,9 +81,9 @@ def can_write(u, path: str, old=None, new=None) -> bool:
     if top in ("finance", "clients"):
         return _admin(u)
     # removing a person: the owner may delete (never edit) the records kept under that member
-    if top in ("reports", "mindtest", "activity") and u["role"] == "owner" and old is not None and new is None:
+    if top in ("reports", "mindtest", "iqtest", "activity") and u["role"] == "owner" and old is not None and new is None:
         return len(s) > 1
-    if top in ("reports", "mindtest"):
+    if top in ("reports", "mindtest", "iqtest"):
         return len(s) > 1 and s[1] == uid                              # nobody edits another person's report or test
     if top == "attendance":
         return len(s) > 1 and (s[1] == uid or _admin(u))

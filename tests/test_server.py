@@ -68,7 +68,7 @@ def test_me_roles(env):
 
 def test_reports_and_mindtest_are_private_to_person_and_owner(env):
     ann, bob, boss, adm = (client_as(env, u) for u in ("ann", "bob", "boss", "adm"))
-    for p in ("reports/ann/items/d1", "mindtest/ann/items/result"):
+    for p in ("reports/ann/items/d1", "mindtest/ann/items/result", "iqtest/ann/items/result"):
         assert ann.put("/api/doc", params={"path": p}, json={"v": 1}, headers=H).status_code == 200
         assert ann.get("/api/doc", params={"path": p}).json()["exists"]
         assert boss.get("/api/doc", params={"path": p}).json()["exists"]

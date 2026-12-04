@@ -13,7 +13,7 @@ from psycopg.types.json import Jsonb
 from . import audit, db, rules, security
 
 TOKEN_PREFIX = "ipa_"
-PRIVATE_ROOTS = {"finance", "clients", "scholarships", "members", "reports", "mindtest", "activity", "attendance",
+PRIVATE_ROOTS = {"finance", "clients", "scholarships", "members", "reports", "mindtest", "iqtest", "activity", "attendance",
                  "taskclaims"}
 PRIVATE_SETTINGS = rules.ACCESS_DOCS | {"scholar"}
 PER_MINUTE = 120

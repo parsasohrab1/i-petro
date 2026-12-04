@@ -103,8 +103,8 @@ def import_backup(args):
             if name == "settings":
                 for row in rows:
                     _put(c, "settings/company", {k: v for k, v in row.items() if k != "id"}); n += 1
-            elif name in ("reports", "attendance", "mindtest"):
-                sub = {"reports": "items", "attendance": "days", "mindtest": "items"}[name]
+            elif name in ("reports", "attendance", "mindtest", "iqtest"):
+                sub = {"reports": "items", "attendance": "days", "mindtest": "items", "iqtest": "items"}[name]
                 for row in rows:
                     member, rid = row.get("member"), row.get("id")
                     if member and rid:

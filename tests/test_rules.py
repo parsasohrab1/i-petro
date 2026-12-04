@@ -44,12 +44,22 @@ def test_task_claims_only_owner_decides():
 
 
 def test_owner_may_delete_but_not_edit_a_removed_members_records():
-    for p in ("reports/u1/items/a", "mindtest/u1/items/result", "activity/u1/days/d"):
+    for p in ("reports/u1/items/a", "mindtest/u1/items/result", "iqtest/u1/items/result", "activity/u1/days/d"):
         assert rules.can_write(_u("owner", "o"), p, {"x": 1}, None)
         assert not rules.can_write(_u("owner", "o"), p, {"x": 1}, {"x": 2})
         assert not rules.can_write(_u("admin", "a"), p, {"x": 1}, None)
         assert not rules.can_write(_u("member", "u2"), p, {"x": 1}, None)
 
+
+
+def test_iqtest_is_private_to_person_and_owner():
+    p = "iqtest/u1/items/result"
+    assert rules.can_read(_u("member", "u1"), p) and rules.can_read(_u("owner", "o"), p)
+    assert not rules.can_read(_u("member", "u2"), p) and not rules.can_read(_u("admin", "a"), p)
+    assert rules.can_write(_u("member", "u1"), p, None, {"score": 8})
+    assert not rules.can_write(_u("owner", "o"), p, None, {"score": 8})
+    assert rules.can_write(_u("owner", "o"), p, {"score": 8}, None)
+    assert not rules.can_write(_u("admin", "a"), p, {"score": 8}, None)
 
 
 def test_member_cannot_take_over_a_colleagues_task():
