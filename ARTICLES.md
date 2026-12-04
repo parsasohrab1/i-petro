@@ -17,4 +17,9 @@ git clone --recurse-submodules https://github.com/parsasohrab1/i-petro.git
 git submodule update --init --recursive
 ```
 
-Reject rule (dashboard): rejected → extract reason → rewrite correctly → upload new version → register at host journal. All of that is tracked only in the i-petro Articles tab.
+Reject rule (dashboard): rejected → extract reason → rewrite from product manuscript → register **from scratch** at host journal. All of that is tracked only in the i-petro Articles tab.
+
+### Rejected → re-register package
+- Audit: `data/articles_reject_audit.json` (collection check: all rejected MSS found)
+- Package: `articles/submission-archive/rereg-from-scratch/` (19 folders; each has `REWRITE-*.docx` from product repo + prior portal file)
+- Worklist: `data/articles_worklist.json` (`mode: reregister_all_rejects_from_scratch`)

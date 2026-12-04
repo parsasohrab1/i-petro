@@ -1,101 +1,268 @@
 {
-  "updated": "2026-12-04T14:15",
-  "email_sync": "oil.ms.sohrabi@gmail.com",
-  "email_status_file": "data/articles_email_status.json",
-  "overview_buckets": {
-    "todo": "اقدام‌نشده — رد شده؛ باید نگارش درست، رفع عیب، بارگذاری نسخه جدید، ثبت در ژورنال میزبان",
-    "doing": "در دست انجام — اقدام پورتال / آماده بارگذاری / انتقال",
-    "done": "انجام‌شده — در ژورنال میزبان ثبت و در بررسی"
-  },
-  "reject_rule": "If submitted then rejected → extract reason from email/portal → rewrite correctly → upload new version → register new article at host journal",
+  "updated": "2026-12-04T15:20",
+  "mode": "reregister_all_rejects_from_scratch",
+  "package": "articles/submission-archive/rereg-from-scratch",
+  "same_portal_not_full_rereg": [
+    {
+      "id": "CISESI-2026-12-0189",
+      "action": "replace_blank_pdf_same_log"
+    },
+    {
+      "id": "MEDIA-D-26-04616",
+      "action": "author_correction_upload_if_requested"
+    },
+    {
+      "id": "JMS-TeleCare",
+      "action": "amendment_then_continue"
+    }
+  ],
   "queue": [
     {
       "order": 1,
-      "id": "CISESI-2026-12-0189",
-      "bucket": "doing",
-      "stage": "ready_reupload",
-      "action": "portal_reupload_same_log",
-      "file": "CISESI-2026-12-0189-CalDrift.pdf",
-      "deadline": "2026-12-05",
-      "email": "manuscript submitted; blank PDF return",
-      "status": "pending"
+      "id": "hydrogate",
+      "rejected_from": "Hydrology (MDPI)",
+      "host": "Journal of Hydrology / applied water journal",
+      "product": "hydrogate-streamflow-gating",
+      "files": [
+        "REWRITE-hydrogate-streamflow-gating-manuscript.docx",
+        "hydrology-4687792.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 2,
-      "id": "JMS-TeleCare",
-      "bucket": "doing",
-      "stage": "action",
-      "action": "amendment_then_upload",
-      "email": "Journal of Medical Systems-Amendment required",
-      "status": "pending"
+      "id": "hydroguard",
+      "rejected_from": "Machines (MDPI)",
+      "host": "applied condition-monitoring / hydraulic journal",
+      "product": "hydroguard-hydraulic-diagnosis",
+      "files": [
+        "REWRITE-hydroguard-hydraulic-diagnosis-manuscript.docx",
+        "machines-4711156.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 3,
-      "id": "MEDIA-D-26-04616",
-      "bucket": "doing",
-      "stage": "ready_reupload",
-      "action": "upload_author_corrected_if_requested",
-      "file": "MEDIA-D-26-04616-author-corrected.docx",
-      "status": "pending"
+      "id": "stratguard",
+      "rejected_from": "Energy Geoscience",
+      "host": "applied petroleum geoscience journal",
+      "product": "stratguard-facies-energy-geoscience",
+      "files": [
+        "REWRITE-stratguard-facies-energy-geoscience-manuscript.docx",
+        "ENGEOS-D-26-00436.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 4,
-      "id": "ESWA-D-26-47625",
-      "bucket": "todo",
-      "stage": "fixing",
-      "action": "rewrite_and_register_host",
-      "reason": "نوآوری ناکافی",
-      "host_journal": "applied water/leak journal",
-      "status": "pending"
+      "id": "leakgraph",
+      "rejected_from": "Expert Systems with Applications",
+      "host": "applied water-network / leak journal",
+      "product": "leakgraph-battledim-alarms",
+      "files": [
+        "REWRITE-leakgraph-battledim-alarms-manuscript.docx",
+        "ESWA-D-26-47625.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 5,
-      "id": "ADVEI-rejects-batch",
-      "bucket": "todo",
-      "stage": "fixing",
-      "ids": ["ADVEI-D-26-13719", "ADVEI-D-26-14095", "ADVEI-D-26-14089", "ADVEI-D-26-14033"],
-      "action": "rewrite_and_register_host",
-      "host_journal": "applied (non-Informatics) venue per reject letter",
-      "status": "pending"
+      "id": "hqca-cibm",
+      "rejected_from": "Computers in Biology and Medicine",
+      "host": "biomedical informatics host (no HQCA architecture disclosure)",
+      "product": "cibm-hqca-affinity",
+      "files": [
+        "REWRITE-cibm-hqca-affinity-manuscript.docx",
+        "CIBM-D-26-07889.pdf",
+        "hqca-egfr-conformal-manuscript.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 6,
-      "id": "APEN-EGY-ADWR",
-      "bucket": "todo",
-      "stage": "fixing",
-      "ids": ["APEN-D-26-30105", "APEN-D-26-30617", "EGY-D-26-28952", "ADWR-D-26-02170"],
-      "action": "rewrite_and_register_host",
-      "status": "pending"
+      "id": "ai-mdpi-inventory",
+      "rejected_from": "AI (MDPI)",
+      "host": "IJMEDI already pending; else applied inventory/health journal",
+      "product": "terminals-inventory-conformal",
+      "files": [
+        "REWRITE-terminals-inventory-conformal-manuscript.docx",
+        "ai-4753624.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 7,
-      "id": "MDPI-JIMH-rejects",
-      "bucket": "todo",
-      "stage": "fixing",
-      "ids": ["hydrology-4687792", "machines-4711156", "ai-4753624", "97649", "97690", "97692", "97653"],
-      "action": "rewrite_and_register_host",
-      "status": "pending"
+      "id": "damops",
+      "rejected_from": "Advanced Engineering Informatics",
+      "host": "Journal of Hydrology / water-resources applied",
+      "product": "damops-journal-of-hydrology",
+      "files": [
+        "REWRITE-DamOps-JoH-manuscript.docx",
+        "ADVEI-D-26-13719.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     },
     {
       "order": 8,
-      "id": "GEOEN47559-CIBM-ENB10504-ENGEOS",
-      "bucket": "todo",
-      "stage": "fixing",
-      "action": "rewrite_and_register_host",
-      "status": "pending"
+      "id": "eorscreen",
+      "rejected_from": "Geoenergy Science and Engineering",
+      "host": "applied petroleum / EOR journal",
+      "product": "eorscreen-field-sets",
+      "files": [
+        "REWRITE-eorscreen-field-sets-manuscript.docx",
+        "GEOEN47559.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 9,
+      "id": "jimh-97649",
+      "rejected_from": "JIMH",
+      "host": "health informatics / medical AI journal",
+      "product": null,
+      "files": [
+        "JIMH-97649.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 10,
+      "id": "jimh-97690",
+      "rejected_from": "JIMH",
+      "host": "health informatics / medical AI journal",
+      "product": null,
+      "files": [
+        "JIMH-97690.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 11,
+      "id": "jimh-97692",
+      "rejected_from": "JIMH",
+      "host": "health informatics / medical AI journal",
+      "product": "pgx-panel-equity",
+      "files": [
+        "REWRITE-pgx-panel-equity-manuscript.docx",
+        "JIMH-97692.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 12,
+      "id": "jimh-97653",
+      "rejected_from": "JIMH",
+      "host": "emergency / clinical decision-support journal",
+      "product": null,
+      "files": [
+        "JIMH-97653.docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 13,
+      "id": "cityenergy",
+      "rejected_from": "Energy & Buildings (Previous-Year)",
+      "host": "applied building-energy journal",
+      "product": "cityenergy-previous-year",
+      "files": [
+        "REWRITE-cityenergy-previous-year-manuscript.docx",
+        "ENB-D-26-10504.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 14,
+      "id": "apen-recal",
+      "rejected_from": "Applied Energy",
+      "host": "applied energy / smart-grid journal",
+      "product": "terminals-inventory-conformal",
+      "files": [
+        "REWRITE-terminals-inventory-conformal-manuscript.docx",
+        "APEN-D-26-30105.pdf",
+        "APEN-D-26-30617.pdf",
+        "LoadForecast_AppliedEnergy_manuscript (2).docx"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 15,
+      "id": "gas-offtake",
+      "rejected_from": "Energy",
+      "host": "applied gas / energy-systems journal",
+      "product": "gas-distribution-forecast",
+      "files": [
+        "REWRITE-gas-offtake-forecasting-manuscript.docx",
+        "EGY-D-26-28952.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 16,
+      "id": "propeller",
+      "rejected_from": "ADVEI Propeller-Fault",
+      "host": "applied fault-diagnosis / marine journal",
+      "product": "ecm-gasturbine-aci",
+      "files": [
+        "REWRITE-ecm-gasturbine-aci-manuscript.docx",
+        "ADVEI-D-26-14095.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 17,
+      "id": "pi-tuning",
+      "rejected_from": "ADVEI PI Tuning",
+      "host": "applied process-control journal",
+      "product": "srmg-melt-index-soft-sensor",
+      "files": [
+        "REWRITE-srmg-melt-index-soft-sensor-manuscript.docx",
+        "ADVEI-D-26-14089.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 18,
+      "id": "co2-storage",
+      "rejected_from": "ADVEI CO2 Storage",
+      "host": "applied CCS / geoenergy journal",
+      "product": "stratguard-facies-reliability",
+      "files": [
+        "REWRITE-stratguard-facies-reliability-manuscript.docx",
+        "ADVEI-D-26-14033.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
+    },
+    {
+      "order": 19,
+      "id": "adwr-streamflow",
+      "rejected_from": "Advances in Water Resources",
+      "host": "applied hydrology journal",
+      "product": "hydrogate-streamflow-gating",
+      "files": [
+        "REWRITE-hydrogate-streamflow-gating-manuscript.docx",
+        "ADWR-D-26-02170.pdf"
+      ],
+      "status": "pending_register",
+      "action": "update_content_from_product_repo_then_new_submission"
     }
-  ],
-  "done_active": [
-    "amiajnl-2026-021633",
-    "ENB-D-26-10731",
-    "CR-METHODS-D-26-00833",
-    "EAAI-S-26-47311",
-    "JPSE-D-26-00829",
-    "GEOEN47720",
-    "pr-2026-011017",
-    "ADVEI-D-26-14005",
-    "ADVEI-D-26-14006",
-    "ADVEI-D-26-14021",
-    "ADVEI-D-26-13970"
   ]
 }

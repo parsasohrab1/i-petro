@@ -1,0 +1,723 @@
+{
+  "updated": "2026-12-04T15:10",
+  "policy": "All rejected articles must be rewritten from product repo evidence and registered from scratch at a host journal.",
+  "need_rereg_count": 23,
+  "ready_count": 23,
+  "gap_count": 0,
+  "ready": [
+    {
+      "no": "1",
+      "journal": "Hydrology (MDPI)",
+      "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۶ آبان ۱۴۰۵ (از ایمیل/سامانه MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",
+      "reg": "—",
+      "pdf": "hydrology-4687792.docx",
+      "next": "رفع باگ و بازنویسی از ریپوی HydroGate",
+      "product_folder": "hydrogate-streamflow-gating",
+      "product_manuscripts": [
+        "hydrogate-streamflow-gating-manuscript.docx",
+        "hydrogate-streamflow-gating-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\hydrology-4687792.docx",
+        "C:\\Users\\asus\\Documents\\articles\\hydrology-4687792.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "2",
+      "journal": "Machines (MDPI)",
+      "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۱۵ آبان ۱۴۰۵ (MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",
+      "reg": "—",
+      "pdf": "machines-4711156.docx",
+      "next": "رفع باگ و بازنویسی از ریپوی محصول",
+      "product_folder": "hydroguard-hydraulic-diagnosis",
+      "product_manuscripts": [
+        "hydroguard-hydraulic-diagnosis-manuscript.docx",
+        "hydroguard-hydraulic-diagnosis-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\machines-4711156.docx",
+        "C:\\Users\\asus\\Documents\\articles\\machines-4711156.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "3",
+      "journal": "Energy Geoscience",
+      "title": "Certified Facies Sets from Well Logs: Conformal Coverage, Per-Well Reliability and Stratigraphic Decoding",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۱۵ آبان ۱۴۰۵. سطح علمی و جذابیت کافی دانسته نشد.",
+      "reg": "ENGEOS-D-26-00436",
+      "pdf": "ENGEOS-D-26-00436.pdf",
+      "next": "رفع باگ از ریپوی StratGuard؛ ورود الزویر برای این ژورنال نیست",
+      "product_folder": "stratguard-facies-energy-geoscience",
+      "product_manuscripts": [
+        "stratguard-facies-energy-geoscience-manuscript.docx",
+        "stratguard-facies-energy-geoscience-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ENGEOS-D-26-00436.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ENGEOS-D-26-00436.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "4",
+      "journal": "Expert Systems with Applications",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۴ آذر ۱۴۰۵. نوآوری ناکافی.",
+      "reg": "ESWA-D-26-47625",
+      "pdf": "ESWA-D-26-47625.pdf",
+      "next": "رفع باگ با ارزیابی اصلی از ریپو و آماده‌سازی بارگذاری مجدد",
+      "product_folder": "leakgraph-battledim-alarms",
+      "product_manuscripts": [
+        "leakgraph-battledim-alarms-manuscript.docx",
+        "leakgraph-battledim-alarms-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ESWA-D-26-47625.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ESWA-D-26-47625.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "7",
+      "journal": "Computers in Biology and Medicine",
+      "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۲ آذر ۱۴۰۵. پیشنهاد انتقال، بدون تأیید مقصد.",
+      "reg": "CIBM-D-26-07889",
+      "pdf": "CIBM-D-26-07889.pdf",
+      "next": "رفع باگ / انتخاب مقصد جدید و ثبت مجدد",
+      "product_folder": "cibm-hqca-affinity",
+      "product_manuscripts": [
+        "cibm-hqca-affinity-manuscript.docx",
+        "cibm-hqca-affinity-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\CIBM-D-26-07889.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\CIBM-D-26-07889.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "12",
+      "journal": "Journal of Medical Systems",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework",
+      "stage": "action",
+      "reason": "",
+      "reg": "—",
+      "pdf": "TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx",
+      "next": "اعمال اصلاحات درخواستی و بارگذاری نسخه جدید در Journal of Medical Systems",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx",
+        "C:\\Users\\asus\\Documents\\articles\\TeleCare_AI_Manuscript_Journal_of_Medical_Systems_Revised.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "13",
+      "journal": "AI (MDPI)",
+      "title": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۵ آذر ۱۴۰۵ (MDPI)",
+      "reg": "ai-4753624",
+      "pdf": "ai-4753624.docx",
+      "next": "رفع باگ و بازنویسی از ریپوی محصول",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ai-4753624.docx",
+        "C:\\Users\\asus\\Documents\\articles\\ai-4753624.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "15",
+      "journal": "Journal of Proteome Research",
+      "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery",
+      "stage": "action",
+      "reason": "",
+      "reg": "pr-2026-011017",
+      "pdf": "pr-2026-011017-OmicsGuard-local.docx",
+      "next": "دانلود/آرشیو PDF پورتال در صورت دسترسی",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\pr-2026-011017-OmicsGuard-local.docx",
+        "C:\\Users\\asus\\Documents\\articles\\pr-2026-011017-OmicsGuard-local.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "16",
+      "journal": "Medical Image Analysis",
+      "title": "A Numpy-Based Image Quality Control and Suspicious-Lesion Triage Worklist",
+      "stage": "ready_reupload",
+      "reason": "",
+      "reg": "MEDIA-D-26-04616",
+      "pdf": "MEDIA-D-26-04616-author-corrected.docx",
+      "next": "در صورت درخواست پورتال، بارگذاری MEDIA-D-26-04616-author-corrected.docx",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\i petro\\i-petro\\articles\\submission-archive\\portal-ready\\MEDIA-D-26-04616-author-corrected.docx",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\MEDIA-D-26-04616-author-corrected.docx",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\MEDIA-D-26-04616-author-corrected.docx",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\MEDIA-D-26-04616.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\MEDIA-D-26-04616.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "21",
+      "journal": "Advanced Engineering Informatics",
+      "title": "DamOps: Conformal One-Month Inflow Forecasting and Stochastic Dynamic Programming",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۵ آذر ۱۴۰۵. پیشنهاد انتقال، بدون تأیید مقصد.",
+      "reg": "ADVEI-D-26-13719",
+      "pdf": "ADVEI-D-26-13719.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": "damops-journal-of-hydrology",
+      "product_manuscripts": [
+        "DamOps-JoH-manuscript.docx",
+        "DamOps-JoH-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ADVEI-D-26-13719.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ADVEI-D-26-13719.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "22",
+      "journal": "Geoenergy Science and Engineering",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۲۳ نوامبر ۲۰۲۶. پیشنهاد انتقال، بدون تأیید مقصد.",
+      "reg": "GEOEN47559",
+      "pdf": "GEOEN47559.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": "eorscreen-field-sets",
+      "product_manuscripts": [
+        "eorscreen-field-sets-manuscript.docx",
+        "eorscreen-field-sets-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\GEOEN47559.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\GEOEN47559.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "23",
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "title": "ClaimsGuard: Explainable Anomaly Detection in Health Insurance Claim Documents",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97649)",
+      "reg": "97649",
+      "pdf": "JIMH-97649.docx",
+      "next": "رفع باگ از ریپوی محصول",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\JIMH-97649.docx",
+        "C:\\Users\\asus\\Documents\\articles\\JIMH-97649.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "24",
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "title": "Windowed Poisson Scan Statistics and Wilson-Interval Antibiograms",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97690)",
+      "reg": "97690",
+      "pdf": "JIMH-97690.docx",
+      "next": "رفع باگ از ریپوی محصول",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\JIMH-97690.docx",
+        "C:\\Users\\asus\\Documents\\articles\\JIMH-97690.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "25",
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "title": "CK4Gen Synthetic Data Generation, CoxPH Survival Prediction, and RDKit-Based Multi-Criteria Ranking",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97692)",
+      "reg": "97692",
+      "pdf": "JIMH-97692.docx",
+      "next": "رفع باگ از ریپوی محصول",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\JIMH-97692.docx",
+        "C:\\Users\\asus\\Documents\\articles\\JIMH-97692.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "26",
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "title": "Smart Triage: Emergency Severity Index Decision Support with Hourly Arrival Forecasting",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97653)",
+      "reg": "97653",
+      "pdf": "JIMH-97653.docx",
+      "next": "رفع باگ از ریپوی محصول",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\JIMH-97653.docx",
+        "C:\\Users\\asus\\Documents\\articles\\JIMH-97653.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "27",
+      "journal": "Energy & Buildings",
+      "title": "Previous-Year Hourly Electricity Forecasts the Next Year",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۷ آذر ۱۴۰۵. عدم انطباق با استاندارد کیفی ژورنال.",
+      "reg": "ENB-D-26-10504",
+      "pdf": "ENB-D-26-10504.pdf",
+      "next": "رفع باگ از ریپوی محصول",
+      "product_folder": "cityenergy-previous-year",
+      "product_manuscripts": [
+        "cityenergy-previous-year-manuscript.docx",
+        "cityenergy-previous-year-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ENB-D-26-10504.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ENB-D-26-10504.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "29",
+      "journal": "Applied Energy",
+      "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",
+      "stage": "fixing",
+      "reason": "هر دو پرونده رد شده‌اند؛ پیشنهاد انتقال بدون تأیید مقصد.",
+      "reg": "APEN-D-26-30105 · APEN-D-26-30617",
+      "pdf": "APEN-D-26-30105.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\APEN-D-26-30105.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\APEN-D-26-30105.pdf",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\APEN-D-26-30617.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\APEN-D-26-30617.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "30",
+      "journal": "Energy",
+      "title": "Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۲۹ نوامبر ۲۰۲۶. خارج از دامنه: موضوع برای ENERGY بیش از حد خاص است.",
+      "reg": "EGY-D-26-28952",
+      "pdf": "EGY-D-26-28952.pdf",
+      "next": "رفع باگ و انتقال به ژورنال کاربردی‌تر",
+      "product_folder": "gas-distribution-forecast",
+      "product_manuscripts": [
+        "gas-offtake-forecasting-manuscript.docx",
+        "gas-offtake-forecasting-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\EGY-D-26-28952.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\EGY-D-26-28952.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "37",
+      "journal": "Advanced Engineering Informatics",
+      "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed?",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۱ دسامبر ۲۰۲۶. برای Informatics نوآوری کافی نیست؛ ژورنال کاربردی‌تر پیشنهاد شد.",
+      "reg": "ADVEI-D-26-14095",
+      "pdf": "ADVEI-D-26-14095.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": "ecm-gasturbine-aci",
+      "product_manuscripts": [
+        "ecm-gasturbine-aci-manuscript.docx",
+        "ecm-gasturbine-aci-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ADVEI-D-26-14095.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ADVEI-D-26-14095.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "38",
+      "journal": "Advanced Engineering Informatics",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۱ دسامبر ۲۰۲۶. برای Informatics نوآوری کافی نیست.",
+      "reg": "ADVEI-D-26-14089",
+      "pdf": "ADVEI-D-26-14089.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": "srmg-melt-index-soft-sensor",
+      "product_manuscripts": [
+        "srmg-melt-index-soft-sensor-manuscript.docx",
+        "srmg-melt-index-soft-sensor-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ADVEI-D-26-14089.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ADVEI-D-26-14089.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "39",
+      "journal": "Advanced Engineering Informatics",
+      "title": "Auditing and Local Calibration of Conformal Screening Intervals for CO2 Storage Capacity",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۲ دسامبر ۲۰۲۶. پیشنهاد انتقال، بدون تأیید مقصد.",
+      "reg": "ADVEI-D-26-14033",
+      "pdf": "ADVEI-D-26-14033.pdf",
+      "next": "رفع باگ و ثبت مقصد جدید",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ADVEI-D-26-14033.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ADVEI-D-26-14033.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "40",
+      "journal": "Advances in Water Resources",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail?",
+      "stage": "fixing",
+      "reason": "رد شد؛ ۱ دسامبر ۲۰۲۶. خارج از دامنه: ژورنال کار بنیادی می‌خواهد و این کار کاربردی است.",
+      "reg": "ADWR-D-26-02170",
+      "pdf": "ADWR-D-26-02170.pdf",
+      "next": "رفع باگ و انتقال به ژورنال کاربردی آب",
+      "product_folder": "hydrogate-streamflow-gating",
+      "product_manuscripts": [
+        "hydrogate-streamflow-gating-manuscript.docx",
+        "hydrogate-streamflow-gating-manuscript.docx"
+      ],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\ADWR-D-26-02170.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\ADWR-D-26-02170.pdf"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": true,
+      "ready_to_rereg": true
+    },
+    {
+      "no": "42",
+      "journal": "Computing in Science and Engineering (IEEE)",
+      "title": "How Well Can the Next Qubit Calibration Be Forecast?",
+      "stage": "ready_reupload",
+      "reason": "PDF اصلی خالی؛ پرونده برگشت خورده",
+      "reg": "CISESI-2026-12-0189",
+      "pdf": "CISESI-2026-12-0189-CalDrift.pdf",
+      "next": "بارگذاری PDF اصلاح‌شده در همان پرونده IEEE؛ مهلت ۱۴ آذر ۱۴۰۵",
+      "product_folder": null,
+      "product_manuscripts": [],
+      "holding_files": [
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\i petro\\i-petro\\articles\\submission-archive\\portal-ready\\CISESI-2026-12-0189-CalDrift.pdf",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\CISESI-2026-12-0189-CalDrift.pdf",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\فایل مقالات اصلاح شده\\نسخه-ارسالی-الزویر\\CISESI-2026-12-0189-CalDrift-local\\CISESI-2026-12-0189-CalDrift.pdf",
+        "C:\\Users\\asus\\Documents\\articles\\CISESI-2026-12-0189-CalDrift.pdf",
+        "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\i petro\\i-petro\\articles\\submission-archive\\portal-ready\\CISESI-2026-12-0189-CalDrift.docx"
+      ],
+      "has_portal_file": true,
+      "has_product_ms": false,
+      "ready_to_rereg": true
+    }
+  ],
+  "gaps": [],
+  "queue": [
+    {
+      "order": 1,
+      "journal": "Hydrology (MDPI)",
+      "reg": "—",
+      "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
+      "stage": "fixing",
+      "product_folder": "hydrogate-streamflow-gating",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 2,
+      "journal": "Machines (MDPI)",
+      "reg": "—",
+      "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
+      "stage": "fixing",
+      "product_folder": "hydroguard-hydraulic-diagnosis",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 3,
+      "journal": "Energy Geoscience",
+      "reg": "ENGEOS-D-26-00436",
+      "title": "Certified Facies Sets from Well Logs: Conformal Coverage, Per-Well Reliability and Stratigraphic Decoding",
+      "stage": "fixing",
+      "product_folder": "stratguard-facies-energy-geoscience",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 4,
+      "journal": "Expert Systems with Applications",
+      "reg": "ESWA-D-26-47625",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",
+      "stage": "fixing",
+      "product_folder": "leakgraph-battledim-alarms",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 5,
+      "journal": "Computers in Biology and Medicine",
+      "reg": "CIBM-D-26-07889",
+      "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction",
+      "stage": "fixing",
+      "product_folder": "cibm-hqca-affinity",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 6,
+      "journal": "Journal of Medical Systems",
+      "reg": "—",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework",
+      "stage": "action",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 7,
+      "journal": "AI (MDPI)",
+      "reg": "ai-4753624",
+      "title": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 8,
+      "journal": "Journal of Proteome Research",
+      "reg": "pr-2026-011017",
+      "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery",
+      "stage": "action",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 9,
+      "journal": "Medical Image Analysis",
+      "reg": "MEDIA-D-26-04616",
+      "title": "A Numpy-Based Image Quality Control and Suspicious-Lesion Triage Worklist",
+      "stage": "ready_reupload",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 10,
+      "journal": "Advanced Engineering Informatics",
+      "reg": "ADVEI-D-26-13719",
+      "title": "DamOps: Conformal One-Month Inflow Forecasting and Stochastic Dynamic Programming",
+      "stage": "fixing",
+      "product_folder": "damops-journal-of-hydrology",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 11,
+      "journal": "Geoenergy Science and Engineering",
+      "reg": "GEOEN47559",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "stage": "fixing",
+      "product_folder": "eorscreen-field-sets",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 12,
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "reg": "97649",
+      "title": "ClaimsGuard: Explainable Anomaly Detection in Health Insurance Claim Documents",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 13,
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "reg": "97690",
+      "title": "Windowed Poisson Scan Statistics and Wilson-Interval Antibiograms",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 14,
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "reg": "97692",
+      "title": "CK4Gen Synthetic Data Generation, CoxPH Survival Prediction, and RDKit-Based Multi-Criteria Ranking",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 15,
+      "journal": "Journal of Intelligent Medicine and Healthcare",
+      "reg": "97653",
+      "title": "Smart Triage: Emergency Severity Index Decision Support with Hourly Arrival Forecasting",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 16,
+      "journal": "Energy & Buildings",
+      "reg": "ENB-D-26-10504",
+      "title": "Previous-Year Hourly Electricity Forecasts the Next Year",
+      "stage": "fixing",
+      "product_folder": "cityenergy-previous-year",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 17,
+      "journal": "Applied Energy",
+      "reg": "APEN-D-26-30105 · APEN-D-26-30617",
+      "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 18,
+      "journal": "Energy",
+      "reg": "EGY-D-26-28952",
+      "title": "Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",
+      "stage": "fixing",
+      "product_folder": "gas-distribution-forecast",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 19,
+      "journal": "Advanced Engineering Informatics",
+      "reg": "ADVEI-D-26-14095",
+      "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed?",
+      "stage": "fixing",
+      "product_folder": "ecm-gasturbine-aci",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 20,
+      "journal": "Advanced Engineering Informatics",
+      "reg": "ADVEI-D-26-14089",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
+      "stage": "fixing",
+      "product_folder": "srmg-melt-index-soft-sensor",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 21,
+      "journal": "Advanced Engineering Informatics",
+      "reg": "ADVEI-D-26-14033",
+      "title": "Auditing and Local Calibration of Conformal Screening Intervals for CO2 Storage Capacity",
+      "stage": "fixing",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 22,
+      "journal": "Advances in Water Resources",
+      "reg": "ADWR-D-26-02170",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail?",
+      "stage": "fixing",
+      "product_folder": "hydrogate-streamflow-gating",
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    },
+    {
+      "order": 23,
+      "journal": "Computing in Science and Engineering (IEEE)",
+      "reg": "CISESI-2026-12-0189",
+      "title": "How Well Can the Next Qubit Calibration Be Forecast?",
+      "stage": "ready_reupload",
+      "product_folder": null,
+      "action": "rewrite_from_product_repo_then_register_host_from_scratch",
+      "has_file": true
+    }
+  ]
+}
