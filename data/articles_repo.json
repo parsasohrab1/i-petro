@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-04T14:20",
+  "role": "Articles manuscript archive is a subset of the i-petro dashboard.",
+  "parent": "https://github.com/parsasohrab1/i-petro",
+  "child_repo": "https://github.com/parsasohrab1/articles-manuscripts.git",
+  "path_in_ipetro": "articles/",
+  "submodule": true,
+  "dashboard_tab": "articles.overview",
+  "status_sources": [
+    "data/articles_email_status.json",
+    "data/articles_worklist.json",
+    "articles/submission-archive/"
+  ],
+  "rule": "i-petro Articles tab is the single status mirror; manuscript Word/PDF files live under articles/ (articles-manuscripts)."
+}
