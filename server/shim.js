@@ -67,6 +67,11 @@
         return sub;
       };
       return col;
+    },
+    tasks: {
+      create: function (task) { return api("POST", "/api/tasks/create", task); },
+      addToPool: function (task) { return api("POST", "/api/tasks/pool", task); },
+      claim: function (payload) { return api("POST", "/api/tasks/claim", payload); }
     }
   };
 

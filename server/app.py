@@ -213,6 +213,156 @@ def delete_doc(request: Request, path: str, user=Depends(current_user)):
     return {"ok": True}
 
 
+
+# ------------------------------------------------------------------ BPMS task operations
+def _task_assign_allowed(c, user):
+    """Owner/admin or a member explicitly listed by the owner may delegate tasks."""
+    if user["role"] in ("owner", "admin"):
+        return True
+    row = c.execute("SELECT data FROM docs WHERE path = %s", ("settings/task_assigners",)).fetchone()
+    ids = (row[0] or {}).get("ids", []) if row else []
+    return user["id"] in ids
+
+
+def _task_text(body, key, limit, default=""):
+    value = body.get(key, default)
+    if not isinstance(value, str):
+        raise HTTPException(400, key + " must be text")
+    value = value.strip()
+    if len(value) > limit:
+        raise HTTPException(400, key + " is too long")
+    return value
+
+
+@app.post("/api/tasks/create")
+async def create_task(request: Request, user=Depends(current_user)):
+    """Create a BPMS task for yourself, or delegate when the owner has granted that right."""
+    csrf(request)
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+    except Exception:
+        raise HTTPException(400, "body must be an object")
+    title, desc = _task_text(body, "title", 500), _task_text(body, "desc", 20000)
+    if not title:
+        raise HTTPException(400, "title is required")
+    assignee = _task_text(body, "assignee", 200, user["id"]) or user["id"]
+    now, task_id = datetime.now(timezone.utc).isoformat(), "task_" + secrets.token_urlsafe(12)
+    path = "tasks/" + task_id
+    with db.pool().connection() as c:
+        if assignee != user["id"] and not _task_assign_allowed(c, user):
+            raise HTTPException(403, "task delegation is not permitted")
+        member = c.execute("SELECT name FROM users WHERE id = %s AND active", (assignee,)).fetchone()
+        if not member:
+            raise HTTPException(404, "assignee not found")
+        data = {"id":task_id,"title":title,"desc":desc,"assignee":assignee,
+                "assignee_name":member[0] or _task_text(body,"assignee_name",200,""),
+                "created_by":user["id"],"team":_task_text(body,"team",80,"ai") or "ai",
+                "priority":_task_text(body,"priority",30,"normal") or "normal",
+                "due":_task_text(body,"due",10),"status":"todo","type":"task",
+                "blocked":False,"points":None,"sprint":"","created":now,"updated":now}
+        c.execute("INSERT INTO docs (path,parent,id,data,updated_by) VALUES (%s,%s,%s,%s,%s)",
+                  (path,"tasks",task_id,Jsonb(data),user["id"]))
+        audit.record(c,user["id"],"task_create",path,audit.client_ip(request))
+    publish({"path":path,"parent":"tasks"})
+    return {"ok":True,"id":task_id,"assignee":assignee}
+
+
+@app.post("/api/tasks/pool")
+async def add_task_to_pool(request: Request, user=Depends(current_user)):
+    """Add a task to the shared queue without granting general write access to market records."""
+    csrf(request)
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+    except Exception:
+        raise HTTPException(400,"body must be an object")
+    title = _task_text(body,"title",500)
+    if not title:
+        raise HTTPException(400,"title is required")
+    now, task_id = datetime.now(timezone.utc).isoformat(), "task_" + secrets.token_urlsafe(10)
+    path, desc = "market/data/pool/" + task_id, _task_text(body,"desc",20000)
+    data = {"id":task_id,"title":title,"desc":desc,"note":desc,
+            "investor":_task_text(body,"investor",300),"investor_id":_task_text(body,"investor_id",200),
+            "product":_task_text(body,"product",300),"country":_task_text(body,"country",120),
+            "channel":_task_text(body,"channel",1000),"priority":_task_text(body,"priority",30,"normal") or "normal",
+            "due":_task_text(body,"due",10),"created_by":user["id"],"created":now,"updated":now,"src":"universal"}
+    with db.pool().connection() as c:
+        c.execute("INSERT INTO docs (path,parent,id,data,updated_by) VALUES (%s,%s,%s,%s,%s)",
+                  (path,"market/data/pool",task_id,Jsonb(data),user["id"]))
+        audit.record(c,user["id"],"task_pool_add",path,audit.client_ip(request))
+    publish({"path":path,"parent":"market/data/pool"})
+    return {"ok":True,"id":task_id}
+
+
+@app.post("/api/tasks/claim")
+async def claim_task(request: Request, user=Depends(current_user)):
+    """Atomically convert a queue/request item into exactly one BPMS task."""
+    csrf(request)
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+    except Exception:
+        raise HTTPException(400,"body must be an object")
+    source = body.get("source")
+    if source not in ("pool","request"):
+        raise HTTPException(400,"source must be pool or request")
+    source_id = body.get("id")
+    if not isinstance(source_id,str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,160}",source_id):
+        raise HTTPException(400,"invalid queue item id")
+    task_input = body.get("task") or {}
+    if not isinstance(task_input,dict):
+        raise HTTPException(400,"task must be an object")
+    title, desc = _task_text(task_input,"title",500), _task_text(task_input,"desc",20000)
+    if not title:
+        raise HTTPException(400,"title is required")
+    assignee = _task_text(body,"assignee",200,user["id"]) or user["id"]
+    now, task_id = datetime.now(timezone.utc).isoformat(), "outreach_" + source_id
+    task_path = "tasks/" + task_id
+    source_path = ("market/data/pool/" if source=="pool" else "market/data/requests/") + source_id
+    with db.pool().connection() as c:
+        if assignee != user["id"] and not _task_assign_allowed(c,user):
+            raise HTTPException(403,"task delegation is not permitted")
+        member = c.execute("SELECT name FROM users WHERE id=%s AND active",(assignee,)).fetchone()
+        if not member:
+            raise HTTPException(404,"assignee not found")
+        source_row = c.execute("SELECT data FROM docs WHERE path=%s FOR UPDATE",(source_path,)).fetchone()
+        if not source_row:
+            raise HTTPException(404,"queue item is no longer available")
+        source_data = source_row[0] or {}
+        if source=="request" and source_data.get("status")!="not sent":
+            raise HTTPException(409,"request is no longer available")
+        if c.execute("SELECT 1 FROM docs WHERE path=%s",(task_path,)).fetchone():
+            raise HTTPException(409,"a BPMS task already exists for this item")
+        data = {"id":task_id,"title":title,"desc":desc,"assignee":assignee,
+                "assignee_name":member[0] or _task_text(task_input,"assignee_name",200,""),
+                "created_by":user["id"],"team":_task_text(task_input,"team",80,"ai") or "ai",
+                "priority":_task_text(task_input,"priority",30,"normal") or "normal",
+                "due":_task_text(task_input,"due",10) or source_data.get("due",""),
+                "status":"todo","type":"task","blocked":False,"points":None,"sprint":"",
+                "pool_ref":source_id,"pool_source":source,"created":now,"updated":now}
+        c.execute("INSERT INTO docs (path,parent,id,data,updated_by) VALUES (%s,%s,%s,%s,%s)",
+                  (task_path,"tasks",task_id,Jsonb(data),user["id"]))
+        if source=="pool":
+            c.execute("DELETE FROM docs WHERE path=%s",(source_path,))
+        else:
+            updated_source={**source_data,"status":"taken","taken_by":assignee,
+                            "taken_by_name":member[0] or assignee,"taken_at":now,"updated":now}
+            if assignee!=user["id"]:
+                updated_source["assigned_by"]=user["id"]
+            c.execute("UPDATE docs SET data=%s,updated=now(),updated_by=%s WHERE path=%s",
+                      (Jsonb(updated_source),user["id"],source_path))
+        audit.record(c,user["id"],"task_claim" if assignee==user["id"] else "task_delegate",
+                     task_path,audit.client_ip(request))
+        audit.record(c,user["id"],"task_pool_consume",source_path,audit.client_ip(request))
+    publish({"path":task_path,"parent":"tasks"})
+    publish({"path":source_path,"parent":"market/data/"+("pool" if source=="pool" else "requests")})
+    return {"ok":True,"id":task_id,"assignee":assignee}
+
+
 @app.get("/api/events")
 async def events(request: Request, user=Depends(current_user)):
     """Server-sent events: only {path, parent} of changed documents; clients refetch what they watch (so rules still apply)."""
