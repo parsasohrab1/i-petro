@@ -1,0 +1,24 @@
+{
+  "updated": "2026-12-04",
+  "rule": "Before any portal re-registration, read the journal decline letter/email and remediate EVERY stated reason plus latent MS defects.",
+  "required_steps": [
+    "Extract verbatim reject criteria from email/portal PDF",
+    "Map each criterion to concrete manuscript changes",
+    "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+    "Require 5-7 descriptive publication figures from real product data",
+    "Save remediation JSON beside META.json",
+    "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+    "Then submit; answer YES to reviewer willingness"
+  ],
+  "never": [
+    "Resubmit unchanged content to a new host",
+    "Invent metrics",
+    "Leave [to be measured] or author placeholders",
+    "Use health affiliation for energy papers or vice versa"
+  ],
+  "figures_per_article": {
+    "min": 5,
+    "max": 7
+  },
+  "reviewer_willingness": "always_yes"
+}

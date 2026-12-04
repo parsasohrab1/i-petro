@@ -1,0 +1,45 @@
+{
+  "updated": "2026-12-04T16:10:00+03:30",
+  "any_fully_registered_this_session": false,
+  "report_fa": "هیچ مقاله‌ای تا مرحله Submit نهایی در پرتال ژورنال ثبت نشده است.",
+  "completed_submissions": [],
+  "remediating_ready": [
+    {
+      "no": 1,
+      "id": "hydrogate",
+      "host": "Journal of Hydrology",
+      "ms_ready": true,
+      "fully_registered": false,
+      "portal": "draft_open_IDE_session; Chrome sign-in cookie wall",
+      "pack": "C:/Users/asus/Documents/articles/hydrogate-joh-upload"
+    },
+    {
+      "no": 2,
+      "id": "hydroguard",
+      "host": "Measurement",
+      "ms_ready": true,
+      "fully_registered": false,
+      "pack": "C:/Users/asus/Documents/articles/hydroguard-meas-upload"
+    },
+    {
+      "no": 3,
+      "id": "stratguard",
+      "host": "Petroleum Geoscience",
+      "ms_ready": true,
+      "fully_registered": false,
+      "reject_theme": "ENGEOS insufficient level/appeal",
+      "pack": "C:/Users/asus/Documents/articles/stratguard-pg-upload"
+    },
+    {
+      "no": 4,
+      "id": "leakgraph",
+      "host": "Journal of Water Resources Planning and Management",
+      "ms_ready": true,
+      "fully_registered": false,
+      "reject_theme": "ESWA insufficient novelty",
+      "pack": "C:/Users/asus/Documents/articles/leakgraph-wdn-upload"
+    }
+  ],
+  "queue_remaining": ["05-hqca-cibm", "06-ai-mdpi-inventory", "07-damops", "08-eorscreen", "09-jimh-97649", "10-jimh-97690", "11-jimh-97692", "12-jimh-97653", "13-cityenergy", "14-apen-recal", "15-gas-offtake", "16-propeller", "17-pi-tuning", "18-co2-storage", "19-adwr-streamflow"],
+  "policy": "remediate reject letter + real data + 5-7 figs + 3-place save + portal submit + reviewer YES"
+}

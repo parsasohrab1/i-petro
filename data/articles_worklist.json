@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T15:20",
+  "updated": "2026-12-04T15:25",
   "mode": "reregister_all_rejects_from_scratch",
   "package": "articles/submission-archive/rereg-from-scratch",
   "same_portal_not_full_rereg": [
@@ -27,8 +27,10 @@
         "REWRITE-hydrogate-streamflow-gating-manuscript.docx",
         "hydrology-4687792.docx"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "reject_remediated_ready_for_portal",
+      "action": "update_content_from_product_repo_then_new_submission",
+      "reject_remediation": "discipline+novelty+significance addressed for JoH",
+      "figures": 6
     },
     {
       "order": 2,
@@ -261,8 +263,27 @@
         "REWRITE-hydrogate-streamflow-gating-manuscript.docx",
         "ADWR-D-26-02170.pdf"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "reject_remediated_ready_for_portal",
+      "action": "update_content_from_product_repo_then_new_submission",
+      "reject_remediation": "discipline+novelty+significance addressed for JoH",
+      "figures": 6
+    },
+    {
+      "order": 20,
+      "id": "barekat-genomics-crmeth",
+      "rejected_from": "Molecular Genetics and Genomics (removed after missed amendment)",
+      "host": "Cell Reports Methods",
+      "product": "barekat-Genomics",
+      "files": [
+        "CRMETH-CR-METHODS-D-26-00833.pdf",
+        "manuscript/cell-reports-methods/barekat-Genomics.docx"
+      ],
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
+      "reg": "CR-METHODS-D-26-00833",
+      "portal": "https://www.editorialmanager.com/CR-METHODS/",
+      "confirmed": "2026-12-03T21:16:34Z",
+      "note": "Editorial Manager already received this manuscript. Confirmation email from Cell Reports Methods. Do not open a second submission."
     }
   ]
 }

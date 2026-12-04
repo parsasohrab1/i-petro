@@ -184,7 +184,7 @@ const SUBS = {
   market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
   events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
   erp:[["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
-  bpms:[["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
+  bpms:[["daily","تسک روزانه"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["applied","اقدام‌شده و در دست بررسی"],["human","مسئول انسانی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
   articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
@@ -383,6 +383,7 @@ function subscribe(){
   S.db.doc("settings/article_mode").onSnapshot(d => { S.artMode = d.exists ? (d.data().map||{}) : {}; render(); }, ()=>{});
   S.db.doc("settings/article_mail").onSnapshot(d => { S.artMail = d.exists ? (d.data().map||{}) : {}; S.artMailAt = d.exists ? d.data().updated||"" : ""; render(); }, ()=>{});
   S.db.doc("settings/planner").onSnapshot(d => { S.planner = d.exists ? d.data() : {}; render(); }, ()=>{});   // {level, auto, last_run}: owner expectation level for the daily planner
+  S.db.doc("settings/daily_board").onSnapshot(d => { S.daily = d.exists ? d.data() : {jobs:[]}; render(); }, ()=>{});   // one place for the standing daily refreshes
   S.db.doc("settings/trl_data").onSnapshot(d => { S.trl = d.exists ? d.data() : {products:{}}; render(); }, ()=>{});   // real-data sources and measured results per TRL-4 product
   S.db.doc("settings/article_deny").onSnapshot(d => { S.artDeny = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/scholar_access").onSnapshot(d => { S.schAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
@@ -537,7 +538,7 @@ function paintNav(){
   $("#mods").innerHTML = visibleModules().map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
   { let subs=(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")?[["mine","تسک‌های من"]]:visibleSubs(S.mod), more="";
     if(S.mod==="bpms"&&!S.subsAll){   // BPMS has 16 sections; show the daily ones and fold the rest behind one button
-      const core=new Set(["home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
+      const core=new Set(["daily","home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
       if(rest.length){ subs=subs.filter(([k])=>core.has(k)||k===S.sub); more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="false">بیشتر (${faNum(rest.length)}) ▾</button>`; } }
     else if(S.mod==="bpms") more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="true">کمتر ▴</button>`;
     const onInv=S.mod==="market"&&INV_SUB_KEYS.has(S.sub);
@@ -1546,6 +1547,32 @@ async function runPlanner(force){
   try{ await S.db.doc("settings/planner").set({...cfg,last_run:day,last_reopened:reopened,updated:now}); }catch(e){}
   if(force) toast(`${faNum(reopened)} تسک تکرارشونده باز شد.`);
 }
+const DAILY_FEEDS = [
+  ["iran","پروژه‌های هوش مصنوعی ایران","روزانه","market","iran"],
+  ["overseas","پروژه‌های بین‌المللی","روزانه","market","overseas"],
+  ["web","طراحی سایت و سئو","روزانه","market","web"],
+  ["events","رویدادهای هوش مصنوعی","روزانه","events","all"],
+  ["scholar","بورسیه‌ی فول‌فاند","روزانه","scholar","todo"],
+  ["investors","سرمایه‌گذاران و شتاب‌دهنده‌ها","هفتگی","market","investors"],
+  ["partners","شرکای کشورهای ستاره‌دار","هفتگی","market","partners"],
+  ["leads","تولیدکنندگان بدون سایت","هفتگی","market","web"]
+];
+VIEWS["bpms.daily"] = () => {
+  const board=S.daily||{}, by={};
+  (board.jobs||[]).forEach(j=>{ by[j.id]=j; });
+  const rows=DAILY_FEEDS.map(([id,title,period,mod,sub])=>{
+    const j=by[id]||{};
+    const st=j.status||"pending";
+    const pill=st==="ok"?"p-ok":st==="failed"?"p-bad":st==="partial"?"p-warn":"p-mute";
+    const label=st==="ok"?"انجام شد":st==="failed"?"ناموفق":st==="partial"?"ناقص":st==="skipped"?"این دور لازم نبود":"در انتظار اولین اجرا";
+    return `<tr>${td("کار",`<b>${esc(j.title||title)}</b>`,"t")}${td("دوره",esc(j.period||period))}${td("آخرین اجرا",j.at?esc(String(j.at).replace("T"," ").slice(0,16)):"—")}${td("وضعیت",`<span class="pill ${pill}">${label}</span>`)}${td("نتیجه",esc(j.detail||"هنوز اجرایی ثبت نشده است."))}${td("",`<button class="btn sm ghost" data-act="goto" data-mod="${mod}" data-sub="${sub}">باز کردن بخش</button>`)}</tr>`;
+  });
+  const ran=board.at?String(board.at).replace("T"," ").slice(0,16):"";
+  return `<p class="note">همه‌ی به‌روزرسانی‌های تکراری داشبورد اینجاست: مناقصه‌ی داخلی و بین‌المللی، طراحی سایت، رویداد، بورسیه، سرمایه‌گذار، شریک و سرنخ. هر روز ساعت ۸ صبح، بدون درخواست جدا، همین فهرست تازه می‌شود و نتیجه‌اش همین‌جا می‌ماند.</p>`+
+    kpis([["آخرین اجرا",ran||"—"],["انجام‌شده",faNum((board.jobs||[]).filter(j=>j.status==="ok").length)],["ناقص یا ناموفق",faNum((board.jobs||[]).filter(j=>j.status==="failed"||j.status==="partial").length), (board.jobs||[]).some(j=>j.status==="failed"||j.status==="partial")]])+
+    table(["کار","دوره","آخرین اجرا","وضعیت","نتیجه",""], rows)+
+    (board.note?`<p class="meta">${esc(board.note)}</p>`:"");
+};
 VIEWS["erp.domains"] = () => {
   const d = (S.settings.domains && S.settings.domains.length) ? S.settings.domains : DOMAINS_DEFAULT;
   return `<div class="grid2">${d.map(x=>`<div class="card"><h3>${esc(x.name)} ${x.suggested?'<span class="pill p-warn">پیشنهاد</span>':""}</h3><p>${esc(x.desc)}</p><p class="meta">محصولات: ${esc(S.products.filter(p=>(p.domains_fa||[]).includes(x.k)).map(p=>p.name).join("، ")||"—")}</p></div>`).join("")}</div>`;
@@ -4785,7 +4812,7 @@ const SENT_ST = {
 };
 // reject pipeline (must all appear in UI): rejected → reason from portal → fixing → ready_reupload → fixed_reuploaded
 const SENT_ROWS = [
- {no:1,journal:"Hydrology (MDPI)",title:"Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",stage:"ready_reupload",reason:"رد شد؛ ۶ آبان ۱۴۰۵ (از ایمیل/سامانه MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"—",next:"ثبت از اول در ژورنال میزبان آب؛ بسته: articles/submission-archive/rereg-from-scratch/01-hydrogate",pdf:"hydrology-4687792.docx",local:"نسخه-ارسالی-الزویر/hydrology-4687792.docx"},
+ {no:1,journal:"Hydrology (MDPI)",title:"Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",stage:"ready_reupload",reason:"رد شد؛ ۶ آبان ۱۴۰۵ (از ایمیل/سامانه MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"—",next:"بازنویسی JoH آماده؛ فایل HydroGate-JoH-from-scratch-manuscript.docx در فولدر/ریپو؛ ثبت از اول در editorialmanager.com/hydrol",pdf:"hydrology-4687792.docx",local:"نسخه-ارسالی-الزویر/hydrology-4687792.docx"},
  {no:2,journal:"Machines (MDPI)",title:"Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",stage:"ready_reupload",reason:"رد شد؛ ۱۵ آبان ۱۴۰۵ (MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"—",next:"ثبت از اول در ژورنال میزبان؛ بسته rereg-from-scratch",pdf:"machines-4711156.docx",local:"نسخه-ارسالی-الزویر/machines-4711156.docx"},
  {no:3,journal:"Energy Geoscience",title:"Certified Facies Sets from Well Logs: Conformal Coverage, Per-Well Reliability and Stratigraphic Decoding",stage:"ready_reupload",reason:"رد شد؛ ۱۵ آبان ۱۴۰۵. سطح علمی و جذابیت کافی دانسته نشد.",status:"رد شده؛ دلیل استخراج‌شده از ایمیل ژورنال",reg:"ENGEOS-D-26-00436",next:"ثبت از اول در ژورنال میزبان زمین‌شناسی نفت؛ بسته 03-stratguard",pdf:"ENGEOS-D-26-00436.pdf",local:"نسخه-ارسالی-الزویر/ENGEOS-D-26-00436.pdf"},
  {no:4,journal:"Expert Systems with Applications",title:"Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",stage:"ready_reupload",reason:"رد شد؛ ۴ آذر ۱۴۰۵. نوآوری ناکافی.",status:"رد شده؛ دلیل استخراج‌شده از Editorial Manager",reg:"ESWA-D-26-47625",next:"ثبت از اول در ژورنال میزبان نشت/آب؛ بسته 04-leakgraph",pdf:"ESWA-D-26-47625.pdf",local:"نسخه-ارسالی-الزویر/ESWA-D-26-47625.pdf"},
