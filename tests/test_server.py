@@ -282,8 +282,6 @@ def test_request_claim_updates_source_and_creates_bpms_task(env):
 
 def test_direct_task_creation_respects_delegation_policy(env):
     ann, bob, boss = client_as(env, "ann"), client_as(env, "bob"), client_as(env, "boss")
-    # Previous test may have authorized Ann; reset the owner-managed delegation list for isolation.
-    assert boss.put("/api/doc", params={"path": "settings/task_assigners"}, json={"ids": []}, headers=H).status_code == 200
     own = ann.post("/api/tasks/create", json={"title": "Self task", "desc": "Do work"}, headers=H)
     assert own.status_code == 200, own.text
     assert ann.get("/api/doc", params={"path": f"tasks/{own.json()['id']}"}).status_code == 200

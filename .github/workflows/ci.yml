@@ -30,9 +30,6 @@ jobs:
       - name: Python syntax
         run: python -m compileall -q agent
 
-      - name: Unit tests
-        run: python -m pytest -q tests
-
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -52,6 +49,10 @@ jobs:
           for f in config.json *_seed.json platform/*.json data/*.json; do
             python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$f" || { echo "::error file=$f::invalid JSON"; exit 1; }
           done
+
+      # Run the complete suite last so syntax/asset checks still execute when a data invariant fails.
+      - name: Unit tests
+        run: python -m pytest -q tests
 
   server:
     runs-on: ubuntu-latest
