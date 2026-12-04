@@ -357,7 +357,7 @@ async def claim_task(request: Request, user=Depends(current_user)):
                       (Jsonb(updated_source),user["id"],source_path))
         audit.record(c,user["id"],"task_claim" if assignee==user["id"] else "task_delegate",
                      task_path,audit.client_ip(request))
-        audit.record(c,user["id],"task_pool_consume",source_path,audit.client_ip(request))
+        audit.record(c,user["id"],"task_pool_consume",source_path,audit.client_ip(request))
     publish({"path":task_path,"parent":"tasks"})
     publish({"path":source_path,"parent":"market/data/"+("pool" if source=="pool" else "requests")})
     return {"ok":True,"id":task_id,"assignee":assignee}
