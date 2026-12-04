@@ -45,8 +45,20 @@ def add_heading(doc, text):
     p.runs[0].font.size = Pt(13)
 
 def add_draft_notice(doc, trl):
-    p = doc.add_paragraph(f"DRAFT. System at {trl}. Results pending validation. All specifications are design targets, not measured results. Submitting team member: Parsa Babaei.")
-    p.runs[0].font.italic = True
+    # Internal production notes do not belong in a submission manuscript.
+    # Validation status and design targets remain stated in the abstract and Methods/Results.
+    return
+
+def add_author_line(doc, affiliation=""):
+    p = doc.add_paragraph("Mohammad Parsa Sohrabi")
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.runs[0].font.size = Pt(11)
+    if affiliation:
+        p = doc.add_paragraph(affiliation)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.runs[0].font.size = Pt(10)
+    p = doc.add_paragraph("Corresponding author: oil.ms.sohrabi@gmail.com")
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.runs[0].font.size = Pt(10)
 
 manuscripts = {}
@@ -55,6 +67,7 @@ manuscripts = {}
 print("1. Generating iEMS (energy/carbon only)...")
 doc = create_doc()
 add_title(doc, "Intelligent Energy and Carbon Management for Petrochemical Units")
+add_author_line(doc, "Petro Pala Toos, Tehran, Iran")
 
 add_heading(doc, "Abstract")
 doc.add_paragraph(drafts_data["drafts"]["applied_energy_elsevier"]["abstract"]["text"])
@@ -129,6 +142,7 @@ print(f"   {word_count} words (honest, no padding)")
 print("2. Generating Mili (UAV decision only)...")
 doc = create_doc()
 add_title(doc, "Multi-Mode Adaptive Decision System for UAV Missions")
+add_author_line(doc)
 
 add_heading(doc, "Abstract")
 doc.add_paragraph(drafts_data["drafts"]["intellisys_2027_ml"]["abstract"]["text"])
@@ -199,6 +213,7 @@ print(f"   {word_count} words (honest, no padding)")
 print("3. Generating iEOR (reservoir optimization only)...")
 doc = create_doc()
 add_title(doc, "AI-Based Enhanced Oil Recovery Injection Optimization")
+add_author_line(doc, "Petro Pala Toos, Tehran, Iran")
 
 add_heading(doc, "Abstract")
 doc.add_paragraph(drafts_data["drafts"]["global_energy_show_2027"]["abstract"]["text"])
@@ -266,6 +281,7 @@ print(f"   {word_count} words (honest, no padding)")
 print("4. Generating Methanol (reformer/catalyst only)...")
 doc = create_doc()
 add_title(doc, "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation")
+add_author_line(doc, "Petro Pala Toos, Tehran, Iran")
 
 add_heading(doc, "Abstract")
 doc.add_paragraph(drafts_data["drafts"]["eign_2027_gas"]["abstract"]["text"])
