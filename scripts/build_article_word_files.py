@@ -24,6 +24,7 @@ the "reg" sub-tab and the VIEWS["articles.reg"] view).
 usage: python scripts/build_article_word_files.py
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -43,7 +44,7 @@ MSMAP = json.load(open(ROOT / "outputs/manuscripts/manuscripts.json", encoding="
 DRAFTS = json.load(open(ROOT / "data/article_drafts.json", encoding="utf-8"))["drafts"]
 INDEX_HTML = ROOT / "platform/index.html"
 OUT = ROOT / "outputs/article_word_files"
-DL = Path("/home/z/my-project/download/articles_word")
+DL = Path(os.environ.get("IPETRO_WORD_DOWNLOAD_DIR", "/tmp/ipetro-article-word-download"))
 EXPORT = ROOT / "data/articles_export"
 GH = "https://github.com/parsasohrab1/"
 SUB_FAM = "outputs/manuscripts/"
