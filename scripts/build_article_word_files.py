@@ -85,7 +85,9 @@ def blocks_from_paras(paras):
             continue
         if "Mohammad Parsa Sohrabi" in t and ("Petro Pala Toos" in t or "Parsa International Group" in t):
             continue
-        if re.match(r"^(\d+\.\d*|\d+\s+[A-Z]|Abstract$|References$|Keywords$|Acknowledg)", t):
+        if not blocks:
+            blocks.append({"t": "title", "x": t})
+        elif re.match(r"^(\d+\.\d*|\d+\s+[A-Z]|Abstract$|References$|Keywords$|Acknowledg)", t):
             blocks.append({"t": "h", "x": t})
         else:
             blocks.append({"t": "p", "x": t})
@@ -192,7 +194,7 @@ def set_style(doc):
 
 def para(doc, text="", align=None, bold=False, italic=False, size=12, rtl=False, space_after=6):
     p = doc.add_paragraph()
-    p.paragraph_format.line_spacing = 1.3
+    p.paragraph_format.line_spacing = 1.5
     p.paragraph_format.space_after = Pt(space_after)
     if align is not None:
         p.alignment = align
