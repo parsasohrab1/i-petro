@@ -83,7 +83,7 @@ def blocks_from_paras(paras):
             continue
         if re.match(r"^(DRAFT\. System at|Submitting team member:)", t, re.I):
             continue
-        if "Mohammad Parsa Sohrabi" in t and ("Petro Pala Toos" in t or "Parsa International Group" in t):
+        if "Mohammad Parsa Sohrabi" in t or re.match(r"^(Petro Pala Toos|Parsa International Group)(,|$)", t):
             continue
         if not blocks:
             blocks.append({"t": "title", "x": t})
