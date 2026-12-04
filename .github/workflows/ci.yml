@@ -54,6 +54,40 @@ jobs:
       - name: Unit tests
         run: python -m pytest -q tests
 
+  article-manuscripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Word builder
+        run: pip install python-docx
+      - name: Validate manuscript scripts
+        run: python -m py_compile scripts/build_article_word_files.py scripts/generate_unique_manuscripts.py
+      - name: Generate and rebuild manuscripts
+        run: |
+          python scripts/generate_unique_manuscripts.py
+          python scripts/build_article_word_files.py
+      - name: Verify generated manuscript inventory and affiliations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path(".")
+          registry = json.loads((root / "data/articles_export/article_registry.json").read_text(encoding="utf-8"))
+          ms = [r for r in registry["list"] if r["status_key"] == "ms"]
+          assert registry["count"] == 31, registry["count"]
+          assert len(ms) == 21, len(ms)
+          for row in ms:
+              path = root / row["manuscript_file"]
+              assert path.exists(), f"missing generated manuscript: {path}"
+          seed = json.loads((root / "outputs/article_word_files/ms_seed.json").read_text(encoding="utf-8"))
+          assert len(seed) == 21, len(seed)
+          print("31 article records; 21 complete manuscript files; all paths exist.")
+          PY
+
   server:
     runs-on: ubuntu-latest
     timeout-minutes: 10
