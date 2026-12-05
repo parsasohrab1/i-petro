@@ -201,7 +201,7 @@
       "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellence-scholarship.html",
       "source": "platform seed (researched earlier)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Recommendation letter submitted by Nosratali Ashrafi Nov 9; new portal password issued Nov 12",
       "origin": "seed",
       "visible": true
     },
@@ -571,9 +571,9 @@
       "url": "https://www.applykite.com/positions/15-fully-funded-phd-positions-in-rna-splicing-genomics-cancer-and-rna-therapeutics-decodes-msca-doctoral-network-u3ukj6nxpk",
       "source": "platform seed (researched earlier)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Interviews ongoing, ~30% filled",
       "origin": "seed",
-      "status0": "applied",
+      "status0": "new",
       "visible": true
     },
     {
@@ -895,9 +895,10 @@
       "url": "https://www.maxplanckschools.de",
       "source": "academicpositions (2026-10)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Submitted; both referees (Ashrafi, Nouri) submitted",
       "origin": "seed",
-      "visible": true
+      "visible": true,
+      "status0": "new"
     },
     {
       "id": "mpi_inf",
@@ -1026,7 +1027,7 @@
       "field": "یادگیری ماشین و هوش مصنوعی",
       "support": "تأمین مالی از طریق استاد/دانشگاه؛ بورس مستقل نیست",
       "deadline": "2026-12-01",
-      "deadline_note": "۱ دسامبر ۲۰۲۶ – مرحله‌ی تطبیق با استاد، نه بورس",
+      "deadline_note": "Final deadline Dec 1 2026 23:59 ET; Chris Pal and Jun Ding added as supervisors",
       "url": "https://mila.quebec/en/prospective-students/",
       "source": "mila.quebec (جست‌وجوی ۲۰۲۶-۱۰-۲۵)",
       "ai_relevant": true,
@@ -1036,7 +1037,8 @@
       "levels": [
         "phd"
       ],
-      "visible": true
+      "visible": true,
+      "note": "Final deadline Dec 1 2026 23:59 ET; Chris Pal and Jun Ding added as supervisors"
     },
     {
       "id": "vector_gsp",
@@ -1383,13 +1385,13 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "Declined due to research mismatch (Nov 3, 2026)",
+      "note": "Declined Nov 3 due to research mismatch",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "declined",
       "professor_email": "matthew.j.howard@kcl.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a25970d6ff5e9",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_brent_young",
@@ -1410,7 +1412,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "away",
       "professor_email": "b.young@auckland.ac.nz",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a0ed6bb223e20",
       "visible": true
@@ -1431,13 +1432,13 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "",
+      "note": "Rejected Nov 10 → closed; added replacement task",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "declined",
       "professor_email": "florian.buettner@dkfz-heidelberg.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a0c5ee0465152",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_student_recruitment",
@@ -1458,7 +1459,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "inquiry_sent",
       "professor_email": "student-recruitment@crick.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a09c06f7b700a",
       "visible": true
@@ -1482,10 +1482,10 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "declined",
       "professor_email": "jefr@dtu.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19c77a7ddda64f",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_behzad_elahifar",
@@ -1506,7 +1506,6 @@
       "note": "No opening now, maybe in ~4 months",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "waiting",
       "professor_email": "behzad.elahifar@ntnu.no",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19b4c496b9d215",
       "visible": true
@@ -1530,7 +1529,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "inquiry_sent",
       "professor_email": "office@mine.kyushu-u.ac.jp",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19a2c4b3e40e94",
       "visible": true
@@ -1554,7 +1552,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "inquiry_sent",
       "professor_email": "A.Abdi@derby.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a198da9e606b685",
       "visible": true
@@ -1578,7 +1575,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "messages-noreply@linkedin.com",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1930304cef3de0",
       "visible": true
@@ -1602,10 +1598,10 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "declined",
       "professor_email": "pcha@dtu.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1919824e62a6b1",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_philip_jaeger",
@@ -1626,7 +1622,6 @@
       "note": "Requested ML paper",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "positive_response",
       "professor_email": "philip.jaeger@tu-clausthal.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1915d866f3a639",
       "visible": true
@@ -1650,7 +1645,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "away",
       "professor_email": "s.guennemann@tum.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19131d21afe014",
       "visible": true
@@ -1674,7 +1668,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "F.C.Vossepoel@tudelft.nl",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1911a7aeebc43d",
       "visible": true
@@ -1698,7 +1691,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "I.Murray@ed.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a191165ac1a3ce1",
       "visible": true
@@ -1722,7 +1714,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "seldin@di.ku.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a191053dee72e93",
       "visible": true
@@ -1746,10 +1737,177 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-15",
-      "status": "inquiry_sent",
       "professor_email": "updates-noreply@linkedin.com",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1409d4964d4506",
       "visible": true
+    },
+    {
+      "id": "copenhagen_diku_bureaucracy",
+      "name": "Copenhagen DIKU – Street-level Bureaucracy PhD",
+      "uni": "University of Copenhagen – DIKU",
+      "field": "AI and regulation (limited fit with engineering background)",
+      "support": "MSCA Doctoral Network, 3 years, stipend",
+      "deadline": "2026-11-22",
+      "deadline_note": "Nov 22, 2026 23:59 (GMT+1)",
+      "url": "https://www.applykite.com/positions/phd-fellowship-in-street-level-bureaucracy-of-regulatory-implementation-for-ai-at-the-university-of-copenhagen-58j8b0o3mh",
+      "source": "applykite",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "دانمارک",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Application received Nov 10",
+      "status0": "new"
+    },
+    {
+      "id": "imprs_is_nov15",
+      "name": "IMPRS-IS deadline Nov 15",
+      "uni": "Max Planck Institute for Intelligent Systems",
+      "field": "Machine learning, robotics, computer vision",
+      "support": "Fully funded",
+      "deadline": "2026-11-15",
+      "deadline_note": "Nov 15, 2026",
+      "url": "https://imprs.is.mpg.de/application",
+      "source": "platform seed",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "آلمان",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Deadline Nov 15",
+      "status0": "new"
+    },
+    {
+      "id": "copenhagen_regulaire_msca",
+      "name": "Copenhagen REGULAIRE (MSCA)",
+      "uni": "University of Copenhagen",
+      "field": "AI regulation",
+      "support": "MSCA",
+      "deadline": "",
+      "deadline_note": "Deadline extended, new date unknown",
+      "url": "",
+      "source": "platform seed",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "دانمارک",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Deadline extended",
+      "status0": "new"
+    },
+    {
+      "id": "liverpool_management_lyons",
+      "name": "Liverpool Management School (A.C. Lyons)",
+      "uni": "University of Liverpool Management School",
+      "field": "Management",
+      "support": "TBD",
+      "deadline": "2026-11-27",
+      "deadline_note": "Nov 27, 2026",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": false,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Enquiry sent to A.C. Lyons, deadline Nov 27",
+      "status0": "new"
+    },
+    {
+      "id": "manchester_ambs_chen",
+      "name": "Manchester AMBS (Yu-wang Chen)",
+      "uni": "Alliance Manchester Business School",
+      "field": "Business and management",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": false,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Declined Nov 13 → closed; added replacement task",
+      "status0": "skipped"
+    },
+    {
+      "id": "manchester_03189697",
+      "name": "Manchester application 03189697",
+      "uni": "University of Manchester",
+      "field": "TBD",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Application 03189697: Ashrafi reference received ~Nov 27",
+      "status0": "new"
+    },
+    {
+      "id": "ucl_hadjivasiliou",
+      "name": "UCL (Zena Hadjivasiliou)",
+      "uni": "University College London",
+      "field": "TBD",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "Closed (deadline passed) unless online application exists",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Closed (deadline passed)",
+      "status0": "skipped"
+    },
+    {
+      "id": "oxford_eit_ellison_2027",
+      "name": "EIT Graduate / Ellison Scholars (Oxford 2027)",
+      "uni": "University of Oxford",
+      "field": "TBD",
+      "support": "Full funding",
+      "deadline": "2026-12-09",
+      "deadline_note": "Referees due Dec 9 2026 17:00 UK",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "note": "Application submitted; referees due Dec 9 2026 17:00 UK; some missing",
+      "status0": "new"
     }
   ],
   "_us_exclusion_note": "US scholarships remain excluded from this dashboard. Iran remains under full US entry restriction (Presidential Proclamation 10998, 'Suspension of Entry of Immigrants and Nonimmigrants from Certain Countries'). This restriction affects F-1 student visas and J-1 exchange visas for Iranian nationals. Verified as of November 8, 2026 (Tehran time). US-based scholarships/PhD positions are flagged as visible=false when present in the data. Papers and article submissions to US journals and conferences remain completely unaffected by this policy."
