@@ -890,7 +890,24 @@ function ipCompose(t,lang,partner){
 const ipB64 = str => { const u=new TextEncoder().encode(str); let b=""; u.forEach(c=>b+=String.fromCharCode(c)); return btoa(b); };
 const ipHdr = str => /^[ -~]*$/.test(str) ? str : "=?UTF-8?B?"+ipB64(str)+"?=";
 
-// Convert image to PDF: draw on canvas, export as JPEG, wrap in minimal PDF
+// Convert image to PDF: draw on canvas, export as JPEG, wrap in a minimal one-page A4 PDF.
+// Assembled from Uint8Array parts (never one JS string) so the binary JPEG is not UTF-8 encoded; /Length and xref offsets are byte counts.
+function jpegToPDFBytes(jpegBytes,pxW,pxH,dispW,dispH){
+  const enc=new TextEncoder(), pageW=595, pageH=842, parts=[], offs=[]; let pos=0;
+  const put=x=>{ const u=typeof x==="string"?enc.encode(x):x; parts.push(u); pos+=u.length; };
+  const stream=enc.encode(`q\n${dispW} 0 0 ${dispH} ${Math.round((pageW-dispW)/2)} ${Math.round((pageH-dispH)/2)} cm\n/Im Do\nQ\n`);
+  put("%PDF-1.4\n"); put(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+  offs[1]=pos; put(`1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n`);
+  offs[2]=pos; put(`2 0 obj\n<</Type/Pages/Count 1/Kids[3 0 R]>>\nendobj\n`);
+  offs[3]=pos; put(`3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pageW} ${pageH}]/Resources<</XObject<</Im 5 0 R>>>>/Contents 4 0 R>>\nendobj\n`);
+  offs[4]=pos; put(`4 0 obj\n<</Length ${stream.length}>>\nstream\n`); put(stream); put(`\nendstream\nendobj\n`);
+  offs[5]=pos; put(`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${pxW}/Height ${pxH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpegBytes.length}>>\nstream\n`); put(jpegBytes); put(`\nendstream\nendobj\n`);
+  const xrefStart=pos;
+  put(`xref\n0 6\n0000000000 65535 f \n`+[1,2,3,4,5].map(i=>String(offs[i]).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xrefStart}\n%%EOF\n`);
+  const out=new Uint8Array(pos); let o=0; for(const p of parts){ out.set(p,o); o+=p.length; }
+  return out;
+}
+const ipB64ToBytes = b64 => { const bin=atob(b64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; };
 async function imageToPDF(blob){
   try{
     const img=await createImageBitmap(blob);
@@ -898,25 +915,12 @@ async function imageToPDF(blob){
     const w=img.width, h=img.height;
     const pageW=595, pageH=842;
     const scale=Math.min(pageW/Math.max(w,1), pageH/Math.max(h,1), 1);
-    const imgW=Math.round(w*scale), imgH=Math.round(h*scale);
+    const imgW=Math.max(1,Math.round(w*scale)), imgH=Math.max(1,Math.round(h*scale));
     canvas.width=imgW; canvas.height=imgH;
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,imgW,imgH);
     ctx.drawImage(img,0,0,imgW,imgH);
-    const jpegDataUrl=canvas.toDataURL("image/jpeg",0.90);
-    const jpegB64=jpegDataUrl.split(",")[1];
-    const jpegBytes=atob(jpegB64);
-    const jpegLen=jpegBytes.length;
-    const stream=`q\n${imgW} 0 0 ${imgH} ${Math.round((pageW-imgW)/2)} ${Math.round((pageH-imgH)/2)} cm\n/Im Do\nQ\n`;
-    const obj1=`1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n`;
-    const obj2=`2 0 obj\n<</Type/Pages/Count 1/Kids[3 0 R]>>\nendobj\n`;
-    const obj3=`3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pageW} ${pageH}]/Resources<</XObject<</Im 5 0 R>>>>/Contents 4 0 R>>\nendobj\n`;
-    const obj4=`4 0 obj\n<</Length ${stream.length}>>\nstream\n${stream}endstream\nendobj\n`;
-    const obj5=`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${imgW}/Height ${imgH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpegLen}>>\nstream\n${jpegBytes}endstream\nendobj\n`;
-    const header="%PDF-1.4\n";
-    const body=header+obj1+obj2+obj3+obj4+obj5;
-    const p1=header.length, p2=p1+obj1.length, p3=p2+obj2.length, p4=p3+obj3.length, p5=p4+obj4.length;
-    const xrefStart=body.length;
-    const xref=`xref\n0 6\n0000000000 65535 f \n${String(p1).padStart(10,"0")} 00000 n \n${String(p2).padStart(10,"0")} 00000 n \n${String(p3).padStart(10,"0")} 00000 n \n${String(p4).padStart(10,"0")} 00000 n \n${String(p5).padStart(10,"0")} 00000 n \ntrailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xrefStart}\n%%EOF`;
-    return new Blob([body+xref],{type:"application/pdf"});
+    const jpegBytes=ipB64ToBytes(canvas.toDataURL("image/jpeg",0.90).split(",")[1]);
+    return new Blob([jpegToPDFBytes(jpegBytes,imgW,imgH,imgW,imgH)],{type:"application/pdf"});
   }catch(e){console.error("imageToPDF error:",e);throw e;}
 }
 
@@ -926,6 +930,11 @@ function encodeRFC2231(str){
   return `utf-8''${enc}`;
 }
 
+// Base64 of raw bytes, built in 0x8000-byte chunks so large files do not overflow the call stack
+function ipBytesB64(u8){
+  let bin=""; for(let i=0;i<u8.length;i+=0x8000) bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
+  return btoa(bin);
+}
 // Build MIME multipart/mixed email with attachments
 async function buildMIME(from,to,cc,subject,bodyText,attachments){
   const CRLF="\r\n", boundary="----=iPetro_"+Date.now()+"_"+Math.random().toString(36).slice(2);
@@ -935,10 +944,10 @@ async function buildMIME(from,to,cc,subject,bodyText,attachments){
     (ipB64(bodyText).match(/.{1,76}/g)||[]).join(CRLF)].filter(Boolean);
   
   for(const att of attachments){
-    const bytes=await att.blob.arrayBuffer();
-    const b64=btoa(String.fromCharCode(...new Uint8Array(bytes))).match(/.{1,76}/g)||[];
+    const b64=ipBytesB64(new Uint8Array(await att.blob.arrayBuffer())), wrapped=[];
+    for(let i=0;i<b64.length;i+=76) wrapped.push(b64.slice(i,i+76));   // 76-char lines; joined once (no spread: large files would overflow the stack)
     lines.push("",`--${boundary}`,`Content-Type: application/pdf; name="${ipHdr(att.name)}"`,
-      "Content-Transfer-Encoding: base64",`Content-Disposition: attachment; filename*=${encodeRFC2231(att.name)}`,"",...b64);
+      "Content-Transfer-Encoding: base64",`Content-Disposition: attachment; filename*=${encodeRFC2231(att.name)}`,"",wrapped.join(CRLF));
   }
   lines.push("",`--${boundary}--`,"");
   return lines.join(CRLF);
@@ -958,25 +967,34 @@ function selectDocsForTender(t){
   }
   return selected;
 }
+// Name of a company document for messages (falls back to the id)
+const ipDocName = id => { try{ const d=["parsa","ppt"].flatMap(k=>cdocList(k)||[]).find(x=>x&&x.id===id); return (d&&d.name)||String(id); }catch(e){ return String(id); } };
+// Fetch the selected documents as PDFs; every file that fails is reported to the user by name (never dropped silently)
+async function ipLoadAttachments(docIds){
+  const out=[];
+  for(const id of docIds){
+    let name="";
+    try{
+      const r=await cdocFetch(id); const blob=r.blob; name=r.name||"";
+      const isPDF=blob.type==="application/pdf"||name.toLowerCase().endsWith(".pdf");
+      const pdfBlob=isPDF?blob:await imageToPDF(blob);
+      const fn=(name.replace(/\.(jpe?g|png|gif|webp|pdf)$/i,"")||"document")+".pdf";
+      out.push({blob:pdfBlob,name:fn});
+    }catch(e){ console.error("Attachment error:",id,e); toast(`پیوست «${name||ipDocName(id)}» اضافه نشد`); }
+  }
+  return out;
+}
+// Enclosure list in the draft's language: Persian for fa, English otherwise
+const ipAttList = (attachments,lang) => !attachments.length ? "" : (lang==="fa"?"\n\nپیوست‌ها:\n":"\n\nEnclosures:\n")+attachments.map(a=>"• "+a.name).join("\n");
 async function ipDrafts(t){
   const k=ipKey(t), partners=(((S.ip.countries||{})[k]||{}).partners)||[]; if(!partners.length){ toast("شریکی ثبت نشده است."); return; }
   const files=[]; let noMail=0;
   const docIds=S.ipSelectedDocs&&S.ipSelectedDocs[t.id]?S.ipSelectedDocs[t.id]:selectDocsForTender(t);
-  const attachments=[];
-  for(const id of docIds){
-    try{
-      const {blob,name}=await cdocFetch(id);
-      const isPDF=blob.type==="application/pdf"||(name||"").toLowerCase().endsWith(".pdf");
-      const pdfBlob=isPDF?blob:await imageToPDF(blob);
-      const fn=(name.replace(/\.(jpe?g|png|gif|webp|pdf)$/i,"")||"document")+".pdf";
-      attachments.push({blob:pdfBlob,name:fn});
-    }catch(e){console.error("Attachment error:",id,e);}
-  }
-  const attList=attachments.length?"\n\nEnclosures:\n"+attachments.map(a=>"• "+a.name).join("\n"):"";
-  const attListFa=attachments.length?"\n\nپیوست‌ها:\n"+attachments.map(a=>"• "+a.name).join("\n"):"";
-  
+  const attachments=await ipLoadAttachments(docIds);
+  const lang="en";   // partner drafts are composed in English (ipCompose below)
+  const attList=ipAttList(attachments,lang);
   for(const [i,x] of partners.entries()){
-    const m=ipCompose(t,"en",x), to=(x.email||"").trim(); if(!to) noMail++;
+    const m=ipCompose(t,lang,x), to=(x.email||"").trim(); if(!to) noMail++;
     const bodyWithAtt=m.body+attList;
     const eml=await buildMIME(ipFromHdr(t.id),to,IP_CC,m.subject,bodyWithAtt,attachments);
     files.push({name:String(i+1).padStart(2,"0")+"_"+String(x.name||"partner").replace(/[^A-Za-z0-9]+/g,"_").slice(0,40)+".eml",data:eml});
@@ -992,19 +1010,8 @@ async function ipCopyText(text){
 async function ipEml(t,lang,to){
   const m=ipCompose(t,lang);
   const docIds=S.ipSelectedDocs&&S.ipSelectedDocs[t.id]?S.ipSelectedDocs[t.id]:selectDocsForTender(t);
-  const attachments=[];
-  for(const id of docIds){
-    try{
-      const {blob,name}=await cdocFetch(id);
-      const isPDF=blob.type==="application/pdf"||(name||"").toLowerCase().endsWith(".pdf");
-      const pdfBlob=isPDF?blob:await imageToPDF(blob);
-      const fn=(name.replace(/\.(jpe?g|png|gif|webp|pdf)$/i,"")||"document")+".pdf";
-      attachments.push({blob:pdfBlob,name:fn});
-    }catch(e){console.error("Attachment error:",id,e);}
-  }
-  const attListEn=attachments.length?"\n\nEnclosures:\n"+attachments.map(a=>"• "+a.name).join("\n"):"";
-  const attListFa=attachments.length?"\n\nپیوست‌ها:\n"+attachments.map(a=>"• "+a.name).join("\n"):"";
-  const attList=lang==="en"?attListEn:attListFa;
+  const attachments=await ipLoadAttachments(docIds);
+  const attList=ipAttList(attachments,lang);
   const bodyWithAtt=m.body+attList;
   const eml=await buildMIME(ipFromHdr(t.id),to,IP_CC,m.subject,bodyWithAtt,attachments);
   const blob=new Blob([eml],{type:"message/rfc822"}), fn="partner-"+(lang||"en")+".eml";
@@ -5913,7 +5920,7 @@ document.addEventListener("click", async e => {
       break; }
     case "ip-owner-task": { const t=S.m.tenders.find(x=>x.id===id); if(!t) break; taskForm({title:"ارسال ایمیل به شرکای تجاری – "+ipShort(t.title), desc:"پروژه: "+t.title+"\nخریدار: "+(t.buyer||"—")+"\nمهلت: "+(t.deadline||"—")+"\nایمیل شرکا را از سایت رسمی هر شرکت پیدا کنید، درفت‌ها را بسازید و از ایمیل شرکت (info@parsaint.group) با CC به ایمیل شخصی ارسال کنید. نام شما به‌عنوان فرستنده در ایمیل‌ها درج می‌شود.", ip_tender:t.id, team:"ai", due:addDays(today(),3)}); break; }
     case "ip-drafts": { const t=S.m.tenders.find(x=>x.id===id); if(!t) break; await ipDrafts(t); break; }
-    case "ip-dl-pdfs": { if(!S.ipTid) break; const t=S.m.tenders.find(x=>x.id===S.ipTid); if(!t) break; const docIds=S.ipSelectedDocs&&S.ipSelectedDocs[S.ipTid]?S.ipSelectedDocs[S.ipTid]:selectDocsForTender(t); if(!docIds.length){ toast("هیچ مدرکی انتخاب نشده است."); break; } const files=[]; for(const did of docIds){ try{ const {blob,name}=await cdocFetch(did); const isPDF=blob.type==="application/pdf"||(name||"").toLowerCase().endsWith(".pdf"); const pdfBlob=isPDF?blob:await imageToPDF(blob); const fn=(name.replace(/\.(jpe?g|png|gif|webp|pdf)$/i,"")||"document")+".pdf"; files.push({name:fn,data:pdfBlob}); }catch(e){console.error("PDF fetch error:",did,e);} } if(!files.length){ toast("دریافت فایل‌ها انجام نشد."); break; } const bytes=await zipStore(files.map(f=>({name:f.name,data:f.data}))), blob=new Blob([bytes],{type:"application/zip"}), fn=`tender-docs-${t.id||"draft"}.zip`; try{ if(S.downloads) await S.downloads.save({filename:fn,data:blob}); else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fn; a.click(); } toast(`${faNum(files.length)} فایل PDF دانلود شد.`); } catch(err){ if(!err||err.code!=="declined") toast("دریافت ZIP انجام نشد."); } break; }
+    case "ip-dl-pdfs": { if(!S.ipTid) break; const t=S.m.tenders.find(x=>x.id===S.ipTid); if(!t) break; const docIds=S.ipSelectedDocs&&S.ipSelectedDocs[S.ipTid]?S.ipSelectedDocs[S.ipTid]:selectDocsForTender(t); if(!docIds.length){ toast("هیچ مدرکی انتخاب نشده است."); break; } const files=(await ipLoadAttachments(docIds)).map(a=>({name:a.name,data:a.blob})); if(!files.length){ toast("دریافت فایل‌ها انجام نشد."); break; } const bytes=await zipStore(files.map(f=>({name:f.name,data:f.data}))), blob=new Blob([bytes],{type:"application/zip"}), fn=`tender-docs-${t.id||"draft"}.zip`; try{ if(S.downloads) await S.downloads.save({filename:fn,data:blob}); else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fn; a.click(); } toast(`${faNum(files.length)} فایل PDF دانلود شد.`); } catch(err){ if(!err||err.code!=="declined") toast("دریافت ZIP انجام نشد."); } break; }
     case "ip-copy": { const el=$("#ipBody"); if(el){ el.focus(); el.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} if(!ok){ try{ await navigator.clipboard.writeText(el.value); ok=true; }catch(e){} } toast(ok?"متن کپی شد.":"متن انتخاب شد؛ با Ctrl+C کپی کنید."); } break; }
     case "ip-task": { const t=S.m.tenders.find(x=>x.id===id); if(!t||!isAdmin()) break; const k=ipKey(t); await ctAdd(`برای پروژه‌ی بین‌المللی «${t.title}» (خریدار: ${t.buyer}، کشور: ${k?IP_C[k][0]:t.country}، مهلت: ${t.deadline||"—"}) شریک تجاری محلی پیدا کن: ۱) با جست‌وجوی وب ۵ شرکت واقعی در همان کشور یا شهر که با موضوع پروژه هم‌خوان‌اند (یکپارچه‌ساز، شرکت مهندسی یا مشاور با سابقه‌ی مشابه) پیدا کن و در سند settings/intl_partners زیر کشور ثبت کن با نام، شهر، نوع، دلیل و لینک منبع؛ ۲) برای هر شرکت ایمیل دو زبانه (انگلیسی و زبان رسمی) را به‌صورت درفت در صندوق ایمیل شرکت (info@parsaint.group، نه Gmail شخصی) بساز و در آن گیرنده را با ایمیل رسمی همان شرکت پر کن و oil.ms.sohrabi@gmail.com را CC بگذار؛ در متن بنویس که ارائه‌ی نیازمندی‌های کارفرما و مدارک خواسته‌شده با شریک و کدنویسی و اجرای فنی با ماست؛ ۳) هیچ ایمیلی ارسال نکن.`,{kind:"partner_search",venue:id,name:"شریک محلی → "+(t.buyer||t.title)}); break; }
     case "bi-task": { const x=((S.bi&&S.bi.list)||[])[Number(b.dataset.i)]; if(!x||!isAdmin()) break; await ctAdd(`برای ایده‌ی محصول نو «${x.name}» (حوزه: ${x.area}) تسک: ۱) تعریف محصول (مسئله، نوآوری، داده، TRL هدف) بر پایه‌ی نیاز جهانی: ${x.need}؛ ۲) آنچه در سبد داریم: ${x.existing||"چیزی نیست"}؛ باقی‌مانده: ${x.remaining||""}؛ ۳) ساخت ریپوی جدید محلی با git و اسکافلد و توسعه‌ی اولیه با تست؛ ۴) فهرست «نباید فاش شود» برای مسیر ثبت اختراع و چکیده‌ی مقاله‌ی احتمالی. اولین گام: ${x.first||""}. قاعده: همه‌ی محصولات در مسیر ثبت اختراع‌اند؛ روش ادعاشده فاش نشود. قاعده‌ی کیفیت: هر محصول جدید باید یا به پرونده‌ی ثبت اختراع یا به مقاله‌ی ژورنال تبدیل شود. پیش از شروع: ۱) جست‌وجوی پیشینه و نوآوری واقعی؛ ۲) داده‌ی واقعی و عمومی؛ ۳) نتیجه‌ی قابل اندازه‌گیری و تکرارپذیر (نتیجه‌ی منفی صادقانه گزارش شود و مقدار اندازه‌گیری‌نشده [to be measured] بماند)؛ ۴) مقصد مشخص: پتنت یا ژورنال با قالبش؛ ۵) روش ادعاشده پیش از ثبت فاش نشود.`,{kind:"new_product",name:"ایده‌ی نو → "+x.name}); break; }

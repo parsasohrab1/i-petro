@@ -201,7 +201,7 @@
       "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellence-scholarship.html",
       "source": "platform seed (researched earlier)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Recommendation letter submitted by Nosratali Ashrafi Nov 9; new portal password issued Nov 12",
       "origin": "seed",
       "visible": true
     },
@@ -571,10 +571,11 @@
       "url": "https://www.applykite.com/positions/15-fully-funded-phd-positions-in-rna-splicing-genomics-cancer-and-rna-therapeutics-decodes-msca-doctoral-network-u3ukj6nxpk",
       "source": "platform seed (researched earlier)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Interviews ongoing, ~30% filled",
       "origin": "seed",
       "status0": "applied",
-      "visible": true
+      "visible": true,
+      "status": "pending"
     },
     {
       "id": "derby_ai_phd",
@@ -895,9 +896,10 @@
       "url": "https://www.maxplanckschools.de",
       "source": "academicpositions (2026-10)",
       "ai_relevant": true,
-      "note": "",
+      "note": "Submitted; both referees (Ashrafi, Nouri) submitted",
       "origin": "seed",
-      "visible": true
+      "visible": true,
+      "status": "pending"
     },
     {
       "id": "mpi_inf",
@@ -1026,7 +1028,7 @@
       "field": "یادگیری ماشین و هوش مصنوعی",
       "support": "تأمین مالی از طریق استاد/دانشگاه؛ بورس مستقل نیست",
       "deadline": "2026-12-01",
-      "deadline_note": "۱ دسامبر ۲۰۲۶ – مرحله‌ی تطبیق با استاد، نه بورس",
+      "deadline_note": "Final deadline Dec 1 2026 23:59 ET; Chris Pal and Jun Ding added as supervisors",
       "url": "https://mila.quebec/en/prospective-students/",
       "source": "mila.quebec (جست‌وجوی ۲۰۲۶-۱۰-۲۵)",
       "ai_relevant": true,
@@ -1383,7 +1385,7 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "Declined due to research mismatch (Nov 3, 2026)",
+      "note": "Declined due to research mismatch (Nov 3)",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
       "status": "declined",
@@ -1431,10 +1433,10 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "",
+      "note": "Rejected (Nov 10 → closed)",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "declined",
+      "status": "rejected",
       "professor_email": "florian.buettner@dkfz-heidelberg.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a0c5ee0465152",
       "visible": true
@@ -1750,6 +1752,174 @@
       "professor_email": "updates-noreply@linkedin.com",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1409d4964d4506",
       "visible": true
+    },
+    {
+      "id": "copenhagen_diku_bureaucracy",
+      "name": "Copenhagen DIKU – Street-level Bureaucracy PhD",
+      "uni": "University of Copenhagen – DIKU",
+      "field": "AI and regulation (limited fit with engineering background)",
+      "support": "MSCA Doctoral Network, 3 years, stipend",
+      "deadline": "2026-11-22",
+      "deadline_note": "Nov 22, 2026 23:59 (GMT+1)",
+      "url": "https://www.applykite.com/positions/phd-fellowship-in-street-level-bureaucracy-of-regulatory-implementation-for-ai-at-the-university-of-copenhagen-58j8b0o3mh",
+      "source": "applykite",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "دانمارک",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Application received Nov 10"
+    },
+    {
+      "id": "imprs_is_nov15",
+      "name": "IMPRS-IS deadline Nov 15",
+      "uni": "Max Planck Institute for Intelligent Systems",
+      "field": "Machine learning, robotics, computer vision",
+      "support": "Fully funded",
+      "deadline": "2026-11-15",
+      "deadline_note": "Nov 15, 2026",
+      "url": "https://imprs.is.mpg.de/application",
+      "source": "platform seed",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "آلمان",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Deadline Nov 15"
+    },
+    {
+      "id": "copenhagen_regulaire_msca",
+      "name": "Copenhagen REGULAIRE (MSCA)",
+      "uni": "University of Copenhagen",
+      "field": "AI regulation",
+      "support": "MSCA",
+      "deadline": "",
+      "deadline_note": "Deadline extended, new date unknown",
+      "url": "",
+      "source": "platform seed",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "europe",
+      "country": "دانمارک",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Deadline extended"
+    },
+    {
+      "id": "liverpool_management_lyons",
+      "name": "Liverpool Management School (A.C. Lyons)",
+      "uni": "University of Liverpool Management School",
+      "field": "Management",
+      "support": "TBD",
+      "deadline": "2026-11-27",
+      "deadline_note": "Nov 27, 2026",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": false,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Enquiry sent to A.C. Lyons, deadline Nov 27"
+    },
+    {
+      "id": "manchester_ambs_chen",
+      "name": "Manchester AMBS (Yu-wang Chen)",
+      "uni": "Alliance Manchester Business School",
+      "field": "Business and management",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": false,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "declined",
+      "note": "Declined Nov 13 → closed"
+    },
+    {
+      "id": "manchester_03189697",
+      "name": "Manchester application 03189697",
+      "uni": "University of Manchester",
+      "field": "TBD",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Application 03189697: Ashrafi reference received ~Nov 27"
+    },
+    {
+      "id": "ucl_hadjivasiliou",
+      "name": "UCL (Zena Hadjivasiliou)",
+      "uni": "University College London",
+      "field": "TBD",
+      "support": "TBD",
+      "deadline": "",
+      "deadline_note": "Closed (deadline passed) unless online application exists",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "closed",
+      "note": "Deadline passed"
+    },
+    {
+      "id": "oxford_eit_ellison_2027",
+      "name": "EIT Graduate / Ellison Scholars (Oxford 2027)",
+      "uni": "University of Oxford",
+      "field": "TBD",
+      "support": "Full funding",
+      "deadline": "2026-12-09",
+      "deadline_note": "Referees due Dec 9 2026 17:00 UK",
+      "url": "",
+      "source": "user requirement",
+      "ai_relevant": true,
+      "origin": "seed",
+      "region": "uk",
+      "country": "بریتانیا",
+      "levels": [
+        "phd"
+      ],
+      "visible": true,
+      "status": "pending",
+      "note": "Application submitted; referees due Dec 9 2026 17:00 UK; some missing"
     }
   ],
   "_us_exclusion_note": "US scholarships remain excluded from this dashboard. Iran remains under full US entry restriction (Presidential Proclamation 10998, 'Suspension of Entry of Immigrants and Nonimmigrants from Certain Countries'). This restriction affects F-1 student visas and J-1 exchange visas for Iranian nationals. Verified as of November 8, 2026 (Tehran time). US-based scholarships/PhD positions are flagged as visible=false when present in the data. Papers and article submissions to US journals and conferences remain completely unaffected by this policy."
