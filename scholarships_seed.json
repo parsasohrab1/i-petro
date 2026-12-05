@@ -573,9 +573,8 @@
       "ai_relevant": true,
       "note": "Interviews ongoing, ~30% filled",
       "origin": "seed",
-      "status0": "applied",
-      "visible": true,
-      "status": "pending"
+      "status0": "new",
+      "visible": true
     },
     {
       "id": "derby_ai_phd",
@@ -899,7 +898,7 @@
       "note": "Submitted; both referees (Ashrafi, Nouri) submitted",
       "origin": "seed",
       "visible": true,
-      "status": "pending"
+      "status0": "new"
     },
     {
       "id": "mpi_inf",
@@ -1038,7 +1037,8 @@
       "levels": [
         "phd"
       ],
-      "visible": true
+      "visible": true,
+      "note": "Final deadline Dec 1 2026 23:59 ET; Chris Pal and Jun Ding added as supervisors"
     },
     {
       "id": "vector_gsp",
@@ -1385,13 +1385,13 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "Declined due to research mismatch (Nov 3)",
+      "note": "Declined Nov 3 due to research mismatch",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "declined",
       "professor_email": "matthew.j.howard@kcl.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a25970d6ff5e9",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_brent_young",
@@ -1412,7 +1412,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "away",
       "professor_email": "b.young@auckland.ac.nz",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a0ed6bb223e20",
       "visible": true
@@ -1433,13 +1432,13 @@
       "url": "",
       "source": "Gmail extract",
       "ai_relevant": true,
-      "note": "Rejected (Nov 10 → closed)",
+      "note": "Rejected Nov 10 → closed; added replacement task",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "rejected",
       "professor_email": "florian.buettner@dkfz-heidelberg.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a0c5ee0465152",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_student_recruitment",
@@ -1460,7 +1459,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-03",
-      "status": "inquiry_sent",
       "professor_email": "student-recruitment@crick.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1a09c06f7b700a",
       "visible": true
@@ -1484,10 +1482,10 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "declined",
       "professor_email": "jefr@dtu.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19c77a7ddda64f",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_behzad_elahifar",
@@ -1508,7 +1506,6 @@
       "note": "No opening now, maybe in ~4 months",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "waiting",
       "professor_email": "behzad.elahifar@ntnu.no",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19b4c496b9d215",
       "visible": true
@@ -1532,7 +1529,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "inquiry_sent",
       "professor_email": "office@mine.kyushu-u.ac.jp",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19a2c4b3e40e94",
       "visible": true
@@ -1556,7 +1552,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-11-02",
-      "status": "inquiry_sent",
       "professor_email": "A.Abdi@derby.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a198da9e606b685",
       "visible": true
@@ -1580,7 +1575,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "messages-noreply@linkedin.com",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1930304cef3de0",
       "visible": true
@@ -1604,10 +1598,10 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "declined",
       "professor_email": "pcha@dtu.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1919824e62a6b1",
-      "visible": true
+      "visible": true,
+      "status0": "skipped"
     },
     {
       "id": "sch_philip_jaeger",
@@ -1628,7 +1622,6 @@
       "note": "Requested ML paper",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "positive_response",
       "professor_email": "philip.jaeger@tu-clausthal.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1915d866f3a639",
       "visible": true
@@ -1652,7 +1645,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "away",
       "professor_email": "s.guennemann@tum.de",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a19131d21afe014",
       "visible": true
@@ -1676,7 +1668,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "F.C.Vossepoel@tudelft.nl",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1911a7aeebc43d",
       "visible": true
@@ -1700,7 +1691,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "I.Murray@ed.ac.uk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a191165ac1a3ce1",
       "visible": true
@@ -1724,7 +1714,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-31",
-      "status": "inquiry_sent",
       "professor_email": "seldin@di.ku.dk",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a191053dee72e93",
       "visible": true
@@ -1748,7 +1737,6 @@
       "note": "",
       "origin": "gmail_2026",
       "contact_date": "2026-10-15",
-      "status": "inquiry_sent",
       "professor_email": "updates-noreply@linkedin.com",
       "gmail_link": "https://mail.google.com/mail/u/0/#all/1a1409d4964d4506",
       "visible": true
@@ -1771,8 +1759,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Application received Nov 10"
+      "note": "Application received Nov 10",
+      "status0": "new"
     },
     {
       "id": "imprs_is_nov15",
@@ -1792,8 +1780,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Deadline Nov 15"
+      "note": "Deadline Nov 15",
+      "status0": "new"
     },
     {
       "id": "copenhagen_regulaire_msca",
@@ -1813,8 +1801,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Deadline extended"
+      "note": "Deadline extended",
+      "status0": "new"
     },
     {
       "id": "liverpool_management_lyons",
@@ -1834,8 +1822,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Enquiry sent to A.C. Lyons, deadline Nov 27"
+      "note": "Enquiry sent to A.C. Lyons, deadline Nov 27",
+      "status0": "new"
     },
     {
       "id": "manchester_ambs_chen",
@@ -1855,8 +1843,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "declined",
-      "note": "Declined Nov 13 → closed"
+      "note": "Declined Nov 13 → closed; added replacement task",
+      "status0": "skipped"
     },
     {
       "id": "manchester_03189697",
@@ -1876,8 +1864,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Application 03189697: Ashrafi reference received ~Nov 27"
+      "note": "Application 03189697: Ashrafi reference received ~Nov 27",
+      "status0": "new"
     },
     {
       "id": "ucl_hadjivasiliou",
@@ -1897,8 +1885,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "closed",
-      "note": "Deadline passed"
+      "note": "Closed (deadline passed)",
+      "status0": "skipped"
     },
     {
       "id": "oxford_eit_ellison_2027",
@@ -1918,8 +1906,8 @@
         "phd"
       ],
       "visible": true,
-      "status": "pending",
-      "note": "Application submitted; referees due Dec 9 2026 17:00 UK; some missing"
+      "note": "Application submitted; referees due Dec 9 2026 17:00 UK; some missing",
+      "status0": "new"
     }
   ],
   "_us_exclusion_note": "US scholarships remain excluded from this dashboard. Iran remains under full US entry restriction (Presidential Proclamation 10998, 'Suspension of Entry of Immigrants and Nonimmigrants from Certain Countries'). This restriction affects F-1 student visas and J-1 exchange visas for Iranian nationals. Verified as of November 8, 2026 (Tehran time). US-based scholarships/PhD positions are flagged as visible=false when present in the data. Papers and article submissions to US journals and conferences remain completely unaffected by this policy."
