@@ -325,9 +325,9 @@
     "name": "ANUCENE-D-26-02091 review invitation",
     "manuscript_id": "ANUCENE-D-26-02091",
     "venue": "Annals of Nuclear Energy",
-    "status": "review_invitation",
-    "last_update": "2026-11-27",
-    "note": "Review invitation Nov 27, reminder later"
+    "status": "review_invitation_cancelled",
+    "last_update": "2026-12-05",
+    "note": "Review invitation cancelled Dec 5 by Editor Rosa Lo Frano (no reply received, invitation cancelled to expedite evaluation)"
   },
   {
     "id": "paper_enb_10504",
@@ -428,9 +428,9 @@
     "manuscript_id": "ADVEI-D-26-14033",
     "venue": "Advanced Engineering Informatics",
     "submitted_date": "2026-11-30",
-    "status": "under_review",
-    "last_update": "2026-11-30",
-    "note": "Submitted, editor assigned Nov 30"
+    "status": "rejected",
+    "last_update": "2026-12-05",
+    "note": "Transfer reminder Dec 5; originally rejected, now reminding of suggested journals"
   },
   {
     "id": "paper_jimh_97690",
@@ -463,7 +463,9 @@
     "manuscript_id": "APEN-D-26-30617",
     "venue": "Applied Energy",
     "submitted_date": "2026-12-01",
-    "status": "under_review"
+    "status": "rejected",
+    "last_update": "2026-12-04",
+    "note": "Transfer reminder Dec 4; originally rejected, now reminding of suggested journals"
   },
   {
     "id": "paper_adwr_02170",
@@ -507,5 +509,72 @@
     "venue": "Energy & Buildings",
     "status": "pending",
     "note": "PDF waiting for author's approval in EM (approve PDF + tick Ethics)"
+  },
+  {
+    "id": "paper_enb_10731",
+    "name": "ENB-D-26-10731 – HVAC small public buildings",
+    "manuscript_id": "ENB-D-26-10731",
+    "venue": "Energy & Buildings",
+    "submitted_date": "2026-12-04",
+    "status": "under_review",
+    "last_update": "2026-12-04",
+    "note": "Submission confirmed Dec 4, 12:06 Asia/Tehran; editor Professor Jian-lei Niu assigned; track at Editorial Manager"
+  },
+  {
+    "id": "paper_enb_10658",
+    "name": "ENB-D-26-10658 – HVAC small public buildings",
+    "manuscript_id": "ENB-D-26-10658",
+    "venue": "Energy & Buildings",
+    "submitted_date": "2026-12-04",
+    "status": "rejected",
+    "last_update": "2026-12-06",
+    "note": "REJECTED Dec 6, 07:08 Asia/Tehran by Editor Jian-lei Niu (lack of sufficient novelty); Elsevier transfer offered; relationship with ENB-D-26-10731 unclear; keep both as separate rows"
+  },
+  {
+    "id": "paper_apen_31176",
+    "name": "APEN-D-26-31176 – Day-Ahead Gas Distribution Offtake Forecasts",
+    "manuscript_id": "APEN-D-26-31176",
+    "venue": "Applied Energy",
+    "submitted_date": "2026-12-05",
+    "status": "rejected",
+    "last_update": "2026-12-05",
+    "note": "Submitted Dec 5, 17:12 Asia/Tehran; REJECTED same day 19:52 (initial assessment, lack of novelty); Elsevier transfer offered"
+  },
+  {
+    "id": "paper_hydrol90703",
+    "name": "HYDROL90703 – HydroGate",
+    "manuscript_id": "HYDROL90703",
+    "venue": "Journal of Hydrology",
+    "submitted_date": "2026-12-05",
+    "status": "under_review",
+    "last_update": "2026-12-05",
+    "note": "Submission confirmed Dec 5, 17:38 Asia/Tehran; track at http://ees.elsevier.com/HYDROL"
+  },
+  {
+    "id": "paper_media_04616",
+    "name": "MEDIA-D-26-04616 – Numpy-Based Image Quality Control",
+    "manuscript_id": "MEDIA-D-26-04616",
+    "venue": "Medical Image Analysis (MedIA)",
+    "submitted_date": "2026-12-05",
+    "status": "not_proceeding",
+    "last_update": "2026-12-05",
+    "note": "Dec 5, 20:11 Asia/Tehran: Statement of Significance not provided; journal unable to move forward; resubmission to this journal would not be considered"
+  },
+  {
+    "id": "paper_jfue_16198",
+    "name": "JFUE-D-26-16198 – Propane Supply Forecast",
+    "manuscript_id": "JFUE-D-26-16198",
+    "venue": "Fuel",
+    "submitted_date": "2026-12-05",
+    "status": "under_review",
+    "last_update": "2026-12-05",
+    "note": "Submission confirmed Dec 5, 15:28 Asia/Tehran; track at https://www.editorialmanager.com/jfue/"
+  },
+  {
+    "id": "paper_applied_soft_computing_registration",
+    "name": "Applied Soft Computing – Editorial Manager registration",
+    "venue": "Applied Soft Computing Journal",
+    "status": "pending",
+    "note": "EM registration Dec 5, 16:54 Asia/Tehran; no submission yet"
   }
 ]
