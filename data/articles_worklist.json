@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T15:25",
+  "updated": "2026-12-06T17:10",
   "mode": "reregister_all_rejects_from_scratch",
   "package": "articles/submission-archive/rereg-from-scratch",
   "same_portal_not_full_rereg": [
@@ -19,60 +19,6 @@
   "queue": [
     {
       "order": 1,
-      "id": "hydrogate",
-      "rejected_from": "Hydrology (MDPI)",
-      "host": "Journal of Hydrology / applied water journal",
-      "product": "hydrogate-streamflow-gating",
-      "files": [
-        "REWRITE-hydrogate-streamflow-gating-manuscript.docx",
-        "hydrology-4687792.docx"
-      ],
-      "status": "reject_remediated_ready_for_portal",
-      "action": "update_content_from_product_repo_then_new_submission",
-      "reject_remediation": "discipline+novelty+significance addressed for JoH",
-      "figures": 6
-    },
-    {
-      "order": 2,
-      "id": "hydroguard",
-      "rejected_from": "Machines (MDPI)",
-      "host": "applied condition-monitoring / hydraulic journal",
-      "product": "hydroguard-hydraulic-diagnosis",
-      "files": [
-        "REWRITE-hydroguard-hydraulic-diagnosis-manuscript.docx",
-        "machines-4711156.docx"
-      ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
-    },
-    {
-      "order": 3,
-      "id": "stratguard",
-      "rejected_from": "Energy Geoscience",
-      "host": "applied petroleum geoscience journal",
-      "product": "stratguard-facies-energy-geoscience",
-      "files": [
-        "REWRITE-stratguard-facies-energy-geoscience-manuscript.docx",
-        "ENGEOS-D-26-00436.pdf"
-      ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
-    },
-    {
-      "order": 4,
-      "id": "leakgraph",
-      "rejected_from": "Expert Systems with Applications",
-      "host": "applied water-network / leak journal",
-      "product": "leakgraph-battledim-alarms",
-      "files": [
-        "REWRITE-leakgraph-battledim-alarms-manuscript.docx",
-        "ESWA-D-26-47625.pdf"
-      ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
-    },
-    {
-      "order": 5,
       "id": "hqca-cibm",
       "rejected_from": "Computers in Biology and Medicine",
       "host": "biomedical informatics host (no HQCA architecture disclosure)",
@@ -86,7 +32,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 6,
+      "order": 2,
       "id": "ai-mdpi-inventory",
       "rejected_from": "AI (MDPI)",
       "host": "IJMEDI already pending; else applied inventory/health journal",
@@ -99,7 +45,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 7,
+      "order": 3,
       "id": "damops",
       "rejected_from": "Advanced Engineering Informatics",
       "host": "Journal of Hydrology / water-resources applied",
@@ -112,7 +58,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 8,
+      "order": 4,
       "id": "eorscreen",
       "rejected_from": "Geoenergy Science and Engineering",
       "host": "applied petroleum / EOR journal",
@@ -125,7 +71,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 9,
+      "order": 5,
       "id": "jimh-97649",
       "rejected_from": "JIMH",
       "host": "health informatics / medical AI journal",
@@ -137,7 +83,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 10,
+      "order": 6,
       "id": "jimh-97690",
       "rejected_from": "JIMH",
       "host": "health informatics / medical AI journal",
@@ -149,7 +95,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 11,
+      "order": 7,
       "id": "jimh-97692",
       "rejected_from": "JIMH",
       "host": "health informatics / medical AI journal",
@@ -162,7 +108,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 12,
+      "order": 8,
       "id": "jimh-97653",
       "rejected_from": "JIMH",
       "host": "emergency / clinical decision-support journal",
@@ -174,7 +120,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 13,
+      "order": 9,
       "id": "cityenergy",
       "rejected_from": "Energy & Buildings (Previous-Year)",
       "host": "applied building-energy journal",
@@ -187,7 +133,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 14,
+      "order": 10,
       "id": "apen-recal",
       "rejected_from": "Applied Energy",
       "host": "applied energy / smart-grid journal",
@@ -198,11 +144,15 @@
         "APEN-D-26-30617.pdf",
         "LoadForecast_AppliedEnergy_manuscript (2).docx"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "user_registering",
+      "action": "user_is_submitting_do_not_resubmit",
+      "portal": "https://www.editorialmanager.com/ijf/",
+      "removed_at": "2026-12-06T17:10+03:30",
+      "do_not_restore": true,
+      "note": "User is submitting to International Journal of Forecasting. Do not open a second submission. Do not return this manuscript to Applied Energy."
     },
     {
-      "order": 15,
+      "order": 11,
       "id": "gas-offtake",
       "rejected_from": "Energy",
       "host": "applied gas / energy-systems journal",
@@ -215,20 +165,24 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 16,
+      "order": 12,
       "id": "propeller",
       "rejected_from": "ADVEI Propeller-Fault",
-      "host": "applied fault-diagnosis / marine journal",
+      "host": "Fuel",
       "product": "ecm-gasturbine-aci",
       "files": [
         "REWRITE-ecm-gasturbine-aci-manuscript.docx",
         "ADVEI-D-26-14095.pdf"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "user_registering",
+      "action": "user_is_submitting_do_not_resubmit",
+      "portal": "https://www.editorialmanager.com/jfue/",
+      "removed_at": "2026-12-06T17:10+03:30",
+      "do_not_restore": true,
+      "note": "User is submitting the NOx gas-turbine manuscript to Fuel as a new submission. Do not attach it to JFUE-D-26-16198. Affiliation on the file must be Petro Pala Toos only."
     },
     {
-      "order": 17,
+      "order": 13,
       "id": "pi-tuning",
       "rejected_from": "ADVEI PI Tuning",
       "host": "applied process-control journal",
@@ -241,7 +195,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 18,
+      "order": 14,
       "id": "co2-storage",
       "rejected_from": "ADVEI CO2 Storage",
       "host": "applied CCS / geoenergy journal",
@@ -254,7 +208,7 @@
       "action": "update_content_from_product_repo_then_new_submission"
     },
     {
-      "order": 19,
+      "order": 15,
       "id": "adwr-streamflow",
       "rejected_from": "Advances in Water Resources",
       "host": "applied hydrology journal",
@@ -269,7 +223,7 @@
       "figures": 6
     },
     {
-      "order": 20,
+      "order": 16,
       "id": "barekat-genomics-crmeth",
       "rejected_from": "Molecular Genetics and Genomics (removed after missed amendment)",
       "host": "Cell Reports Methods",
@@ -284,6 +238,66 @@
       "portal": "https://www.editorialmanager.com/CR-METHODS/",
       "confirmed": "2026-12-03T21:16:34Z",
       "note": "Editorial Manager already received this manuscript. Confirmation email from Cell Reports Methods. Do not open a second submission."
+    }
+  ],
+  "user_registering_now": [
+    {
+      "id": "hvac-bsert",
+      "journal": "Building Services Engineering Research & Technology",
+      "portal": "https://mc.manuscriptcentral.com/bsert",
+      "removed_at": "2026-12-06T17:10+03:30",
+      "do_not_restore": true,
+      "note": "User is submitting. Do not start another BSERT submission."
+    },
+    {
+      "id": "apen-recal",
+      "journal": "International Journal of Forecasting",
+      "portal": "https://www.editorialmanager.com/ijf/",
+      "removed_at": "2026-12-06T17:10+03:30",
+      "do_not_restore": true,
+      "note": "User is submitting. Do not return the manuscript to Applied Energy."
+    },
+    {
+      "id": "propeller",
+      "journal": "Fuel",
+      "portal": "https://www.editorialmanager.com/jfue/",
+      "removed_at": "2026-12-06T17:10+03:30",
+      "do_not_restore": true,
+      "note": "User is submitting the NOx gas-turbine paper as a new Fuel submission. Do not use JFUE-D-26-16198."
+    }
+  ],
+  "removed_from_correction_queue": [
+    {
+      "id": "hydrogate",
+      "product": "hydrogate-streamflow-gating",
+      "previous_status": "reject_remediated_ready_for_portal",
+      "removed_at": "2026-12-06T16:50+03:30",
+      "do_not_restore": true,
+      "reason": "Removed from the editting-articles correction queue. Scientific manuscript is in the product repo. Do not rewrite or resubmit from this queue."
+    },
+    {
+      "id": "hydroguard",
+      "product": "hydroguard-hydraulic-diagnosis",
+      "previous_status": "submitted_awaiting_result",
+      "removed_at": "2026-12-06T16:50+03:30",
+      "do_not_restore": true,
+      "reason": "Removed from the editting-articles correction queue. Scientific manuscript is in the product repo. Do not rewrite or resubmit from this queue."
+    },
+    {
+      "id": "stratguard",
+      "product": "stratguard-facies-energy-geoscience",
+      "previous_status": "pending_register",
+      "removed_at": "2026-12-06T16:50+03:30",
+      "do_not_restore": true,
+      "reason": "Removed from the editting-articles correction queue. Scientific manuscript is in the product repo. Do not rewrite or resubmit from this queue."
+    },
+    {
+      "id": "leakgraph",
+      "product": "leakgraph-battledim-alarms",
+      "previous_status": "pending_register",
+      "removed_at": "2026-12-06T16:50+03:30",
+      "do_not_restore": true,
+      "reason": "Removed from the editting-articles correction queue. Scientific manuscript is in the product repo. Do not rewrite or resubmit from this queue."
     }
   ]
 }

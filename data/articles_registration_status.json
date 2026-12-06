@@ -1,45 +1,97 @@
 {
-  "updated": "2026-12-04T16:10:00+03:30",
-  "any_fully_registered_this_session": false,
-  "report_fa": "هیچ مقاله‌ای تا مرحله Submit نهایی در پرتال ژورنال ثبت نشده است.",
-  "completed_submissions": [],
-  "remediating_ready": [
+  "jstars_aquiferguard": {
+    "portal": "https://mc.manuscriptcentral.com/jstars",
+    "window": "2026-09-01 to 2027-04-30",
+    "affiliation": "Petro Pala Toos, Tehran, Iran",
+    "upload": "C:\\Users\\asus\\Documents\\articles\\jstars-aquiferguard-upload",
+    "status": "submitted_awaiting_result",
+    "product": "AquiferGuard",
+    "journal": "IEEE JSTARS",
+    "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
+  },
+  "updated": "2026-12-06T16:45:00+03:30",
+  "registered": [
     {
-      "no": 1,
-      "id": "hydrogate",
-      "host": "Journal of Hydrology",
-      "ms_ready": true,
-      "fully_registered": false,
-      "portal": "draft_open_IDE_session; Chrome sign-in cookie wall",
-      "pack": "C:/Users/asus/Documents/articles/hydrogate-joh-upload"
+      "id": "APEN-D-26-31176",
+      "journal": "Applied Energy",
+      "pack": "22-gas-apen",
+      "article_type": "Research Paper",
+      "submitted_local": "2026-12-05T17:05",
+      "from_reject": "EGY-D-26-28952",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Energy-Systems Study"
     },
     {
-      "no": 2,
-      "id": "hydroguard",
-      "host": "Measurement",
-      "ms_ready": true,
-      "fully_registered": false,
-      "pack": "C:/Users/asus/Documents/articles/hydroguard-meas-upload"
+      "submitted_local": "2026-12-05T17:37",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "id": "HYDROL90703",
+      "draft_uuid": "f380c183-250f-420b-88aa-e666d2782f6b",
+      "journal": "Journal of Hydrology",
+      "article_type": "Research paper",
+      "pack": "01-hydrogate",
+      "em_status": "Submitted to Journal",
+      "submitted_utc": "2026-12-05T14:07:24.926Z",
+      "from_reject": "hydrology-4687792",
+      "title": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",
+      "publishing": "Subscription"
     },
     {
-      "no": 3,
-      "id": "stratguard",
-      "host": "Petroleum Geoscience",
-      "ms_ready": true,
-      "fully_registered": false,
-      "reject_theme": "ENGEOS insufficient level/appeal",
-      "pack": "C:/Users/asus/Documents/articles/stratguard-pg-upload"
+      "submitted_local": "2026-12-06T15:29",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "id": "HYDROL90741",
+      "draft_uuid": "45ce8b92-dce0-4f0c-b8df-92b1fcc921d1",
+      "journal": "Journal of Hydrology",
+      "article_type": "Research paper",
+      "pack": "damops-joh",
+      "em_status": "Submitted to Journal",
+      "upload": "C:\\Users\\asus\\Documents\\articles\\damops-joh-upload",
+      "from_reject": "ADVEI-D-26-13719",
+      "title": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
+      "publishing": "Subscription"
     },
     {
-      "no": 4,
-      "id": "leakgraph",
-      "host": "Journal of Water Resources Planning and Management",
-      "ms_ready": true,
-      "fully_registered": false,
-      "reject_theme": "ESWA insufficient novelty",
-      "pack": "C:/Users/asus/Documents/articles/leakgraph-wdn-upload"
+      "journal": "IEEE JSTARS",
+      "product": "AquiferGuard",
+      "title": "Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "portal": "https://mc.manuscriptcentral.com/jstars",
+      "status": "submitted_awaiting_result",
+      "submitted_local": "2026-12-06",
+      "id": null,
+      "note": "User reported submitted and awaiting result. No ScholarOne confirmation in inbox. The same title is named in Applied Soft Computing confirmation ASOC-D-26-22354."
+    },
+    {
+      "journal": "Applied Soft Computing",
+      "id": "ASOC-D-26-22354",
+      "portal": "https://www.editorialmanager.com/asoc/",
+      "status": "submitted_awaiting_result",
+      "submitted_local": "2026-12-06T15:29",
+      "email_utc": "2026-12-06T11:59:36Z",
+      "intended_pack_title": "Scaffold-disjoint conformal intervals for binding affinity on 15,126 ligands of COX-2 and EGFR",
+      "title_in_confirmation_email": "Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring",
+      "affiliation_intended_pack": "Parsa International Group, Istanbul, Turkey",
+      "note": "Elsevier confirmation assigns ASOC-D-26-22354 to the AquiferGuard title, not the scaffold-disjoint pack. Check the portal title."
+    },
+    {
+      "journal": "Measurement",
+      "product": "HydroGuard",
+      "title": "Empty Sets as Out-of-Envelope Alarms: Conformal Diagnosis of Hydraulic Components on a Public Test Rig — and Why Coverage Fails Under Operating-State Shift",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "portal": "https://www.editorialmanager.com/meas/",
+      "status": "submitted_awaiting_result",
+      "submitted_local": "2026-12-06",
+      "id": null,
+      "from_reject": "machines-4711156",
+      "note": "User reported submitted and awaiting result. Inbox has MEAS account-registration mail only (2026-12-06T13:00:31Z), no manuscript number yet."
     }
   ],
-  "queue_remaining": ["05-hqca-cibm", "06-ai-mdpi-inventory", "07-damops", "08-eorscreen", "09-jimh-97649", "10-jimh-97690", "11-jimh-97692", "12-jimh-97653", "13-cityenergy", "14-apen-recal", "15-gas-offtake", "16-propeller", "17-pi-tuning", "18-co2-storage", "19-adwr-streamflow"],
-  "policy": "remediate reject letter + real data + 5-7 figs + 3-place save + portal submit + reviewer YES"
+  "report_fa": "HVAC→BSERT، بار الکتریکی→IJF و NOx توربین گاز→Fuel از صف انتشار خارج شدند؛ ثبت را کاربر انجام می‌دهد.",
+  "any_fully_registered_this_session": true,
+  "pending": {
+    "JHE": "EM jrnheeng under development"
+  },
+  "user_registering_now": [
+    "BSERT",
+    "IJF-load-recalibration",
+    "Fuel-gas-turbine-NOx"
+  ]
 }
