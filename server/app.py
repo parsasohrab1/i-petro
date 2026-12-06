@@ -9,6 +9,7 @@ import json
 import os
 import re
 import secrets
+import socket
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
@@ -25,6 +26,7 @@ PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.ht
 COOKIE = "ppt_session"
 SESSION_DAYS = int(os.environ.get("SESSION_DAYS", "14"))
 SECURE = os.environ.get("COOKIE_SECURE", "1") != "0"        # set COOKIE_SECURE=0 only for plain-http testing
+OPEN_ACCESS = os.environ.get("OPEN_ACCESS", "0") == "1"     # LAN: this PC enters as owner; other devices pick an existing member, no password and no signup
 MAX_UPLOAD = int(os.environ.get("MAX_UPLOAD_MB", "20")) * 1024 * 1024
 CSRF_HEADER = "x-requested-with"
 
@@ -72,17 +74,58 @@ def _throttled(key):
     return len(hits) >= LIMITS[key[0]]
 
 
-def current_user(request: Request):
+def _host_ips():
+    ips = {"127.0.0.1", "::1"}
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None):
+            if info[4]:
+                ips.add(info[4][0])
+    except OSError:
+        pass
+    return ips
+
+
+def _is_this_pc(request: Request) -> bool:
+    return audit.client_ip(request) in _host_ips()
+
+
+def _session_user(request: Request):
     token = request.cookies.get(COOKIE)
     if not token:
-        raise HTTPException(401, "login required")
+        return None
     with db.pool().connection() as c:
         row = c.execute(
             "SELECT u.id, u.email, u.name, u.role FROM sessions s JOIN users u ON u.id = s.user_id "
             "WHERE s.token_hash = %s AND s.expires > now() AND u.active", (security.token_hash(token),)).fetchone()
     if not row:
-        raise HTTPException(401, "login required")
+        return None
     return {"id": row[0], "email": row[1], "name": row[2], "role": row[3]}
+
+
+def _owner_user():
+    with db.pool().connection() as c:
+        row = c.execute(
+            "SELECT id, email, name, role FROM users WHERE role = 'owner' AND active ORDER BY created LIMIT 1"
+        ).fetchone()
+    if not row:
+        raise HTTPException(500, "owner account is missing")
+    return {"id": row[0], "email": row[1], "name": row[2], "role": row[3]}
+
+
+def _issue_session(response: Response, user_id: str, ip: str):
+    token = security.new_token()
+    with db.pool().connection() as c:
+        c.execute("INSERT INTO sessions (token_hash, user_id, expires) VALUES (%s, %s, %s)",
+                  (security.token_hash(token), user_id, datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)))
+        audit.record(c, user_id, "login", None, ip)
+    response.set_cookie(COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax", secure=SECURE, path="/")
+
+
+def current_user(request: Request):
+    user = _session_user(request)
+    if user:
+        return user
+    raise HTTPException(401, "login required")
 
 
 def csrf(request: Request):
@@ -132,7 +175,75 @@ def logout(request: Request, response: Response):
 @app.get("/api/me")
 def me(user=Depends(current_user)):
     return {"id": user["id"], "name": user["name"], "isOwner": user["role"] == "owner",
-            "canEdit": user["role"] in ("owner", "admin"), "role": user["role"]}
+            "canEdit": user["role"] in ("owner", "admin"), "role": user["role"],
+            "skipRegister": OPEN_ACCESS}
+
+
+def _people():
+    with db.pool().connection() as c:
+        return c.execute(
+            "SELECT u.id, COALESCE(NULLIF(d.data->>'full_name',''), u.name) "
+            "FROM users u LEFT JOIN docs d ON d.path = 'members/' || u.id "
+            "WHERE u.active AND u.id <> 'u_guest' ORDER BY 2"
+        ).fetchall()
+
+
+def _h(value: str) -> str:
+    return str(value).replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+
+
+def _picker_page():
+    buttons = "".join(
+        '<button type="button" data-id="{0}">{1}</button>'.format(_h(i), _h(n or i))
+        for i, n in _people()
+    )
+    return """<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>ورود به iPetro</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f4f2;color:#1d1a19;font-family:Tahoma,sans-serif;padding:16px}
+main{width:100%;max-width:420px;background:#fff;border:1px solid #d9d3cf;border-radius:12px;padding:24px}
+h1{margin:0 0 4px;font-size:22px}p{margin:0 0 16px;color:#615b59;font-size:14px}
+button{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #d9d3cf;border-radius:8px;background:#fff;font-size:16px;cursor:pointer;text-align:right}
+button:hover{border-color:#d12a1f}#err{color:#d12a1f;min-height:18px;font-size:13px}
+</style></head><body><main><h1>iPetro</h1>
+<p>نام خود را بزنید. رمز و ثبت‌نام لازم نیست.</p>
+__BUTTONS__<div id="err"></div></main>
+<script>
+document.querySelectorAll("button[data-id]").forEach(function(b){
+  b.addEventListener("click", async function(){
+    b.disabled=true; document.getElementById("err").textContent="";
+    try{
+      var r=await fetch("/api/enter",{method:"POST",credentials:"same-origin",
+        headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},
+        body:JSON.stringify({id:b.getAttribute("data-id")})});
+      if(r.ok){ location.href="/"; return; }
+    }catch(e){}
+    document.getElementById("err").textContent="ورود انجام نشد. اتصال را بررسی کنید.";
+    b.disabled=false;
+  });
+});
+</script></body></html>""".replace("__BUTTONS__", buttons)
+
+
+@app.post("/api/enter")
+async def enter(request: Request, response: Response):
+    """Passwordless entry for an existing member. Used only while OPEN_ACCESS is on."""
+    if not OPEN_ACCESS:
+        raise HTTPException(404, "not available")
+    csrf(request)
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "body must be an object")
+    uid = str((body or {}).get("id") or "")
+    if not re.fullmatch(r"[A-Za-z0-9_\-]{1,80}", uid) or uid == "u_guest":
+        raise HTTPException(400, "unknown member")
+    with db.pool().connection() as c:
+        row = c.execute("SELECT id FROM users WHERE id = %s AND active", (uid,)).fetchone()
+    if not row:
+        raise HTTPException(404, "unknown member")
+    _issue_session(response, uid, audit.client_ip(request))
+    return {"ok": True}
 
 
 # ------------------------------------------------------------------ documents
@@ -486,7 +597,11 @@ def healthz():
 
 
 @app.get("/login", response_class=HTMLResponse)
-def login_page():
+def login_page(request: Request):
+    if OPEN_ACCESS:
+        if _is_this_pc(request) or _session_user(request):
+            return HTMLResponse(status_code=302, headers={"Location": "/"})
+        return HTMLResponse(_picker_page(), headers={"Cache-Control": "no-store"})
     return (ROOT / "login.html").read_text(encoding="utf-8")
 
 
@@ -496,14 +611,26 @@ def shim():
                     headers={"Cache-Control": "no-cache"})
 
 
-@app.get("/", response_class=HTMLResponse)
-def index(request: Request):
-    try:
-        current_user(request)
-    except HTTPException:
-        return HTMLResponse(status_code=302, headers={"Location": "/login"})
-    html = PAGE.read_text(encoding="utf-8")
-    html = '<script src="/shim.js"></script>' + html      # the page is a fragment (no <head>); the shim must run first
+def _dashboard():
+    html = '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8")
     return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "SAMEORIGIN",
                                        "Referrer-Policy": "same-origin",
                                        "Permissions-Policy": "geolocation=(self)"})
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request):
+    if OPEN_ACCESS and _is_this_pc(request):
+        user = _session_user(request)
+        response = _dashboard()
+        if not user or user["role"] != "owner":
+            _issue_session(response, _owner_user()["id"], audit.client_ip(request))
+        return response
+    if OPEN_ACCESS and not _session_user(request):
+        return HTMLResponse(status_code=302, headers={"Location": "/login"})
+    if not OPEN_ACCESS:
+        try:
+            current_user(request)
+        except HTTPException:
+            return HTMLResponse(status_code=302, headers={"Location": "/login"})
+    return _dashboard()

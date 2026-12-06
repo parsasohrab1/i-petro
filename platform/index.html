@@ -23,6 +23,7 @@
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:14.5px/1.75 var(--f-ui);margin:0}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.quiz-bar{position:sticky;bottom:0;z-index:6;background:var(--bg);padding:10px 0;border-top:1px solid var(--line)}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -184,7 +185,7 @@ const SUBS = {
   market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["investors","AI Investors & Accelerators"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
   events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
   erp:[["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
-  bpms:[["daily","تسک روزانه"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
+  bpms:[["daily","تسک روزانه"],["define","تعریف تسک"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["applied","اقدام‌شده و در دست بررسی"],["human","مسئول انسانی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
   articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
@@ -359,7 +360,7 @@ function subscribe(){
       setPath(key, privateRows(key, snap.docs.map(d => ({id:d.id, ...d.data()}))));
       if(REPO_BASE[key]) mergeRepo(key);
       if(key==="tasks"){ S.tasksArch=S.tasks.filter(t=>t.archived); S.tasks=S.tasks.filter(t=>!t.archived); }   // tasks the system verified as done leave every list and wait in the archive tab
-      S.loaded = true; S.got.add(key); render(); if(key==="members") maybeWelcome();
+      S.loaded = true; S.got.add(key); if(key==="members") watchMemberTests(); render(); if(key==="members") maybeWelcome();
     }, () => {});
   }
   S.db.collection("tracking").onSnapshot(snap => { const t={}; snap.docs.forEach(d=>t[d.id]=d.data()); S.tracking=t; render(); }, ()=>{});
@@ -442,8 +443,28 @@ async function loadAllReports(){ // admins read every member's reports and atten
     try{ const d=await S.db.doc(`mindtest/${m.id}/items/result`).get(); if(d.exists) mind.push({member:m.id,...d.data()}); }catch(e){}
     try{ const d=await S.db.doc(`iqtest/${m.id}/items/result`).get(); if(d.exists) iq.push({member:m.id,...d.data()}); }catch(e){}
   }
-  S.allMind=mind; S.allIq=iq;
-  S.allReports=S.me.isOwner?all:[]; S.allAtt=att; S.allLoaded=true; render(); autoCheckout(att);
+  mergeTests("allMind", mind); mergeTests("allIq", iq);
+  S.allReports=S.me.isOwner?all:[]; S.allAtt=att; S.allLoaded=true; watchMemberTests(); render(); autoCheckout(att);
+}
+function mergeTests(bucket, rows){
+  const map=new Map((S[bucket]||[]).map(x=>[x.member,x]));
+  for(const row of rows){ const prev=map.get(row.member); if(!prev||String(row.at||"")>=String(prev.at||"")) map.set(row.member,row); }
+  S[bucket]=[...map.values()];
+}
+function watchMemberTests(){ // owner: a finished test shows up without waiting for a manual refresh
+  if(!S.me.isOwner||!S.db) return;
+  const seen=S.testWatch||(S.testWatch={});
+  for(const m of S.members||[]){
+    if(seen[m.id]) continue;
+    seen[m.id]=true;
+    const pull=(bucket,d)=>{
+      if(!d.exists){ S[bucket]=(S[bucket]||[]).filter(x=>x.member!==m.id); }
+      else mergeTests(bucket,[{member:m.id,...d.data()}]);
+      if(!quizBusy()) render();
+    };
+    S.db.doc(`iqtest/${m.id}/items/result`).onSnapshot(d=>pull("allIq",d),()=>{});
+    S.db.doc(`mindtest/${m.id}/items/result`).onSnapshot(d=>pull("allMind",d),()=>{});
+  }
 }
 async function loadMind(){ // owner: re-read every member's MindScope and IQ result
   if(!S.me.isOwner) return; const mind=[], iq=[];
@@ -451,7 +472,7 @@ async function loadMind(){ // owner: re-read every member's MindScope and IQ res
     try{ const d=await S.db.doc(`mindtest/${m.id}/items/result`).get(); if(d.exists) mind.push({member:m.id,...d.data()}); }catch(e){}
     try{ const d=await S.db.doc(`iqtest/${m.id}/items/result`).get(); if(d.exists) iq.push({member:m.id,...d.data()}); }catch(e){}
   }
-  S.allMind=mind; S.allIq=iq; render();
+  mergeTests("allMind", mind); mergeTests("allIq", iq); watchMemberTests(); render();
 }
 async function artFormDownload(vid,kind){ try{
   const d=await S.db.doc(`settings/${kind==="ms"?"artms":"artform"}_${vid}`).get(); if(!d.exists) throw new Error("missing");
@@ -462,7 +483,7 @@ async function artFormDownload(vid,kind){ try{
 async function save(path, data, okMsg="ذخیره شد"){
   if(!S.db){ toast("اتصال به پایگاه داده برقرار نیست."); return false; }
   try{ await S.db.doc(path).set(data); toast(okMsg); return true; }
-  catch(e){ console.error("save", path, e); toast(e.code==="invalid_argument" ? (S.canWrite===false ?"دسترسی شما به این سامانه «Contributor» نیست؛ از مالک سامانه بخواهید در منوی Share سطح دسترسی شما را Contributor کند." : "این بخش برای سطح دسترسی شما مجاز نیست یا داده نامعتبر است: " + (e.message||"")) : e.code==="quota_exceeded" ? "ظرفیت پایگاه داده پر است؛ موارد قدیمی را حذف کنید." : "ذخیره نشد؛ دوباره تلاش کنید."); return false; }
+  catch(e){ console.error("save", path, e); toast(e.code==="invalid_argument" ? (S.canWrite===false ?"دسترسی شما به این سامانه «Contributor» نیست؛ از مالک سامانه بخواهید در منوی Share سطح دسترسی شما را Contributor کند." : "این بخش برای سطح دسترسی شما مجاز نیست یا داده نامعتبر است: " + (e.message||"")) : e.code==="quota_exceeded" ? "ظرفیت پایگاه داده پر است؛ موارد قدیمی را حذف کنید." : !e.code ? "اتصال به سامانه قطع است. پاسخ‌ها روی همین صفحه مانده؛ بعد از وصل شدن دوباره ثبت را بزنید." : "ذخیره نشد؛ دوباره تلاش کنید."); return false; }
 }
 async function remove(path){ try{ await S.db.doc(path).delete(); toast("حذف شد"); }catch(e){ toast("حذف نشد"); } }
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
@@ -538,7 +559,7 @@ function paintNav(){
   $("#mods").innerHTML = visibleModules().map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
   { let subs=(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")?[["mine","تسک‌های من"]]:visibleSubs(S.mod), more="";
     if(S.mod==="bpms"&&!S.subsAll){   // BPMS has 16 sections; show the daily ones and fold the rest behind one button
-      const core=new Set(["daily","home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
+      const core=new Set(["daily","define","home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
       if(rest.length){ subs=subs.filter(([k])=>core.has(k)||k===S.sub); more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="false">بیشتر (${faNum(rest.length)}) ▾</button>`; } }
     else if(S.mod==="bpms") more=`<button class="btn sm ghost" data-act="subs-more" aria-expanded="true">کمتر ▴</button>`;
     const onInv=S.mod==="market"&&INV_SUB_KEYS.has(S.sub);
@@ -552,7 +573,21 @@ function paintNav(){
   if(S.tour) tourHighlight();
 }
 function render(){ paintNav(); renderBanners(); renderView(); paintBell(); }
+function quizBusy(){ // an open test must survive the live refreshes that rewrite the page
+  if(S.mod!=="bpms") return false;
+  if(S.sub==="iq"&&S.iq&&S.iq.active&&!S.iq.done) return true;
+  return !!(S.sub==="mind"&&S.mind&&S.mind.active&&!S.mind.done&&S.mind.step>0);
+}
+function quizLocal(kind, st){
+  const key="ppt-quiz-"+kind;
+  if(st===undefined){ try{ return JSON.parse(sessionStorage.getItem(key)||"null"); }catch(e){ return null; } }
+  if(st===null){ try{ sessionStorage.removeItem(key); }catch(e){} return; }
+  try{ sessionStorage.setItem(key, JSON.stringify({active:!!st.active,step:st.step||0,done:!!st.done,ans:st.ans||{}})); }catch(e){}
+}
 function renderView(){
+  if(quizBusy()&&!S.quizPaint) return;   // only the test's own next/submit may redraw it
+  S.quizPaint=false;
+  if(S.mod==="bpms"&&S.sub==="define"&&$("#defTitle")&&!S.forceFull) return;   // keep a task the member is typing through live refreshes
   if(S.mod==="letters"&&S.sub==="new"&&$("#composer")&&!S.forceFull){ // live data arrived: refresh only the ledger, never the form being typed in
     const d=S.draft; if(d&&d.numAuto){ d.number=nextLetterNo(d.identity,d.date); const el=$("[data-c=number]"); if(el&&document.activeElement!==el) el.value=d.number; const p=$("#cprev"); if(p) p.innerHTML=letterSheet(draftLetter()); }
     const lg=$("#ledger"); if(lg) lg.innerHTML=letterLedger(); const lc=$("#lhcard"); if(lc) lc.innerHTML=letterheadCard(); const pv=$("#cprev"); if(pv) pv.innerHTML=letterSheet(draftLetter()); return;
@@ -645,7 +680,7 @@ function paintBell(){ const n=myInbox().filter(i=>i.sticky||!S.seenTasks.has(i.i
 function renderBanners(){
   const out=[]; const me=S.members.find(m=>m.id===S.me.id);
   { const w=schRefPending(); if(w.length) out.push(`<div class="banner bad"><b>پیگیری استعلام بورسیه:</b> ${SCH_REF_TASK}:<ul style="margin:4px 0">${w.map(p=>`<li>${esc(p.uni)} <button class="btn sm ghost" data-act="sch-ref" data-id="${esc(p.id)}">هماهنگی انجام شد</button></li>`).join("")}</ul></div>`); }
-  if(S.me.id && !me) out.push(`<div class="banner">هنوز در سامانه ثبت‌نام نکرده‌اید. از <b>BPMS ← اعضا و ثبت‌نام</b> مشخصات، روزهای حضور و تصویر امضای خود را ثبت کنید.</div>`);
+  if(S.me.id && !me && !S.me.skipRegister) out.push(`<div class="banner">هنوز در سامانه ثبت‌نام نکرده‌اید. از <b>BPMS ← اعضا و ثبت‌نام</b> مشخصات، روزهای حضور و تصویر امضای خود را ثبت کنید.</div>`);
   if(me){
     const wd = WEEKDAYS[(new Date().getDay()+1)%7][0];
     const att = S.myAtt.find(a=>a.id===today());
@@ -737,11 +772,13 @@ function asgCell(key,title,mod){
 const hashKey = str => { let h=5381; for(const c of String(str)) h=((h<<5)+h+c.charCodeAt(0))|0; return Math.abs(h).toString(36); };
 async function asgSyncTask(key,title,mod,doer,selector,text){
   const tid=("asg_"+key).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150), old=(S.tasks||[]).find(t=>t.id===tid), now=new Date().toISOString(), m=(S.roster||[]).find(x=>x.id===doer)||(S.members||[]).find(x=>x.id===doer)||{};
+  const capital=/^(inv_|opportunity_)/.test(key);
   try{
     if(!doer){ if(old) await S.db.doc("tasks/"+tid).delete(); return; }
     const cit=mod==="content"?(S.cc||[]).find(x=>"cc_"+x.id===key):null; if(cit&&!text) text=cit.desc||"";
     const cx=cit?{kind:"content",brand:cit.brand||"",format:cit.format||"",due:(old&&old.assignee===doer&&old.due)?old.due:(cit.date||addDays(today(),3))}:(mod==="content"?{kind:"content"}:{});
-    await S.db.doc("tasks/"+tid).set({title,desc:(text||"")+(text?"\n\n":"")+`(از بخش «${MODULES.find(x=>x[0]===mod)?.[1]||mod}» برداشته یا واگذار شد؛ واگذارکننده: ${rosterName(selector)||"—"}.)`,assignee:doer,created_by:selector,team:m.team||"ai",priority:"normal",due:old&&old.assignee===doer&&old.due?old.due:addDays(today(),3),status:old&&old.assignee===doer?old.status:"todo",type:"task",blocked:false,points:null,sprint:old?old.sprint||"":"",created:old?old.created||now:now,updated:now,asg_key:key,asg_mod:mod,...cx});
+    const capNote=capital?"\n\nمسیر انجام و اتمام: ۱ ارسال ایمیل ← ۲ ارسال پیچ‌دک ← ۳ جلسه یا ارائه ← ۴ ثبت نتیجه. تا نتیجه نوشته نشود این تسک تمام‌شده نیست.":"";
+    await S.db.doc("tasks/"+tid).set({title,desc:(text||"")+(text?"\n\n":"")+`(از بخش «${MODULES.find(x=>x[0]===mod)?.[1]||mod}» برداشته یا واگذار شد؛ واگذارکننده: ${rosterName(selector)||"—"}.)`+capNote,assignee:doer,created_by:selector,team:m.team||"ai",priority:"normal",due:old&&old.assignee===doer&&old.due?old.due:addDays(today(),3),status:old&&old.assignee===doer?old.status:"todo",type:"task",blocked:false,points:null,sprint:old?old.sprint||"":"",created:old?old.created||now:now,updated:now,asg_key:key,asg_mod:mod,...(capital?{track:"capital"}:{}),...cx});
   }catch(e){ console.error("asg task",e); }
 }
 // One scholarship at a time: a person who holds a scholarship cannot take another until it is marked as applied (registration finished).
@@ -1147,39 +1184,55 @@ VIEWS["market.web"] = () => {
 };
 VIEWS["market.investors"] = () => {
   const list=S.m.investors.filter(v=>match(v.name,v.hq,v.focus_fa));
-  return kpis([["کل",faNum(list.length)],["صندوق خطرپذیر",faNum(list.filter(v=>v.type==="vc").length)],["سرمایه‌گذار شرکتی",faNum(list.filter(v=>v.type==="cvc").length)],["شتاب‌دهنده",faNum(list.filter(v=>v.type==="accelerator").length)]])+
-  table(["سرمایه‌گذار","مقر","مرحله و مبلغ","اندازه‌ی صندوق","سرمایه‌گذاری‌ها","علاقه‌مندی","ارتباط","ملاحظات","واگذاری"], list.map(v=>`<tr>${td("نام",esc(v.name),"t")}${td("مقر",esc(v.hq))}${td("مرحله",`${esc(v.stage_fa)}<br><span class="meta">${esc(v.ticket_fa)}</span>`)}${td("صندوق",esc(v.fund_fa))}${td("سرمایه‌گذاری‌ها",esc(v.investments_fa))}${td("علاقه‌مندی",esc(v.focus_fa))}${td("ارتباط",`${link(v.website,"وب‌سایت")}${v.apply&&v.apply!==v.website?" · "+link(v.apply,"ارائه‌ی طرح"):""}${v.email?`<br><span class="mono">${esc(v.email)}</span>`:""}`)}${td("ملاحظات",esc(v.compliance_fa||"—"))}${td("واگذاری",asgCell("inv_"+(v.id||hashKey(v.name)),"تماس با سرمایه‌گذار: "+v.name,"market"))}</tr>`));
+  return `<p class="note">هر سرمایه‌گذار یک مسیر دارد: برداشتن تسک، سپس ایمیل، پیچ‌دک، جلسه و ثبت نتیجه. تا نتیجه نوشته نشود تسک تمام‌شده نیست.</p>`+
+  kpis([["کل",faNum(list.length)],["صندوق خطرپذیر",faNum(list.filter(v=>v.type==="vc").length)],["سرمایه‌گذار شرکتی",faNum(list.filter(v=>v.type==="cvc").length)],["شتاب‌دهنده",faNum(list.filter(v=>v.type==="accelerator").length)]])+
+  table(["سرمایه‌گذار","مقر","مرحله و مبلغ","اندازه‌ی صندوق","سرمایه‌گذاری‌ها","علاقه‌مندی","ارتباط","ملاحظات","واگذاری"], list.map(v=>{ const key="inv_"+(v.id||hashKey(v.name)); return `<tr>${td("نام",esc(v.name),"t")}${td("مقر",esc(v.hq))}${td("مرحله",`${esc(v.stage_fa)}<br><span class="meta">${esc(v.ticket_fa)}</span>`)}${td("صندوق",esc(v.fund_fa))}${td("سرمایه‌گذاری‌ها",esc(v.investments_fa))}${td("علاقه‌مندی",esc(v.focus_fa))}${td("ارتباط",`${link(v.website,"وب‌سایت")}${v.apply&&v.apply!==v.website?" · "+link(v.apply,"ارائه‌ی طرح"):""}${v.email?`<br><span class="mono">${esc(v.email)}</span>`:""}`)}${td("ملاحظات",esc(v.compliance_fa||"—"))}${td("واگذاری",asgCell(key,"تماس با سرمایه‌گذار: "+v.name,"market")+capitalPathHtml(capitalTaskByAsg(key)))}</tr>`; }));
 };
 
-// ---------- Qatar country workspace: compact country tab with nested sections
+// ---------- Qatar country workspace: open programs are shared pool tasks (claim or assign)
+function qatarClaimBar(id){
+  return `<div class="row" style="margin-top:8px"><button class="btn sm sig" data-act="pool-take" data-id="${esc(id)}">برای انجام برمی‌دارم</button>${canAssignOthers()?` <button class="btn sm ghost" data-act="pool-assign" data-id="${esc(id)}">تعریف برای شخص دیگر</button>`:""}</div>`;
+}
+function qatarOpenCard(p){
+  const urgent=p.priority==="high";
+  return `<article class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(p.title)}</b><span class="pill ${urgent?"p-warn":"p-ok"}">${urgent?"فوری":"باز برای برداشتن"}</span></div>
+    <p class="meta">${esc(p.investor||"")} · مهلت: ${esc(p.deadline_fa||p.due||"اعلام نشده")}</p>
+    <p><b>حمایت:</b> ${esc(p.support||"—")}</p>
+    <p><b>شرایط:</b> ${esc(p.eligibility||"—")}</p>
+    <p><b>محصول پیشنهادی داخلی:</b> ${esc(p.product_fa||p.product||"—")}</p>
+    <p><b>کار این تسک:</b> ${esc(p.note||p.desc||"")}</p>
+    <p>${p.channel?link(p.channel,"صفحه رسمی برنامه"):""}</p>
+    <p class="meta">مسیر اتمام: ۱ ایمیل ← ۲ پیچ‌دک ← ۳ جلسه یا ارائه ← ۴ ثبت نتیجه. بعد از برداشتن، همین گام‌ها روی تسک است و بدون نتیجه بسته نمی‌شود.</p>
+    ${qatarClaimBar(p.id)}</article>`;
+}
 VIEWS["market.qatar"] = () => {
+  const open=(S.m.pool||[]).filter(p=>p.src==="qatar-open"||String(p.id||"").startsWith("qa-"));
+  const byKind=k=>open.filter(p=>p.kind===k);
+  const held=(S.tasks||[]).filter(t=>String(t.pool_ref||"").startsWith("qa-")&&!["done","approved"].includes(t.status));
   const qReqs=(S.m.requests||[]).filter(r=>/qatar|قطر/i.test([r.country,r.investor,r.city].join(" ")));
-  const qdb=qReqs.find(r=>r.investor_id==="qatar-development-bank"||/Qatar Development Bank/i.test(r.investor||""));
   const qrdi=[
-    {name:"GWC · 3-Minute Express — Container Damage Intelligence",area:"بینایی ماشین، LiDAR و بازسازی سه‌بعدی برای تشخیص خودکار آسیب کانتینر",support:"تا ۱۰۰ هزار دلار؛ داده و مسیر آزمایشی",trl:"TRL 5+",state:"مهلت اولیه ۱۸ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/3-minute-express-automated-gate-intelligence-for-damage-container-challenge"},
-    {name:"KAHRAMAA · Aqua-Intelligence — Smart Water Quality",area:"پایش ۲۴/۷ و پیش‌بینی کیفیت آب با pH، EC، کدورت، کلر و دما",support:"تا ۱۰۰ هزار دلار؛ دسترسی به داده و سایت پایلوت",trl:"TRL 5+",state:"بازه‌ی scouting اعلام‌شده تا ۳۰ آوریل ۲۰۲۶ گذشته است؛ زمان‌بندی POC نیازمند تأیید مجدد",url:"https://qoi.qrdi.org.qa/en/challenges/aqua-intelligence-the-smart-water-quality-innovation-challenge"},
-    {name:"GWC · Seamless Multi-channel Communication",area:"دستیار هوشمند لجستیک برای دسته‌بندی ایمیل و تماس، استخراج شناسه‌ی سفارش/محموله و مدیریت SLA؛ پشتیبانی عربی و انگلیسی",support:"تا ۱۰۰ هزار دلار",trl:"TRL 5+",state:"زمان‌بندی POC اعلام‌شده Q3–Q4 2026؛ وضعیت پذیرش فعلی باید بررسی شود. شرط IP: حقوق انحصاری فروش/مجوزدهی Foreground IP در GCC برای GWC ذکر شده است",url:"https://qoi.qrdi.org.qa/en/challenges/seamless-multi-channel-communication-for-customer-engagement-and-supply-chain-excellence-challenge"},
-    {name:"KAHRAMAA · Revive & Recharge — Second-Life EV Battery",area:"ارزیابی و استفاده‌ی مجدد از باتری خودروهای برقی برای ذخیره‌سازی متصل به شبکه",support:"تا ۱۰۰ هزار دلار؛ استانداردها، متخصصان و سایت پایلوت",trl:"TRL 4+",state:"مهلت اولیه ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/revive-and-recharge-the-second-life-ev-battery-challenge"},
-    {name:"KAHRAMAA · Beyond the Panel — BeSolar",area:"آموزش و آگاهی‌بخشی نصب و بازرسی خورشیدی با VR/XR/AR، عربی و انگلیسی",support:"تا ۱۰۰ هزار دلار؛ داده‌ی فنی و سایت پایلوت",trl:"TRL 5+",state:"مهلت اولیه ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/beyond-the-panel-the-besolar-immersive-awareness-challenge"},
-    {name:"MoECC · Smart SEAstems for Marine Reclamation",area:"پایش و حفاظت محیط دریایی و احیای ساحلی",support:"تا ۱۰۰ هزار دلار؛ داده، سایت آزمایش و منتورینگ",trl:"طبق صفحه‌ی فرصت",state:"ثبت‌نام در فهرست بررسی‌شده بسته اعلام شده است",url:"https://qoi.qrdi.org.qa/web/en/challenges"}
+    {name:"GWC · 3-Minute Express — Container Damage Intelligence",area:"بینایی ماشین، LiDAR و بازسازی سه‌بعدی برای تشخیص خودکار آسیب کانتینر",support:"تا ۱۰۰ هزار دلار؛ داده و مسیر آزمایشی",state:"مهلت ۱۸ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/3-minute-express-automated-gate-intelligence-for-damage-container-challenge"},
+    {name:"KAHRAMAA · Aqua-Intelligence — Smart Water Quality",area:"پایش و پیش‌بینی کیفیت آب",support:"تا ۱۰۰ هزار دلار؛ داده و سایت پایلوت",state:"بازه اعلام‌شده تا ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/aqua-intelligence-the-smart-water-quality-innovation-challenge"},
+    {name:"GWC · Seamless Multi-channel Communication",area:"دستیار لجستیک برای ایمیل، تماس و SLA",support:"تا ۱۰۰ هزار دلار",state:"پذیرش جاری تأیید نشده؛ زمان POC اعلام‌شده Q3–Q4 2026",url:"https://qoi.qrdi.org.qa/en/challenges/seamless-multi-channel-communication-for-customer-engagement-and-supply-chain-excellence-challenge"},
+    {name:"KAHRAMAA · Revive & Recharge — Second-Life EV Battery",area:"استفاده مجدد از باتری خودروی برقی برای ذخیره شبکه",support:"تا ۱۰۰ هزار دلار و سایت پایلوت",state:"مهلت ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/revive-and-recharge-the-second-life-ev-battery-challenge"},
+    {name:"KAHRAMAA · Beyond the Panel — BeSolar",area:"آموزش نصب و بازرسی خورشیدی با VR/XR/AR",support:"تا ۱۰۰ هزار دلار و سایت پایلوت",state:"مهلت ۳۰ آوریل ۲۰۲۶ گذشته است",url:"https://qoi.qrdi.org.qa/en/challenges/beyond-the-panel-the-besolar-immersive-awareness-challenge"},
+    {name:"MoECC · Smart SEAstems for Marine Reclamation",area:"پایش و احیای محیط دریایی",support:"تا ۱۰۰ هزار دلار؛ داده و سایت آزمایش",state:"ثبت‌نام بسته اعلام شده است",url:"https://qoi.qrdi.org.qa/web/en/challenges"}
   ];
-  const reqRows=qReqs.map(r=>{
-    const st=r.status==="not sent"?"ارسال‌نشده":r.status||"—";
-    return `<tr>${td("نهاد",esc(r.investor),"t")}${td("محصول",r.product_url?link(r.product_url,r.product):esc(r.product||"بدون تطبیق"))}${td("نوع درخواست",esc(r.request_type||"—"))}${td("وضعیت",`<span class="pill p-warn">${esc(st)}</span>`)}${td("اقدام بعدی",esc(r.next_step||"—"))}</tr>`;
-  }).join("");
-  const qdbCard=qdb?`<div class="card"><h3>${esc(qdb.investor)}</h3><p class="meta">دوحه، قطر · درخواست ثبت‌شده در i-petro · <span class="pill p-warn">ارسال نشده</span></p>
-    <p><b>محصول پیشنهادی:</b> ${qdb.product_url?link(qdb.product_url,"Gas Turbine Digital Twin & Predictive Maintenance"):esc(qdb.product||"—")}</p>
-    <p><b>برنامه:</b> Startup Qatar Investment Program — مسیر START تا ۱.۱ میلیون دلار؛ مسیر GROW تا ۵.۵ میلیون دلار (مشروط به احراز شرایط برنامه).</p>
-    <p><b>اقدام بعدی:</b> ${esc(qdb.next_step||"اعتبارسنجی MVP، شواهد پایلوت و برنامه‌ی استقرار در قطر")}</p>
-    <p class="meta">${esc(qdb.notes||"")} </p><p>${link(qdb.channel||"https://www.qdb.qa/en/Financing-And-Funding/Equity-And-Investment/Startup-Qatar-Investment-Program","صفحه رسمی QDB")}</p></div>`
-    :'<p class="empty">رکورد QDB در داده‌های فعلی پیدا نشد.</p>';
-  const qrdiCards=qrdi.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(x.name)}</b><span class="pill p-warn">نیازمند بررسی فعال بودن فراخوان</span></div><p>${esc(x.area)}</p><p class="meta"><b>حمایت:</b> ${esc(x.support)} · <b>بلوغ:</b> ${esc(x.trl)}</p><p class="meta">${esc(x.state)}</p><p>${link(x.url,"صفحه فرصت در QRDI")}</p></div>`).join("");
-  return `<div class="banner"><b>میز کار کشور قطر</b><br>اطلاعات سرمایه‌گذاری، برنامه‌های حمایتی و فرصت‌های پایلوت قطر در بخش‌های جداگانه قرار گرفته‌اند تا نمای اصلی بازار شلوغ نشود. هیچ درخواست خارجی از طریق این داشبورد ارسال نشده است.</div>`+
-    kpis([["درخواست‌های ثبت‌شده قطر",faNum(qReqs.length)],["فرصت‌های QRDI برای بررسی",faNum(qrdi.length)],["درخواست QDB",qdb?"ثبت داخلی":"یافت نشد"]])+
-    `<details class="card" open><summary><b>۱. سرمایه‌گذاری و تأمین مالی · Qatar Development Bank</b></summary>${qdbCard}</details>`+
-    `<details class="card"><summary><b>۲. فرصت‌های پایلوت و نوآوری · QRDI</b> <span class="pill p-warn">وضعیت پذیرش نیازمند تأیید</span></summary><p class="note">این فرصت‌ها به‌عنوان مسیرهای بالقوه‌ی همکاری نگهداری می‌شوند، نه فراخوان‌های قطعیِ باز. پورتال بررسی‌شده در زمان تحقیق Live programs: 0 نشان می‌داد و چند مهلت اولیه گذشته بود.</p>${qrdiCards}</details>`+
-    `<details class="card"><summary><b>۳. سایر نهادها و درخواست‌های قطر در سامانه</b> · ${faNum(qReqs.length)} مورد</summary>${table(["نهاد","محصول","نوع درخواست","وضعیت","اقدام بعدی"],reqRows,"درخواست دیگری برای قطر ثبت نشده است.")}</details>`+
-    `<div class="card"><h3>منابع رسمی</h3><p>${link("https://www.qdb.qa/en/Financing-And-Funding/Equity-And-Investment/Startup-Qatar-Investment-Program","QDB · Startup Qatar Investment Program")}<br>${link("https://startupqatar.qa/en/faq","Startup Qatar · FAQ")}<br>${link("https://qoi.qrdi.org.qa/web/en/challenges","QRDI · Qatar Open Innovation Challenges")}</p></div>`;
+  const poolReady=!!(S.got&&S.got.has("m.pool"));
+  const pending="فهرست مشترک در حال بارگذاری است.";
+  const section=(title,rows,empty)=>`<details class="card" open><summary><b>${title}</b> · ${faNum(rows.length)}</summary>${rows.length?rows.map(qatarOpenCard).join(""):`<p class="empty">${poolReady?empty:pending}</p>`}</details>`;
+  const heldRows=held.map(t=>`<tr>${td("تسک",esc(t.title)+capitalPathHtml(t),"t")}${td("انجام‌دهنده",esc(t.assignee_name||memberName(t.assignee)))}${td("مهلت",t.due?esc(t.due):"—")}${td("وضعیت",`<span class="pill p-info">${esc(TASK_ST[t.status]||t.status||"todo")}</span>`)}</tr>`);
+  const reqRows=qReqs.map(r=>`<tr>${td("نهاد",esc(r.investor),"t")}${td("محصول",esc(r.product||"—"))}${td("اقدام بعدی",esc(r.next_step||"—"))}</tr>`);
+  const closed=qrdi.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(x.name)}</b><span class="pill p-mute">بسته</span></div><p>${esc(x.area)}</p><p class="meta">${esc(x.support)} · ${esc(x.state)}</p><p>${link(x.url,"صفحه فرصت")}</p></div>`).join("");
+  return `<div class="banner"><b>میز قطر · پایلوت و جذب سرمایه استارتاپی</b><br>موارد باز در پایگاه مشترک‌اند. هر عضو می‌تواند تسک را برای خودش بردارد. مدیر، یا عضوی که مالک اجازه داده، می‌تواند همان تسک را برای عضو دیگری تعریف کند. با برداشتن یا واگذاری، مورد از این فهرست حذف و در BPMS انجام‌دهنده ثبت می‌شود. هیچ درخواست بیرونی از اینجا ارسال نشده است.</div>`+
+    kpis([["تسک باز برای برداشتن",faNum(open.length)],["برنامه استارتاپی",faNum(byKind("accelerator").length)],["جذب سرمایه",faNum(byKind("capital").length)],["پایش پایلوت",faNum(byKind("pilot").length)]])+
+    section("برنامه استارتاپی باز", byKind("accelerator"), "مورد باز دیگری در این بخش نمانده است.")+
+    section("جذب سرمایه باز", byKind("capital"), "مورد باز دیگری در این بخش نمانده است.")+
+    section("پایلوت اجرایی", byKind("pilot"), "تسک پایش برداشته شده است. روی پورتال QRDI چالش باز نیست.")+
+    (held.length?`<details class="card" open><summary><b>تسک‌های برداشته‌شده که می‌بینید</b> · ${faNum(held.length)}</summary><p class="note">اعضای عادی فقط تسک خودشان را اینجا می‌بینند. مدیر فهرست انجام‌دهنده‌ها را می‌بیند.</p>${table(["تسک","انجام‌دهنده","مهلت","وضعیت"],heldRows)}</details>`:"")+
+    `<details class="card"><summary><b>چالش‌های پایلوت QRDI</b> <span class="pill p-mute">بسته در ۵ دسامبر ۲۰۲۶</span></summary><p class="note">پورتال Qatar Open Innovation در این تاریخ صفر برنامه زنده و ۱۱ برنامه بسته‌شده نشان می‌داد. این کارت‌ها قابل برداشتن نیستند. کار باز، کارت «پایش موج بعدی» در بخش پایلوت است.</p>${closed}</details>`+
+    (qReqs.length?`<details class="card"><summary><b>پرونده‌های داخلی قبلی قطر</b> · ${faNum(qReqs.length)}</summary><p class="note">این ردیف‌ها سابقه تطبیق محصول‌اند. کار قابل برداشتن، کارت‌های بالای همین صفحه است تا یک پرونده دو بار به دو نفر سپرده نشود.</p>${table(["نهاد","محصول","اقدام بعدی"],reqRows)}</details>`:"")+
+    `<div class="card"><h3>منابع رسمی بررسی‌شده در ۵ دسامبر ۲۰۲۶</h3><p>${link("https://qstp.qa/programs/accelerate/","QSTP Accelerate")}<br>${link("https://qstp.qa/programs/incubate/","QSTP Incubate")}<br>${link("https://www.qdb.qa/en/financing-and-funding/equity-and-investment/startup-qatar-investment-program","QDB · Startup Qatar")}<br>${link("https://qoi.qrdi.org.qa/web/en/challenges","QRDI · چالش‌ها")}</p></div>`;
 };
 
 
@@ -1213,7 +1266,9 @@ function countryOpportunityView(key){
   <p><b>محصول پیشنهادی:</b> ${esc(o.suggested_product||o.suggest||"تخصیص محصول تا احراز تناسب انجام نشده است.")}</p>
   <p><b>مهلت:</b> ${esc(o.deadline||"اعلام نشده")} · <b>اقدام بعدی:</b> ${esc(o.action_next||o.next_step||"بررسی شرایط رسمی و eligibility.")}</p>
   <p>${link(o.source||o.url||o.channel||"", "صفحه منبع / برگزارکننده")}</p>
+  <p class="meta">مسیر اتمام: ۱ ایمیل ← ۲ پیچ‌دک ← ۳ جلسه یا ارائه ← ۴ ثبت نتیجه. تسک بدون نتیجه تمام‌شده حساب نمی‌شود.</p>
   ${asgCell("opportunity_"+hashKey(o.id),o.investor||"پیگیری فرصت","market")}
+  ${capitalPathHtml(capitalTaskByAsg("opportunity_"+hashKey(o.id)))}
  </article>`}).join("");
  const all=rows.length?rows.length:data.length;
  return `<div class="banner"><b>میز فرصت‌های ${esc(cfg.label)}</b><br>وضعیت‌ها از هم تفکیک شده‌اند: «باز» به معنی بازبودن طبق منبع فهرست‌شده است و پیش از اقدام باید در صفحه رسمی دوباره بررسی شود؛ «پیگیری دوره بعد» فراخوان بسته/مهلت‌گذشته را نشان می‌دهد. هیچ درخواست خارجی ارسال نشده است.</div>`+
@@ -1263,7 +1318,10 @@ async function poolCreateTask(item,doer,noteOverride){
 async function poolTake(id){
   const item=poolItems().find(x=>x.id===id); if(!item) return;
   if(!S.me.id){toast("برای برداشتن تسک وارد شوید.");return;}
-  await poolCreateTask(item,S.me.id);
+  const ok=await poolCreateTask(item,S.me.id);
+  if(ok && (String(item.id||"").startsWith("qa-") || String(item.title||"").startsWith("تماس با سرمایه‌گذار"))){
+    for(let i=0;i<10;i++){ if((S.tasks||[]).some(t=>t.id==="outreach_"+item.id)){ capitalPathForm("outreach_"+item.id); break; } await new Promise(r=>setTimeout(r,250)); }
+  }
 }
 function poolAssignForm(id){
   if(!canAssignOthers()){toast("واگذاری تسک به عضو دیگر فقط برای مدیران یا افراد مجازشده توسط مالک امکان‌پذیر است.");return;}
@@ -1366,7 +1424,9 @@ async function fuMark(id,stage,extra={}){
   const req={...r,fu:{...(r.fu||{}),[stage]:val},updated:nowIso()};
   if(stage==="email"&&!r.date_sent) req.date_sent=String(nowIso()).slice(0,10);
   if(stage==="email"&&r.status==="not sent") req.status="sent";
-  return save(`market/data/requests/${id}`,req,"گام پیگیری ثبت شد");
+  const saved=await save(`market/data/requests/${id}`,req,"گام پیگیری ثبت شد");
+  if(saved) await capitalMirrorRequest(id, req.fu);
+  return saved;
 }
 function fuNextForm(id){
   const r=(S.m.requests||[]).find(x=>x.id===id); if(!r) return;
@@ -1400,12 +1460,12 @@ function outlookCard(){
 VIEWS["market.followup"] = () => {
   const reqs=(S.m.requests||[]).filter(r=>r.product&&r.product!=="unmatched").filter(r=>match(r.investor,r.product,r.country));
   const sent=reqs.filter(r=>r.status==="sent"||((r.fu||{}).email||{}).done), deck=reqs.filter(r=>((r.fu||{}).deck||{}).done), meet=reqs.filter(r=>((r.fu||{}).meeting||{}).done);
-  const row=r=>`<tr>${td("سرمایه‌گذار",`<b>${esc(r.investor)}</b><br><span class="meta">${esc(r.country||"")}</span>`,"t")}
+  const row=r=>{ const task=(S.tasks||[]).find(t=>t.id==="outreach_"+r.id||t.pool_ref===r.id); return `<tr>${td("سرمایه‌گذار",`<b>${esc(r.investor)}</b><br><span class="meta">${esc(r.country||"")}</span>${capitalPathHtml(task)}`,"t")}
     ${td("محصول",`<code>${esc(r.product)}</code>`)}
     ${td("گام‌های پیگیری",[...FU_STEPS.map(s=>s[0])].map(st=>fuPill(r,st)).join("<br>"))}
     ${td("درفت ایمیل",`<button class="btn sm ghost" data-act="fu-mail" data-id="${esc(r.id)}">نمایش درفت</button>`)}
-    ${td("مسئول",esc(r.taken_by_name||memberName(r.taken_by)||"—"))}</tr>`;
-  return `<div class="banner"><b>پیگیری روند پیشرفت هر سرمایه‌گذار در چهار گام:</b> ۱ ارسال ایمیل برای سرمایه‌گذار ← ۲ ارسال پیچ دک برای سرمایه‌گذار ← ۳ ارائه آنلاین یا جلسه آنلاین با سرمایه‌گذار ← ۴ اقدام بعدی. هر گام با تاریخ و نام ثبت‌کننده روی همین ردیف ثبت می‌شود.</div>`+
+    ${td("مسئول",esc(r.taken_by_name||memberName(r.taken_by)||"—"))}</tr>`; };
+  return `<div class="banner"><b>پیگیری روند پیشرفت هر سرمایه‌گذار در چهار گام:</b> ۱ ارسال ایمیل برای سرمایه‌گذار ← ۲ ارسال پیچ دک برای سرمایه‌گذار ← ۳ ارائه آنلاین یا جلسه آنلاین با سرمایه‌گذار ← ۴ ثبت نتیجه و اتمام. تا نتیجه روی تسک BPMS نوشته نشود، پرونده تمام‌شده نیست.</div>`+
   outlookCard()+
   kpis([["کل درخواست‌ها",faNum(reqs.length)],["ایمیل ارسال‌شده",faNum(sent.length)],["پیچ دک ارسال‌شده",faNum(deck.length)],["جلسه برگزار شده",faNum(meet.length)]])+
   table(["سرمایه‌گذار","محصول","گام‌های پیگیری","درفت ایمیل","مسئول"],reqs.map(row),"درخواستی برای پیگیری نیست.");
@@ -1670,7 +1730,7 @@ VIEWS["bpms.home"] = () => {
   if(me&&!(att&&att.in)) pend.push(["myday","ورود امروز را ثبت کنید"]); if(miss) pend.push(["reports",`${faNum(miss)} گزارش عملکرد ثبت‌نشده دارید`]);
   // my work, most urgent first: overdue, due today, then by due date
   const rank=t=>t.due&&t.due<today()?0:t.due===today()?1:2, mine=[...my].sort((a,b)=>rank(a)-rank(b)||(a.due||"9").localeCompare(b.due||"9")||(PRI_RANK[a.priority]??1)-(PRI_RANK[b.priority]??1));
-  const row=t=>`<div class="row" style="gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:180px"><b>${esc(t.title)}</b><br><span class="meta">${t.due?(t.due<today()?`<span class="p-bad">عقب‌افتاده از ${faDate(t.due)}</span>`:t.due===today()?'<span class="p-warn">مهلت امروز</span>':faDate(t.due)):"بدون مهلت"} · ${esc(TASK_ST[t.status])}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}</span></span>${t.status==="todo"?`<button class="btn sm ghost" data-act="task-st" data-id="${esc(t.id)}" data-st="doing">شروع</button>`:""}<button class="btn sm" data-act="task-st" data-id="${esc(t.id)}" data-st="done">انجام شد</button><button class="btn sm ghost" data-act="task-edit" data-id="${esc(t.id)}">ویرایش</button></div>`;
+  const row=t=>`<div class="row" style="gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:180px"><b>${esc(t.title)}</b>${capitalPathHtml(t)}<br><span class="meta">${t.due?(t.due<today()?`<span class="p-bad">عقب‌افتاده از ${faDate(t.due)}</span>`:t.due===today()?'<span class="p-warn">مهلت امروز</span>':faDate(t.due)):"بدون مهلت"} · ${esc(TASK_ST[t.status])}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}</span></span>${t.status==="todo"?`<button class="btn sm ghost" data-act="task-st" data-id="${esc(t.id)}" data-st="doing">شروع</button>`:""}${isCapitalTask(t)&&!isDone(t)?"":`<button class="btn sm" data-act="task-st" data-id="${esc(t.id)}" data-st="done">انجام شد</button>`}<button class="btn sm ghost" data-act="task-edit" data-id="${esc(t.id)}">ویرایش</button></div>`;
   const toApprove=S.tasks.filter(t=>t.status==="done"&&t.assignee!==S.me.id&&(t.created_by===S.me.id||isAdmin())).slice(0,6);
   const team=isAdmin()?S.members.map(m=>({m,open:S.tasks.filter(t=>t.assignee===m.id&&!["done","approved"].includes(t.status)),})).map(x=>({...x,late:x.open.filter(t=>t.due&&t.due<today()).length})).sort((a,b)=>b.late-a.late||b.open.length-a.open.length).slice(0,8):[];
   const grp=(title,items)=>`<div class="card"><h3 style="margin:0 0 8px">${title}</h3><div class="row" style="gap:8px;flex-wrap:wrap">${items.map(([k,l,hint])=>`<button class="btn ghost" data-act="sub" data-k="${k}" title="${esc(hint||"")}">${esc(l)}</button>`).join("")}</div></div>`;
@@ -1687,7 +1747,7 @@ VIEWS["bpms.home"] = () => {
        <p class="meta">${S.planner.last_run?`آخرین اجرا: ${faDate(S.planner.last_run)} · ${faNum(S.planner.last_reopened||0)} تسک تکرارشونده باز شد`:"هنوز اجرا نشده است."}</p></div>`:""}
      <div class="card"><h3 style="margin:0 0 8px">میان‌بر</h3><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sig" data-act="report-new">ثبت گزارش امروز</button><button class="btn" data-act="task-new">تسک کامل جدید</button><button class="btn ghost" data-act="sub" data-k="myday">ورود و خروج</button><button class="btn ghost" data-act="sub" data-k="board">تخته‌ی اسکرام</button></div></div></div></div>`+
    `<details style="margin-top:12px"><summary>همه‌ی بخش‌های BPMS</summary><div class="grid2" style="margin-top:8px">`+
-   grp("کار و تسک",[["tasks","فهرست تسک‌ها"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["calendar","تقویم"]])+
+   grp("کار و تسک",[["define","تعریف تسک"],["tasks","فهرست تسک‌ها"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["calendar","تقویم"]])+
    grp("گزارش",[["reports","گزارش‌های من"],["rarchive","بایگانی گزارش‌ها"]])+
    grp("تیم و ارتباط",[["contacts","مخاطبین و ارتباط"],["members","اعضا و ثبت‌نام"],["teams","تیم‌ها"],["process","فرایندها"]])+
    grp("اسناد من",[["mind","ذهن‌نگار"],["iq","تست هوش"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]])+`</div></details>`;
@@ -1914,6 +1974,10 @@ function doneEvidence(t){
 async function verifyDone(id,opt={}){
   const say=m=>{ if(!opt.silent) toast(m); };
   const t=S.tasks.find(x=>x.id===id); if(!t) return false;
+  if(isCapitalTask(t)&&!(t.fu&&t.fu.closed)){
+    if(!opt.silent){ say("تسک جذب سرمایه با بررسی هوشمند بسته نمی‌شود. مسیر را ثبت کنید و نتیجه را بنویسید."); capitalPathForm(id); }
+    return false;
+  }
   if(!taskCan(t)){ say("فقط مسئول، تعریف‌کننده یا مدیر می‌تواند این بررسی را بزند."); return false; }
   if(!S.sample){ say("بررسی هوشمند در این نما در دسترس نیست؛ تسک را با «انجام شد» ببندید."); return false; }
   say("سامانه در حال بررسی سوابق ثبت‌شده است…");
@@ -1964,9 +2028,78 @@ async function taskUpkeep(){
   upkeepBusy=false;
   if(arch||ver) toast(`به‌روزرسانی خودکار تسک‌ها: ${faNum(arch)} تسک انجام‌شده از فهرست برداشته شد، ${faNum(ver)} تسک با سوابق سامانه تأیید شد.`);
 }
+function isCapitalTask(t){
+  if(!t) return false;
+  const title=String(t.title||"");
+  if(title.startsWith("ویدیوی")) return false;
+  if(t.track==="capital") return true;
+  const key=String(t.asg_key||""), ref=String(t.pool_ref||"");
+  if(key.startsWith("inv_")||key.startsWith("opportunity_")) return true;
+  if(ref.startsWith("qa-")||title.startsWith("تماس با سرمایه‌گذار")) return true;
+  return /QSTP|Startup Qatar|QRDI|Accelerate|Incubate/.test(title);
+}
+function capitalFu(t){
+  const fu={...(t&&t.fu||{})};
+  const req=t&&t.pool_ref?(S.m.requests||[]).find(r=>r.id===t.pool_ref):null;
+  if(req&&req.fu) for(const k of ["email","deck","meeting","next","closed"]) if(fu[k]==null&&req.fu[k]) fu[k]=req.fu[k];
+  return fu;
+}
+function capitalTaskByAsg(key){ return (S.tasks||[]).find(t=>t.asg_key===key)||null; }
+function capMark(st){ return st&&st.done?"انجام شد":st&&st.skip?"لازم نیست":"مانده"; }
+function capitalPathHtml(t){
+  if(!t||!isCapitalTask(t)) return "";
+  const fu=capitalFu(t), closed=fu.closed;
+  const bits=[["email","ایمیل"],["deck","پیچ‌دک"],["meeting","جلسه"]].map(([k,l])=>`${l}: ${capMark(fu[k])}`).join(" · ");
+  const tail=closed?`نتیجه: ${esc(String(closed.result||"ثبت شد").slice(0,80))}`:(fu.next&&(fu.next.text||fu.next.date)?`اقدام بعدی: ${esc(String(fu.next.text||fu.next.date).slice(0,60))}`:"نتیجه هنوز ثبت نشده");
+  const btn=!isDone(t)&&taskCan(t)?`<button class="btn sm sig" data-act="cap-path" data-id="${esc(t.id)}">ثبت گام و اتمام</button>`:"";
+  return `<div class="meta" style="margin-top:4px">مسیر جذب سرمایه — ${bits} · ${tail} ${btn}</div>`;
+}
+function capitalPathForm(id){
+  const t=(S.tasks||[]).find(x=>x.id===id); if(!t){ toast("تسک هنوز در فهرست نیامده؛ یک‌بار صفحه را تازه کنید."); return; }
+  if(!taskCan(t)){ toast("فقط مسئول، تعریف‌کننده یا مدیر می‌تواند مسیر این تسک را ثبت کند."); return; }
+  const fu=capitalFu(t), mark=st=>st&&st.done?"yes":st&&st.skip?"skip":"no";
+  const yn={no:"هنوز انجام نشده",yes:"انجام شد",skip:"لازم نیست"};
+  openForm({title:"مسیر انجام و اتمام: "+t.title, extra:`<p class="note">چهار گام: ایمیل، پیچ‌دک، جلسه، سپس نتیجه. تا نتیجه نوشته نشود تسک تمام‌شده نیست و در فهرست باز می‌ماند.</p>`,
+    values:{email:mark(fu.email),email_note:(fu.email&&fu.email.note)||"",deck:mark(fu.deck),deck_note:(fu.deck&&fu.deck.note)||"",meet:mark(fu.meeting),meet_note:(fu.meeting&&fu.meeting.note)||"",next:(fu.next&&fu.next.text)||"",next_date:(fu.next&&fu.next.date)||"",outcome:"keep",result:(fu.closed&&fu.closed.result)||""},
+    fields:[
+      {k:"email",label:"۱. ارسال ایمیل",type:"select",options:yn},{k:"email_note",label:"یادداشت ایمیل"},
+      {k:"deck",label:"۲. ارسال پیچ‌دک",type:"select",options:yn},{k:"deck_note",label:"یادداشت پیچ‌دک"},
+      {k:"meet",label:"۳. جلسه یا ارائه",type:"select",options:yn},{k:"meet_note",label:"یادداشت جلسه"},
+      {k:"next",label:"اقدام بعدی",type:"textarea"},{k:"next_date",label:"تاریخ اقدام بعدی",type:"date"},
+      {k:"outcome",label:"وضعیت پرونده",type:"select",options:{keep:"هنوز باز است؛ اقدام بعدی را نگه دار", "done-sent":"تمام شد: پرونده ارسال شد", "done-ineligible":"تمام شد: واجد شرایط نیستیم", "done-closed":"تمام شد: مهلت گذشت یا برنامه بسته است", "done-no":"تمام شد: پاسخ منفی یا انصراف"}},
+      {k:"result",label:"نتیجه (برای اتمام الزامی است)",type:"textarea",hint:"چه کاری انجام شد، یا چرا این مسیر بسته می‌شود."}],
+    onSave:o=>capitalSave(id,o)});
+}
+async function capitalSave(id,o){
+  const t=(S.tasks||[]).find(x=>x.id===id); if(!t) return false;
+  if(!taskCan(t)){ toast("اجازه ثبت این تسک را ندارید."); return false; }
+  const closing=String(o.outcome||"").startsWith("done");
+  if(!closing && !String(o.next||"").trim() && !String(o.next_date||"").trim()){ toast("اگر پرونده باز می‌ماند، اقدام بعدی یا تاریخ آن را بنویسید."); return false; }
+  if(closing && !String(o.result||"").trim()){ toast("برای اتمام، نتیجه را بنویسید تا تسک بدون سابقه نماند."); return false; }
+  const now=nowIso(), step=(done,note)=>({done:done==="yes",skip:done==="skip",note:note||"",by:S.me.id,at:now});
+  const fu={email:step(o.email,o.email_note),deck:step(o.deck,o.deck_note),meeting:step(o.meet,o.meet_note),next:{text:o.next||"",date:o.next_date||"",by:S.me.id,at:now}};
+  if(closing && o.outcome==="done-sent" && !(fu.email.done||fu.deck.done||fu.meeting.done)){ toast("اگر پرونده ارسال شده، حداقل یکی از گام‌های ایمیل، پیچ‌دک یا جلسه را «انجام شد» بزنید."); return false; }
+  if(closing) fu.closed={outcome:o.outcome,result:o.result,by:S.me.id,at:now};
+  const {id:_i,...cur}=t;
+  const rec={...cur,track:"capital",fu,updated:now};
+  if(closing){ rec.status="done"; rec.done_at=t.done_at||now; }
+  else if(t.status==="todo"||!t.status) rec.status="doing";
+  const ok=await save("tasks/"+id,rec,closing?"تسک جذب سرمایه تمام شد.":"گام مسیر ثبت شد و تسک باز ماند.");
+  if(ok && t.pool_source==="request" && t.pool_ref){
+    const r=(S.m.requests||[]).find(x=>x.id===t.pool_ref);
+    if(r && S.db){ try{ await S.db.doc("market/data/requests/"+r.id).set({...r,fu,status:closing?"closed":(fu.email.done&&r.status==="not sent"?"sent":r.status),updated:now}); }catch(e){ console.error("capital request",e); } }
+  }
+  return ok;
+}
+async function capitalMirrorRequest(requestId, fu){
+  const task=(S.tasks||[]).find(t=>t.id==="outreach_"+requestId||t.pool_ref===requestId);
+  if(!task||!S.db) return;
+  const {id:_i,...cur}=task;
+  try{ await S.db.doc("tasks/"+task.id).set({...cur,track:"capital",fu:fu||{},updated:nowIso()}); }catch(e){ console.error("capital mirror",e); }
+}
 function taskTable(list){
-  return table(["تسک","تیم","مسئول","تعریف‌کننده","مهلت","اولویت","وضعیت",""], list.map(t=>`<tr>${td("تسک",`${esc(t.title)}${t.desc?`<br><span class="meta">${esc(t.desc)}</span>`:""}${t.verify_last&&!t.verify_last.ok?`<br><span class="meta p-warn">بررسی هوشمند (${faDate(String(t.verify_last.at).slice(0,10))}): ${esc(t.verify_last.reason)}</span>`:""}${t.archived&&t.verified?`<br><span class="meta p-ok">تأیید هوشمند: ${esc(t.verified.evidence)}</span>`:""}`,"t")}${td("تیم",esc(TEAMS[t.team]||"—"))}${td("مسئول",esc(memberName(t.assignee)))}${td("تعریف‌کننده",esc(memberName(t.created_by)))}${td("مهلت",t.due?`<span class="${t.due<today()&&!["done","approved"].includes(t.status)?"p-bad":""}">${faDate(t.due)}</span>`:"—")}${td("اولویت",esc(PRIORITY[t.priority]||"—"))}${td("وضعیت",`<span class="pill ${t.status==="approved"?"p-ok":t.status==="done"?"p-info":t.status==="doing"?"p-warn":"p-mute"}">${esc(TASK_ST[t.status])}</span>`)}
-   ${td("",[t.assignee===S.me.id&&t.status==="todo"?`<button class="btn sm ghost" data-act="task-st" data-id="${t.id}" data-st="doing">شروع</button>`:"",t.assignee===S.me.id&&t.status==="doing"?`<button class="btn sm" data-act="task-st" data-id="${t.id}" data-st="done">انجام شد</button>`:"",(t.created_by===S.me.id||isAdmin())&&t.status==="done"?`<button class="btn sm sig" data-act="task-st" data-id="${t.id}" data-st="approved">تأیید</button>`:"",taskCan(t)&&!isDone(t)&&!t.archived?`<button class="btn sm" data-act="task-claim-done" data-id="${t.id}" title="سامانه‌ی هوشمند بررسی می‌کند که کار واقعاً انجام شده است یا نه">انجام شده است</button>`:"",t.archived&&(isAdmin()||t.created_by===S.me.id)?`<button class="btn sm ghost" data-act="task-unarch" data-id="${t.id}">بازگردانی به فهرست</button>`:"",taskCan(t)&&!t.archived?`<button class="btn sm ghost" data-act="task-edit" data-id="${t.id}">ویرایش</button>`:""].join(" "))}</tr>`), "تسکی وجود ندارد.");
+  return table(["تسک","تیم","مسئول","تعریف‌کننده","مهلت","اولویت","وضعیت",""], list.map(t=>`<tr>${td("تسک",`${esc(t.title)}${capitalPathHtml(t)}${t.desc?`<br><span class="meta">${esc(t.desc)}</span>`:""}${t.verify_last&&!t.verify_last.ok?`<br><span class="meta p-warn">بررسی هوشمند (${faDate(String(t.verify_last.at).slice(0,10))}): ${esc(t.verify_last.reason)}</span>`:""}${t.archived&&t.verified?`<br><span class="meta p-ok">تأیید هوشمند: ${esc(t.verified.evidence)}</span>`:""}`,"t")}${td("تیم",esc(TEAMS[t.team]||"—"))}${td("مسئول",esc(memberName(t.assignee)))}${td("تعریف‌کننده",esc(memberName(t.created_by)))}${td("مهلت",t.due?`<span class="${t.due<today()&&!["done","approved"].includes(t.status)?"p-bad":""}">${faDate(t.due)}</span>`:"—")}${td("اولویت",esc(PRIORITY[t.priority]||"—"))}${td("وضعیت",`<span class="pill ${t.status==="approved"?"p-ok":t.status==="done"?"p-info":t.status==="doing"?"p-warn":"p-mute"}">${esc(TASK_ST[t.status])}</span>`)}
+   ${td("",[t.assignee===S.me.id&&t.status==="todo"?`<button class="btn sm ghost" data-act="task-st" data-id="${t.id}" data-st="doing">شروع</button>`:"",t.assignee===S.me.id&&t.status==="doing"?`<button class="btn sm" data-act="task-st" data-id="${t.id}" data-st="done">انجام شد</button>`:"",(t.created_by===S.me.id||isAdmin())&&t.status==="done"?`<button class="btn sm sig" data-act="task-st" data-id="${t.id}" data-st="approved">تأیید</button>`:"",taskCan(t)&&!isDone(t)&&!t.archived&&isCapitalTask(t)?`<button class="btn sm sig" data-act="cap-path" data-id="${t.id}">ثبت گام و اتمام</button>`:taskCan(t)&&!isDone(t)&&!t.archived?`<button class="btn sm" data-act="task-claim-done" data-id="${t.id}" title="سامانه‌ی هوشمند بررسی می‌کند که کار واقعاً انجام شده است یا نه">انجام شده است</button>`:"",t.archived&&(isAdmin()||t.created_by===S.me.id)?`<button class="btn sm ghost" data-act="task-unarch" data-id="${t.id}">بازگردانی به فهرست</button>`:"",taskCan(t)&&!t.archived?`<button class="btn sm ghost" data-act="task-edit" data-id="${t.id}">ویرایش</button>`:""].join(" "))}</tr>`), "تسکی وجود ندارد.");
 }
 // ---------- SCRUM: backlog -> sprint -> board (جهت انجام / در حال انجام / انجام شده), burndown, velocity, retrospective
 const canSprint = () => isAdmin() || ["manager","ceo"].includes((myMember()||{}).role);   // Scrum Master / Product Owner duties
@@ -1983,6 +2116,7 @@ const taskCan = t => t.assignee===S.me.id||t.created_by===S.me.id||isAdmin()||ca
 async function moveTask(id, st){
   const t=S.tasks.find(x=>x.id===id); if(!t||t.status===st) return;
   if(!taskCan(t)){ toast("فقط مسئول تسک، تعریف‌کننده یا مدیر می‌تواند آن را جابه‌جا کند."); return; }
+  if(st==="done"&&isCapitalTask(t)&&!(t.fu&&t.fu.closed)){ toast("برای اتمام، نتیجه را در مسیر جذب سرمایه بنویسید."); capitalPathForm(id); return; }
   if(st==="approved"&&!(t.created_by===S.me.id||isAdmin()||canSprint())){ toast("تأیید نهایی با مدیر یا تعریف‌کننده‌ی تسک است."); return; }
   if(t.status==="approved"&&st!=="approved"&&!isAdmin()){ toast("تسک تأییدشده را فقط مدیر سامانه برمی‌گرداند."); return; }
   const {id:_i,...rec}=t; rec.status=st; rec.updated=nowIso();
@@ -2001,6 +2135,21 @@ function taskForm(t={}){ if(!S.me.id){toast("برای تعریف تسک وارد
     const {id:_i,...base}=t; const now=nowIso();
     return save(`tasks/${t.id||newId()}`,{...base,...v,points:v.points===""||v.points==null?null:Number(v.points),blocked:v.blocked==="yes",status:t.status||"todo",created_by:t.created_by||S.me.id,created:t.created||now,updated:now},t.id?"تسک به‌روز شد":"تسک ثبت شد و اعلان آن برای مسئول نمایش داده می‌شود").then(r=>{ if(base.ip_tender) setTimeout(()=>ipOpen(base.ip_tender),700); return r; }); }}); }
 
+VIEWS["bpms.define"] = () => {
+  const mine=(myMember()||{}).full_name||"خودم";
+  const who=canAssignOthers()?`<div class="field"><label for="defWho">مسئول</label><select id="defWho">${Object.entries(ccPeople()).map(([id,name])=>`<option value="${esc(id)}"${id===S.me.id?" selected":""}>${esc(name)}</option>`).join("")}</select></div>`:`<p class="meta">این تسک برای ${esc(mine)} ثبت می‌شود.</p>`;
+  return `<div class="card" style="max-width:640px"><h3 style="margin:0 0 8px">تعریف تسک</h3>
+    <p class="note">${canAssignOthers()?"تسک را برای خودتان یا یک عضو دیگر ثبت کنید. بعد از ثبت در «فهرست تسک‌ها» دیده می‌شود.":"هر عضو از این تب تسک خودش را تعریف می‌کند. بعد از ثبت در «فهرست تسک‌ها» می‌ماند."}</p>
+    <div class="field"><label for="defTitle">عنوان تسک</label><input id="defTitle" placeholder="چه کاری باید انجام شود"></div>
+    <div class="field"><label for="defDesc">شرح</label><textarea id="defDesc" rows="4" placeholder="خروجی مورد انتظار"></textarea></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div class="field" style="flex:1;min-width:140px"><label for="defPri">اولویت</label><select id="defPri">${Object.entries(PRIORITY).map(([k,l])=>`<option value="${esc(k)}"${k==="normal"?" selected":""}>${esc(l)}</option>`).join("")}</select></div>
+      <div class="field" style="flex:1;min-width:140px"><label for="defDue">مهلت</label><input id="defDue" type="date" value="${today()}"></div>
+    </div>
+    ${who}
+    <button class="btn sig" data-act="define-save">ثبت تسک</button>
+  </div>`;
+};
 VIEWS["bpms.tasks"] = () => {
   // people first: each name shows how many open tasks the person has; clicking it lists only that person's tasks
   const ids=[...new Set([...S.members.map(m=>m.id),...S.tasks.map(t=>t.assignee).filter(Boolean)])];
@@ -2035,10 +2184,10 @@ function taskCard(t){
   const order=["todo","doing","done"], cur=t.status==="approved"?2:order.indexOf(t.status);
   return `<div class="kcard" draggable="${can}" data-task="${esc(t.id)}">
    <b>${esc(t.title)}</b> ${pts(t)?`<span class="pill p-info mono" title="امتیاز داستان">${faNum(pts(t))}</span>`:'<span class="pill p-mute" title="برآورد نشده">؟</span>'}<br>
-   <span class="meta">${esc(memberName(t.assignee))}${t.type&&t.type!=="task"?` · ${esc(TASK_TYPE[t.type]||t.type)}`:""}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}${t.due?` · <span class="${late?"p-bad":""}">${faDate(t.due)}</span>`:""}</span>
+   <span class="meta">${esc(memberName(t.assignee))}${t.type&&t.type!=="task"?` · ${esc(TASK_TYPE[t.type]||t.type)}`:""}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}${t.due?` · <span class="${late?"p-bad":""}">${faDate(t.due)}</span>`:""}</span>${capitalPathHtml(t)}
    ${t.blocked?`<br><span class="pill p-bad">مانع</span> <span class="meta">${esc(t.blocker_note||"")}</span>`:""}${t.status==="approved"?'<br><span class="pill p-ok">تأیید مدیر</span>':""}
    <div class="row" style="margin-top:4px">${cur>0&&can&&t.status!=="approved"?`<button class="btn sm ghost" data-act="task-st" data-id="${esc(t.id)}" data-st="${order[cur-1]}" title="ستون قبل">›</button>`:""}${cur<2&&can?`<button class="btn sm ghost" data-act="task-st" data-id="${esc(t.id)}" data-st="${order[cur+1]}" title="ستون بعد">‹</button>`:""}
-    ${t.status==="done"&&(t.created_by===S.me.id||isAdmin()||canSprint())?`<button class="btn sm sig" data-act="task-st" data-id="${esc(t.id)}" data-st="approved">تأیید</button>`:""}${can?`<button class="btn sm ghost" data-act="task-edit" data-id="${esc(t.id)}">ویرایش</button>`:""}</div></div>`;
+    ${isCapitalTask(t)&&!isDone(t)&&can?`<button class="btn sm sig" data-act="cap-path" data-id="${esc(t.id)}">مسیر و اتمام</button>`:""}${t.status==="done"&&(t.created_by===S.me.id||isAdmin()||canSprint())?`<button class="btn sm sig" data-act="task-st" data-id="${esc(t.id)}" data-st="approved">تأیید</button>`:""}${can?`<button class="btn sm ghost" data-act="task-edit" data-id="${esc(t.id)}">ویرایش</button>`:""}</div></div>`;
 }
 VIEWS["bpms.board"] = () => {
   const sp=activeSprint();
@@ -2966,7 +3115,7 @@ VIEWS["bpms.nda"] = () => {
 };
 function maybeTourAfterSignup(){ setTimeout(()=>{ if(!S.tour) tourStart(); }, 400); }
 function maybeWelcome(){ // a new person is asked to register the moment the members list has loaded
-  if(S.welcomed||!S.me.id||S.canWrite===false||!S.got.has("members")||myMember()) return;
+  if(S.me.skipRegister||S.welcomed||!S.me.id||S.canWrite===false||!S.got.has("members")||myMember()) return;
   S.welcomed=true; registerForm(true);
 }
 function registerForm(first=false){
@@ -4819,7 +4968,8 @@ const SENT_ST = {
 };
 // reject pipeline (must all appear in UI): rejected → reason from portal → fixing → ready_reupload → fixed_reuploaded
 const SENT_ROWS = [
- {no:1,journal:"Hydrology (MDPI)",title:"Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",stage:"ready_reupload",reason:"رد شد؛ ۶ آبان ۱۴۰۵ (از ایمیل/سامانه MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"—",next:"بازنویسی JoH آماده؛ فایل HydroGate-JoH-from-scratch-manuscript.docx در فولدر/ریپو؛ ثبت از اول در editorialmanager.com/hydrol",pdf:"hydrology-4687792.docx",local:"نسخه-ارسالی-الزویر/hydrology-4687792.docx"},
+ {no:1,journal:"Hydrology (MDPI)",title:"Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",stage:"fixed_reuploaded",reason:"رد شد؛ ۶ آبان ۱۴۰۵ (از ایمیل/سامانه MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رفع‌عیب و ثبت مجدد در Journal of Hydrology تکمیل شد",reg:"hydrology-4687792",next:"پرونده‌ی فعال JoH است (ردیف ۱٫۱)",pdf:"hydrology-4687792.docx",local:"نسخه-ارسالی-الزویر/hydrology-4687792.docx"},
+ {no:1.1,journal:"Journal of Hydrology",title:"HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",stage:"review",reason:"بازنویسی منفی‌نتیجه پس از رد MDPI Hydrology؛ affiliation Petro Pala Toos",status:"ثبت نهایی ۵ دسامبر ۲۰۲۶؛ Submitted to Journal؛ Research paper؛ Subscription",reg:"HYDROL90703",next:"منتظر بررسی ژورنال",pdf:"HydroGate-JoH-REALDATA-manuscript.docx",local:"submission-archive/rereg-from-scratch/01-hydrogate/"},
  {no:2,journal:"Machines (MDPI)",title:"Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",stage:"ready_reupload",reason:"رد شد؛ ۱۵ آبان ۱۴۰۵ (MDPI؛ دلیل تفصیلی در پورتال ثبت نشده)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"—",next:"ثبت از اول در ژورنال میزبان؛ بسته rereg-from-scratch",pdf:"machines-4711156.docx",local:"نسخه-ارسالی-الزویر/machines-4711156.docx"},
  {no:3,journal:"Energy Geoscience",title:"Certified Facies Sets from Well Logs: Conformal Coverage, Per-Well Reliability and Stratigraphic Decoding",stage:"ready_reupload",reason:"رد شد؛ ۱۵ آبان ۱۴۰۵. سطح علمی و جذابیت کافی دانسته نشد.",status:"رد شده؛ دلیل استخراج‌شده از ایمیل ژورنال",reg:"ENGEOS-D-26-00436",next:"ثبت از اول در ژورنال میزبان زمین‌شناسی نفت؛ بسته 03-stratguard",pdf:"ENGEOS-D-26-00436.pdf",local:"نسخه-ارسالی-الزویر/ENGEOS-D-26-00436.pdf"},
  {no:4,journal:"Expert Systems with Applications",title:"Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",stage:"ready_reupload",reason:"رد شد؛ ۴ آذر ۱۴۰۵. نوآوری ناکافی.",status:"رد شده؛ دلیل استخراج‌شده از Editorial Manager",reg:"ESWA-D-26-47625",next:"ثبت از اول در ژورنال میزبان نشت/آب؛ بسته 04-leakgraph",pdf:"ESWA-D-26-47625.pdf",local:"نسخه-ارسالی-الزویر/ESWA-D-26-47625.pdf"},
@@ -4846,10 +4996,12 @@ const SENT_ROWS = [
  {no:25,journal:"Journal of Intelligent Medicine and Healthcare",title:"CK4Gen Synthetic Data Generation, CoxPH Survival Prediction, and RDKit-Based Multi-Criteria Ranking",stage:"ready_reupload",reason:"رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97692)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"97692",next:"ثبت از اول در ژورنال میزبان؛ بسته rereg-from-scratch",pdf:"JIMH-97692.docx",local:"نسخه-ارسالی-الزویر/JIMH-97692.docx"},
  {no:26,journal:"Journal of Intelligent Medicine and Healthcare",title:"Smart Triage: Emergency Severity Index Decision Support with Hourly Arrival Forecasting",stage:"ready_reupload",reason:"رد شد؛ ۹ آذر ۱۴۰۵ (شناسه 97653)",status:"رد شده؛ دلیل در سامانه ثبت شد",reg:"97653",next:"ثبت از اول در ژورنال میزبان؛ بسته rereg-from-scratch",pdf:"JIMH-97653.docx",local:"نسخه-ارسالی-الزویر/JIMH-97653.docx"},
  {no:27,journal:"Energy & Buildings",title:"Previous-Year Hourly Electricity Forecasts the Next Year",stage:"ready_reupload",reason:"رد شد؛ ۷ آذر ۱۴۰۵. عدم انطباق با استاندارد کیفی ژورنال.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ENB-D-26-10504",next:"ثبت از اول در ژورنال میزبان؛ بسته rereg-from-scratch",pdf:"ENB-D-26-10504.pdf",local:"نسخه-ارسالی-الزویر/ENB-D-26-10504.pdf"},
- {no:28,journal:"Control Engineering Practice",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"fixed_reuploaded",reason:"رد CEP؛ انتقال به Energy & Buildings",status:"انتقال CEP→ENB تکمیل؛ Approve شد؛ ENB-S-26-11055 (۲۰۲۶-۱۲-۰۴)",reg:"CONENGPRAC-D-26-04646",next:"پرونده‌ی فعال ENB است",pdf:"CONENGPRAC-D-26-04646.pdf",local:"نسخه-ارسالی-الزویر/CONENGPRAC-D-26-04646.pdf"},
- {no:28.1,journal:"Energy & Buildings",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"review",reason:"",status:"ایمیل EM: ENB-D-26-10731 Confirming submission + handling editor (۲۰۲۶-۱۲-۰۴)؛ انتقال HVAC تأیید شد",reg:"ENB-D-26-10731 / ENB-S-26-11055",next:"در دست بررسی ژورنال Energy & Buildings",pdf:"ENB-S-26-11055.pdf",local:"نسخه-ارسالی-الزویر/ENB-S-26-11055.pdf"},
+ {no:28,journal:"Control Engineering Practice",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"fixed_reuploaded",reason:"رد CEP؛ عمق کنترل/قالب ناکافی — میزبان جایگزین: Building Services Engineering Research & Technology",status:"بسته BSERT آماده (21-hvac-bsert)؛ ارسال موازی تا وقتی ENB فعال است ممنوع",reg:"CONENGPRAC-D-26-04646",next:"پس از جمع‌شدن/پس‌گرفتن ENB → ثبت در BSERT؛ بسته 21-hvac-bsert",pdf:"CONENGPRAC-D-26-04646.pdf",local:"نسخه-ارسالی-الزویر/CONENGPRAC-D-26-04646.pdf"},
+ {no:28.1,journal:"Energy & Buildings",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"review",reason:"",status:"ایمیل EM: ENB-D-26-10731 Confirming submission + handling editor (۲۰۲۶-۱۲-۰۴)؛ انتقال HVAC تأیید شد",reg:"ENB-D-26-10731 / ENB-S-26-11055",next:"در دست بررسی؛ BSERT فقط بعد از بستن این پرونده",pdf:"ENB-S-26-11055.pdf",local:"نسخه-ارسالی-الزویر/ENB-S-26-11055.pdf"},
+ {no:28.2,journal:"Building Services Engineering Research & Technology",title:"How Much HVAC Electricity in Small Public Buildings Falls Outside Opening Hours?",stage:"ready_reupload",reason:"میزبان جایگزین پس از رد CEP؛ بسته remediation آماده — ارسال تا فعال بودن ENB مسدود",status:"بسته 21-hvac-bsert آماده (سه مکان ذخیره)؛ dual-submit با ENB ممنوع",reg:"—",next:"صبر تا تصمیم/انصراف ENB؛ سپس ثبت در BSERT (بدون ارسال موازی)",pdf:"21-hvac-bsert-REALDATA-manuscript.docx",local:"submission-archive/rereg-from-scratch/21-hvac-bsert/"},
  {no:29,journal:"Applied Energy",title:"Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",stage:"ready_reupload",reason:"هر دو پرونده رد شده‌اند؛ پیشنهاد انتقال بدون تأیید مقصد.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"APEN-D-26-30105 · APEN-D-26-30617",next:"ثبت از اول در ژورنال میزبان کاربردی؛ بسته rereg-from-scratch",pdf:"APEN-D-26-30105.pdf",local:"نسخه-ارسالی-الزویر/APEN-D-26-30105.pdf"},
- {no:30,journal:"Energy",title:"Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",stage:"ready_reupload",reason:"رد شد؛ ۲۹ نوامبر ۲۰۲۶. خارج از دامنه: موضوع برای ENERGY بیش از حد خاص است.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"EGY-D-26-28952",next:"ثبت از اول در ژورنال میزبان گاز/انرژی؛ بسته 15-gas-offtake",pdf:"EGY-D-26-28952.pdf",local:"نسخه-ارسالی-الزویر/EGY-D-26-28952.pdf"},
+ {no:30,journal:"Energy",title:"Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",stage:"fixed_reuploaded",reason:"رد توسط سردبیر مدیریتی (Paride Gullo): موضوع بیش از حد محدود به پیش‌بینی کوتاه‌مدت؛ نیاز به چارچوب میان‌رشته‌ای گسترده‌تر",status:"رفع‌عیب و ثبت مجدد در Applied Energy تکمیل شد",reg:"EGY-D-26-28952",next:"پرونده‌ی فعال APEN-D-26-31176 است",pdf:"EGY-D-26-28952.pdf",local:"نسخه-ارسالی-الزویر/EGY-D-26-28952.pdf"},
+ {no:30.1,journal:"Applied Energy",title:"Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Energy-Systems Study",stage:"review",reason:"بازنویسی گسترده‌تر پس از رد Energy (EGY-D-26-28952)",status:"ثبت نهایی ۵ دسامبر ۲۰۲۶؛ ایمیل Confirming submission؛ Research Paper",reg:"APEN-D-26-31176",next:"منتظر بررسی؛ در صورت نیاز اصلاح affiliation پروفایل به Petro Pala Toos (انرژی)",pdf:"22-gas-apen-REALDATA-manuscript.docx",local:"submission-archive/rereg-from-scratch/22-gas-apen/"},
  {no:31,journal:"Geoenergy Science and Engineering",title:"When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier",stage:"review",reason:"",status:"دریافت مقاله تأیید شده",reg:"GEOEN47720",next:"منتظر تصمیم ژورنال",pdf:"GEOEN47720.pdf",local:"نسخه-ارسالی-الزویر/GEOEN47720.pdf"},
  {no:32,journal:"Advanced Engineering Informatics",title:"IPIND: An Intelligent Platform for Integrated Nanocarrier Design",stage:"review",reason:"",status:"به سردبیر ارجاع شده",reg:"ADVEI-D-26-14005",next:"منتظر تصمیم سردبیر",pdf:"ADVEI-D-26-14005.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14005.pdf"},
  {no:33,journal:"Advanced Engineering Informatics",title:"Class-Conditional Conformal Sets Can Hide Unseen Tumour Types",stage:"review",reason:"",status:"به سردبیر ارجاع شده",reg:"ADVEI-D-26-14021",next:"منتظر تصمیم سردبیر",pdf:"ADVEI-D-26-14021.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14021.pdf"},
@@ -4859,9 +5011,11 @@ const SENT_ROWS = [
  {no:37,journal:"Advanced Engineering Informatics",title:"How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed?",stage:"ready_reupload",reason:"رد شد؛ ۱ دسامبر ۲۰۲۶. برای Informatics نوآوری کافی نیست؛ ژورنال کاربردی‌تر پیشنهاد شد.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADVEI-D-26-14095",next:"ثبت از اول در ژورنال میزبان کاربردی؛ بسته rereg-from-scratch",pdf:"ADVEI-D-26-14095.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14095.pdf"},
  {no:38,journal:"Advanced Engineering Informatics",title:"How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",stage:"ready_reupload",reason:"رد شد؛ ۱ دسامبر ۲۰۲۶. برای Informatics نوآوری کافی نیست.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADVEI-D-26-14089",next:"ثبت از اول در ژورنال میزبان کاربردی؛ بسته rereg-from-scratch",pdf:"ADVEI-D-26-14089.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14089.pdf"},
  {no:39,journal:"Advanced Engineering Informatics",title:"Auditing and Local Calibration of Conformal Screening Intervals for CO2 Storage Capacity",stage:"ready_reupload",reason:"رد شد؛ ۲ دسامبر ۲۰۲۶. پیشنهاد انتقال، بدون تأیید مقصد.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADVEI-D-26-14033",next:"ثبت از اول در ژورنال میزبان کاربردی؛ بسته rereg-from-scratch",pdf:"ADVEI-D-26-14033.pdf",local:"نسخه-ارسالی-الزویر/ADVEI-D-26-14033.pdf"},
- {no:40,journal:"Advances in Water Resources",title:"Where Do Conformal Streamflow Forecast Intervals Fail?",stage:"ready_reupload",reason:"رد شد؛ ۱ دسامبر ۲۰۲۶. خارج از دامنه: ژورنال کار بنیادی می‌خواهد و این کار کاربردی است.",status:"رد شده؛ دلیل استخراج‌شده از سامانه",reg:"ADWR-D-26-02170",next:"ثبت از اول در ژورنال میزبان آب؛ بسته 19-adwr-streamflow",pdf:"ADWR-D-26-02170.pdf",local:"نسخه-ارسالی-الزویر/ADWR-D-26-02170.pdf"},
+ {no:40,journal:"Advances in Water Resources",title:"Where Do Conformal Streamflow Forecast Intervals Fail?",stage:"ready_reupload",reason:"رد شد؛ کار کاربردی با دامنه بنیادی مجله نمی‌خواند",status:"رفع‌عیب Journal of Hydrologic Engineering انجام شد؛ بسته 20-adwr-jhe آماده ثبت",reg:"ADWR-D-26-02170",next:"ثبت از اول در Journal of Hydrologic Engineering (ASCE)؛ بسته 20-adwr-jhe",pdf:"ADWR-D-26-02170.pdf",local:"نسخه-ارسالی-الزویر/ADWR-D-26-02170.pdf"},
+ {no:40.1,journal:"Journal of Hydrologic Engineering",title:"Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",stage:"ready_reupload",reason:"بازنویسی hydrologic-engineering پس از رد ADWR (کاربردی vs بنیادی)",status:"بسته 20-adwr-jhe آماده؛ پورتال jrnheeng فعلاً under development (ثبت زنده مسدود)",reg:"—",next:"صبر تا لینک فعال ASCE / یا تأیید میزبان جایگزین آب کاربردی",pdf:"20-adwr-jhe-REALDATA-manuscript.docx",local:"submission-archive/rereg-from-scratch/20-adwr-jhe/"},
  {no:41,journal:"Journal of Pipeline Science and Engineering",title:"Conformal Forecast Intervals for Crude-Oil Inventories",stage:"review",reason:"",status:"PDF تأیید شده؛ JPSE-D-26-00829؛ ارسال در حال پردازش",reg:"JPSE-D-26-00829",next:"منتظر تصمیم ژورنال",pdf:"JPSE-D-26-00829.pdf",local:"نسخه-ارسالی-الزویر/JPSE-D-26-00829.pdf"},
- {no:42,journal:"Computing in Science and Engineering (IEEE)",title:"How Well Can the Next Qubit Calibration Be Forecast?",stage:"ready_reupload",reason:"PDF اصلی خالی؛ پرونده برگشت خورده",status:"ایمیل: manuscript submitted — ولی PDF خالی بوده؛ نسخه اصلاح‌شده آماده بارگذاری مجدد",reg:"CISESI-2026-12-0189",next:"بارگذاری PDF اصلاح‌شده در همان پرونده IEEE؛ مهلت ۱۴ آذر ۱۴۰۵",pdf:"CISESI-2026-12-0189-CalDrift.pdf",local:"نسخه-ارسالی-الزویر/CISESI-2026-12-0189-CalDrift.pdf"}
+ {no:42,journal:"Computing in Science and Engineering (IEEE)",title:"How Well Can the Next Qubit Calibration Be Forecast?",stage:"ready_reupload",reason:"PDF اصلی خالی؛ پرونده برگشت خورده",status:"ایمیل: manuscript submitted — ولی PDF خالی بوده؛ نسخه اصلاح‌شده آماده بارگذاری مجدد",reg:"CISESI-2026-12-0189",next:"بارگذاری PDF اصلاح‌شده در همان پرونده IEEE؛ مهلت ۱۴ آذر ۱۴۰۵",pdf:"CISESI-2026-12-0189-CalDrift.pdf",local:"نسخه-ارسالی-الزویر/CISESI-2026-12-0189-CalDrift.pdf"},
+ {no:43,journal:"Applied Soft Computing",title:"Scaffold-disjoint conformal intervals for binding affinity on 15,126 ligands of COX-2 and EGFR",stage:"action",reason:"QC اصلاح شد (affiliation سلامت، حذف AUTHOR CHECK، یکسان‌سازی عنوان/روش)",status:"پنج فایل اصلاح‌شده آماده؛ ثبت توسط کاربر",reg:"—",next:"کاربر Submit می‌کند؛ مسیر: articles/amirtaha/سری دوم/corrected-for-submit",pdf:"Applied_Soft_Computing_Revised_Manuscript.docx",local:"articles/amirtaha/سری دوم/corrected-for-submit/"}
 ];
 
 // overall buckets for Articles tab: اقدام‌نشده / در دست انجام / انجام‌شده
@@ -4883,7 +5037,8 @@ const overallOf = r => {
 };
 // host-journal retarget after reject (rewrite → upload new version → register at host)
 const HOST_NEXT = {
-  "Hydrology (MDPI)":"ژورنال کاربردی آب (مثلاً Journal of Hydrology / Water Resources Management) — بازنویسی منفی‌نتیجه با نگارش درست",
+  "Hydrology (MDPI)":"Journal of Hydrology — ثبت نهایی شد (ردیف ۱٫۱)",
+  "Journal of Hydrology":"HYDROL90703 — Submitted to Journal (۵ دسامبر ۲۰۲۶)",
   "Machines (MDPI)":"ژورنال نگهداری/هیدرولیک کاربردی — بازنویسی و ثبت جدید",
   "Energy Geoscience":"ژورنال زمین‌شناسی نفت کاربردی‌تر — بازنویسی StratGuard و ثبت جدید",
   "Expert Systems with Applications":"ژورنال کاربردی نشت/آب — تقویت نوآوری و ثبت جدید",
@@ -4892,10 +5047,14 @@ const HOST_NEXT = {
   "Journal of Intelligent Medicine and Healthcare":"ژورنال پزشکی/اطلاعات سلامت جایگزین — بازنویسی و ثبت جدید",
   "Energy & Buildings":"ژورنال انرژی ساختمان جایگزین برای Previous-Year Forecast — بازنویسی و ثبت جدید",
   "Applied Energy":"ژورنال کاربردی انرژی/شبکه — بازنویسی و ثبت مقصد جدید",
-  "Energy":"ژورنال کاربردی گاز/توزیع — بازنویسی و ثبت مقصد جدید",
+  "Energy":"Applied Energy — بسته 22-gas-apen (framing انرژی‌سیستمی + حاشیه بالانس)؛ ثبت از اول",
+  "Control Engineering Practice":"Building Services Engineering Research & Technology — بسته 21-hvac-bsert (ارسال فقط پس از بستن ENB)",
   "Advanced Engineering Informatics":"ژورنال کاربردی‌تر (نه Informatics خالص) — بازنویسی و ثبت جدید",
-  "Advances in Water Resources":"ژورنال کاربردی آب/هیدرولوژی — بازنویسی و ثبت جدید",
-  "Geoenergy Science and Engineering":"ژورنال نفت کاربردی جایگزین — بازنویسی و ثبت جدید"
+  "Advances in Water Resources":"Journal of Hydrologic Engineering (ASCE) — بسته 20-adwr-jhe؛ ثبت از اول",
+  "Geoenergy Science and Engineering":"ژورنال نفت کاربردی جایگزین — بازنویسی و ثبت جدید",
+  "Building Services Engineering Research & Technology":"بسته آماده؛ ارسال تا فعال بودن ENB-D-26-10731 ممنوع (dual-submit)",
+  "Journal of Hydrologic Engineering":"بسته 20-adwr-jhe آماده؛ پورتال jrnheeng فعلاً under development — ثبت زنده ممکن نیست تا ASCE لینک فعال بدهد",
+  "Applied Soft Computing":"QC اصلاح‌شده؛ ثبت توسط کاربر (corrected-for-submit)"
 };
 VIEWS["articles.overview"] = () => {
   const f = (S.ovF||"");
@@ -5509,7 +5668,7 @@ const mindRequired = m => !!m && (today()>=MIND_START || (m.joined||"")>=MIND_RE
 const mindDone = () => !!(S.myMind&&S.myMind.ans&&Object.keys(S.myMind.ans).length>=MIND_TOTAL);
 const mindBlocked = () => { const m=myMember(); return mindRequired(m)&&S.myMind!==undefined&&!mindDone(); };
 function mindGate(what){ if(!mindBlocked()) return false; toast(`برای ${what} ابتدا باید آزمون ذهن‌نگار را کامل کنید.`); S.mod="bpms"; S.sub="mind"; S.forceFull=true; render(); return true; }
-function mindState(){ if(!S.mind) S.mind={step:0,ans:{},active:false}; return S.mind; }
+function mindState(){ if(!S.mind){ const k=quizLocal("mind"); S.mind=k&&k.active&&!k.done?{step:k.step||1,ans:k.ans||{},active:true,done:false}:{step:0,ans:{},active:false}; } return S.mind; }
 function mindScore(ans){
   const out={type:{},scales:[]};
   const t=MIND_SEC[0]; const sum={}, cnt={};
@@ -5594,7 +5753,7 @@ function mindSecView(si){
   const sec=MIND_SEC[si], st=mindState(), labels=sec.scale==="agree"?MIND_AGREE:sec.scale==="f2w"?MIND_F2W:MIND_FM, base=sec.scale==="agree"?1:0;
   const rows=sec.items.map((it,ii)=>{ const id=mindId(si,ii), text=typeof it[it.length-1]==="number"?it[it.length-2]:it[it.length-1], v=st.ans[id];
     return `<div class="card" style="margin-bottom:8px"><p style="margin:0 0 6px"><span class="meta">${faNum(ii+1)}.</span> ${esc(text)}</p><div class="row" style="gap:6px;flex-wrap:wrap">${labels.map((l,k)=>`<label class="chip"><input type="radio" name="m${id}" data-mind="${id}" value="${base+k}"${v===base+k?" checked":""}> ${esc(l)}</label>`).join("")}</div></div>`; }).join("");
-  return `<h3>${esc(sec.title)}</h3><p class="note">${esc(sec.note)}</p>${rows}<div class="row" style="gap:8px;margin-top:8px">${si>0?'<button class="btn ghost" data-act="mind-prev">قبلی</button>':""}<button class="btn sig" data-act="mind-next">${si===MIND_SEC.length-1?"ثبت و مشاهده‌ی نتیجه":"بخش بعد"}</button><span class="meta">پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(MIND_TOTAL)}</span></div>`;
+  return `<h3>${esc(sec.title)}</h3><p class="note">${esc(sec.note)}</p>${rows}<div class="row quiz-bar" style="gap:8px;margin-top:8px">${si>0?'<button class="btn ghost" data-act="mind-prev">قبلی</button>':""}<button class="btn sig" data-act="mind-next">${si===MIND_SEC.length-1?"ثبت و مشاهده‌ی نتیجه":"بخش بعد"}</button><span class="meta" id="quizCount">پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(MIND_TOTAL)}</span></div>`;
 }
 function mindOwnerTable(){
   if(!S.me.isOwner) return "";
@@ -5621,13 +5780,14 @@ VIEWS["bpms.mind"] = () => {
 };
 document.addEventListener("keydown", e => { if(e.key==="Enter"&&e.target&&e.target.id==="qtTitle"){ e.preventDefault(); const b=document.querySelector('[data-act="task-quick"]'); if(b) b.click(); } });
 document.addEventListener("change", async e => { const pl=e.target.closest("[data-pl]"); if(pl&&isAdmin()){ const cur=S.planner||{}; await save("settings/planner",{...cur,[pl.dataset.pl]:pl.type==="checkbox"?pl.checked:pl.value},"تنظیم برنامه‌ریز ذخیره شد"); return; } });
-document.addEventListener("change", e => { const r=e.target.closest("[data-mind]"); if(r){ mindState().ans[r.dataset.mind]=Number(r.value); } });
-async function mindNext(){ const st=mindState(), si=st.step-1, sec=MIND_SEC[si];
+document.addEventListener("change", e => { const r=e.target.closest("[data-mind]"); if(r){ const st=mindState(); st.ans[r.dataset.mind]=Number(r.value); quizLocal("mind", st); const n=$("#quizCount"); if(n) n.textContent=`پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(MIND_TOTAL)}`; } });
+function mindCollect(){ const st=mindState(); document.querySelectorAll("input[data-mind]:checked").forEach(r=>{ st.ans[r.dataset.mind]=Number(r.value); }); quizLocal("mind", st); return st; }
+async function mindNext(){ const st=mindCollect(), si=st.step-1, sec=MIND_SEC[si];
   const miss=sec.items.findIndex((_,ii)=>st.ans[mindId(si,ii)]==null);
-  if(miss>=0){ toast(`پرسش ${faNum(miss+1)} بی‌پاسخ است.`); return; }
-  if(st.step<MIND_SEC.length){ st.step++; S.forceFull=true; render(); window.scrollTo(0,0); return; }
-  const at=new Date().toISOString(), ok=await save(`mindtest/${S.me.id}/items/result`,{at,ans:st.ans,version:1,count:((S.myMind&&S.myMind.count)||0)+1},"آزمون ذهن‌نگار ثبت شد");
-  if(ok){ S.myMind={at,ans:st.ans,count:((S.myMind&&S.myMind.count)||0)+1}; st.active=false; st.done=true; S.forceFull=true; render(); window.scrollTo(0,0); }
+  if(miss>=0){ toast(`پرسش ${faNum(miss+1)} بی‌پاسخ است. همان پاسخ را دوباره بزنید؛ پاسخ‌های قبلی نگه داشته شده‌اند.`); return; }
+  if(st.step<MIND_SEC.length){ st.step++; quizLocal("mind", st); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); return; }
+  const at=new Date().toISOString(), prev=S.myMind&&S.myMind.count||0, ok=await save(`mindtest/${S.me.id}/items/result`,{at,ans:st.ans,version:1,count:prev+1},"آزمون ذهن‌نگار ثبت شد");
+  if(ok){ S.myMind={at,ans:st.ans,count:prev+1}; st.active=false; st.done=true; quizLocal("mind", null); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); }
 }
 function mindOwnerView(mid){ const x=(S.allMind||[]).find(a=>a.member===mid); if(!x||!S.me.isOwner) return;
   $("#layer").innerHTML=`<div class="scrim" data-act="close-scrim"><div class="drawer" style="max-width:980px;width:96vw;overflow:auto"><div class="row" style="align-items:center;gap:8px"><h3 style="flex:1;margin:0">ذهن‌نگار – ${esc(memberName(mid))}</h3><button class="btn ghost sm" data-act="close">بستن</button></div>${mindResult(x.ans,memberName(mid))}${mindAnswersList(x.ans)}</div></div>`; }
@@ -5652,14 +5812,14 @@ const iqRequired = m => !!m;
 const iqDone = () => !!(S.myIq&&S.myIq.ans&&Object.keys(S.myIq.ans).length>=IQ_ITEMS.length);
 const iqBlocked = () => { const m=myMember(); return iqRequired(m)&&S.myIq!==undefined&&!iqDone(); };
 function iqGate(what){ if(!iqBlocked()) return false; toast(`برای ${what} ابتدا باید تست هوش را کامل کنید.`); S.mod="bpms"; S.sub="iq"; S.forceFull=true; render(); return true; }
-function iqState(){ if(!S.iq) S.iq={active:false,ans:{},done:false}; return S.iq; }
+function iqState(){ if(!S.iq){ const k=quizLocal("iq"); S.iq=k&&k.active&&!k.done?{active:true,ans:k.ans||{},done:false}:{active:false,ans:{},done:false}; } return S.iq; }
 function iqScore(ans){ let correct=0; IQ_ITEMS.forEach((it,i)=>{ if(Number(ans[String(i)])===it.a) correct++; }); return {correct,total:IQ_ITEMS.length,score:Math.round(100*correct/IQ_ITEMS.length)}; }
 function iqBand(score){ if(score>=75) return {level:"قوی",cls:"ok"}; if(score>=50) return {level:"متوسط",cls:"warn"}; return {level:"نیاز به تقویت",cls:"bad"}; }
 function iqResult(doc, who){
   const ans=doc.ans||{}, sc=doc.correct!=null?{correct:doc.correct,total:doc.total||IQ_ITEMS.length,score:doc.score}:iqScore(ans), band=iqBand(sc.score);
   const subj=who?esc(who):"شما";
   const rows=IQ_ITEMS.map((it,i)=>{ const pick=ans[String(i)], ok=Number(pick)===it.a;
-    return `<tr>${td("پرسش",`${faNum(i+1)}. ${esc(it.q)}`,"t")}${td("پاسخ",esc(pick==null?"—":it.opts[Number(pick)]||"—"))}${td("نتیجه",ok?'<span class="pill p-ok">درست</span>':'<span class="pill p-bad">نادرست</span>')}</tr>`; }).join("");
+    return `<tr>${td("پرسش",`${faNum(i+1)}. ${esc(it.q)}`,"t")}${td("پاسخ",esc(pick==null?"—":it.opts[Number(pick)]||"—"))}${td("نتیجه",ok?'<span class="pill p-ok">درست</span>':'<span class="pill p-bad">نادرست</span>')}</tr>`; });
   return `<div class="banner">این یک سنجش کوتاه استدلال است، نه آزمون بالینی هوشبهر. نمره را <b>فقط ${who?"خود این شخص و مالک":"خود شما و مالک سامانه"}</b> می‌بینند.</div>
    <div class="card"><h3 style="margin-top:0">نتیجه‌ی ${subj}: ${faNum(sc.correct)} از ${faNum(sc.total)} <span class="pill p-${band.cls}">${esc(band.level)}</span></h3>
    <p class="note">امتیاز ${faNum(sc.score)} از ۱۰۰. قوی از ۷۵، متوسط از ۵۰، و پایین‌تر نیاز به تقویت.</p></div>
@@ -5669,7 +5829,7 @@ function iqQuestions(){
   const st=iqState();
   const rows=IQ_ITEMS.map((it,i)=>{ const v=st.ans[String(i)];
     return `<div class="card" style="margin-bottom:8px"><p style="margin:0 0 6px"><span class="meta">${faNum(i+1)}.</span> ${esc(it.q)}</p><div class="row" style="gap:6px;flex-wrap:wrap">${it.opts.map((o,k)=>`<label class="chip"><input type="radio" name="iq${i}" data-iq="${i}" value="${k}"${Number(v)===k?" checked":""}> ${esc(o)}</label>`).join("")}</div></div>`; }).join("");
-  return `<h3>تست هوش</h3><p class="note">به هر ۱۲ پرسش پاسخ دهید. نتیجه را فقط خودتان و مالک می‌بینند.</p>${rows}<div class="row" style="gap:8px;margin-top:8px"><button class="btn sig" data-act="iq-submit">ثبت و مشاهده‌ی نتیجه</button><span class="meta">پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(IQ_ITEMS.length)}</span></div>`;
+  return `<h3>تست هوش</h3><p class="note">به هر ۱۲ پرسش پاسخ دهید، سپس «ثبت و مشاهده‌ی نتیجه» را بزنید. نتیجه را فقط خودتان و مالک می‌بینند.</p>${rows}<div class="row quiz-bar" style="gap:8px;margin-top:8px"><button class="btn sig" data-act="iq-submit">ثبت و مشاهده‌ی نتیجه</button><span class="meta" id="quizCount">پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(IQ_ITEMS.length)}</span></div>`;
 }
 function iqOwnerTable(){
   if(!S.me.isOwner) return "";
@@ -5691,14 +5851,15 @@ VIEWS["bpms.iq"] = () => {
    <button class="btn sig" data-act="iq-start">شروع تست هوش</button></div>`;
   return main+iqOwnerTable();
 };
-document.addEventListener("change", e => { const r=e.target.closest("[data-iq]"); if(r){ iqState().ans[r.dataset.iq]=Number(r.value); } });
-async function iqSubmit(){ const st=iqState();
+document.addEventListener("change", e => { const r=e.target.closest("[data-iq]"); if(r){ const st=iqState(); st.ans[String(r.dataset.iq)]=Number(r.value); quizLocal("iq", st); const n=$("#quizCount"); if(n) n.textContent=`پاسخ‌داده‌شده: ${faNum(Object.keys(st.ans).length)} از ${faNum(IQ_ITEMS.length)}`; } });
+function iqCollect(){ const st=iqState(); document.querySelectorAll("input[data-iq]:checked").forEach(r=>{ st.ans[String(r.dataset.iq)]=Number(r.value); }); quizLocal("iq", st); return st; }
+async function iqSubmit(){ const st=iqCollect();
   const miss=IQ_ITEMS.findIndex((_,i)=>st.ans[String(i)]==null);
-  if(miss>=0){ toast(`پرسش ${faNum(miss+1)} بی‌پاسخ است.`); return; }
+  if(miss>=0){ toast(`پرسش ${faNum(miss+1)} بی‌پاسخ است. همان پاسخ را دوباره بزنید؛ پاسخ‌های قبلی نگه داشته شده‌اند.`); return; }
   const sc=iqScore(st.ans), at=new Date().toISOString();
   const payload={at,ans:st.ans,score:sc.score,correct:sc.correct,total:sc.total,version:1};
   const ok=await save(`iqtest/${S.me.id}/items/result`,payload,"تست هوش ثبت شد");
-  if(ok){ S.myIq=payload; st.active=false; st.done=true; S.forceFull=true; render(); window.scrollTo(0,0); }
+  if(ok){ S.myIq=payload; st.active=false; st.done=true; quizLocal("iq", null); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); }
 }
 function iqOwnerView(mid){ const x=(S.allIq||[]).find(a=>a.member===mid); if(!x||!S.me.isOwner) return;
   $("#layer").innerHTML=`<div class="scrim" data-act="close-scrim"><div class="drawer" style="max-width:980px;width:96vw;overflow:auto"><div class="row" style="align-items:center;gap:8px"><h3 style="flex:1;margin:0">تست هوش – ${esc(memberName(mid))}</h3><button class="btn ghost sm" data-act="close">بستن</button></div>${iqResult(x,memberName(mid))}</div></div>`; }
@@ -5797,7 +5958,7 @@ document.addEventListener("click", async e => {
   if(a==="close-scrim" && e.target!==b) return;
   switch(a){
     case "mod": S.mod=b.dataset.k; S.sub=SUBS[S.mod][0][0]; S.q=""; render(); break;
-    case "sub": S.sub=b.dataset.k; S.forceFull=true; render(); if(S.mod==="bpms"&&S.sub==="rarchive"&&isAdmin()) loadAllReports(); if(S.mod==="bpms"&&S.sub==="mind"&&S.me.isOwner) loadMind(); break;
+    case "sub": S.sub=b.dataset.k; S.forceFull=true; render(); if(S.mod==="bpms"&&S.sub==="rarchive"&&isAdmin()) loadAllReports(); if(S.mod==="bpms"&&(S.sub==="mind"||S.sub==="iq")&&S.me.isOwner) loadMind(); break;
     case "close": case "close-scrim": closeForm(); break;
     case "track": { const t=S.tracking[id]||{};
       const locked = t.owner && t.owner!==S.me.id && !isAdmin(); // only the owner or an admin may hand a taken project to someone else
@@ -5873,7 +6034,7 @@ document.addEventListener("click", async e => {
     case "product-new": productForm(); break;
     case "tn-new": tnForm(); break;
     case "asg": asgForm(id,b.dataset.t,b.dataset.m,b.dataset.other==="1"); break;
-    case "asg-me": { const a=asgOf(id)||{}; if(!asgCan(a,b.dataset.m)){ toast("این مورد واگذار شده است."); break; } await asgApply(id,b.dataset.t,b.dataset.m,a,{doer:S.me.id,task:a.task||""}); break; }
+    case "asg-me": { const a=asgOf(id)||{}; if(!asgCan(a,b.dataset.m)){ toast("این مورد واگذار شده است."); break; } const took=await asgApply(id,b.dataset.t,b.dataset.m,a,{doer:S.me.id,task:a.task||""}); if(took && /^(inv_|opportunity_)/.test(id)){ const tid=("asg_"+id).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150); for(let i=0;i<10;i++){ if((S.tasks||[]).some(t=>t.id===tid)){ capitalPathForm(tid); break; } await new Promise(r=>setTimeout(r,250)); } } break; }
     case "cc-task": contentTaskForm(id); break;
     case "cc-add": ccItemForm(id); break;
     case "cc-del": { const dn=Object.keys(S.ccD||{}).find(k=>(S.ccD[k]||[]).some(x=>x.id===id)); if(dn&&isAdmin()&&confirm("این آیتم از تقویم محتوایی حذف شود؟")) await save("settings/"+dn,{items:S.ccD[dn].filter(x=>x.id!==id)},"حذف شد"); break; }
@@ -5928,6 +6089,7 @@ document.addEventListener("click", async e => {
     case "task-edit": taskForm(S.tasks.find(x=>x.id===id)); break;
     case "task-st": await moveTask(id,b.dataset.st); break;
     case "task-claim-done": await verifyDone(id); break;
+    case "cap-path": capitalPathForm(id); break;
     case "task-unarch": await unarchiveTask(id); break;
     case "sprint-new": sprintForm(); break;
     case "sprint-edit": sprintForm(S.sprints.find(x=>x.id===id)); break;
@@ -5935,8 +6097,8 @@ document.addEventListener("click", async e => {
     case "sprint-close": sprintClose(id); break;
     case "sprint-retro": retroForm(id); break;
     case "goto": S.mod=b.dataset.mod; S.sub=b.dataset.sub; S.forceFull=true; render(); break;
-    case "mind-start": { const st=mindState(); st.active=true; st.done=false; st.step=1; st.ans={}; S.forceFull=true; render(); window.scrollTo(0,0); break; }
-    case "mind-prev": { const st=mindState(); if(st.step>1){ st.step--; S.forceFull=true; render(); window.scrollTo(0,0); } break; }
+    case "mind-start": { const st=mindState(); st.active=true; st.done=false; st.step=1; st.ans={}; quizLocal("mind", st); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); break; }
+    case "mind-prev": { const st=mindCollect(); if(st.step>1){ st.step--; quizLocal("mind", st); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); } break; }
     case "mind-next": await mindNext(); break;
     case "mind-view": mindOwnerView(b.dataset.m); break;
     case "checkin": { if(mindGate("ثبت ورود")) break; if(iqGate("ثبت ورود")) break; if(b.disabled) break; b.disabled=true; try{ const g=await officeFix("in");
@@ -5948,6 +6110,14 @@ document.addEventListener("click", async e => {
     case "task-filter": S.taskFilter=b.dataset.k||""; render(); break;
     case "subs-more": S.subsAll=!S.subsAll; render(); break;
     case "who-go": S.taskWho=b.dataset.m||""; S.sub="tasks"; S.forceFull=true; render(); break;
+    case "define-save": { if(!S.me.id){ toast("برای تعریف تسک وارد شوید."); break; }
+      const title=($("#defTitle")&&$("#defTitle").value||"").trim(); if(!title){ toast("عنوان تسک را بنویسید."); break; }
+      const assignee=canAssignOthers()?(($("#defWho")&&$("#defWho").value)||S.me.id):S.me.id;
+      if(assignee!==S.me.id&&!canAssignOthers()){ toast("واگذاری تسک به عضو دیگر فقط برای مدیران است."); break; }
+      const who=(S.roster||[]).find(x=>x.id===assignee)||(S.members||[]).find(x=>x.id===assignee)||myMember()||{};
+      const now=nowIso();
+      if(await save(`tasks/t_${newId()}`,{title,desc:($("#defDesc")&&$("#defDesc").value||"").trim(),assignee,assignee_name:who.full_name||(assignee===S.me.id?"خودم":""),created_by:S.me.id,team:who.team||(myMember()||{}).team||"ai",priority:($("#defPri")&&$("#defPri").value)||"normal",due:($("#defDue")&&$("#defDue").value)||"",status:"todo",type:"task",blocked:false,points:null,sprint:"",created:now,updated:now},"تسک ثبت شد")){ S.sub="tasks"; S.forceFull=true; render(); }
+      break; }
     case "task-quick": { const el=$("#qtTitle"), title=(el&&el.value||"").trim(); if(!title){ toast("عنوان تسک را بنویسید."); break; }
       const now=new Date().toISOString(), tid="t_"+newId();
       if(await save(`tasks/${tid}`,{title,assignee:S.me.id,created_by:S.me.id,team:(myMember()||{}).team||"ai",priority:"normal",due:today(),status:"todo",type:"task",blocked:false,points:null,sprint:"",desc:"",created:now,updated:now},"تسک ساخته شد")) { if(el) el.value=""; } break; }
@@ -5978,7 +6148,7 @@ document.addEventListener("click", async e => {
     case "ra-csv": reportsCsv(); break;
     case "reload-reports": loadAllReports(); break;
     case "mind-reload": loadMind(); toast("در حال به‌روزرسانی نتایج…"); break;
-    case "iq-start": { const st=iqState(); st.active=true; st.done=false; st.ans={}; S.forceFull=true; render(); window.scrollTo(0,0); break; }
+    case "iq-start": { const st=iqState(); st.active=true; st.done=false; st.ans={}; quizLocal("iq", st); S.quizPaint=true; S.forceFull=true; render(); window.scrollTo(0,0); break; }
     case "iq-submit": await iqSubmit(); break;
     case "iq-view": iqOwnerView(b.dataset.m); break;
     case "iq-reload": loadMind(); toast("در حال به‌روزرسانی نتایج…"); break;
@@ -6156,7 +6326,7 @@ async function boot(){
   if(!c || !c.use){ S.repoView=true; $("#meChip").textContent="نمای فقط‌خواندنی (داده‌ی ریپو — همه‌ی ماژول‌ها)"; loadRepoData(); return; }   // repo commits drive the dashboard without the artifact DB too; every module opens read-only
   const [db,user,assets,sample,downloads] = await Promise.all(["db","user","assets","sample","downloads"].map(n=>c.use(n).catch(()=>null)));
   S.db=db; S.user=user; S.assets=assets; S.sample=sample; S.downloads=downloads;
-  if(user){ const me=await user.me(); S.me={id:me.id,isOwner:me.isOwner,canEdit:me.canEdit}; S.canWrite=await user.can("data.write");
+  if(user){ const me=await user.me(); S.me={id:me.id,isOwner:me.isOwner,canEdit:me.canEdit,skipRegister:!!me.skipRegister}; S.canWrite=await user.can("data.write");
     S.userName=me.name||""; $("#meChip").textContent = me.name || (me.isOwner?"مالک سامانه":"کاربر"); }
   else $("#meChip").textContent="مهمان";
   render();
