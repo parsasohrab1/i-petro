@@ -38,6 +38,9 @@ def test_security_events_and_executive_dashboard():
     assert events.status_code == 200
     assert events.json()["connection"] == "isolated_no_live_ot_connection"
     page = client.get("/executive")
+    root = client.get("/")
+    assert root.status_code == 200
+    assert "مرکز فرماندهی هوشمند" in root.text
     assert page.status_code == 200
     assert "PetroMind 360" in page.text
     assert "synthetic data" in page.text
