@@ -53,7 +53,7 @@ def scenario(s: Scenario):
   "results":{"production_index":round(production,2),"cost_index":round(cost_index,2),"margin_proxy_index":round(margin_proxy,2)},
   "note":"خروجی صرفاً محاسبه نمایشی با شاخص‌های فرضی است؛ پیش‌بینی مالی یا setpoint عملیاتی نیست."}
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/legacy", response_class=HTMLResponse)
 def dashboard():
  cards = "".join(f"""
  <article class="card"><div class="top"><span class="pill">{m['group']}</span><span class="status">{m['status']}</span></div>
@@ -142,3 +142,9 @@ async function runPlan(){let body={feed_available:+document.getElementById('feed
 async function loadSecurity(){let r=await fetch('/api/security/events');let d=await r.json();document.getElementById('security').innerHTML=d.events.map(e=>'<tr><td>'+e.id+'</td><td class="'+(e.severity==='high'?'alert-high':'alert-medium')+'">'+e.severity+'</td><td>'+e.asset+'</td><td>'+e.event+'</td></tr>').join('')}
 refreshScope();loadWater();loadSecurity();
 </script></body></html>""")
+
+
+@app.get("/", response_class=HTMLResponse)
+def root_dashboard():
+    """Serve the enhanced executive view as the default landing page."""
+    return executive_dashboard()
