@@ -342,3 +342,17 @@ python -m agent dashboard       # ساخت دوباره‌ی داشبورد
 - **Backup** (ERP): full JSON and per-collection CSV export for admins, weekly reminder banner.
 - **International identity**: letters can be written as *Parsa International Group* (English, Istanbul letterhead, `PIG-<year>-<n>` numbering); company data in "مشخصات شرکت".
 - New members are asked to register as soon as they open the platform.
+
+
+---
+
+## PetroMind 360 — FanTop product package
+
+پلتفرم جامع هوشمندسازی، پایش و بهینه‌سازی عملیات پتروشیمی با ۹ زیرسامانه؛ شامل MVP نمایشی، BRS، SRS، معماری و برنامه پایلوت.
+
+- [PetroMind 360 product package](products/petromind360/README.md)
+- [BRS](products/petromind360/docs/BRS.md)
+- [SRS](products/petromind360/docs/SRS.md)
+- [Architecture](products/petromind360/docs/ARCHITECTURE.md)
+- [Pilot plan](products/petromind360/docs/PILOT_PLAN.md)
+- [Product catalog](products/petromind360/catalog/PETROMIND360_CATALOG.md)
