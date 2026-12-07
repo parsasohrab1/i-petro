@@ -19,9 +19,11 @@
   {
     "id": "s_jpse",
     "name": "Journal of Pipeline Science and Engineering (KeAi)",
+    "manuscript_id": "JPSE-D-26-00829",
     "deadline": "2026-11-07",
-    "status": "under_review",
-    "last_update": "2026-10-31"
+    "status": "rejected",
+    "last_update": "2026-12-07",
+    "note": "REJECTED Dec 7, 2026 (manuscript JPSE-D-26-00829: Conformal Forecast Intervals for Crude-Oil Inventories)"
   },
   {
     "id": "s_iai",
@@ -281,9 +283,10 @@
   {
     "id": "paper_telecare_ai",
     "name": "TeleCare-AI",
-    "venue": "TeleCare-AI",
-    "status": "pending_decision",
-    "note": "Elsevier transfer recommendation; Springer Nature revision reminder"
+    "venue": "Springer Nature (TeleCare-AI journal)",
+    "status": "removed",
+    "last_update": "2026-12-06",
+    "note": "Submission removed from system Dec 6, 2026 for no amendments; may resubmit after amendments. Previous note: Elsevier transfer recommendation; Springer Nature revision reminder"
   },
   {
     "id": "paper_jbi_26_4453",
@@ -393,12 +396,13 @@
   },
   {
     "id": "paper_geoen47720",
-    "name": "GEOEN47720",
+    "name": "GEOEN47720 – When High Recall Means No Detection (Petrobras 3W)",
     "manuscript_id": "GEOEN47720",
     "venue": "Geoenergy Science and Engineering",
     "submitted_date": "2026-11-29",
-    "status": "under_review",
-    "note": "Received Nov 29"
+    "status": "rejected",
+    "last_update": "2026-12-06",
+    "note": "REJECTED; Elsevier transfer offer pending (reminder Dec 6, 2026). Previous note: Received Nov 29"
   },
   {
     "id": "paper_applied_energy_nov30",
@@ -576,5 +580,36 @@
     "venue": "Applied Soft Computing Journal",
     "status": "pending",
     "note": "EM registration Dec 5, 16:54 Asia/Tehran; no submission yet"
+  },
+  {
+    "id": "paper_jpse_d_26_00829",
+    "name": "JPSE-D-26-00829 – Conformal Forecast Intervals for Crude-Oil Inventories",
+    "manuscript_id": "JPSE-D-26-00829",
+    "venue": "Journal of Pipeline Science and Engineering",
+    "submitted_date": "",
+    "status": "rejected",
+    "last_update": "2026-12-07",
+    "source": "Gmail extract",
+    "note": "REJECTED Dec 7, 2026. Task: choose new journal & resubmit (Parsa Babaei)"
+  },
+  {
+    "id": "paper_amiajnl_2026_021633",
+    "name": "amiajnl-2026-021633 – Lightweight Clinical NLP Pipeline for Persian Discharge Summaries",
+    "manuscript_id": "amiajnl-2026-021633",
+    "venue": "JAMIA (Journal of the American Medical Informatics Association)",
+    "submitted_date": "",
+    "status": "returned",
+    "last_update": "2026-12-06",
+    "source": "Gmail extract",
+    "note": "Returned/unsubmitted Dec 6, 2026. Required: highest degree of each author on title page, replace Summary with structured Abstract (Objective, Materials and Methods, Results, Discussion, Conclusion; <=250 words; page 2), add Background and Significance section. Resubmit as same submission (not new). Task: Parsa Babaei"
+  },
+  {
+    "id": "paper_measurement_registration_dec6",
+    "name": "Measurement journal (Elsevier EM) – editor registration",
+    "venue": "Measurement (Elsevier)",
+    "status": "pending",
+    "last_update": "2026-12-06",
+    "source": "Gmail extract",
+    "note": "Editor began registration Dec 6, 2026; likely a submission under editor handling"
   }
 ]
