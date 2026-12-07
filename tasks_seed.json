@@ -467,7 +467,7 @@
     {
       "id": "task_paper_telecare_decision",
       "title": "تصمیم‌گیری TeleCare-AI: انتقال یا بازنگری",
-      "desc": "مقاله‌ی TeleCare-AI: Elsevier پیشنهاد انتقال داده؛ Springer Nature یادآوری بازنگری فرستاده. تصمیم: انتقال یا انجام بازنگری‌ها.",
+      "desc": "مقاله‌ی TeleCare-AI از سیستم Springer Nature در ۶ دسامبر ۲۰۲۶ حذف شد (عدم انجام اصلاحات). می‌توانید پس از اصلاحات مجدداً ارسال کنید. سابقه: Elsevier پیشنهاد انتقال داده بود؛ Springer Nature یادآوری بازنگری فرستاده بود.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -478,7 +478,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-05T04:49:16.890360",
-      "updated": "2026-12-05T04:49:16.890361"
+      "updated": "2026-12-07T00:00:00.000000"
     },
     {
       "id": "task_paper_jbi_correction_followup",
@@ -895,6 +895,70 @@
       "due": "",
       "created": "2026-12-06T04:54:00.000000",
       "updated": "2026-12-06T04:54:00.000000"
+    },
+    {
+      "id": "task_paper_jpse_00829_new_journal",
+      "title": "انتخاب ژورنال جدید و ارسال مجدد JPSE-D-26-00829",
+      "desc": "مقاله‌ی JPSE-D-26-00829 (Conformal Forecast Intervals for Crude-Oil Inventories) در Journal of Pipeline Science and Engineering در ۷ دسامبر ۲۰۲۶ رد شد. ژورنال جدید مناسب انتخاب و مقاله را ارسال مجدد کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "s_jpse",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-07T00:00:00.000000",
+      "updated": "2026-12-07T00:00:00.000000"
+    },
+    {
+      "id": "task_paper_jamia_021633_revise",
+      "title": "اصلاح و ارسال مجدد amiajnl-2026-021633 (JAMIA)",
+      "desc": "مقاله‌ی amiajnl-2026-021633 (Lightweight Clinical NLP Pipeline for Persian Discharge Summaries) در JAMIA در ۶ دسامبر ۲۰۲۶ برگردانده شد. اصلاحات مورد نیاز:\n1. افزودن بالاترین درجه‌ی تحصیلی هر نویسنده به صفحه‌ی عنوان\n2. جایگزینی Summary با Abstract ساختاریافته (Objective, Materials and Methods, Results, Discussion, Conclusion; <=250 words; صفحه‌ی ۲)\n3. افزودن بخش Background and Significance\n\nارسال مجدد به‌عنوان همان submission (نه ارسال جدید).",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "revision",
+      "related_record_id": "paper_amiajnl_2026_021633",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-07T00:00:00.000000",
+      "updated": "2026-12-07T00:00:00.000000"
+    },
+    {
+      "id": "task_paper_geoen47720_transfer_decision",
+      "title": "تصمیم‌گیری انتقال یا ژورنال جدید برای GEOEN47720",
+      "desc": "مقاله‌ی GEOEN47720 (When High Recall Means No Detection: Petrobras 3W) در Geoenergy Science and Engineering رد شد. پیشنهاد انتقال (transfer) Elsevier در ۶ دسامبر ۲۰۲۶ ارسال شده. تصمیم‌گیری: انتقال به ژورنال پیشنهادی یا ارسال به ژورنال دیگر.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "normal",
+      "type": "task",
+      "kind": "decision",
+      "related_record_id": "paper_geoen47720",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-07T00:00:00.000000",
+      "updated": "2026-12-07T00:00:00.000000"
+    },
+    {
+      "id": "task_sch_cambridge_referee_verify",
+      "title": "تأیید ارسال توصیه‌نامه Dr Nouri برای Cambridge",
+      "desc": "توصیه‌نامه‌ی Dr Gholamreza Nouri برای درخواست Cambridge PhD Engineering (Application PG26-49854) باید تا 23:59 UK در تاریخ ۸ دسامبر ۲۰۲۶ ارسال شود. تأیید کنید که توصیه‌نامه ارسال شده است.",
+      "assignee": "u_narges_scholarship_01",
+      "assignee_name": "نرگس",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "human_scholar",
+      "related_record_id": "cambridge_phd_eng_oct2027",
+      "related_record_type": "scholarship",
+      "due": "2026-12-08",
+      "created": "2026-12-07T00:00:00.000000",
+      "updated": "2026-12-07T00:00:00.000000"
     }
   ]
 }
