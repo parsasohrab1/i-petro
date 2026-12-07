@@ -1,35 +1,240 @@
 {
-  "updated": "2026-12-04T14:10",
+  "updated": "2026-12-07T09:10+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Latest journal portal emails to oil.ms.sohrabi@gmail.com (Gmail treats dots as optional). Used to sync Articles overview.",
+  "note": "Latest portal emails checked through 2026-12-07; confirmation receipts are not treated as under-review unless the email says so. Current status is the latest message per manuscript ID.",
   "evidence": [
-    {"reg": "amiajnl-2026-021633", "subject": "JAMIA Manuscript ID amiajnl-2026-021633", "bucket": "done", "stage": "review", "from": "manuscriptcentral.com"},
-    {"reg": "ENB-D-26-10731", "subject": "ENB-D-26-10731 - Confirming your submission to Energy & Buildings", "bucket": "done", "stage": "review", "from": "editorialmanager.com", "also": "Confirming handling editor for submission to Energy & Buildings"},
-    {"reg": "ENB-S-26-11055", "subject": "PDF for submission to Energy & Buildings requires approval / Transfer Confirmed HVAC", "bucket": "done", "stage": "fixed_reuploaded", "from": "editorialmanager.com"},
-    {"reg": "CR-METHODS-D-26-00833", "subject": "Confirmation of your submission to Cell Reports Methods", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "EAAI-S-26-47311", "subject": "Transfer Confirmed / Submission to EAAI requires action (completed)", "bucket": "done", "stage": "review", "from": "submissions.elsevier.com"},
-    {"reg": "JPSE-D-26-00829", "subject": "Submission to Journal of Pipeline Science and Engineering - manuscript number", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "GEOEN47720", "subject": "GEOEN47720 - Acknowledgement of receipt", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "pr-2026-011017", "subject": "Manuscript Submission - Manuscript ID pr-2026-011017", "bucket": "done", "stage": "review", "from": "manuscriptcentral.com"},
-    {"reg": "ADVEI-D-26-14005", "subject": "Confirming your submission to Advanced Engineering Informatics", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "ADVEI-D-26-14006", "subject": "Confirming your submission to Advanced Engineering Informatics", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "ADVEI-D-26-14021", "subject": "Confirming / with editor (ADVEI tumour types)", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "ADVEI-D-26-13970", "subject": "Confirming submission / with editor (grid stability)", "bucket": "done", "stage": "review", "from": "editorialmanager.com"},
-    {"reg": "CISESI-2026-12-0189", "subject": "Computing in Science and Engineering, CISESI-2026-12-0189, manuscript submitted", "bucket": "doing", "stage": "ready_reupload", "from": "manuscriptcentral.com", "note": "Blank PDF return; corrected PDF re-upload still required"},
-    {"reg": "MEDIA-D-26-04616", "subject": "Author query MEDIA-D-26-04616 / Correction of Author Names", "bucket": "doing", "stage": "ready_reupload", "from": "elsevier.com"},
-    {"reg": "JMS-TeleCare", "subject": "Journal of Medical Systems-Amendment required", "bucket": "doing", "stage": "action", "from": "springernature.com"},
-    {"reg": "ai-4753624", "subject": "[AI] Manuscript ID: ai-4753624 - Declined for Publication", "bucket": "todo", "stage": "fixing", "from": "mdpi.com"},
-    {"reg": "hydrology-4687792", "subject": "[Hydrology] Declined for Publication", "bucket": "todo", "stage": "fixing", "from": "mdpi.com"},
-    {"reg": "machines-4711156", "subject": "[Machines] Declined for Publication", "bucket": "todo", "stage": "fixing", "from": "mdpi.com"},
-    {"reg": "97649", "subject": "Decision Letter of [97649] From JIMH", "bucket": "todo", "stage": "fixing", "from": "tspsubmission.com"},
-    {"reg": "97690", "subject": "Decision Letter of [97690] From JIMH", "bucket": "todo", "stage": "fixing", "from": "tspsubmission.com"},
-    {"reg": "97692", "subject": "Decision Letter of [97692] From JIMH", "bucket": "todo", "stage": "fixing", "from": "tspsubmission.com"},
-    {"reg": "97653", "subject": "Decision Letter of [97653] From JIMH", "bucket": "todo", "stage": "fixing", "from": "tspsubmission.com"},
-    {"reg": "ADVEI-D-26-14095", "subject": "Decision on submission to Advanced Engineering Informatics", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"},
-    {"reg": "ADVEI-D-26-14089", "subject": "Decision on submission to Advanced Engineering Informatics", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"},
-    {"reg": "ADVEI-D-26-14033", "subject": "Decision on submission to Advanced Engineering Informatics", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"},
-    {"reg": "ADWR-D-26-02170", "subject": "Decision on submission to Advances in Water Resources", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"},
-    {"reg": "APEN-D-26-30105", "subject": "Your submission to Applied Energy / Decision", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"},
-    {"reg": "EGY-D-26-28952", "subject": "Reject - Out of Scope due to rebranding / Energy decision", "bucket": "todo", "stage": "fixing", "from": "editorialmanager.com"}
+    {
+      "reg": "amiajnl-2026-021633",
+      "subject": "Returned for author attention – JAMIA",
+      "bucket": "doing",
+      "stage": "author_corrections",
+      "from": "manuscriptcentral.com",
+      "date": "2026-12-07",
+      "note": "Unsubmitted for corrections: add each author's highest degree; replace Summary with Abstract; place structured abstract on page 2 (≤250 words; Objective, Materials and Methods, Results, Discussion, Conclusion) and add Background and Significance. Resubmit same record; do not start a new submission."
+    },
+    {
+      "reg": "ENB-D-26-10731",
+      "subject": "ENB-D-26-10731 - Confirming your submission to Energy & Buildings",
+      "bucket": "done",
+      "stage": "review",
+      "from": "editorialmanager.com",
+      "also": "Confirming handling editor for submission to Energy & Buildings"
+    },
+    {
+      "reg": "ENB-S-26-11055",
+      "subject": "PDF for submission to Energy & Buildings requires approval / Transfer Confirmed HVAC",
+      "bucket": "done",
+      "stage": "fixed_reuploaded",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "CR-METHODS-D-26-00833",
+      "subject": "Confirmation of your submission to Cell Reports Methods",
+      "bucket": "done",
+      "stage": "review",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "EAAI-S-26-47311",
+      "subject": "Transfer Confirmed / Submission to EAAI requires action (completed)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "submissions.elsevier.com"
+    },
+    {
+      "reg": "JPSE-D-26-00829",
+      "subject": "Decision on submission to Journal of Pipeline Science and Engineering – rejected",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com",
+      "date": "2026-12-07",
+      "note": "Rejected 7 Dec 2026; reviewers recommended against publication. Manuscript: Conformal Forecast Intervals for Crude-Oil Inventories."
+    },
+    {
+      "reg": "GEOEN47720",
+      "subject": "GEOEN47720 - Acknowledgement of receipt",
+      "bucket": "done",
+      "stage": "review",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "pr-2026-011017",
+      "subject": "Manuscript Submission - Manuscript ID pr-2026-011017",
+      "bucket": "done",
+      "stage": "review",
+      "from": "manuscriptcentral.com"
+    },
+    {
+      "reg": "ADVEI-D-26-14005",
+      "subject": "Decision on submission to Advanced Engineering Informatics – rejected",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com",
+      "date": "2026-12-04",
+      "note": "Rejected: submission metadata, abstract, manuscript and cover letter described inconsistent works; no clear engineering-informatics contribution."
+    },
+    {
+      "reg": "ADVEI-D-26-14006",
+      "subject": "Decision on submission to Advanced Engineering Informatics – rejected",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com",
+      "date": "2026-12-04",
+      "note": "Rejected after editorial/reviewer assessment: exploratory timing analysis on one simulated PWR dataset, limited methodological advance and external validity."
+    },
+    {
+      "reg": "ADVEI-D-26-14021",
+      "subject": "Confirming / with editor (ADVEI tumour types)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ADVEI-D-26-13970",
+      "subject": "Confirming submission / with editor (grid stability)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "CISESI-2026-12-0189",
+      "subject": "Computing in Science and Engineering, CISESI-2026-12-0189, manuscript submitted",
+      "bucket": "doing",
+      "stage": "ready_reupload",
+      "from": "manuscriptcentral.com",
+      "note": "Blank PDF return; corrected PDF re-upload still required"
+    },
+    {
+      "reg": "MEDIA-D-26-04616",
+      "subject": "Author query MEDIA-D-26-04616 / Correction of Author Names",
+      "bucket": "doing",
+      "stage": "ready_reupload",
+      "from": "elsevier.com"
+    },
+    {
+      "reg": "JMS-TeleCare",
+      "subject": "Journal of Medical Systems-Amendment required",
+      "bucket": "doing",
+      "stage": "action",
+      "from": "springernature.com"
+    },
+    {
+      "reg": "ai-4753624",
+      "subject": "[AI] Manuscript ID: ai-4753624 - Declined for Publication",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "mdpi.com"
+    },
+    {
+      "reg": "hydrology-4687792",
+      "subject": "[Hydrology] Declined for Publication",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "mdpi.com"
+    },
+    {
+      "reg": "machines-4711156",
+      "subject": "[Machines] Declined for Publication",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "mdpi.com"
+    },
+    {
+      "reg": "97649",
+      "subject": "Decision Letter of [97649] From JIMH",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "tspsubmission.com"
+    },
+    {
+      "reg": "97690",
+      "subject": "Decision Letter of [97690] From JIMH",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "tspsubmission.com"
+    },
+    {
+      "reg": "97692",
+      "subject": "Decision Letter of [97692] From JIMH",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "tspsubmission.com"
+    },
+    {
+      "reg": "97653",
+      "subject": "Decision Letter of [97653] From JIMH",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "tspsubmission.com"
+    },
+    {
+      "reg": "ADVEI-D-26-14095",
+      "subject": "Decision on submission to Advanced Engineering Informatics",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ADVEI-D-26-14089",
+      "subject": "Decision on submission to Advanced Engineering Informatics",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ADVEI-D-26-14033",
+      "subject": "Decision on submission to Advanced Engineering Informatics",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ADWR-D-26-02170",
+      "subject": "Decision on submission to Advances in Water Resources",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "APEN-D-26-30105",
+      "subject": "Your submission to Applied Energy / Decision",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "EGY-D-26-28952",
+      "subject": "Reject - Out of Scope due to rebranding / Energy decision",
+      "bucket": "todo",
+      "stage": "fixing",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "HYDROL90741",
+      "subject": "Confirming submission to Journal of Hydrology",
+      "bucket": "doing",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-06",
+      "note": "Submission receipt only; manuscript number HYDROL90741. Editorial Manager will next assign an editor; do not label under review yet."
+    },
+    {
+      "reg": "HYDROL90703",
+      "subject": "Confirming submission to Journal of Hydrology",
+      "bucket": "doing",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-05",
+      "note": "Submission receipt only; manuscript number HYDROL90703. Editorial Manager will next assign an editor; do not label under review yet."
+    },
+    {
+      "reg": "ASOC-D-26-22354",
+      "subject": "Confirming your submission to Applied Soft Computing Journal",
+      "bucket": "doing",
+      "stage": "coauthor_confirmation",
+      "from": "editorialmanager.com",
+      "date": "2026-12-06",
+      "note": "Submission received. Co-authors must verify authorship; editorial processing cannot proceed until all confirmations are complete."
+    }
   ]
 }
