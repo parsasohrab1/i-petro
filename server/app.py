@@ -26,7 +26,7 @@ PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.ht
 COOKIE = "ppt_session"
 SESSION_DAYS = int(os.environ.get("SESSION_DAYS", "14"))
 SECURE = os.environ.get("COOKIE_SECURE", "1") != "0"        # set COOKIE_SECURE=0 only for plain-http testing
-OPEN_ACCESS = os.environ.get("OPEN_ACCESS", "0") == "1"     # LAN: this PC enters as owner; other devices pick an existing member, no password and no signup
+OPEN_ACCESS = os.environ.get("OPEN_ACCESS", "0") == "1"     # LAN: this PC enters as owner; other devices pick a name or register, no password
 MAX_UPLOAD = int(os.environ.get("MAX_UPLOAD_MB", "20")) * 1024 * 1024
 CSRF_HEADER = "x-requested-with"
 
@@ -61,7 +61,7 @@ _fails: dict = {}
 
 
 # failed logins allowed in 10 minutes: for one address+email, for one address (password spraying), for one email
-LIMITS = {"pair": 5, "ip": 20, "email": 30}
+LIMITS = {"pair": 5, "ip": 20, "email": 30, "reg": 8}
 
 
 def _throttled(key):
@@ -172,11 +172,18 @@ def logout(request: Request, response: Response):
     return {"ok": True}
 
 
+def _has_member(uid: str) -> bool:
+    with db.pool().connection() as c:
+        return c.execute("SELECT 1 FROM docs WHERE path = %s", (f"members/{uid}",)).fetchone() is not None
+
+
 @app.get("/api/me")
 def me(user=Depends(current_user)):
+    # people who already have a member profile are not asked again; a new account still fills the form
+    skip = bool(OPEN_ACCESS and _has_member(user["id"]))
     return {"id": user["id"], "name": user["name"], "isOwner": user["role"] == "owner",
             "canEdit": user["role"] in ("owner", "admin"), "role": user["role"],
-            "skipRegister": OPEN_ACCESS}
+            "skipRegister": skip}
 
 
 def _people():
@@ -192,6 +199,11 @@ def _h(value: str) -> str:
     return str(value).replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
 
 
+def _norm_name(name: str) -> str:
+    name = re.sub(r"[\u200c\u200d]", "", name or "")
+    return re.sub(r"\s+", " ", name).strip().casefold()
+
+
 def _picker_page():
     buttons = "".join(
         '<button type="button" data-id="{0}">{1}</button>'.format(_h(i), _h(n or i))
@@ -203,11 +215,17 @@ def _picker_page():
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f4f2;color:#1d1a19;font-family:Tahoma,sans-serif;padding:16px}
 main{width:100%;max-width:420px;background:#fff;border:1px solid #d9d3cf;border-radius:12px;padding:24px}
 h1{margin:0 0 4px;font-size:22px}p{margin:0 0 16px;color:#615b59;font-size:14px}
-button{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #d9d3cf;border-radius:8px;background:#fff;font-size:16px;cursor:pointer;text-align:right}
-button:hover{border-color:#d12a1f}#err{color:#d12a1f;min-height:18px;font-size:13px}
+button,input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border:1px solid #d9d3cf;border-radius:8px;background:#fff;font:inherit;font-size:16px}
+button{cursor:pointer;text-align:right}button:hover{border-color:#d12a1f}
+hr{border:0;border-top:1px solid #d9d3cf;margin:16px 0}#err{color:#d12a1f;min-height:18px;font-size:13px}
 </style></head><body><main><h1>iPetro</h1>
-<p>نام خود را بزنید. رمز و ثبت‌نام لازم نیست.</p>
-__BUTTONS__<div id="err"></div></main>
+<p>اگر نامتان در فهرست است، همان را بزنید.</p>
+__BUTTONS__
+<hr>
+<p>تازه‌وارد هستید؟ نام و نام خانوادگی را بنویسید و ثبت‌نام کنید. رمز لازم نیست.</p>
+<form id="reg"><input name="name" required maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی">
+<button type="submit">ثبت‌نام و ورود</button></form>
+<div id="err"></div></main>
 <script>
 document.querySelectorAll("button[data-id]").forEach(function(b){
   b.addEventListener("click", async function(){
@@ -221,6 +239,25 @@ document.querySelectorAll("button[data-id]").forEach(function(b){
     document.getElementById("err").textContent="ورود انجام نشد. اتصال را بررسی کنید.";
     b.disabled=false;
   });
+});
+document.getElementById("reg").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  var btn=ev.target.querySelector("button"), name=ev.target.name.value.trim();
+  btn.disabled=true; document.getElementById("err").textContent="";
+  try{
+    var r=await fetch("/api/register",{method:"POST",credentials:"same-origin",
+      headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},
+      body:JSON.stringify({name:name})});
+    if(r.ok){ location.href="/"; return; }
+    var msg="ثبت‌نام انجام نشد.";
+    if(r.status===409) msg="این نام قبلاً ثبت شده است. همان نام را از فهرست بالا انتخاب کنید.";
+    else if(r.status===400) msg="نام و نام خانوادگی را کامل بنویسید.";
+    else if(r.status===429) msg="تعداد تلاش زیاد است. چند دقیقه بعد دوباره امتحان کنید.";
+    document.getElementById("err").textContent=msg;
+  }catch(e){
+    document.getElementById("err").textContent="ثبت‌نام انجام نشد. اتصال را بررسی کنید.";
+  }
+  btn.disabled=false;
 });
 </script></body></html>""".replace("__BUTTONS__", buttons)
 
@@ -243,6 +280,44 @@ async def enter(request: Request, response: Response):
     if not row:
         raise HTTPException(404, "unknown member")
     _issue_session(response, uid, audit.client_ip(request))
+    return {"ok": True}
+
+
+@app.post("/api/register")
+async def register(request: Request, response: Response):
+    """Create a member from a name. No password. The profile form opens after they enter."""
+    if not OPEN_ACCESS:
+        raise HTTPException(404, "not available")
+    csrf(request)
+    ip = audit.client_ip(request)
+    key = ("reg", ip)
+    if _throttled(key):
+        raise HTTPException(429, "too many attempts, try again in 10 minutes")
+    _fails.setdefault(key, []).append(time.time())
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "body must be an object")
+    name = re.sub(r"\s+", " ", str((body or {}).get("name") or "")).strip()
+    folded = _norm_name(name)
+    if len(folded) < 2 or len(name) > 80 or re.search(r"[<>\x00-\x1f]", name):
+        raise HTTPException(400, "name required")
+    with db.pool().connection() as c:
+        rows = c.execute(
+            "SELECT u.name, COALESCE(d.data->>'full_name','') "
+            "FROM users u LEFT JOIN docs d ON d.path = 'members/' || u.id "
+            "WHERE u.active AND u.id <> 'u_guest'"
+        ).fetchall()
+        if any(_norm_name(existing) == folded or _norm_name(full) == folded for existing, full in rows):
+            raise HTTPException(409, "name already registered")
+        uid = "u_" + secrets.token_hex(8)
+        email = f"reg-{secrets.token_hex(6)}@members.local"
+        c.execute(
+            "INSERT INTO users (id, email, name, pw_hash, role) VALUES (%s, %s, %s, %s, 'member')",
+            (uid, email, name, security.hash_password(secrets.token_urlsafe(24))),
+        )
+        audit.record(c, uid, "register", None, ip)
+    _issue_session(response, uid, ip)
     return {"ok": True}
 
 
