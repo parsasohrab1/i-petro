@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-06T16:45:00+03:30",
+  "updated": "2026-12-07T19:14+03:30",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -57,19 +57,19 @@
       "status": "submitted_awaiting_result",
       "submitted_local": "2026-12-06",
       "id": null,
-      "note": "User reported submitted and awaiting result. No ScholarOne confirmation in inbox. The same title is named in Applied Soft Computing confirmation ASOC-D-26-22354."
+      "note": "User reported this submitted. No ScholarOne confirmation was in the inbox on 7 Dec 2026. The same title is the title confirmed for ASOC-D-26-22354."
     },
     {
       "journal": "Applied Soft Computing",
       "id": "ASOC-D-26-22354",
       "portal": "https://www.editorialmanager.com/asoc/",
-      "status": "submitted_awaiting_result",
+      "status": "submitted_awaiting_editor",
       "submitted_local": "2026-12-06T15:29",
       "email_utc": "2026-12-06T11:59:36Z",
       "intended_pack_title": "Scaffold-disjoint conformal intervals for binding affinity on 15,126 ligands of COX-2 and EGFR",
       "title_in_confirmation_email": "Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring",
       "affiliation_intended_pack": "Parsa International Group, Istanbul, Turkey",
-      "note": "Elsevier confirmation assigns ASOC-D-26-22354 to the AquiferGuard title, not the scaffold-disjoint pack. Check the portal title."
+      "note": "Email of 6 Dec 2026 confirms the AquiferGuard title, not the scaffold-disjoint title. Receipt only."
     },
     {
       "journal": "Measurement",
@@ -77,21 +77,77 @@
       "title": "Empty Sets as Out-of-Envelope Alarms: Conformal Diagnosis of Hydraulic Components on a Public Test Rig — and Why Coverage Fails Under Operating-State Shift",
       "affiliation": "Petro Pala Toos, Tehran, Iran",
       "portal": "https://www.editorialmanager.com/meas/",
-      "status": "submitted_awaiting_result",
-      "submitted_local": "2026-12-06",
-      "id": null,
+      "status": "submitted_to_journal",
+      "submitted_local": "2026-12-07T18:35",
+      "id": "MEAS-D-26-26460",
+      "provisional_id": "MEAS-S-26-39968",
       "from_reject": "machines-4711156",
-      "note": "User reported submitted and awaiting result. Inbox has MEAS account-registration mail only (2026-12-06T13:00:31Z), no manuscript number yet."
+      "note": "Author approved the PDF about 18:35 +03:30 on 7 Dec 2026. Portal status: Submitted to Journal. The title field is the title-page text and is locked. Do not submit again."
+    },
+    {
+      "id": "CAGEO-D-26-02428",
+      "journal": "Computers and Geosciences",
+      "status": "submitted_awaiting_editor",
+      "submitted_local": "2026-12-07T17:10",
+      "email_utc": "2026-12-07T13:40:37Z",
+      "title": "A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "note": "Submission receipt only. Do not submit again."
+    },
+    {
+      "id": "ENB-D-26-10852",
+      "journal": "Energy & Buildings",
+      "status": "submitted_awaiting_editor",
+      "submitted_local": "2026-12-07T16:50",
+      "email_utc": "2026-12-07T13:20:35Z",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "affiliation": "Petro Pala Toos, Tehran, Iran",
+      "note": "Submission receipt only. Do not also submit to BSERT."
     }
   ],
-  "report_fa": "HVAC→BSERT، بار الکتریکی→IJF و NOx توربین گاز→Fuel از صف انتشار خارج شدند؛ ثبت را کاربر انجام می‌دهد.",
+  "report_fa": "سه مقاله موجودی نفت، غربال ازدیاد برداشت و برق ساختمان از صف عامل خارج شد و در دست انجام امیر طاها است. Measurement با شماره MEAS-D-26-26460 ثبت شد.",
   "any_fully_registered_this_session": true,
   "pending": {
     "JHE": "EM jrnheeng under development"
   },
   "user_registering_now": [
-    "BSERT",
-    "IJF-load-recalibration",
-    "Fuel-gas-turbine-NOx"
-  ]
+    "load-recal",
+    "ipind",
+    "npp-hmi",
+    "co2store",
+    "controltune",
+    "uavguard",
+    "gridguard"
+  ],
+  "assigned_doing": [
+    {
+      "id": "crude-inventory-energy-reports",
+      "assignee": "امیر طاها",
+      "status": "registered",
+      "reg": "EGYR-D-26-05441",
+      "journal": "Energy Reports",
+      "portal": "https://www.editorialmanager.com/egyr/",
+      "folder": "user-register-three/01-crude-inventory"
+    },
+    {
+      "id": "eorscreen-energy-reports",
+      "assignee": "امیر طاها",
+      "status": "registered",
+      "reg": "EGYR-D-26-05440",
+      "journal": "Energy Reports",
+      "portal": "https://www.editorialmanager.com/egyr/",
+      "folder": "user-register-three/02-eor-screen"
+    },
+    {
+      "id": "cityenergy-energy-reports",
+      "assignee": "امیر طاها",
+      "status": "registered",
+      "reg": "EGYR-D-26-05442",
+      "journal": "Energy Reports",
+      "portal": "https://www.editorialmanager.com/egyr/",
+      "folder": "user-register-three/03-cityenergy"
+    }
+  ],
+  "agent_publish_queue": [],
+  "removed_from_agent_queue_at": "2026-12-07T19:14+03:30"
 }
