@@ -226,7 +226,7 @@
     "status": "rejected",
     "last_update": "2026-12-04",
     "source": "Editorial decision",
-    "note": "Manuscript ID: ADVEI-D-26-14006. Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Rejection reason: Limited novelty; established methods on single simulated dataset. [Update Dec 7, 2026]: Transfer to Nuclear Engineering and Technology CONFIRMED Dec 7, 15:53 UTC; complete submission in 'Submissions Sent Back to Author'; expires 07 Mar 2027."
+    "note": "Manuscript ID: ADVEI-D-26-14006. Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Rejection reason: Limited novelty; established methods on single simulated dataset. [Update Dec 7, 2026]: Transfer to Nuclear Engineering and Technology CONFIRMED Dec 7, 15:53 UTC; complete submission in 'Submissions Sent Back to Author'; expires 07 Mar 2027. [Update Dec 8, 2026]: Transfer submission to Nuclear Engineering and Technology completed; manuscript number NETJOURNAL-D-26-02604 assigned Dec 8, 06:15 UTC."
   },
   {
     "id": "paper_eswa_battledim",
@@ -383,9 +383,9 @@
     "manuscript_id": "ADVEI-D-26-13970",
     "venue": "Advanced Engineering Informatics",
     "submitted_date": "2026-11-29",
-    "status": "under_review",
-    "last_update": "2026-11-29",
-    "note": "Submitted + handling editor Nov 29"
+    "status": "rejected",
+    "last_update": "2026-12-08",
+    "note": "Submitted + handling editor Nov 29. [Update Dec 8, 2026]: REJECTED Dec 8, 17:14 UTC (20:44 Asia/Tehran). Title: 'Class-Conditional Reliability of Conformal Abstention for Power Grid Stability Screening Under Covariate Shift: A Controlled Study on Simulated Data'. Rejection reason: mainly introduces the developed framework and does not focus on new insights into formalizing engineering knowledge or supporting complex engineering design; editor says the framework is novel and suggests another journal. Elsevier transfer recommendation Dec 8, 17:14 UTC."
   },
   {
     "id": "paper_egy_28952",
@@ -533,7 +533,7 @@
     "submitted_date": "2026-12-04",
     "status": "rejected",
     "last_update": "2026-12-06",
-    "note": "REJECTED Dec 6, 07:08 Asia/Tehran by Editor Jian-lei Niu (lack of sufficient novelty); Elsevier transfer offered; relationship with ENB-D-26-10731 unclear; keep both as separate rows"
+    "note": "REJECTED Dec 6, 07:08 Asia/Tehran by Editor Jian-lei Niu (lack of sufficient novelty); Elsevier transfer offered; relationship with ENB-D-26-10731 unclear; keep both as separate rows. [Reminder Dec 9, 2026]: Elsevier transfer reminder Dec 9, 03:38 UTC."
   },
   {
     "id": "paper_apen_31176",
@@ -543,7 +543,7 @@
     "submitted_date": "2026-12-05",
     "status": "rejected",
     "last_update": "2026-12-05",
-    "note": "Submitted Dec 5, 17:12 Asia/Tehran; REJECTED same day 19:52 (initial assessment, lack of novelty); Elsevier transfer offered"
+    "note": "Submitted Dec 5, 17:12 Asia/Tehran; REJECTED same day 19:52 (initial assessment, lack of novelty); Elsevier transfer offered. [Reminder Dec 8, 2026]: Elsevier transfer reminder Dec 8, 16:22 UTC."
   },
   {
     "id": "paper_hydrol90703",
@@ -600,9 +600,9 @@
     "venue": "Measurement (Elsevier)",
     "submitted_date": "2026-12-07",
     "status": "under_review",
-    "last_update": "2026-12-07",
+    "last_update": "2026-12-09",
     "source": "Gmail extract",
-    "note": "Editor began registration Dec 6, 2026; likely a submission under editor handling. [Update Dec 7, 2026]: Submission MEAS-D-26-26460 (Empty Conformal Sets as Out-of-Envelope Alarms on a Hydraulic Test Rig) confirmed Dec 7 15:05 UTC (18:35 Asia/Tehran); PDF built Dec 7 13:25 UTC awaiting approval."
+    "note": "Editor began registration Dec 6, 2026; likely a submission under editor handling. [Update Dec 7, 2026]: Submission MEAS-D-26-26460 (Empty Conformal Sets as Out-of-Envelope Alarms on a Hydraulic Test Rig) confirmed Dec 7 15:05 UTC (18:35 Asia/Tehran); PDF built Dec 7 13:25 UTC awaiting approval. [Update Dec 9, 2026]: Handling editor assigned Dec 9, 00:56 UTC (04:26 Asia/Tehran); still under review."
   },
   {
     "id": "paper_enb_10852",
@@ -673,5 +673,45 @@
     "status": "rejected",
     "last_update": "2026-12-07",
     "note": "Submission confirmed Dec 7 14:27 UTC (editor Professor Mat Santamouris); title: 'Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation'. Elsevier transfer-recommendation email Dec 7 21:34 UTC: submission recently rejected; offers suggested journals. Status: submitted and rejected same day Dec 7; Elsevier transfer recommendation pending decision."
+  },
+  {
+    "id": "paper_envsoft_04512",
+    "name": "ENVSOFT-D-26-04512 – BattLeDIM L-Town Simulation",
+    "manuscript_id": "ENVSOFT-D-26-04512",
+    "venue": "Environmental Modelling and Software",
+    "submitted_date": "2026-12-08",
+    "status": "under_review",
+    "last_update": "2026-12-08",
+    "note": "Editorial Manager registration for Environmental Modelling and Software Dec 8, 08:27 UTC. Submission confirmed and handling editor assigned Dec 8, 08:55 UTC (12:25 Asia/Tehran). Title: 'Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser'. Handling editor: NSE INGEST Professor min chen. Note possible relation to rejected ESWA BattLeDIM paper paper_eswa_battledim (ESWA-D-26-47625), but kept as separate row."
+  },
+  {
+    "id": "paper_netjournal_02604",
+    "name": "NETJOURNAL-D-26-02604 – PWR Accident Diagnosis",
+    "manuscript_id": "NETJOURNAL-D-26-02604",
+    "venue": "Nuclear Engineering and Technology",
+    "submitted_date": "2026-12-08",
+    "status": "under_review",
+    "last_update": "2026-12-08",
+    "note": "Transfer submission from ADVEI-D-26-14006 (rejected at Advanced Engineering Informatics) completed. PDF approval emails Dec 8, 05:59 and 06:03 UTC, then submission confirmed and manuscript number assigned Dec 8, 06:15 UTC (09:45 Asia/Tehran). Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Cross-references ADVEI-D-26-14006."
+  },
+  {
+    "id": "paper_advei_14021",
+    "name": "ADVEI-D-26-14021 – Conformal Sets for Pan-Cancer RNA-Seq",
+    "manuscript_id": "ADVEI-D-26-14021",
+    "venue": "Advanced Engineering Informatics",
+    "submitted_date": "",
+    "status": "rejected",
+    "last_update": "2026-12-08",
+    "note": "Title: 'Class-Conditional Conformal Sets Can Hide Unseen Tumour Types: A Leave-One-Type-Out Study on Pan-Cancer RNA-Seq'. REJECTED Dec 8, 17:23 UTC (20:53 Asia/Tehran), does not fit journal scope. Editor-in-Chief Nan Li. Elsevier transfer recommendation Dec 8, 17:22 UTC. Transfer not completed without author action."
+  },
+  {
+    "id": "paper_advei_13653",
+    "name": "ADVEI-D-26-13653 – Ward Census Forecast",
+    "manuscript_id": "ADVEI-D-26-13653",
+    "venue": "Advanced Engineering Informatics",
+    "submitted_date": "",
+    "status": "rejected",
+    "last_update": "2026-12-08",
+    "note": "Title: 'A Data-Driven Seven-Day Ward Census Forecast and Discharge Candidate Recommender for Hospital Bed Capacity Management'. REJECTED Dec 8, 14:56 UTC (18:26 Asia/Tehran), does not fit journal scope. Elsevier transfer recommendation same minute."
   }
 ]
