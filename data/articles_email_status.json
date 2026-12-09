@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:30+03:30",
+  "updated": "2026-12-09T16:45+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Latest portal emails checked through 2026-12-07; confirmation receipts are not treated as under-review unless the email says so. Current status is the latest message per manuscript ID.",
   "evidence": [
@@ -91,10 +91,12 @@
     },
     {
       "reg": "ADVEI-D-26-13970",
-      "subject": "Confirming submission / with editor (grid stability)",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Decision on Class-Conditional Reliability of Conformal Abstention (grid stability)",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-09",
+      "note": "Rejected by Advanced Engineering Informatics. Reason: within the general scope, but insufficient novelty and originality for the specialist Informatics audience. Same title on ADVEI-D-26-14101. Do not resubmit to AEI. EPSR pack is gridguard-upload/برای-ثبت."
     },
     {
       "reg": "CISESI-2026-12-0189",
@@ -184,9 +186,10 @@
     {
       "reg": "ADVEI-D-26-14033",
       "subject": "Decision on submission to Advanced Engineering Informatics",
-      "bucket": "todo",
-      "stage": "fixing",
-      "from": "editorialmanager.com"
+      "bucket": "done",
+      "stage": "fixed_reuploaded",
+      "from": "editorialmanager.com",
+      "note": "Rejected at Advanced Engineering Informatics. Resubmitted and registered at International Journal of Greenhouse Gas Control as JGGC-D-26-01307. Do not continue the AEI transfer."
     },
     {
       "reg": "ADWR-D-26-02170",
@@ -325,6 +328,15 @@
       "from": "registration-report",
       "date": "2026-12-08",
       "note": "The 8 Dec report records a confirmed Fuel registration. The title is not in this archive and must be matched with Parsa. This is not the gas-turbine NOx paper ENB-D-26-10855."
+    },
+    {
+      "reg": "JGGC-D-26-01307",
+      "subject": "CO2 storage registered at International Journal of Greenhouse Gas Control",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "user-confirmation",
+      "date": "2026-12-09",
+      "note": "User confirmed on 9 Dec 2026 that Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries is registered. Follows ADVEI-D-26-14033. Affiliation Petro Pala Toos. Do not submit again."
     }
   ]
 }

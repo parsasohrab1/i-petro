@@ -19,7 +19,7 @@ git submodule update --init --recursive
 
 Reject rule (dashboard): rejected → extract reason → rewrite from product manuscript → register **from scratch** at host journal. All of that is tracked only in the i-petro Articles tab.
 
-Latest mirror (9 Dec 2026): Energy Reports holds EGYR-D-26-05440 (EOR), EGYR-D-26-05441 (crude inventory) and EGYR-D-26-05442 (previous-year electricity). ASOC-D-26-22354 is the AquiferGuard title. JAMIA `amiajnl-2026-021633` is back with the author on the same record. The organized manuscript archive is [articles-products-dev](https://github.com/parsasohrab1/articles-products-dev).
+Latest mirror (9 Dec 2026, afternoon): CO2 storage is registered at International Journal of Greenhouse Gas Control as JGGC-D-26-01307. Do not submit it again. Energy Reports holds EGYR-D-26-05440 (EOR), EGYR-D-26-05441 (crude inventory) and EGYR-D-26-05442 (previous-year electricity). ASOC-D-26-22354 is the AquiferGuard title. JAMIA `amiajnl-2026-021633` is back with the author on the same record. The organized manuscript archive is [articles-products-dev](https://github.com/parsasohrab1/articles-products-dev).
 
 ### Rejected → re-register package
 - Audit: `data/articles_reject_audit.json` (collection check: all rejected MSS found)

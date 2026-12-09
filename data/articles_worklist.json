@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:30+03:30",
+  "updated": "2026-12-09T16:45+03:30",
   "mode": "reregister_all_rejects_from_scratch",
   "package": "articles/submission-archive/rereg-from-scratch",
   "same_portal_not_full_rereg": [
@@ -221,14 +221,17 @@
       "order": 14,
       "id": "co2-storage",
       "rejected_from": "ADVEI CO2 Storage",
-      "host": "applied CCS / geoenergy journal",
-      "product": "stratguard-facies-reliability",
+      "host": "International Journal of Greenhouse Gas Control",
+      "portal": "https://www.editorialmanager.com/jggc/",
+      "reg": "JGGC-D-26-01307",
+      "product": "co2-storage",
       "files": [
-        "REWRITE-stratguard-facies-reliability-manuscript.docx",
+        "CO2StoP-IJGGC-manuscript.docx",
         "ADVEI-D-26-14033.pdf"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
+      "note": "User confirmed registration on 9 Dec 2026. Do not open a second IJGGC submission."
     },
     {
       "order": 15,
