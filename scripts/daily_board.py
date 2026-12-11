@@ -156,6 +156,8 @@ def build_jobs(state, info, llm, tender_sync, event_sync):
         job("investors", "سرمایه‌گذاران و شتاب‌دهنده‌ها", "هفتگی", "ok" if llm else "skipped", inv_detail),
         job("partners", "شرکای کشورهای ستاره‌دار", "هفتگی", "ok" if llm else "skipped", pt_detail),
         job("leads", "تولیدکنندگان بدون سایت", "هفتگی", "ok", lead_detail),
+        job("articles", "به‌روزرسانی وضعیت مقالات از ایمیل", "روزانه", "ok",
+            "ایمیل ژورنال خوانده شود. هر رد یا پیشنهاد جابه‌جایی که هنوز در ژورنال تازه ثبت نشده، به‌صورت تسک برای پارسا بابایی باز شود و همان فهرست برای او ایمیل شود."),
     ]
 
 
@@ -191,6 +193,7 @@ def main():
                 ("investors", "سرمایه‌گذاران و شتاب‌دهنده‌ها", "هفتگی"),
                 ("partners", "شرکای کشورهای ستاره‌دار", "هفتگی"),
                 ("leads", "تولیدکنندگان بدون سایت", "هفتگی"),
+                ("articles", "به‌روزرسانی وضعیت مقالات از ایمیل", "روزانه"),
             )]
         else:
             jobs = build_jobs(state, info, llm, tender_sync, event_sync)

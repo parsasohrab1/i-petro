@@ -182,7 +182,8 @@
     "military",
     "water well",
     "borehole",
-    "laboratory reagents"
+    "laboratory reagents",
+    "server equipment"
   ],
   "sources": {
     "ted": {
@@ -324,6 +325,27 @@
     "تعمیر ساختمان",
     "تولید محتوا",
     "تبلیغات"
+  ],
+  "international_required_any": [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "neural network",
+    "computer vision",
+    "natural language processing",
+    "generative ai",
+    "large language model",
+    "decision support",
+    "predictive maintenance",
+    "predictive analytics",
+    "anomaly detection",
+    "digital twin",
+    "data analytics",
+    "data science",
+    "smart factory",
+    "industry 4.0",
+    "operator assistant",
+    "clinical decision support"
   ],
   "domestic_required_any": [
     "هوش مصنوعی",

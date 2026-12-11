@@ -9,24 +9,24 @@ import json
 import os
 import re
 import secrets
-import socket
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from psycopg.types.json import Jsonb
 
 from . import agents, alerts, audit, db, rules, sample, security
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
+GUIDE_PDF = ROOT.parent / "docs" / "ipetro" / "iPetro-User-Guide.pdf"
 COOKIE = "ppt_session"
 SESSION_DAYS = int(os.environ.get("SESSION_DAYS", "14"))
 SECURE = os.environ.get("COOKIE_SECURE", "1") != "0"        # set COOKIE_SECURE=0 only for plain-http testing
-OPEN_ACCESS = os.environ.get("OPEN_ACCESS", "0") == "1"     # LAN: this PC enters as owner; other devices pick a name or register, no password
+OPEN_ACCESS = os.environ.get("OPEN_ACCESS", "0") == "1"     # no password: every member picks their own name, including on this PC
 MAX_UPLOAD = int(os.environ.get("MAX_UPLOAD_MB", "20")) * 1024 * 1024
 CSRF_HEADER = "x-requested-with"
 
@@ -74,21 +74,6 @@ def _throttled(key):
     return len(hits) >= LIMITS[key[0]]
 
 
-def _host_ips():
-    ips = {"127.0.0.1", "::1"}
-    try:
-        for info in socket.getaddrinfo(socket.gethostname(), None):
-            if info[4]:
-                ips.add(info[4][0])
-    except OSError:
-        pass
-    return ips
-
-
-def _is_this_pc(request: Request) -> bool:
-    return audit.client_ip(request) in _host_ips()
-
-
 def _session_user(request: Request):
     token = request.cookies.get(COOKIE)
     if not token:
@@ -99,16 +84,6 @@ def _session_user(request: Request):
             "WHERE s.token_hash = %s AND s.expires > now() AND u.active", (security.token_hash(token),)).fetchone()
     if not row:
         return None
-    return {"id": row[0], "email": row[1], "name": row[2], "role": row[3]}
-
-
-def _owner_user():
-    with db.pool().connection() as c:
-        row = c.execute(
-            "SELECT id, email, name, role FROM users WHERE role = 'owner' AND active ORDER BY created LIMIT 1"
-        ).fetchone()
-    if not row:
-        raise HTTPException(500, "owner account is missing")
     return {"id": row[0], "email": row[1], "name": row[2], "role": row[3]}
 
 
@@ -219,7 +194,7 @@ button,input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding
 button{cursor:pointer;text-align:right}button:hover{border-color:#d12a1f}
 hr{border:0;border-top:1px solid #d9d3cf;margin:16px 0}#err{color:#d12a1f;min-height:18px;font-size:13px}
 </style></head><body><main><h1>iPetro</h1>
-<p>اگر نامتان در فهرست است، همان را بزنید.</p>
+<p>نام خود را بزنید تا با همان حساب وارد داشبورد شوید.</p>
 __BUTTONS__
 <hr>
 <p>تازه‌وارد هستید؟ نام و نام خانوادگی را بنویسید و ثبت‌نام کنید. رمز لازم نیست.</p>
@@ -674,10 +649,15 @@ def healthz():
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
     if OPEN_ACCESS:
-        if _is_this_pc(request) or _session_user(request):
-            return HTMLResponse(status_code=302, headers={"Location": "/"})
         return HTMLResponse(_picker_page(), headers={"Cache-Control": "no-store"})
     return (ROOT / "login.html").read_text(encoding="utf-8")
+
+
+@app.get("/iPetro-User-Guide.pdf")
+def user_guide():
+    if not GUIDE_PDF.is_file():
+        raise HTTPException(status_code=404, detail="guide missing")
+    return FileResponse(GUIDE_PDF, media_type="application/pdf", filename="iPetro-User-Guide.pdf")
 
 
 @app.get("/shim.js")
@@ -687,7 +667,20 @@ def shim():
 
 
 def _dashboard():
-    html = '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8")
+    switch = ""
+    if OPEN_ACCESS:
+        switch = (
+            "<script>document.addEventListener('DOMContentLoaded',function(){"
+            "if(document.getElementById('switchUser'))return;"
+            "var a=document.createElement('a');a.id='switchUser';a.href='/login';"
+            "a.textContent='ورود اعضا';"
+            "a.title='هر عضو نام خودش را انتخاب می‌کند';"
+            "a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#fff;"
+            "border:1px solid #d9d3cf;border-radius:8px;padding:8px 12px;color:#1d1a19;"
+            "text-decoration:none;font:14px Tahoma,sans-serif';"
+            "document.body.appendChild(a);});</script>"
+        )
+    html = switch + '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8")
     return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "SAMEORIGIN",
                                        "Referrer-Policy": "same-origin",
                                        "Permissions-Policy": "geolocation=(self)"})
@@ -695,12 +688,6 @@ def _dashboard():
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
-    if OPEN_ACCESS and _is_this_pc(request):
-        user = _session_user(request)
-        response = _dashboard()
-        if not user or user["role"] != "owner":
-            _issue_session(response, _owner_user()["id"], audit.client_ip(request))
-        return response
     if OPEN_ACCESS and not _session_user(request):
         return HTMLResponse(status_code=302, headers={"Location": "/login"})
     if not OPEN_ACCESS:

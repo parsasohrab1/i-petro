@@ -1,8 +1,15 @@
 """Cheap rule-based pre-screen so only promising tenders reach the (paid) LLM analysis.
-International tenders are matched with English keywords, domestic (Iran) tenders with Persian keywords."""
+International tenders are matched with English keywords, domestic (Iran) tenders with Persian keywords.
+The AI line requires an artificial-intelligence scope. A sector word alone (mining, oil and gas,
+wastewater, energy efficiency) is not enough."""
+import re
 from datetime import date
 
 from .sources import normalize_fa
+
+# Uppercase AI is the English acronym. Bare lowercase "ai" is also the Italian preposition and must not match.
+_AI_ACRO = re.compile(r"\bAI\b|AI[-/&]|\bA\.I\.")
+_AI_MOD = re.compile(r"\bai[- ](based|powered|driven|enabled|system|systems|model|models|solution|platform|tool|tools)\b", re.I)
 
 
 def _keyword_sets(tender, cfg):
@@ -21,9 +28,17 @@ def web_hit(tender, cfg):
     return any(norm(w).lower() in title for w in words)
 
 
+def has_ai_scope(tender, cfg):
+    """True when the notice is for an AI, machine-learning or digital-twin system, not merely an industry."""
+    phrases = cfg.get("international_required_any") or []
+    blob = f"{tender.get('title', '')}\n{tender.get('description', '')}"
+    low = blob.lower()
+    if any(p.lower() in low for p in phrases):
+        return True
+    return bool(_AI_ACRO.search(blob) or _AI_MOD.search(blob))
+
+
 def keyword_score(tender, cfg):
-    if tender.get("prefiltered"):  # SATE notices are filtered at the source (research / technology / live / AI)
-        return 3, ["ai_cross_cutting"]
     domains_map, exclude, norm = _keyword_sets(tender, cfg)
     title = norm(tender["title"]).lower()
     body = norm(f"{tender['title']} {tender['description']}").lower()
@@ -31,9 +46,12 @@ def keyword_score(tender, cfg):
         return 0, []
     if web_hit(tender, cfg):
         return 3, ["web"]
-    required = cfg.get("domestic_required_any") if tender.get("market") == "domestic" else None
-    if required and not any(norm(x).lower() in title for x in required):
-        return 0, []  # domestic notices must name a technology scope, not only a sector
+    if tender.get("market") == "domestic":
+        required = cfg.get("domestic_required_any") or []
+        if required and not any(norm(x).lower() in title for x in required):
+            return 0, []  # domestic notices must name AI in the title, not only a sector or the word software
+    elif not has_ai_scope(tender, cfg):
+        return 0, []  # international notices must be AI work; mining, water or energy words are not enough
     score, domains = 0, set()
     for domain, phrases in domains_map.items():
         for p in phrases:
@@ -44,6 +62,8 @@ def keyword_score(tender, cfg):
             elif p in body:
                 score += 1
                 domains.add(domain)
+    if score == 0:
+        return 3, ["ai_cross_cutting"]
     return score, sorted(domains)
 
 

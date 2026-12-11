@@ -1,0 +1,39 @@
+{
+  "updated": "2026-12-05T16:06:34",
+  "mode": "playwright_headless_no_computer_use",
+  "asc_user_submits": false,
+  "bsert_blocked_dual_submit": true,
+  "results": {
+    "apen": {
+      "url": "https://www.editorialmanager.com/apen/default.aspx",
+      "title": "Editorial Manager®",
+      "signed_in": false,
+      "login_form": true,
+      "ms_exists": true
+    },
+    "jhe": {
+      "candidates": [
+        {
+          "url": "https://www.ariessys.com/",
+          "title": "Aries Systems Corporation",
+          "signed_in": false,
+          "login_form": true
+        },
+        {
+          "url": "https://ascelibrary.org/journal/jhyeff",
+          "title": "Just a moment...",
+          "signed_in": false,
+          "login_form": false
+        },
+        {
+          "url": "https://www.ariessys.com/",
+          "title": "Aries Systems Corporation",
+          "signed_in": false,
+          "login_form": true
+        }
+      ],
+      "ms_exists": true
+    }
+  },
+  "next": "If login required, continue with IDE browser session already authenticated by user OR use saved Elsevier cookies; then Start new submission for APEN then JHE."
+}

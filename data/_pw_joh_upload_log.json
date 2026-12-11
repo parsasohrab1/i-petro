@@ -1,0 +1,14 @@
+[
+  {
+    "msg": "opened",
+    "title": "Submit your manuscript | Journal of Hydrology",
+    "url": "https://submit.editorialmanager.com/HYDROL",
+    "ts": 1796387117.4159503
+  },
+  {
+    "msg": "upload_fail",
+    "label": "Manuscript",
+    "err": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#trigger-input-required-items-dropdown\")\n",
+    "ts": 1796387149.5770767
+  }
+]

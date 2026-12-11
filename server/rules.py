@@ -64,12 +64,14 @@ def can_read(u, path: str, data=None) -> bool:
         return len(s) < 2 or s[1] == uid or u["role"] == "owner"
     if top == "attendance":
         return len(s) < 2 or s[1] == uid or _admin(u)
-    if top == "activity":                                              # activity/<member>/days/<date>: the person and the owner only
-        return len(s) < 2 or s[1] == uid or u["role"] == "owner"
+    if top == "activity":                                              # activity/<member>/days/<date>: the person, admins and the owner
+        return len(s) < 2 or s[1] == uid or _admin(u)
     if top == "members":
         return _admin(u) or (len(s) > 1 and s[1] == uid)
     if top == "tasks":
         return _admin(u) or (len(s) > 1 and _mine(data, uid))
+    if top == "mailreq":                                               # partner-email drafts: the author and admins
+        return len(s) < 2 or _admin(u) or (data or {}).get("by") == uid
     return True
 
 
@@ -100,6 +102,15 @@ def can_write(u, path: str, old=None, new=None) -> bool:
         return _mine(old, uid) or (not old.get("assignee") and _mine(new, uid))
     if top == "settings" and len(s) > 1 and s[1] in ACCESS_DOCS:
         return u["role"] == "owner"
+    if top == "mailreq":                                               # a member saves their own draft; only an admin approves or sends
+        if _admin(u):
+            return True
+        new = new or {}
+        if new.get("by") != uid:
+            return False
+        if old and old.get("status") in ("approved", "sent", "submitted"):
+            return False
+        return new.get("status") in ("draft", "submitted") and (old is None or old.get("by") == uid)
     if top == "taskclaims":                                            # a member proposes (pending); only the owner approves or rejects
         if u["role"] == "owner":
             return True
