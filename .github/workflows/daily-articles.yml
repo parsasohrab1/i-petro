@@ -29,6 +29,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history so later `git pull --rebase` can resolve non-fast-forward pushes.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -39,11 +42,19 @@ jobs:
       - name: Restore article tracker state
         uses: actions/cache/restore@v4
         with:
+          # Tracker-owned paths only — never overlay audit status JSON from a stale cache.
           path: |
-            data
-            outputs
-          key: articles-state-${{ github.run_id }}
-          restore-keys: articles-state-
+            data/articles_daily_report.json
+            data/articles_daily_state.json
+            data/articles_daily_reconciled.json
+            data/articles_remediation_queue.json
+            data/articles_tracker_gmail_overlay.json
+            data/articles_tracker_gmail_queries.json
+            data/articles_tracker_revival_queue.json
+            data/articles_gmail_export.json
+            outputs/articles_remediation_stubs
+          key: articles-tracker-state-${{ github.run_id }}
+          restore-keys: articles-tracker-state-
 
       - name: Run articles daily tracker
         env:
@@ -74,13 +85,20 @@ jobs:
           python -m agent articles-daily "${EXTRA[@]}"
 
       - name: Save article tracker state
-        if: always()
+        if: success()
         uses: actions/cache/save@v4
         with:
           path: |
-            data
-            outputs
-          key: articles-state-${{ github.run_id }}
+            data/articles_daily_report.json
+            data/articles_daily_state.json
+            data/articles_daily_reconciled.json
+            data/articles_remediation_queue.json
+            data/articles_tracker_gmail_overlay.json
+            data/articles_tracker_gmail_queries.json
+            data/articles_tracker_revival_queue.json
+            data/articles_gmail_export.json
+            outputs/articles_remediation_stubs
+          key: articles-tracker-state-${{ github.run_id }}
 
       - name: Check repository visibility
         id: vis

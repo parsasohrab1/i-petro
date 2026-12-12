@@ -370,19 +370,31 @@ def collect_jobs(
         _add(item, why)
 
     open_reason_statuses = {
+        "",  # open rejects in articles_reject_reason_map often leave status empty
         "pending_register", "fixing", "needs_upgrade", "needs_journal_change",
-        "delay", "rejected_needs_remediation", "open",
+        "delay", "rejected_needs_remediation", "open", "rejected",
+    }
+    done_reason_statuses = {
+        "remediated_ms_ready", "done", "registered", "abandoned", "closed",
+        "already_submitted_do_not_resubmit",
     }
     for item in (reason_map or {}).get("items") or []:
         status = (item.get("status") or "").strip()
-        if not item.get("force_trl5") and status not in open_reason_statuses:
-            continue
-        why = status or "force_trl5"
+        if not item.get("force_trl5"):
+            if status in done_reason_statuses:
+                continue
+            if status not in open_reason_statuses and status:
+                # Unknown non-empty status: still queue if themes/verbatim present.
+                if not (item.get("remediation_themes") or item.get("verbatim") or item.get("reject_reason")):
+                    continue
+        why = status or "reject_reason_map"
         _add(
             {
                 **item,
                 "id": item.get("product_folder") or item.get("reg") or item.get("no"),
                 "product": item.get("product_folder"),
+                "reject_reason": item.get("reject_reason") or item.get("verbatim") or item.get("reason_fa") or "",
+                "suggested_journal": item.get("host") or item.get("host_strategy") or "",
             },
             why,
         )

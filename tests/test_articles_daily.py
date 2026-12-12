@@ -23,6 +23,37 @@ def test_gmail_query_has_no_date_window():
     assert "before:" not in q
 
 
+def test_rfc2822_dates_sort_after_iso():
+    older = daily._date_key("Fri, 01 Dec 2023 10:00:00 +0000")
+    newer = daily._date_key("2024-06-15")
+    assert older < newer
+    assert daily._msg_date({"date": "Mon, 12 Dec 2026 08:00:00 +0000"}) == "2026-12-12"
+
+
+def test_reason_map_queues_empty_status_rejects():
+    jobs = remediate.collect_jobs(
+        {"queue": []},
+        {
+            "items": [
+                {
+                    "product_folder": "leakgraph-battledim-alarms",
+                    "reg": "ESWA-D-26-47625",
+                    "verbatim": "insufficient novelty",
+                    "remediation_themes": ["novelty"],
+                },
+                {
+                    "product_folder": "hydrogate-streamflow-gating",
+                    "status": "remediated_ms_ready",
+                    "verbatim": "done already",
+                },
+            ]
+        },
+    )
+    ids = {j["article_id"] for j in jobs}
+    assert "leakgraph-battledim-alarms" in ids
+    assert "hydrogate-streamflow-gating" not in ids
+
+
 def test_normalize_audit_revive_queue():
     items = daily.normalize_audit_revive_items({
         "revive_queue": [

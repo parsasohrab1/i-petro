@@ -26,9 +26,11 @@ Gmail policy:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Optional
 
@@ -294,18 +296,32 @@ def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> t
                 for m in msgs or []:
                     messages.append({**m, "reg": m.get("reg") or reg})
 
-    seen_ids = set(overlay.get("seen_message_ids") or [])
+    seen_list = [str(x) for x in (overlay.get("seen_message_ids") or []) if x]
+    seen_ids = set(seen_list)
     evidence = list(overlay.get("evidence") or [])
     by_reg = {e.get("reg"): i for i, e in enumerate(evidence) if e.get("reg")}
     history = list(overlay.get("messages") or [])
     added = 0
 
     for msg in messages:
-        mid = str(msg.get("id") or msg.get("message_id") or "")
-        if mid and mid in seen_ids:
-            continue
         reg = msg.get("reg") or _guess_reg(msg.get("subject") or "", msg.get("snippet") or "", msg.get("body") or "")
         if not reg:
+            continue
+        mid = str(msg.get("id") or msg.get("message_id") or "")
+        if not mid:
+            # Stable synthetic id so id-less rows still dedupe across runs.
+            mid = "syn-" + hashlib.sha1(
+                f"{reg}|{msg.get('subject') or ''}|{msg.get('date') or ''}|{(msg.get('snippet') or '')[:120]}".encode()
+            ).hexdigest()[:20]
+        if mid in seen_ids:
+            continue
+        msg_dt = _parse_msg_datetime(msg)
+        wm = watermarks.get(reg) or {}
+        wm_dt = _parse_msg_datetime({"date": wm.get("date")}) if wm.get("date") else None
+        # Drop mail strictly older than the per-reg watermark (already ingested earlier).
+        if msg_dt and wm_dt and msg_dt < wm_dt:
+            seen_list.append(mid)
+            seen_ids.add(mid)
             continue
         stage, bucket, note = classify_email(msg)
         reject_reason = extract_reject_reason(msg) if stage == "rejected" else (msg.get("reject_reason") or "")
@@ -319,7 +335,7 @@ def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> t
             "note": note,
             "reject_reason": reject_reason,
             "source": "gmail_export_overlay",
-            "message_id": mid or None,
+            "message_id": mid,
             "updated": _now(),
         }
         if reg in by_reg:
@@ -337,16 +353,20 @@ def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> t
             evidence.append(row)
             by_reg[reg] = len(evidence) - 1
         history.append({k: row[k] for k in row if k != "note"} | {"subject": row["subject"]})
-        if mid:
-            seen_ids.add(mid)
-        wm = watermarks.get(reg) or {}
+        seen_list.append(mid)
+        seen_ids.add(mid)
         if _date_key(row["date"]) >= _date_key(wm.get("date")):
-            watermarks[reg] = {"date": row["date"], "message_id": mid or wm.get("message_id"), "updated": _now()}
+            watermarks[reg] = {
+                "date": row["date"],
+                "message_id": mid or wm.get("message_id"),
+                "updated": _now(),
+            }
         added += 1
 
     overlay["evidence"] = evidence
     overlay["messages"] = history[-5000:]  # retain long tail; not a search window
-    overlay["seen_message_ids"] = sorted(seen_ids)[-20000:]
+    # Insertion-order trim (not lexicographic) so recent ids are kept.
+    overlay["seen_message_ids"] = seen_list[-20000:]
     overlay["email"] = overlay.get("email") or GMAIL_ACCOUNT
     overlay["updated"] = _now()
     overlay["history_policy"] = "full_mailbox_per_reg_no_fixed_window"
@@ -357,17 +377,69 @@ def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> t
     return overlay, watermarks, added
 
 
+def _parse_msg_datetime(msg: dict) -> Optional[datetime]:
+    """Parse Gmail/export date into an aware UTC datetime (or None)."""
+    raw = msg.get("date") if msg else None
+    if raw is None or raw == "":
+        internal = msg.get("internalDate") if msg else None
+        if internal is None or internal == "":
+            return None
+        try:
+            n = float(internal)
+            if n > 1e12:  # ms
+                n /= 1000.0
+            return datetime.fromtimestamp(n, tz=timezone.utc)
+        except (TypeError, ValueError, OSError, OverflowError):
+            return None
+    if isinstance(raw, (int, float)):
+        try:
+            n = float(raw)
+            if n > 1e12:
+                n /= 1000.0
+            return datetime.fromtimestamp(n, tz=timezone.utc)
+        except (TypeError, ValueError, OSError, OverflowError):
+            return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    # ISO / YYYY-MM-DD first (avoid weekday-name RFC false positives on [:10])
+    if re.match(r"^\d{4}-\d{2}-\d{2}", text):
+        try:
+            iso = text.replace("Z", "+00:00")
+            dt = datetime.fromisoformat(iso)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            try:
+                return datetime.strptime(text[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            except ValueError:
+                pass
+    try:
+        dt = parsedate_to_datetime(text)
+        if dt is None:
+            return None
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return None
+
+
 def _msg_date(msg: dict) -> str:
-    raw = (msg.get("date") or "")[:25]
-    if not raw:
-        return ""
-    # Keep YYYY-MM-DD when present
-    m = re.match(r"(\d{4}-\d{2}-\d{2})", raw)
-    return m.group(1) if m else raw[:10]
+    dt = _parse_msg_datetime(msg)
+    if dt:
+        return dt.astimezone(timezone.utc).date().isoformat()
+    return ""
 
 
 def _date_key(value: Optional[str]) -> str:
-    return (value or "")[:10]
+    """Sortable UTC date key; empty sorts as oldest."""
+    if not value:
+        return ""
+    dt = _parse_msg_datetime({"date": value})
+    if dt:
+        return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Last resort: ISO date prefix only when already YYYY-MM-DD
+    if re.match(r"^\d{4}-\d{2}-\d{2}", value):
+        return value[:10]
+    return ""
 
 
 _REG_RE = re.compile(
@@ -494,10 +566,16 @@ def reconcile(sources: dict) -> dict:
 
 
 def portal_credential_requests(reconciled: dict, daily_state: dict, *, audit_lock: bool) -> list[dict]:
+    known_statuses = {
+        "awaiting_user",
+        "credentials_ready_in_env",
+        "satisfied",
+        "cancelled",
+    }
     existing = {
         r.get("portal_id"): r
         for r in daily_state.get("credential_requests") or []
-        if r.get("status") == "awaiting_user"
+        if r.get("status") in known_statuses
     }
     out = list(daily_state.get("credential_requests") or [])
     for art in reconciled.get("articles") or []:
