@@ -1,0 +1,13 @@
+---
+description: Guardrails for the Iranian AI events calendar
+alwaysApply: false
+---
+
+- The calendar scope is Iran, Jalali 1405/01/01–1405/12/29, inclusive.
+- Keep completed 1405 events visible; do not filter them out merely because their Gregorian end date is in the past.
+- A date is confirmed only when supported by a primary/official source. If only secondary sources exist or listings conflict, use `to_verify`.
+- Never fabricate event dates, venues, organizers, URLs, registration links, fees, or deadlines.
+- Keep official event URL and date-evidence source as separate fields.
+- Deduplicate events and preserve user participation statuses.
+- Keep global event entries untouched unless explicitly requested.
+- Limit changes to event data, event-related code/tests, and the event dashboard.
