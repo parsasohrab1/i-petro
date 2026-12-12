@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09T16:45+03:30",
+  "updated": "2026-12-12T11:15+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Latest portal emails checked through 2026-12-07; confirmation receipts are not treated as under-review unless the email says so. Current status is the latest message per manuscript ID.",
+  "note": "Full Gmail history audited through 2026-12-12 (Asia/Tehran). Portals not re-checked inside EM (login blocked). Current status = latest message per manuscript ID. See data/articles_revive_queue.json for revive paths. Reconciled with gmail-submission-timeline-raw.json (140 envelopes / 50 decisions).",
   "evidence": [
     {
       "reg": "amiajnl-2026-021633",
@@ -29,10 +29,12 @@
     },
     {
       "reg": "CR-METHODS-D-26-00833",
-      "subject": "Confirmation of your submission to Cell Reports Methods",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Editorial Decision — not suitable CRMETH",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-07",
+      "note": "Needs conceptual advance + quantitative benchmarking. Technical upgrade then new host."
     },
     {
       "reg": "EAAI-S-26-47311",
@@ -43,26 +45,29 @@
     },
     {
       "reg": "JPSE-D-26-00829",
-      "subject": "Decision on submission to Journal of Pipeline Science and Engineering – rejected",
-      "bucket": "todo",
-      "stage": "fixing",
+      "subject": "Decision JPSE rejected",
+      "bucket": "done",
+      "stage": "superseded_by_egyr",
       "from": "editorialmanager.com",
       "date": "2026-12-07",
-      "note": "Rejected 7 Dec 2026. Manuscript: Conformal Forecast Intervals for Crude-Oil Inventories. Do not resubmit to JPSE. Registered in Energy Reports as EGYR-D-26-05441."
+      "note": "Do not return to JPSE; EGYR-D-26-05441 holds inventory paper."
     },
     {
       "reg": "GEOEN47720",
-      "subject": "GEOEN47720 - Acknowledgement of receipt",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Reject GEOEN 3W classifier rebranding/scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-03"
     },
     {
       "reg": "pr-2026-011017",
-      "subject": "Manuscript Submission - Manuscript ID pr-2026-011017",
-      "bucket": "done",
-      "stage": "review",
-      "from": "manuscriptcentral.com"
+      "subject": "Decision JPR — outside scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "manuscriptcentral.com",
+      "date": "2026-12-09",
+      "note": "OmicsGuard rejected as unsolicited review. Retarget bioinformatics methods journal."
     },
     {
       "reg": "ADVEI-D-26-14005",
@@ -84,19 +89,20 @@
     },
     {
       "reg": "ADVEI-D-26-14021",
-      "subject": "Confirming / with editor (ADVEI tumour types)",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Decision AEI tumour conformal out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-08"
     },
     {
       "reg": "ADVEI-D-26-13970",
-      "subject": "Decision on Class-Conditional Reliability of Conformal Abstention (grid stability)",
+      "subject": "Decision AEI GridGuard",
       "bucket": "todo",
       "stage": "rejected",
       "from": "editorialmanager.com",
-      "date": "2026-12-09",
-      "note": "Rejected by Advanced Engineering Informatics. Reason: within the general scope, but insufficient novelty and originality for the specialist Informatics audience. Same title on ADVEI-D-26-14101. Do not resubmit to AEI. EPSR pack is gridguard-upload/برای-ثبت."
+      "date": "2026-12-08",
+      "note": "Not engineering-knowledge formalization. Superseded by EPSR attempt then EPSR reject."
     },
     {
       "reg": "CISESI-2026-12-0189",
@@ -214,12 +220,12 @@
     },
     {
       "reg": "HYDROL90741",
-      "subject": "Confirming submission to Journal of Hydrology",
-      "bucket": "doing",
-      "stage": "submitted",
+      "subject": "Editor decision Rejected Insufficient Impact",
+      "bucket": "todo",
+      "stage": "rejected_revive",
       "from": "editorialmanager.com",
-      "date": "2026-12-06",
-      "note": "Submission receipt only; manuscript number HYDROL90741. Editorial Manager will next assign an editor; do not label under review yet."
+      "date": "2026-12-11",
+      "note": "DamOps JoH rejected. Technical upgrade + change journal (ASCE WRPM / JoH Regional)."
     },
     {
       "reg": "HYDROL90703",
@@ -259,48 +265,45 @@
     },
     {
       "reg": "ENB-D-26-10852",
-      "subject": "ENB-D-26-10852 - Confirming your submission to Energy & Buildings",
-      "bucket": "doing",
+      "subject": "Confirming HVAC Energy & Buildings",
+      "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
       "date": "2026-12-07",
-      "note": "HVAC opening-hours manuscript. Submission receipt only. Do not also submit it to BSERT."
+      "note": "Do not also BSERT."
     },
     {
       "reg": "MEAS-D-26-26460",
-      "subject": "Author approved the Measurement PDF; Submitted to Journal",
-      "bucket": "doing",
+      "subject": "HydroGuard Measurement submitted",
+      "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
       "date": "2026-12-07",
-      "note": "Author approval completed about 18:35 +03:30 on 7 Dec 2026. Portal list Submissions Being Processed shows MEAS-D-26-26460, status Submitted to Journal, initial date Dec 07 2026. Waiting-for-approval count is 0. Provisional number before approval was MEAS-S-26-39968. The stored title is the title-page text and is locked. Do not submit again."
+      "note": "Not UAVGuard."
     },
     {
       "reg": "EGYR-D-26-05440",
-      "subject": "Confirming your submission to Energy Reports",
+      "subject": "Confirming Energy Reports EOR",
       "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
-      "date": "2026-12-08",
-      "note": "Receipt only. Title: Field-grouped sets for historical enhanced-oil-recovery families. Follows GEOEN47559. Do not submit again."
+      "date": "2026-12-08"
     },
     {
       "reg": "EGYR-D-26-05441",
-      "subject": "Confirming your submission to Energy Reports",
+      "subject": "Confirming Energy Reports inventory",
       "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
-      "date": "2026-12-08",
-      "note": "Receipt only. Crude-oil inventory paper after JPSE-D-26-00829 rejection. Do not return it to JPSE."
+      "date": "2026-12-08"
     },
     {
       "reg": "EGYR-D-26-05442",
-      "subject": "Confirming your submission to Energy Reports",
+      "subject": "Confirming Energy Reports cityenergy",
       "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
-      "date": "2026-12-08",
-      "note": "Receipt only. Previous-year hourly electricity paper after ENB-D-26-10504. Do not submit again."
+      "date": "2026-12-08"
     },
     {
       "reg": "ENB-D-26-10855",
@@ -313,30 +316,214 @@
     },
     {
       "reg": "ENB-D-26-10856",
-      "subject": "Confirming your submission to Energy & Buildings",
+      "subject": "Confirming LoadRecal Energy & Buildings",
       "bucket": "done",
       "stage": "submitted",
       "from": "editorialmanager.com",
       "date": "2026-12-07",
-      "note": "Receipt only. Day-ahead load recalibration paper. Do not also open the International Journal of Forecasting submission."
+      "note": "Keep; coordinate IJEPES Sent Back to avoid dual submission."
     },
     {
       "reg": "JFUE-D-26-16198",
-      "subject": "Fuel submission listed as confirmed in the 8 Dec 2026 registration report",
-      "bucket": "done",
-      "stage": "submitted",
-      "from": "registration-report",
-      "date": "2026-12-08",
-      "note": "The 8 Dec report records a confirmed Fuel registration. The title is not in this archive and must be matched with Parsa. This is not the gas-turbine NOx paper ENB-D-26-10855."
+      "subject": "Confirming Fuel propane + Editor handles; Incomplete duplicate reminder",
+      "bucket": "doing",
+      "stage": "with_editor_plus_incomplete_cleanup",
+      "from": "editorialmanager.com",
+      "date": "2026-12-09",
+      "note": "Main MS with editor. Incomplete same-title draft still open — delete after confirm."
     },
     {
       "reg": "JGGC-D-26-01307",
-      "subject": "CO2 storage registered at International Journal of Greenhouse Gas Control",
+      "subject": "Confirming / handling editor IJGGC CO2",
       "bucket": "done",
       "stage": "submitted",
-      "from": "user-confirmation",
+      "from": "editorialmanager.com",
       "date": "2026-12-09",
-      "note": "User confirmed on 9 Dec 2026 that Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries is registered. Follows ADVEI-D-26-14033. Affiliation Petro Pala Toos. Do not submit again."
+      "note": "CO2 storage registered. Do not resubmit."
+    },
+    {
+      "reg": "JGGC-D-26-01308",
+      "subject": "Confirming IJGGC ControlTune (WRONG journal) + author Withdrawal email",
+      "bucket": "todo",
+      "stage": "wrong_journal_withdraw",
+      "from": "editorialmanager.com",
+      "date": "2026-12-11",
+      "note": "ControlTune PI-tuning paper wrongly at IJGGC. Author emailed withdrawal 11 Dec. Await portal Withdraw confirm then submit Journal of Process Control."
+    },
+    {
+      "reg": "JGSE-D-26-02603",
+      "subject": "Confirming + Editor handles Gas Science and Engineering",
+      "bucket": "done",
+      "stage": "with_editor",
+      "from": "editorialmanager.com",
+      "date": "2026-12-10",
+      "note": "Gas offtake registered. Decline APEN-D-26-31176 transfer reminders."
+    },
+    {
+      "reg": "APEN-D-26-31176",
+      "subject": "APEN desk reject + Transfer Reminder still open",
+      "bucket": "doing",
+      "stage": "decline_transfer",
+      "from": "submissions.elsevier.com",
+      "date": "2026-12-08",
+      "note": "Already at JGSE-D-26-02603. User must Decline all APEN transfer."
+    },
+    {
+      "reg": "JMADE-D-26-08860",
+      "subject": "Decision Materials & Design — rejected",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-11",
+      "note": "Originality/attribution + insufficient materials design rationale. Revive: rewrite + IJP Subscription. Do not pay APC."
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02604",
+      "subject": "Your Submission — rejected insufficient novelty",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-11",
+      "note": "NPP-HMI rejected at NET. Transfer offer open. Do not use 02604 again without remediation."
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02660",
+      "subject": "manuscript number — Cover letter title (ERRONEOUS)",
+      "bucket": "todo",
+      "stage": "erroneous_submit_withdraw",
+      "from": "editorialmanager.com",
+      "date": "2026-12-12",
+      "note": "Title is Cover letter text. User must Withdraw immediately after confirm. Not a valid NPP MS."
+    },
+    {
+      "reg": "NED-NPP-titlepage",
+      "subject": "PDF requires approval Nuclear Engineering and Design",
+      "bucket": "todo",
+      "stage": "wrong_portal_unsubmit",
+      "from": "editorialmanager.com",
+      "date": "2026-12-12",
+      "note": "Wrong journal draft still Waiting Approval (reminder 12 Dec). Do NOT Approve; Unsubmit/delete."
+    },
+    {
+      "reg": "MEAS-D-26-26938",
+      "subject": "Confirming Measurement UAVGuard + handling editor",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-12",
+      "note": "UAVGuard registered. Do not resubmit."
+    },
+    {
+      "reg": "EPSR-D-26-12747",
+      "subject": "Confirming then returned — does not match journal interests",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-11",
+      "note": "GridGuard rejected same day as Confirming. Retarget power/AI journal + technical upgrade. Decline AEI transfers."
+    },
+    {
+      "reg": "ENVSOFT-D-26-04512",
+      "subject": "Decision Environmental Modelling and Software — declined",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-09",
+      "note": "LeakGraph desk decline. Change journal to hydroinformatics/water."
+    },
+    {
+      "reg": "EAAI-26-40341",
+      "subject": "Submission Confirmation EAAI XAI",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-03",
+      "note": "Layered XAI clinical CDS registered. Do not resubmit."
+    },
+    {
+      "reg": "IJEPES-LoadRecal",
+      "subject": "Submission requires action Sent Back",
+      "bucket": "doing",
+      "stage": "sent_back",
+      "from": "editorialmanager.com",
+      "date": "2026-12-09",
+      "note": "Complete only if intentional; ENB-D-26-10856 already registered."
+    },
+    {
+      "reg": "JMGM-HQCA",
+      "subject": "Submission requires action Sent Back",
+      "bucket": "doing",
+      "stage": "sent_back",
+      "from": "editorialmanager.com",
+      "date": "2026-12-09",
+      "note": "Complete JMGM transfer: Edit → Build → Approve after user confirm."
+    },
+    {
+      "reg": "WRENG-8084",
+      "subject": "Sent Back to Author Reminder",
+      "bucket": "doing",
+      "stage": "sent_back",
+      "from": "editorialmanager.com",
+      "date": "2026-12-11",
+      "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean."
+    },
+    {
+      "reg": "ANUCENE-D-26-01912",
+      "subject": "ANUCENE decision — not admitted to peer review",
+      "bucket": "todo",
+      "stage": "rejected_prior",
+      "from": "editorialmanager.com",
+      "date": "2026-11-15",
+      "note": "Prior NPP reject; see npp-hmi revive"
+    },
+    {
+      "reg": "AIIM-D-26-07903",
+      "subject": "Decision AIIM TeleCare rejected",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-19"
+    },
+    {
+      "reg": "JBI-26-4453",
+      "subject": "Decision JBI outside scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-23"
+    },
+    {
+      "reg": "ADVEI-D-26-13657",
+      "subject": "Decision AEI mRNA delivery out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-23"
+    },
+    {
+      "reg": "ADVEI-D-26-13653",
+      "subject": "Decision AEI ward census out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-08"
+    },
+    {
+      "reg": "ENGEOS-D-26-00436",
+      "subject": "Decision Energy Geoscience rejected",
+      "bucket": "done",
+      "stage": "superseded_by_cageo",
+      "from": "editorialmanager.com",
+      "date": "2026-11-06",
+      "note": "Now CAGEO-D-26-02428"
+    },
+    {
+      "reg": "EGYR-Incomplete",
+      "subject": "Incomplete submission to Energy Reports",
+      "bucket": "doing",
+      "stage": "incomplete_cleanup",
+      "from": "editorialmanager.com",
+      "date": "2026-12-10"
     }
   ]
 }

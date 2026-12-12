@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T16:45+03:30",
+  "updated": "2026-12-12T11:00+03:30",
   "mode": "reregister_all_rejects_from_scratch",
   "package": "articles/submission-archive/rereg-from-scratch",
   "same_portal_not_full_rereg": [
@@ -28,10 +28,10 @@
         "CIBM-D-26-07889.pdf",
         "hqca-egfr-conformal-manuscript.docx"
       ],
-      "status": "user_reported_registered_check_portal",
-      "action": "do_not_autosubmit",
+      "status": "jmgm_sent_back",
+      "action": "complete_jmgm_sent_back_after_confirm",
       "do_not_restore": true,
-      "note": "User reported the scaffold pack registered. Elsevier mail ASOC-D-26-22354 confirms the AquiferGuard title, not the scaffold-disjoint title. Do not start another submission until the portal title is checked."
+      "note": "Transfer to JMGM Sent Back 9 Dec. Complete after user confirm."
     },
     {
       "order": 2,
@@ -61,10 +61,10 @@
         "REWRITE-DamOps-JoH-manuscript.docx",
         "ADVEI-D-26-13719.pdf"
       ],
-      "status": "registered",
-      "action": "already_submitted_do_not_resubmit",
+      "status": "rejected_revive",
+      "action": "technical_upgrade_then_change_journal",
       "reg": "HYDROL90741",
-      "note": "Journal of Hydrology receipt HYDROL90741 on 2026-12-06. Do not open a second submission."
+      "note": "JoH rejected insufficient impact 11 Dec. See revive queue."
     },
     {
       "order": 4,
@@ -165,12 +165,13 @@
         "APEN-D-26-30617.pdf",
         "LoadForecast_AppliedEnergy_manuscript (2).docx"
       ],
-      "status": "user_registering",
-      "action": "user_is_submitting_do_not_resubmit",
+      "status": "enb_registered_ijepes_sent_back",
+      "action": "user_decide_ijepes_vs_keep_enb",
       "portal": "https://www.editorialmanager.com/ijf/",
       "removed_at": "2026-12-06T17:10+03:30",
       "do_not_restore": true,
-      "note": "User is submitting to International Journal of Forecasting. Do not open a second submission. Do not return this manuscript to Applied Energy."
+      "note": "ENB-D-26-10856 registered; IJEPES Sent Back open — avoid dual.",
+      "reg": "ENB-D-26-10856"
     },
     {
       "order": 11,
@@ -184,38 +185,41 @@
       ],
       "status": "registered",
       "action": "already_submitted_do_not_resubmit",
-      "reg": "APEN-D-26-31176",
-      "note": "Applied Energy receipt APEN-D-26-31176. Do not open a second submission."
+      "reg": "JGSE-D-26-02603",
+      "note": "JGSE-D-26-02603 with editor. Decline APEN transfer. Prior APEN-D-26-31176 rejected."
     },
     {
       "order": 12,
       "id": "propeller",
       "rejected_from": "ADVEI Propeller-Fault",
-      "host": "Fuel",
-      "product": "ecm-gasturbine-aci",
+      "host": "Measurement",
+      "product": "uavguard",
       "files": [
         "REWRITE-ecm-gasturbine-aci-manuscript.docx",
         "ADVEI-D-26-14095.pdf"
       ],
-      "status": "user_registering",
-      "action": "user_is_submitting_do_not_resubmit",
-      "portal": "https://www.editorialmanager.com/jfue/",
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
+      "portal": "https://www.editorialmanager.com/meas/",
       "removed_at": "2026-12-06T17:10+03:30",
       "do_not_restore": true,
-      "note": "User is submitting the NOx gas-turbine manuscript to Fuel as a new submission. Do not attach it to JFUE-D-26-16198. Affiliation on the file must be Petro Pala Toos only."
+      "note": "UAVGuard MEAS-D-26-26938. Not Fuel. Gas-turbine NOx is separate.",
+      "reg": "MEAS-D-26-26938"
     },
     {
       "order": 13,
       "id": "pi-tuning",
       "rejected_from": "ADVEI PI Tuning",
-      "host": "applied process-control journal",
-      "product": "srmg-melt-index-soft-sensor",
+      "host": "Journal of Process Control",
+      "product": "controltune",
       "files": [
         "REWRITE-srmg-melt-index-soft-sensor-manuscript.docx",
         "ADVEI-D-26-14089.pdf"
       ],
-      "status": "pending_register",
-      "action": "update_content_from_product_repo_then_new_submission"
+      "status": "wrong_journal_then_jpc",
+      "action": "withdraw_jggc_then_submit_jprocont",
+      "reg": "JGGC-D-26-01308",
+      "note": "Withdraw wrong IJGGC then register jprocont from controltune-upload."
     },
     {
       "order": 14,
@@ -360,5 +364,7 @@
       "do_not_restore": true,
       "reason": "Removed from the editting-articles correction queue. Scientific manuscript is in the product repo. Do not rewrite or resubmit from this queue."
     }
-  ]
+  ],
+  "revive_queue_file": "data/articles_revive_queue.json",
+  "mode_note": "2026-12-12 audit: revive paths for rejects/incomplete live in articles_revive_queue.json; do not auto-submit portals."
 }

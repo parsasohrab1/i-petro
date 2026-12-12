@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-09T16:45+03:30",
+  "updated": "2026-12-12T11:00+03:30",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -115,20 +115,116 @@
       "affiliation": "Petro Pala Toos, Tehran, Iran",
       "title": "Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries",
       "note": "User confirmed registration on 9 Dec 2026. Do not submit again."
+    },
+    {
+      "id": "JGSE-D-26-02603",
+      "journal": "Gas Science and Engineering",
+      "status": "with_editor",
+      "submitted_local": "2026-12-09",
+      "from_reject": "APEN-D-26-31176",
+      "pack": "gas-apen-upload/برای-ثبت",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones",
+      "note": "Editor assigned 10 Dec. Decline APEN transfer."
+    },
+    {
+      "id": "JMADE-D-26-08860",
+      "journal": "Materials & Design",
+      "status": "rejected_2026-12-11",
+      "submitted_local": "2026-12-09",
+      "pack": "ipind-upload/برای-ثبت",
+      "note": "Rejected originality+design. Revive IJP Subscription after remediation."
+    },
+    {
+      "id": "NETJOURNAL-D-26-02604",
+      "journal": "Nuclear Engineering and Technology",
+      "status": "rejected_2026-12-11",
+      "submitted_local": "2026-12-08",
+      "pack": "npp-hmi-upload/برای-ثبت",
+      "note": "Rejected novelty. Cleanup NED + 02660 then remediate."
+    },
+    {
+      "id": "NETJOURNAL-D-26-02660",
+      "journal": "Nuclear Engineering and Technology",
+      "status": "erroneous_cover_letter_submit",
+      "submitted_local": "2026-12-12",
+      "note": "Withdraw after user confirm. Title is Cover letter."
+    },
+    {
+      "id": "MEAS-D-26-26938",
+      "journal": "Measurement",
+      "status": "submitted_handling_editor",
+      "submitted_local": "2026-12-11",
+      "pack": "uavguard-upload/برای-ثبت",
+      "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Condition? A Split-Protocol Audit on Public Laser-Doppler Vibration Data",
+      "note": "UAVGuard. Do not resubmit."
+    },
+    {
+      "id": "EPSR-D-26-12747",
+      "journal": "Electric Power Systems Research",
+      "status": "rejected_2026-12-11",
+      "submitted_local": "2026-12-11",
+      "pack": "gridguard-upload/برای-ثبت",
+      "note": "Returned not matching interests. Retarget."
+    },
+    {
+      "id": "JGGC-D-26-01308",
+      "journal": "International Journal of Greenhouse Gas Control",
+      "status": "wrong_journal_withdraw_pending",
+      "submitted_local": "2026-12-09",
+      "pack": "controltune-upload/برای-ثبت",
+      "note": "ControlTune. Withdraw then JPC."
+    },
+    {
+      "id": "EAAI-26-40341",
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "status": "submitted",
+      "submitted_local": "2026-12-03",
+      "title": "A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models"
+    },
+    {
+      "id": "JFUE-D-26-16198",
+      "journal": "Fuel",
+      "status": "with_editor",
+      "submitted_local": "2026-12-05",
+      "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "note": "Incomplete duplicate open."
+    },
+    {
+      "id": "EGYR-D-26-05440",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "submitted_local": "2026-12-08"
+    },
+    {
+      "id": "EGYR-D-26-05441",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "submitted_local": "2026-12-08"
+    },
+    {
+      "id": "EGYR-D-26-05442",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "submitted_local": "2026-12-08"
+    },
+    {
+      "id": "ENB-D-26-10856",
+      "journal": "Energy & Buildings",
+      "status": "submitted",
+      "submitted_local": "2026-12-07",
+      "note": "LoadRecal ENB path."
     }
   ],
-  "report_fa": "سه مقاله موجودی نفت، غربال ازدیاد برداشت و برق ساختمان از صف عامل خارج شد و در دست انجام امیر طاها است. Measurement با شماره MEAS-D-26-26460 ثبت شد.",
+  "report_fa": "ممیزی ۱۲ دسامبر ۲۰۲۶: UAVGuard=MEAS-D-26-26938 OK؛ Gas=JGSE with editor؛ CO2=JGGC OK؛ GridGuard EPSR رد؛ IPIND JMADE رد؛ NPP NET 02604 رد + 02660 کاورلتر اشتباه + NED باز؛ DamOps HYDROL90741 رد؛ ControlTune هنوز JGGC-01308 اشتباه. صف احیا در articles_revive_queue.json.",
   "any_fully_registered_this_session": true,
   "pending": {
     "JHE": "EM jrnheeng under development"
   },
   "user_registering_now": [
-    "load-recal",
-    "ipind",
-    "npp-hmi",
-    "controltune",
-    "uavguard",
-    "gridguard"
+    "controltune-jpc-after-withdraw",
+    "gridguard-retarget",
+    "ipind-ijp-after-remediation",
+    "npp-cleanup-then-retarget"
   ],
   "assigned_doing": [
     {
@@ -160,5 +256,7 @@
     }
   ],
   "agent_publish_queue": [],
-  "removed_from_agent_queue_at": "2026-12-07T19:14+03:30"
+  "removed_from_agent_queue_at": "2026-12-07T19:14+03:30",
+  "pending_user_confirms": "See data/articles_revive_queue.json mutate_actions_awaiting_user_confirm",
+  "revive_file": "data/articles_revive_queue.json"
 }

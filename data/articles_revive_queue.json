@@ -1,0 +1,771 @@
+{
+  "updated": "2026-12-12T11:15+03:30",
+  "source": "gmail oil.ms.sohrabi@gmail.com full history + Dec9 pickup list; portals blocked pending Elsevier EM login",
+  "portal_login_blocker": {
+    "account": "oil.ms.sohrabi@gmail.com",
+    "need": "Elsevier Editorial Manager username+password or live SSO session",
+    "sites": [
+      "https://www.editorialmanager.com/jggc/",
+      "https://www.editorialmanager.com/jgse/",
+      "https://www.editorialmanager.com/jmade/",
+      "https://www.editorialmanager.com/netjournal/",
+      "https://www.editorialmanager.com/ned/",
+      "https://www.editorialmanager.com/meas/",
+      "https://www.editorialmanager.com/epsr/",
+      "https://www.editorialmanager.com/jprocont/",
+      "https://www.editorialmanager.com/ijepes/",
+      "https://www.editorialmanager.com/jmgm/",
+      "https://www.editorialmanager.com/jfue/",
+      "https://www.editorialmanager.com/apen/",
+      "https://www.editorialmanager.com/enb/",
+      "https://www.editorialmanager.com/eaai/",
+      "https://www.editorialmanager.com/hydrol/"
+    ],
+    "note": "Do not store credentials in repo. Mutating portal actions require explicit user confirm."
+  },
+  "mutate_actions_awaiting_user_confirm": [
+    {
+      "article": "ControlTune",
+      "reg": "JGGC-D-26-01308",
+      "action": "Withdraw from IJGGC (wrong journal)",
+      "portal": "jggc"
+    },
+    {
+      "article": "NPP-HMI",
+      "reg": "NED draft (title-page / NETJOURNAL-D-26-02604 text)",
+      "action": "Unsubmit/delete Waiting Approval — do NOT Approve",
+      "portal": "ned"
+    },
+    {
+      "article": "NPP-HMI",
+      "reg": "NETJOURNAL-D-26-02660",
+      "action": "Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject)",
+      "portal": "netjournal"
+    },
+    {
+      "article": "Gas offtake",
+      "reg": "APEN-D-26-31176",
+      "action": "Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603)",
+      "portal": "transfer service"
+    },
+    {
+      "article": "GridGuard",
+      "reg": "ADVEI transfer reminders",
+      "action": "Decline all AEI transfer offers (EPSR already rejected)",
+      "portal": "transfer service"
+    },
+    {
+      "article": "Fuel propane",
+      "reg": "Incomplete duplicate of JFUE-D-26-16198",
+      "action": "Delete Incomplete draft OR complete if distinct",
+      "portal": "jfue"
+    },
+    {
+      "article": "LoadRecal",
+      "reg": "IJEPES Sent Back",
+      "action": "Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists)",
+      "portal": "ijepes"
+    },
+    {
+      "article": "HQCA",
+      "reg": "JMGM Sent Back",
+      "action": "Edit submission → Build PDF → Approve",
+      "portal": "jmgm"
+    },
+    {
+      "article": "WRENG-8084 LeakGraph",
+      "reg": "WRENG-8084",
+      "action": "Edit Sent Back corrections and resubmit",
+      "portal": "JRNWRENG"
+    },
+    {
+      "article": "Energy Reports",
+      "reg": "Incomplete draft",
+      "action": "Delete Incomplete if duplicate of 05440/41/42",
+      "portal": "egyr"
+    },
+    {
+      "article": "Ward census",
+      "reg": "ADVEI-D-26-13653 transfer",
+      "action": "Decline all or accept only intentional transfer",
+      "portal": "transfer service"
+    },
+    {
+      "article": "Tumour conformal",
+      "reg": "ADVEI-D-26-14021 transfer",
+      "action": "Decline all or accept only intentional transfer",
+      "portal": "transfer service"
+    }
+  ],
+  "active_ok_do_not_resubmit": [
+    {
+      "id": "co2",
+      "reg": "JGGC-D-26-01307",
+      "journal": "International Journal of Greenhouse Gas Control",
+      "status": "submitted_handling_editor",
+      "since": "2026-12-09"
+    },
+    {
+      "id": "gas-offtake",
+      "reg": "JGSE-D-26-02603",
+      "journal": "Gas Science and Engineering",
+      "status": "with_editor",
+      "since": "2026-12-09",
+      "editor_mail": "2026-12-10"
+    },
+    {
+      "id": "uavguard",
+      "reg": "MEAS-D-26-26938",
+      "journal": "Measurement",
+      "status": "submitted_handling_editor",
+      "since": "2026-12-11",
+      "handling_editor_mail": "2026-12-12"
+    },
+    {
+      "id": "hydroguard",
+      "reg": "MEAS-D-26-26460",
+      "journal": "Measurement",
+      "status": "submitted",
+      "since": "2026-12-07"
+    },
+    {
+      "id": "hvac",
+      "reg": "ENB-D-26-10852",
+      "journal": "Energy & Buildings",
+      "status": "submitted",
+      "since": "2026-12-07"
+    },
+    {
+      "id": "loadrecal-enb",
+      "reg": "ENB-D-26-10856",
+      "journal": "Energy & Buildings",
+      "status": "submitted",
+      "since": "2026-12-07"
+    },
+    {
+      "id": "fuel-propane",
+      "reg": "JFUE-D-26-16198",
+      "journal": "Fuel",
+      "status": "with_editor",
+      "since": "2026-12-05",
+      "note": "Incomplete draft of same title still exists — clean up"
+    },
+    {
+      "id": "eaai-xai",
+      "reg": "EAAI-26-40341",
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "status": "submitted",
+      "since": "2026-12-03"
+    },
+    {
+      "id": "egyr-eor",
+      "reg": "EGYR-D-26-05440",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "since": "2026-12-08"
+    },
+    {
+      "id": "egyr-inventory",
+      "reg": "EGYR-D-26-05441",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "since": "2026-12-08"
+    },
+    {
+      "id": "egyr-cityenergy",
+      "reg": "EGYR-D-26-05442",
+      "journal": "Energy Reports",
+      "status": "submitted",
+      "since": "2026-12-08"
+    },
+    {
+      "id": "cageo-stratguard",
+      "reg": "CAGEO-D-26-02428",
+      "journal": "Computers and Geosciences",
+      "status": "submitted",
+      "since": "2026-12-07"
+    },
+    {
+      "id": "asoc-aquiferguard",
+      "reg": "ASOC-D-26-22354",
+      "journal": "Applied Soft Computing",
+      "status": "submitted",
+      "since": "2026-12-06",
+      "note": "Title in receipt is AquiferGuard InSAR"
+    },
+    {
+      "id": "hydrol-hydrogate",
+      "reg": "HYDROL90703",
+      "journal": "Journal of Hydrology",
+      "status": "submitted",
+      "since": "2026-12-05"
+    }
+  ],
+  "revive_queue": [
+    {
+      "id": "controltune",
+      "product": "controltune-upload",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
+      "timeline": [
+        {
+          "date": "2026-12-01",
+          "event": "ADVEI-D-26-14089 rejected — insufficient novelty for Informatics"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Wrongly registered JGGC-D-26-01308 at IJGGC"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Author emailed Withdrawal request to editor Krevor"
+        }
+      ],
+      "final_status": "wrong_journal_active; JPC Confirming not found",
+      "reject_reason": "AEI: novelty for Informatics; IJGGC is wrong venue (process-control paper)",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Process Control",
+      "portal": "https://www.editorialmanager.com/jprocont/",
+      "pack": "controltune-upload/برای-ثبت",
+      "user_must": "Confirm Withdraw JGGC-D-26-01308 then new submit to jprocont",
+      "deadline": "فوری — قبل از داوری IJGGC روی مقاله نامرتبط",
+      "technical_notes": "Scientific fix of 9 Dec already in pack; no TRL5 block for retarget"
+    },
+    {
+      "id": "gridguard",
+      "product": "gridguard-upload",
+      "title": "Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift",
+      "timeline": [
+        {
+          "date": "2026-12-08",
+          "event": "ADVEI-D-26-13970 rejected — framework not engineering-knowledge formalization"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "EPSR-D-26-12747 Confirming"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "EPSR-D-26-12747 returned — content does not match journal interests"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "AEI transfer reminder still open"
+        }
+      ],
+      "final_status": "rejected_epsr; needs new host",
+      "reject_reason": "AEI scope/novelty-for-informatics; EPSR out-of-interest (simulated power-grid conformal study)",
+      "revive_path": "change_journal_plus_technical_upgrade",
+      "suggested_journal": "International Journal of Electrical Power & Energy Systems OR Electric Power Components and Systems OR IEEE Access (power/AI)",
+      "portal_candidates": [
+        "https://www.editorialmanager.com/ijepes/",
+        "https://www.editorialmanager.com/epcs/"
+      ],
+      "pack": "gridguard-upload/برای-ثبت",
+      "technical_upgrade": "Add real/open grid case or stronger engineering decision-support framing; raise evidence toward TRL5; Decline AEI transfers",
+      "user_must": "Choose host; Decline AEI transfer; do not resubmit AEI/EPSR same framing",
+      "deadline": "فوری"
+    },
+    {
+      "id": "ipind",
+      "product": "ipind-upload",
+      "title": "IPIND: Intelligent Platform for Integrated Nanocarrier Design…",
+      "timeline": [
+        {
+          "date": "2026-12-07",
+          "event": "ADVEI-D-26-14005 transfer to Materials & Design"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "JMADE-D-26-08860 Confirming"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "JMADE rejected — originality/attribution concerns + insufficient design rationale for materials design journal"
+        }
+      ],
+      "final_status": "rejected_jmade",
+      "reject_reason": "Originality presentation/attribution; contribution too incremental; lacks substantive materials design rationale/strategy/outcome",
+      "revive_path": "technical_upgrade_then_change_journal",
+      "suggested_journal": "International Journal of Pharmaceutics (Subscription track) — avoid Gold-OA APC unless intended",
+      "portal": "https://www.editorialmanager.com/ijpharm/",
+      "pack": "ipind-upload/برای-ثبت",
+      "technical_upgrade": "Rewrite in own words with clear attributions; add deliberate design rationale linking structure/processing choices to property outcomes; deepen product-repo experiments toward TRL5",
+      "user_must": "Do not pay JMADE APC; remediate MS then IJP Subscription",
+      "deadline": "قبل از هر پرداخت OA"
+    },
+    {
+      "id": "npp-hmi",
+      "product": "npp-hmi-upload",
+      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis…",
+      "timeline": [
+        {
+          "date": "2026-12-07",
+          "event": "ADVEI-D-26-14006 transfer to NET"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "NETJOURNAL-D-26-02604 Confirming"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Wrong NED PDF Waiting Approval (title-page for NET)"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "NETJOURNAL-D-26-02604 rejected — insufficient novelty"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Elsevier transfer recommendation after NET reject"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "NED PDF approval reminder still open"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "NETJOURNAL-D-26-02660 assigned — TITLE IS COVER LETTER (erroneous)"
+        }
+      ],
+      "final_status": "02604 rejected; 02660 erroneous cover-letter submit; NED draft still open",
+      "reject_reason": "NET: lack of sufficient novelty (within aim/scope but declined)",
+      "revive_path": "cleanup_then_technical_upgrade_then_change_journal",
+      "suggested_journal": "Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft)",
+      "technical_upgrade": "Strengthen novelty vs prior NPPAD work; add operator/plant evaluation evidence from product repo; raise TRL5; never submit cover letter as MS",
+      "user_must": "Confirm: Unsubmit NED draft; Withdraw 02660; Decline or carefully pick NET transfer; then remediated new submit",
+      "deadline": "فوری — قبل از Approve اتفاقی NED یا داوری cover letter"
+    },
+    {
+      "id": "damops",
+      "product": "damops-journal-of-hydrology",
+      "title": "Would an Inflow Forecast Have Changed Reservoir Releases?",
+      "timeline": [
+        {
+          "date": "2026-12-06",
+          "event": "HYDROL90741 Confirming JoH"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "HYDROL90741 rejected — insufficient impact/scientific significance"
+        }
+      ],
+      "final_status": "rejected_joh",
+      "reject_reason": "Insufficient impact / scientific significance for Journal of Hydrology",
+      "revive_path": "technical_upgrade_then_change_journal",
+      "suggested_journal": "Journal of Water Resources Planning and Management (ASCE) OR Journal of Hydrology: Regional Studies",
+      "technical_upgrade": "Quantify decision-impact more strongly; expand ResOpsUS evidence; TRL5 ops relevance",
+      "user_must": "Remediate then retarget; do not resubmit same JoH framing",
+      "deadline": "صف احیا"
+    },
+    {
+      "id": "leakgraph-envsoft",
+      "product": "leakgraph-battledim-alarms",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
+      "timeline": [
+        {
+          "date": "prior",
+          "event": "ESWA-D-26-47625 rejected (novelty)"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "ENVSOFT-D-26-04512 desk declined — not sent for review"
+        }
+      ],
+      "final_status": "rejected_envsoft",
+      "reject_reason": "Desk decline at Environmental Modelling & Software (volume/priority)",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Hydroinformatics OR Water Research OR Utilities Policy (applied leak localization)",
+      "technical_upgrade": "If prior ESWA novelty critique remains, strengthen novelty claims from product repo",
+      "user_must": "Retarget applied water-network journal",
+      "deadline": "صف احیا"
+    },
+    {
+      "id": "omicsguard",
+      "product": null,
+      "title": "OmicsGuard: A Multi-Omics Integration Framework…",
+      "timeline": [
+        {
+          "date": "prior",
+          "event": "pr-2026-011017 submitted JPR"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Rejected — outside scope; unsolicited review not aligned"
+        }
+      ],
+      "final_status": "rejected_jpr",
+      "reject_reason": "Out of scope; unsolicited review not fitting JPR priorities",
+      "revive_path": "change_journal_or_convert_to_research_article",
+      "suggested_journal": "Briefings in Bioinformatics OR BMC Bioinformatics (as research/software article, not unsolicited review)",
+      "technical_upgrade": "Convert to methods/software paper with benchmarks; TRL5 demo",
+      "user_must": "Retarget; do not resubmit JPR as review",
+      "deadline": "صف احیا"
+    },
+    {
+      "id": "barekat-crmethods",
+      "product": "barekat-Genomics",
+      "title": "barekat-Genomics: An Integrated Genomic and Pharmacogenomic Analysis Platform…",
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "event": "CR-METHODS-D-26-00833 Confirming"
+        },
+        {
+          "date": "2026-12-07",
+          "event": "Rejected — needs greater conceptual advance + quantitative benchmarking for CRMETH audience"
+        }
+      ],
+      "final_status": "rejected_crmethods",
+      "reject_reason": "Insufficient conceptual advance and quantitative application/benchmarking for Cell Reports Methods",
+      "revive_path": "technical_upgrade_then_change_journal",
+      "suggested_journal": "BMC Genomics OR NAR Genomics and Bioinformatics OR GigaScience",
+      "technical_upgrade": "Add held-out benchmarks, quantitative clinical interpretation metrics, stronger methods novelty; TRL5",
+      "user_must": "Remediate from product repo then new host",
+      "deadline": "صف احیا"
+    },
+    {
+      "id": "hqca-jmgm",
+      "product": "cibm-hqca-affinity",
+      "title": "HQCA: A Hybrid Quantum-Classical Simulator…",
+      "timeline": [
+        {
+          "date": "prior",
+          "event": "CIBM-D-26-07889 rejected with transfer offer"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Transfer Confirmed to JMGM; Sent Back — action required"
+        }
+      ],
+      "final_status": "sent_back_jmgm_incomplete",
+      "reject_reason": "N/A (transfer incomplete)",
+      "revive_path": "complete_portal_then_monitor",
+      "suggested_journal": "Journal of Molecular Graphics and Modelling (complete current transfer)",
+      "portal": "https://www.editorialmanager.com/JMGM/",
+      "user_must": "Confirm: Edit Sent Back → complete → Build PDF → Approve",
+      "deadline": "فوری (Sent Back بدون مهلت ثابت)"
+    },
+    {
+      "id": "loadrecal-ijepes",
+      "product": "apen-load-recal",
+      "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",
+      "timeline": [
+        {
+          "date": "2026-12-01",
+          "event": "APEN-D-26-30617 path"
+        },
+        {
+          "date": "2026-12-07",
+          "event": "ENB-D-26-10856 Confirming (parallel Energy & Buildings registration)"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Transfer to IJEPES Confirmed; Sent Back requires action"
+        }
+      ],
+      "final_status": "ijepes_sent_back; enb_10856 already registered",
+      "reject_reason": "N/A — incomplete transfer",
+      "revive_path": "user_decision_complete_or_abandon_transfer",
+      "suggested_journal": "Keep ENB-D-26-10856; complete IJEPES only if intentional second venue is desired (usually avoid dual)",
+      "portal": "https://www.editorialmanager.com/IJEPES/",
+      "user_must": "Confirm whether to complete IJEPES or abandon; avoid duplicate publication",
+      "deadline": "فوری"
+    },
+    {
+      "id": "fuel-incomplete-duplicate",
+      "product": null,
+      "title": "Short-term forecasting of United States propane supply to market…",
+      "timeline": [
+        {
+          "date": "2026-12-05",
+          "event": "JFUE-D-26-16198 Confirming + Editor handles"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "Incomplete submission Reminder for same title"
+        }
+      ],
+      "final_status": "main_ms_with_editor; incomplete_duplicate_open",
+      "reject_reason": "N/A",
+      "revive_path": "portal_cleanup",
+      "user_must": "Confirm delete Incomplete duplicate (keep JFUE-D-26-16198)",
+      "deadline": "Incomplete auto-remove ~60 days from reminder"
+    },
+    {
+      "id": "uavguard",
+      "product": "uavguard-upload",
+      "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Condition?",
+      "timeline": [
+        {
+          "date": "2026-12-01",
+          "event": "ADVEI-D-26-14095 rejected — novelty for Informatics"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "MEAS-D-26-26938 Confirming Measurement"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "Confirming handling editor"
+        }
+      ],
+      "final_status": "registered_ok",
+      "revive_path": "none_monitor",
+      "user_must": "No resubmit"
+    },
+    {
+      "id": "gas-offtake",
+      "product": "gas-apen-upload",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
+      "timeline": [
+        {
+          "date": "2026-11-29",
+          "event": "EGY-D-26-28952 out of scope"
+        },
+        {
+          "date": "2026-12-05",
+          "event": "APEN-D-26-31176 Confirming then desk reject + transfer offer"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "JGSE-D-26-02603 Confirming"
+        },
+        {
+          "date": "2026-12-10",
+          "event": "Editor handles JGSE"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "APEN transfer reminder still open"
+        }
+      ],
+      "final_status": "jgse_with_editor",
+      "revive_path": "none_monitor_plus_decline_apen_transfer",
+      "user_must": "Confirm Decline all APEN transfer"
+    },
+    {
+      "id": "co2",
+      "product": "co2-storage-upload",
+      "reg": "JGGC-D-26-01307",
+      "final_status": "registered_ok",
+      "revive_path": "none_monitor",
+      "timeline": [
+        {
+          "date": "2026-12-02",
+          "event": "ADVEI-D-26-14033 rejected"
+        },
+        {
+          "date": "2026-12-09",
+          "event": "JGGC-D-26-01307 Confirming"
+        }
+      ]
+    },
+    {
+      "id": "jimh-batch",
+      "regs": [
+        "97649",
+        "97690",
+        "97692",
+        "97653"
+      ],
+      "final_status": "rejected_jimh_pending_reregister",
+      "reject_reason": "JIMH decision letters Nov 30 2026",
+      "revive_path": "technical_upgrade_then_change_journal",
+      "suggested_journal": "health informatics / medical AI hosts per worklist",
+      "user_must": "Update from product repos then new hosts"
+    },
+    {
+      "id": "jpse-inventory",
+      "reg": "JPSE-D-26-00829",
+      "final_status": "rejected_then_reregistered_egyr",
+      "timeline": [
+        {
+          "date": "2026-12-07",
+          "event": "JPSE rejected"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "EGYR-D-26-05441 registered"
+        }
+      ],
+      "revive_path": "none_monitor"
+    },
+    {
+      "id": "telecare-aiim",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework…",
+      "timeline": [
+        {
+          "date": "2026-11-19",
+          "event": "AIIM-D-26-07903 rejected Artificial Intelligence In Medicine"
+        }
+      ],
+      "final_status": "rejected_aiim",
+      "reject_reason": "Not suitable for AIIM (desk/editor reject)",
+      "revive_path": "change_journal_plus_technical_upgrade",
+      "suggested_journal": "Journal of Medical Systems OR BMC Medical Informatics and Decision Making",
+      "technical_upgrade": "Strengthen clinical validation / TRL5 evidence from product; keep resource-constrained framing",
+      "user_must": "Remediate then new host; JMS amendment path may also apply if still open"
+    },
+    {
+      "id": "persian-discharge-jbi",
+      "title": "A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries…",
+      "reg": "JBI-26-4453",
+      "timeline": [
+        {
+          "date": "2026-11-23",
+          "event": "JBI-26-4453 decision — outside scientific scope of JBI"
+        }
+      ],
+      "final_status": "rejected_jbi_scope",
+      "reject_reason": "Outside Journal of Biomedical Informatics scientific scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Biomedical Semantics OR International Journal of Medical Informatics OR Language Resources and Evaluation (clinical NLP)",
+      "user_must": "Retarget clinical-NLP / medical informatics venue with Persian resource contribution"
+    },
+    {
+      "id": "mrna-delivery-advei",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
+      "reg": "ADVEI-D-26-13657",
+      "timeline": [
+        {
+          "date": "2026-11-23",
+          "event": "ADVEI-D-26-13657 rejected — out of AEI scope"
+        }
+      ],
+      "final_status": "rejected_advei_scope",
+      "reject_reason": "Out of Advanced Engineering Informatics scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Controlled Release OR International Journal of Pharmaceutics OR Biomaterials Science",
+      "user_must": "Retarget pharmaceutics/materials delivery journal; do not return to AEI"
+    },
+    {
+      "id": "ward-census-advei",
+      "title": "A Data-Driven Seven-Day Ward Census Forecast and Discharge Candidate Recommender…",
+      "reg": "ADVEI-D-26-13653",
+      "timeline": [
+        {
+          "date": "2026-12-08",
+          "event": "ADVEI-D-26-13653 rejected — out of AEI scope"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Elsevier transfer reminder still open"
+        }
+      ],
+      "final_status": "rejected_advei_transfer_open",
+      "reject_reason": "Out of AEI scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care",
+      "user_must": "Decline or carefully accept AEI transfer; prefer health-ops journal"
+    },
+    {
+      "id": "tumour-conformal-advei",
+      "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types…",
+      "reg": "ADVEI-D-26-14021",
+      "timeline": [
+        {
+          "date": "2026-12-08",
+          "event": "ADVEI-D-26-14021 rejected — out of AEI scope"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Transfer reminder open"
+        }
+      ],
+      "final_status": "rejected_advei_transfer_open",
+      "reject_reason": "Out of AEI scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Bioinformatics OR Briefings in Bioinformatics OR Computers in Biology and Medicine",
+      "user_must": "Decline AEI transfer or pick bioinformatics host; do not resubmit AEI"
+    },
+    {
+      "id": "ilift-3w-geoen",
+      "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
+      "reg": "GEOEN47720",
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "event": "GEOEN47720 rejected — out of scope due to rebranding"
+        }
+      ],
+      "final_status": "rejected_geoen",
+      "reject_reason": "Geoenergy Science and Engineering out of scope / rebranding",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Petroleum Science and Engineering OR SPE Journal OR Computers & Geosciences (petroleum ML)",
+      "pack": "ilift-3w-conformal-alarm",
+      "user_must": "Retarget petroleum ML journal from product repo"
+    },
+    {
+      "id": "wreng-8084",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
+      "reg": "WRENG-8084",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "event": "WRENG-8084 Sent Back to Author Reminder (ASCE J. Water Resources Planning and Management)"
+        }
+      ],
+      "final_status": "sent_back_wreng",
+      "reject_reason": "N/A — corrections required",
+      "revive_path": "complete_portal_then_monitor",
+      "suggested_journal": "Journal of Water Resources Planning and Management (complete Sent Back)",
+      "portal": "https://www.editorialmanager.com/JRNWRENG/",
+      "user_must": "Confirm: Edit Sent Back corrections → resubmit (cc ahmadpooramirtaha)"
+    },
+    {
+      "id": "npp-anucene-prior",
+      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis…",
+      "reg": "ANUCENE-D-26-01912",
+      "timeline": [
+        {
+          "date": "2026-11-15",
+          "event": "ANUCENE-D-26-01912 rejected at Annals of Nuclear Energy — not admitted to peer review"
+        }
+      ],
+      "final_status": "prior_reject_same_npp_family",
+      "reject_reason": "Not admitted to formal peer review at Annals of Nuclear Energy",
+      "revive_path": "merged_into_npp-hmi",
+      "note": "Same NPP-HMI family; follow npp-hmi cleanup+upgrade path; do not resubmit ANUCENE without major upgrade",
+      "user_must": "See npp-hmi"
+    },
+    {
+      "id": "stratguard-engeos-superseded",
+      "reg": "ENGEOS-D-26-00436",
+      "final_status": "rejected_then_cageo_registered",
+      "timeline": [
+        {
+          "date": "2026-11-06",
+          "event": "ENGEOS rejected — content/appeal insufficient"
+        },
+        {
+          "date": "2026-12-07",
+          "event": "CAGEO-D-26-02428 Confirming"
+        }
+      ],
+      "revive_path": "none_monitor",
+      "note": "Now at Computers and Geosciences CAGEO-D-26-02428"
+    },
+    {
+      "id": "egyr-incomplete",
+      "title": "Incomplete submission to Energy Reports",
+      "timeline": [
+        {
+          "date": "2026-12-10",
+          "event": "Incomplete submission to Energy Reports reminder"
+        }
+      ],
+      "final_status": "incomplete_draft_open",
+      "reject_reason": "N/A",
+      "revive_path": "portal_cleanup",
+      "portal": "https://www.editorialmanager.com/egyr/",
+      "user_must": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
+    }
+  ],
+  "gmail_raw_dump": "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/gmail-submission-timeline-raw.json",
+  "gmail_raw_counts": {
+    "envelopes": 140,
+    "decisions": 50,
+    "confirmings": 91,
+    "distinct_decision_regs": 34
+  }
+}
