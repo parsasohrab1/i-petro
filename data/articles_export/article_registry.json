@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12 15:11 Asia/Tehran",
-  "count": 31,
+  "updated": "2026-12-12",
+  "count": 33,
   "list": [
     {
       "id": "s_iqim",
@@ -367,15 +367,15 @@
     {
       "id": "intellisys_2027_ml",
       "kind": "artifact",
-      "venue": "IntelliSys 2027 Amsterdam ML track",
+      "venue": "Journal of Intelligent & Robotic Systems",
       "deadline": "",
-      "url": "https://saiconference.com/IntelliSys",
+      "url": "https://www.editorialmanager.com/jirs/",
       "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
       "product_key": "Mili-Multi-Mode-Adaptive-Decision-System",
       "product_name": "Mili Multi-Mode Adaptive Decision System",
       "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
-      "status_key": "ms",
-      "status_fa": "ثبت منواسکریپت",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
       "abstract_words": 101,
       "manuscript_file": "outputs/article_word_files/intellisys_2027_ml__mili-multi-mode-adaptive-decision-system.docx",
       "manuscript_words": 1310
@@ -383,15 +383,15 @@
     {
       "id": "global_energy_show_2027",
       "kind": "artifact",
-      "venue": "Global Energy Show 2027 Calgary",
+      "venue": "Journal of Petroleum Exploration and Production Technology",
       "deadline": "",
-      "url": "https://www.globalenergyshow.com/",
+      "url": "https://www.editorialmanager.com/pept/",
       "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
       "product_key": "iEOR",
       "product_name": "Intelligent Enhanced Oil Recovery System",
       "repo_url": "https://github.com/parsasohrab1/iEOR",
-      "status_key": "ms",
-      "status_fa": "ثبت منواسکریپت",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
       "abstract_words": 97,
       "manuscript_file": "outputs/article_word_files/global_energy_show_2027__ieor.docx",
       "manuscript_words": 1132
@@ -415,15 +415,15 @@
     {
       "id": "p_gs",
       "kind": "paper",
-      "venue": "Global Summit on Allied, Digital Health & Healthcare Innovation 2027",
+      "venue": "Journal of Medical Systems",
       "deadline": "",
-      "url": "",
+      "url": "https://www.editorialmanager.com/jmeds/",
       "title": "NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment",
-      "product_key": "",
-      "product_name": "—",
-      "repo_url": "",
-      "status_key": "abs",
-      "status_fa": "ثبت خلاصه",
+      "product_key": "neuropredict",
+      "product_name": "NeuroPredict-AI",
+      "repo_url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
@@ -479,15 +479,15 @@
     {
       "id": "p_isct",
       "kind": "paper",
-      "venue": "ISCT 2027 Annual Meeting",
+      "venue": "Cytotherapy",
       "deadline": "2027-01-14",
-      "url": "",
+      "url": "https://www.editorialmanager.com/jcty/",
       "title": "An Explainable Platform for Designing and Simulating Personalized CAR-T Cell Therapies",
-      "product_key": "",
-      "product_name": "—",
-      "repo_url": "",
-      "status_key": "abs",
-      "status_fa": "ثبت خلاصه",
+      "product_key": "cart",
+      "product_name": "CAR-T Design & Safety Prediction",
+      "repo_url": "https://github.com/parsasohrab1/barekat-Advanced-Cell-Therapy-Products",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
@@ -523,6 +523,28 @@
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
+    },
+    {
+      "id": "adwr-streamflow",
+      "kind": "artifact",
+      "venue": "Journal of Hydrologic Engineering (ASCE)",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "product_key": "hydrogate",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
+      "url": "https://ascelibrary.org/journal/jhyeff"
+    },
+    {
+      "id": "stratguard-reliability",
+      "kind": "artifact",
+      "venue": "Petroleum Geoscience",
+      "title": "How Reliable Are Conformal Facies Sets? Well-by-Well Coverage and Certified Reservoir-Fraction Bounds on SEG 2016 and FORCE 2020 Well Logs",
+      "product_key": "stratguard",
+      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "status_key": "pack_ready",
+      "status_fa": "پک آماده ثبت",
+      "url": "https://www.editorialmanager.com/pg/"
     }
   ],
   "user_registered_10_dec12": {
