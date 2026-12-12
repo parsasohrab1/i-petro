@@ -55,3 +55,9 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Store copies: `docs/registered-articles-list-dec12.xlsx` + `.csv`.
 - Registry statuses flipped where Gmail showed rejected but Excel still said awaiting review; new Dec-12 confirmations appended to `articles_registration_status.json`.
 - Updated: 2026-12-12 17:54 Asia/Tehran.
+
+### Retargeted Q1 fee-free energy packs (13 Dec 2026)
+- Updated `2026-12-12 23:52 Asia/Tehran` by AI agent: seven packs retargeted to Scimago-Q1 SUB-0 journals (adwr-jhe→JoH, adwr-streamflow→ASCE JWRPM, eign-methanol→CEJ, spe-routing→Geoenergy, global-eor→Fuel, stratguard-reliability→Geoenergy, ccus→JCP).
+- Canonical packs: articles-manuscripts `retargeted-q1/<slug>/برای-ثبت` (branch `cursor/retarget-q1-energy-3eb2`). Older `*-upload` / journal-change folders marked SUPERSEDED.
+- MUTEX: adwr-jhe XOR adwr-streamflow; ccus XOR applied-energy-petro; no dual HydroGate HYDROL90703; no dual EGYR EORScreen.
+- Actions: `{"adwr-jhe": "appended", "adwr-streamflow": "updated:1", "eign-methanol": "updated:1", "spe-routing": "updated:1", "global-eor": "updated:2", "stratguard-reliability": "updated:1", "ccus": "updated:1"}`.
