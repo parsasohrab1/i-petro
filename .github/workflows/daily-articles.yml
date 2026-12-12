@@ -65,7 +65,10 @@ jobs:
           if [ -f data/articles_gmail_export.json ]; then
             EXTRA+=(--gmail-export data/articles_gmail_export.json)
           fi
-          if [ -f data/articles_tracker_revival_queue.json ]; then
+          # Prefer audit worker revive queue (PR #116); fallback to tracker-local path.
+          if [ -f data/articles_revive_queue.json ]; then
+            EXTRA+=(--revival-queue data/articles_revive_queue.json)
+          elif [ -f data/articles_tracker_revival_queue.json ]; then
             EXTRA+=(--revival-queue data/articles_tracker_revival_queue.json)
           fi
           python -m agent articles-daily "${EXTRA[@]}"

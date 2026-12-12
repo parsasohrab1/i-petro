@@ -159,6 +159,14 @@ def classify_revival_path(item: dict, mail: Optional[dict] = None) -> dict:
     """
     mail = mail or {}
     explicit = (item.get("revival_path") or item.get("path") or "").strip().lower()
+    audit_path = (item.get("audit_revive_path") or "").strip().lower()
+    # Prefer audit_revive_path; only fall back to action when it looks like a revive path.
+    action = (item.get("action") or "").strip().lower()
+    if not audit_path and any(
+        token in action
+        for token in ("change_journal", "technical_upgrade", "scientific", "trl5", "journal_change")
+    ):
+        audit_path = action
     reject_reason = (
         item.get("reject_reason")
         or mail.get("reject_reason")
@@ -176,8 +184,8 @@ def classify_revival_path(item: dict, mail: Optional[dict] = None) -> dict:
     )
     blob = " ".join([
         explicit,
+        audit_path,
         reject_reason,
-        item.get("action") or "",
         item.get("status") or "",
         item.get("note") or "",
         " ".join(item.get("remediation_themes") or []),
@@ -186,38 +194,68 @@ def classify_revival_path(item: dict, mail: Optional[dict] = None) -> dict:
 
     scope_signals = (
         "out of scope", "does not fit", "outside the scope", "not within the scope",
-        "scope", "wrong journal", "journal change", "transfer", "host journal",
+        "scope", "wrong journal", "journal change", "change_journal", "host journal",
         "unsuitable for this journal",
     )
     science_signals = (
         "novelty", "originality", "overlap", "scientific", "significance", "appeal",
-        "trl", "methods", "validation", "insufficient", "rewrite", "upgrade",
+        "trl", "methods", "validation", "insufficient", "rewrite", "upgrade", "technical_upgrade",
     )
 
-    if explicit in {"journal_change", "change_journal", "تغییر ژورنال"}:
+    also_trl5 = "technical_upgrade" in audit_path or (
+        "technical_upgrade" in blob and "change_journal" not in audit_path
+    )
+    if "technical_upgrade" in audit_path:
+        also_trl5 = True
+
+    if explicit in {"monitor", "none_monitor"} or audit_path.startswith("none_monitor"):
+        kind = "scientific_upgrade_trl5"  # unused when track_mode=monitor
+        also_trl5 = False
+    elif explicit in {
+        "complete_portal_then_monitor",
+        "user_decision_complete_or_abandon_transfer",
+        "portal_cleanup",
+    } or audit_path in {
+        "complete_portal_then_monitor",
+        "user_decision_complete_or_abandon_transfer",
+        "portal_cleanup",
+    }:
+        kind = "journal_change" if "transfer" in audit_path or "transfer" in explicit else "scientific_upgrade_trl5"
+        also_trl5 = False
+    elif explicit in {"journal_change", "change_journal", "تغییر ژورنال"} or "change_journal" in audit_path:
         kind = "journal_change"
     elif explicit in {"scientific_upgrade_trl5", "trl5", "scientific_upgrade", "افزایش دانش فنی تا trl5 و ثبت جدید"}:
+        kind = "scientific_upgrade_trl5"
+    elif "technical_upgrade" in audit_path:
         kind = "scientific_upgrade_trl5"
     elif any(s in blob for s in scope_signals) and not any(s in blob for s in ("novelty", "originality", "overlap")):
         kind = "journal_change"
     elif any(s in blob for s in science_signals):
         kind = "scientific_upgrade_trl5"
-    elif suggested and ("host" in blob or "journal" in blob):
+    elif suggested and ("host" in blob or "journal" in blob or "change_journal" in explicit):
         kind = "journal_change"
     else:
         # Default for rejected articles: raise technical readiness then re-register
         kind = "scientific_upgrade_trl5"
 
-    reason = {
-        "scientific_upgrade_trl5": "Reject themes need stronger methods/validation/data/code → TRL5 then new submission.",
-        "journal_change": "Reject themes point to venue/scope mismatch → retarget suggested host journal.",
-    }[kind]
+    if kind == "journal_change" and also_trl5:
+        reason = "Venue mismatch plus scientific upgrade → TRL5 extracts then new host journal."
+        label = "تغییر ژورنال + افزایش دانش فنی تا TRL5 و ثبت جدید"
+    else:
+        reason = {
+            "scientific_upgrade_trl5": "Reject themes need stronger methods/validation/data/code → TRL5 then new submission.",
+            "journal_change": "Reject themes point to venue/scope mismatch → retarget suggested host journal.",
+        }[kind]
+        label = REVIVAL_LABELS_FA[kind]
 
     return {
         "kind": kind,
-        "label_fa": REVIVAL_LABELS_FA[kind],
+        "label_fa": label,
         "reject_reason": reject_reason,
-        "suggested_journal": suggested if kind == "journal_change" else (suggested or ""),
+        "suggested_journal": suggested or "",
+        "also_trl5": bool(also_trl5 or kind == "scientific_upgrade_trl5"),
+        "audit_revive_path": audit_path or None,
+        "user_must": item.get("user_must") or "",
         "reason": reason,
     }
 

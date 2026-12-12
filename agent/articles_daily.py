@@ -46,6 +46,8 @@ DAILY_REPORT = DATA_DIR / "articles_daily_report.json"
 FORCE_QUEUE = DATA_DIR / "articles_tracker_force_queue.json"
 GMAIL_OVERLAY = DATA_DIR / "articles_tracker_gmail_overlay.json"
 REVIVAL_QUEUE = DATA_DIR / "articles_tracker_revival_queue.json"
+# Produced by Article status audit worker (PR #116); preferred revival input.
+AUDIT_REVIVE_QUEUE = DATA_DIR / "articles_revive_queue.json"
 ARTICLES_MD = ROOT / "ARTICLES.md"
 
 # Owned by Article status audit worker until its PR lands — never rewrite from this module.
@@ -108,7 +110,99 @@ def load_sources() -> dict:
         "force_queue": _load(FORCE_QUEUE, {"items": [], "registered_noted_for_audit": []}),
         "gmail_overlay": _load(GMAIL_OVERLAY, {"email": GMAIL_ACCOUNT, "evidence": [], "messages": []}),
         "revival_queue": _load(REVIVAL_QUEUE, {"items": []}),
+        "audit_revive": _load(AUDIT_REVIVE_QUEUE, {"revive_queue": [], "mutate_actions_awaiting_user_confirm": [], "portal_login_blocker": {}}),
     }
+
+
+# Monitor-only audit paths — track in report, do not open TRL5/journal remediation jobs.
+MONITOR_REVIVE_PATHS = frozenset({
+    "none_monitor",
+    "none_monitor_plus_decline_apen_transfer",
+})
+# Portal mutations / user decisions — await confirm; not automatic TRL5 packs.
+PORTAL_ACTION_REVIVE_PATHS = frozenset({
+    "complete_portal_then_monitor",
+    "user_decision_complete_or_abandon_transfer",
+    "portal_cleanup",
+})
+
+# Coordinator focus set from #116 (active revive / portal work).
+REVIVE_FOCUS_IDS = frozenset({
+    "controltune",
+    "gridguard",
+    "ipind",
+    "npp-hmi",
+    "damops",
+    "leakgraph-envsoft",
+    "omicsguard",
+    "barekat-crmethods",
+    "hqca-jmgm",
+    "loadrecal-ijepes",
+    "fuel-incomplete-duplicate",
+    "jimh-batch",
+})
+
+
+def normalize_audit_revive_items(audit_revive: dict) -> list[dict]:
+    """Map audit worker revive_queue rows into tracker items (no status-file writes).
+
+    Returns all rows with track_mode in {revive, portal_action, monitor}.
+    Only `revive` rows feed remediation jobs (force_trl5).
+    """
+    out = []
+    for row in audit_revive.get("revive_queue") or []:
+        path = (row.get("revive_path") or "").strip().lower()
+        if path in MONITOR_REVIVE_PATHS or path.startswith("none_monitor"):
+            track_mode = "monitor"
+            kind_hint = "monitor"
+            force = False
+        elif path in PORTAL_ACTION_REVIVE_PATHS:
+            track_mode = "portal_action"
+            kind_hint = path
+            force = False
+        elif "technical" in path and "change_journal" in path:
+            # technical_upgrade_then_change_journal / change_journal_plus_technical_upgrade
+            track_mode = "revive"
+            kind_hint = "journal_change"
+            force = True
+        elif path.startswith("change_journal") or "change_journal" in path:
+            track_mode = "revive"
+            kind_hint = "journal_change"
+            force = True
+        elif "technical_upgrade" in path or "cleanup_then_technical" in path:
+            track_mode = "revive"
+            kind_hint = "scientific_upgrade_trl5"
+            force = True
+        else:
+            track_mode = "revive"
+            kind_hint = "scientific_upgrade_trl5"
+            force = True
+        out.append({
+            "id": row.get("id"),
+            "reg": row.get("reg") or row.get("id"),
+            "product": row.get("product") or row.get("pack") or row.get("id"),
+            "product_folder": row.get("product") or row.get("pack"),
+            "reject_reason": row.get("reject_reason") or "",
+            "suggested_journal": row.get("suggested_journal") or "",
+            "host": row.get("suggested_journal") or "",
+            "portal": row.get("portal"),
+            "status": row.get("final_status") or "rejected_needs_remediation",
+            "action": path or "scientific_upgrade",
+            "revival_path": kind_hint,
+            "audit_revive_path": path,
+            "track_mode": track_mode,
+            "technical_notes": row.get("technical_notes") or "",
+            "user_must": row.get("user_must") or "",
+            "title": row.get("title") or "",
+            "force_trl5": force,
+            "source": "articles_revive_queue.json",
+        })
+    return out
+
+
+def active_revive_force_items(audit_items: list[dict]) -> list[dict]:
+    """Only revive-mode rows become remediation force items."""
+    return [i for i in audit_items if i.get("track_mode") == "revive" and i.get("force_trl5")]
 
 
 def merge_email_evidence(email_status: dict, overlay: dict) -> dict:
@@ -168,6 +262,9 @@ def known_regs(sources: dict) -> list[str]:
     for item in (sources["revival_queue"].get("items") or []):
         if item.get("reg"):
             regs.add(item["reg"])
+    for item in normalize_audit_revive_items(sources.get("audit_revive") or {}):
+        if item.get("reg"):
+            regs.add(str(item["reg"]))
     for item in (sources["reason_map"].get("items") or []):
         reg = item.get("reg")
         if reg and reg not in {"—", "-", "n/a", "N/A"}:
@@ -444,9 +541,13 @@ def portal_credential_requests(reconciled: dict, daily_state: dict, *, audit_loc
 
 
 def load_revival_queue_file(path: Optional[Path]) -> dict:
+    """Load either tracker revival JSON ({items:[...]}) or audit revive_queue file."""
     if path is None:
         return _load(REVIVAL_QUEUE, {"items": []})
-    return _load(path, {"items": []})
+    raw = _load(path, {})
+    if isinstance(raw.get("revive_queue"), list):
+        return {"items": normalize_audit_revive_items(raw), "raw_audit": raw}
+    return raw if "items" in raw else {"items": raw.get("items") or []}
 
 
 def run(
@@ -462,10 +563,15 @@ def run(
 ) -> dict:
     sources = load_sources()
     if revival_queue is not None:
-        sources["revival_queue"] = load_revival_queue_file(revival_queue)
+        loaded = load_revival_queue_file(revival_queue)
+        sources["revival_queue"] = loaded
+        if loaded.get("raw_audit"):
+            sources["audit_revive"] = loaded["raw_audit"]
     log: list[str] = []
     log.append("gmail_history_policy=full_mailbox_per_reg_no_fixed_window")
     log.append(f"audit_owned_paths_readonly={audit_lock or True}")
+    audit_items = normalize_audit_revive_items(sources.get("audit_revive") or {})
+    log.append(f"audit_revive_queue_items={len(audit_items)}")
 
     gmail_added = 0
     watermarks = dict(sources["daily_state"].get("gmail_watermarks") or {})
@@ -518,10 +624,27 @@ def run(
     sources["daily_state"]["gmail_history_policy"] = "full_mailbox_per_reg_no_fixed_window"
     sources["daily_state"]["updated"] = _now()
 
+    # Deduplicate: --revival-queue already normalized into revival_queue.items;
+    # do not also append the same audit_items twice.
+    seen_force: set[str] = set()
+    force_items: list[dict] = []
+    for item in (
+        list(sources["force_queue"].get("items") or [])
+        + list(sources["revival_queue"].get("items") or [])
+        + active_revive_force_items(audit_items)
+    ):
+        if item.get("track_mode") in {"monitor", "portal_action"}:
+            continue
+        key = str(item.get("id") or item.get("reg") or "")
+        if key and key in seen_force:
+            continue
+        if key:
+            seen_force.add(key)
+        force_items.append(item)
     jobs = remediate.collect_jobs(
         sources["worklist"],
         sources["reason_map"],
-        force_items=(sources["force_queue"].get("items") or []) + (sources["revival_queue"].get("items") or []),
+        force_items=force_items,
         email_by_reg={
             e.get("reg"): e
             for e in merge_email_evidence(sources["email_status"], sources["gmail_overlay"]).get("evidence") or []
@@ -529,6 +652,11 @@ def run(
         },
     )
     log.append(f"remediation/revival jobs queued: {len(jobs)}")
+    mutate_pending = list((sources.get("audit_revive") or {}).get("mutate_actions_awaiting_user_confirm") or [])
+    portal_blocker = (sources.get("audit_revive") or {}).get("portal_login_blocker") or {}
+    portal_action_items = [i for i in audit_items if i.get("track_mode") == "portal_action"]
+    monitor_items = [i for i in audit_items if i.get("track_mode") == "monitor"]
+    focus_items = [i for i in audit_items if i.get("id") in REVIVE_FOCUS_IDS]
 
     stubs = []
     if write_pack_stubs:
@@ -554,16 +682,34 @@ def run(
             if r.get("status") == "awaiting_user"
         ),
         "remediation_jobs": len(jobs),
+        "audit_revive_items": len(audit_items),
+        "revive_force_items": len(force_items),
+        "revive_job_ids": [
+            j.get("article_id") for j in jobs
+            if (j.get("source_item") or {}).get("action") or str(j.get("trigger", "")).startswith("force")
+            or j.get("article_id") in REVIVE_FOCUS_IDS
+        ],
         "revival_paths": {
             "scientific_upgrade_trl5": sum(1 for j in jobs if j.get("revival_path", {}).get("kind") == "scientific_upgrade_trl5"),
             "journal_change": sum(1 for j in jobs if j.get("revival_path", {}).get("kind") == "journal_change"),
         },
+        "mutate_actions_awaiting_user_confirm": mutate_pending,
+        "portal_action_ids": [i.get("id") for i in portal_action_items],
+        "monitor_only_ids": [i.get("id") for i in monitor_items],
+        "portal_login_blocker": {
+            "account": portal_blocker.get("account"),
+            "need": portal_blocker.get("need"),
+            "sites_count": len(portal_blocker.get("sites") or []),
+            "sites": portal_blocker.get("sites") or [],
+            "note": portal_blocker.get("note"),
+        } if portal_blocker else {},
         "pack_stubs": stubs,
         "rules": [
             "Source of truth: ARTICLES.md + data/articles_*.json (audit owns status files until its PR lands)",
+            "Consume data/articles_revive_queue.json from audit; do not duplicate status fields",
             "Gmail: full history per manuscript id; daily run appends only new message ids",
             "Never store portal passwords in files/repo",
-            "Never submit/withdraw/approve without --user-confirm-action",
+            "Never submit/withdraw/approve without explicit user confirmation (article + action)",
             "Resubmission packs → articles-manuscripts branch+PR only",
         ],
         "log": log,
@@ -573,6 +719,8 @@ def run(
                 "author_corrections", "pdf_approval_needed", "transfer", "rejected"
             }
         ],
+        "revive_queue_focus": [i.get("id") for i in focus_items],
+        "revive_queue_all": [i.get("id") for i in audit_items],
     }
 
     if write:
@@ -604,6 +752,18 @@ def notification_lines(report: dict) -> list[str]:
     if rp:
         lines.append(
             f"مسیر احیا: TRL5={rp.get('scientific_upgrade_trl5', 0)} · تغییر ژورنال={rp.get('journal_change', 0)}"
+        )
+    focus = report.get("revive_queue_focus") or []
+    if focus:
+        lines.append(f"صف احیا ممیزی (تمرکز): {', '.join(focus)}")
+    portal_actions = report.get("portal_action_ids") or []
+    if portal_actions:
+        lines.append(f"اقدام پورتال (منتظر تأیید کاربر): {', '.join(portal_actions)}")
+    blocker = report.get("portal_login_blocker") or {}
+    if blocker.get("need"):
+        lines.append(
+            f"ورود پورتال لازم: {blocker.get('need')} "
+            f"({blocker.get('sites_count', 0)} سایت) — رمز در فایل ذخیره نشود."
         )
     for a in (report.get("articles_needing_attention") or [])[:8]:
         lines.append(f"- {a.get('id') or a.get('reg')}: {a.get('status')} / {a.get('email_stage') or '-'}")

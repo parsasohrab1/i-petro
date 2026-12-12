@@ -31,7 +31,7 @@
 | وضعیت ایمیل | `data/articles_email_status.json` (مالک: ممیزی تا PR او) |
 | ثبت‌نام‌ها | `data/articles_registration_status.json` (مالک: ممیزی تا PR او) |
 | Overlay جیمیل ردیاب | `data/articles_tracker_gmail_overlay.json` |
-| صف احیا از ممیزی | `data/articles_tracker_revival_queue.json` یا `--revival-queue PATH` |
+| صف احیا از ممیزی | `data/articles_revive_queue.json` (PR #116) یا `--revival-queue PATH` |
 | نگاشت محصول→ریپو | `data/articles_product_repo_map.json` |
 | وضعیت اجرای روزانه | `data/articles_daily_state.json` |
 | گزارش روزانه | `data/articles_daily_report.json` |
@@ -66,11 +66,15 @@ python -m agent articles-daily --write-pack-stubs
 ```
 Gmail full-history per REG ──► overlay (+ watermark)
 Audit status JSON (read-only until audit PR) ──► reconcile
-Audit revival queue ──► remediation_queue
+Audit revival queue ──► track_mode split
         │
-        ├─ scientific_upgrade_trl5 → product repo TRL5 extracts → manuscripts PR
-        └─ journal_change → suggested journal + reason → manuscripts PR
+        ├─ revive → remediation_queue
+        │     ├─ scientific_upgrade_trl5 → product repo TRL5 extracts → manuscripts PR
+        │     └─ journal_change (+ optional also_trl5) → suggested journal → manuscripts PR
+        ├─ portal_action → mutate_actions_awaiting_user_confirm (no auto-submit)
+        └─ monitor → report only
 ```
+
 
 ## زمان‌بندی
 
@@ -95,9 +99,9 @@ Run the daily rejected/remediated article process for i-petro.
 4) Gmail (oil.ms.sohrabi@gmail.com): for EVERY known manuscript id, search the FULL mailbox
    history (no newer_than / after: window). Export messages to data/articles_gmail_export.json.
    Daily runs must only append new message ids; never truncate history to a fixed start date.
-5) If the audit worker left data/articles_tracker_revival_queue.json (or another path), pass it:
-   python -m agent articles-daily --gmail-export data/articles_gmail_export.json --revival-queue <path>
-   Otherwise: python -m agent articles-daily --gmail-export data/articles_gmail_export.json
+5) Prefer data/articles_revive_queue.json from the audit worker (PR #116). Run:
+   python -m agent articles-daily --gmail-export data/articles_gmail_export.json --revival-queue data/articles_revive_queue.json
+   Keep audit_lock ON until that audit PR has merged; then rebase this tracker onto main/audit.
 6) For each rejected article, ensure the remediation queue records revival path:
    - scientific_upgrade_trl5 («افزایش دانش فنی تا TRL5 و ثبت جدید») with reject reason from email, or
    - journal_change («تغییر ژورنال») with suggested journal + reason.

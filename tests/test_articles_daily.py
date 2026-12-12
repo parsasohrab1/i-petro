@@ -23,6 +23,58 @@ def test_gmail_query_has_no_date_window():
     assert "before:" not in q
 
 
+def test_normalize_audit_revive_queue():
+    items = daily.normalize_audit_revive_items({
+        "revive_queue": [
+            {
+                "id": "controltune",
+                "revive_path": "change_journal",
+                "suggested_journal": "Journal of Process Control",
+                "reject_reason": "wrong venue",
+            },
+            {
+                "id": "ipind",
+                "revive_path": "technical_upgrade_then_change_journal",
+                "suggested_journal": "International Journal of Pharmaceutics",
+                "reject_reason": "originality / incremental",
+                "product": "ipind-upload",
+            },
+            {
+                "id": "gridguard",
+                "revive_path": "change_journal_plus_technical_upgrade",
+                "suggested_journal": "IJEPES",
+                "reject_reason": "EPSR out-of-interest",
+            },
+            {
+                "id": "uavguard",
+                "revive_path": "none_monitor",
+            },
+            {
+                "id": "hqca-jmgm",
+                "revive_path": "complete_portal_then_monitor",
+            },
+            {
+                "id": "fuel-incomplete-duplicate",
+                "revive_path": "portal_cleanup",
+            },
+        ]
+    })
+    by_id = {i["id"]: i for i in items}
+    assert by_id["controltune"]["revival_path"] == "journal_change"
+    assert by_id["controltune"]["track_mode"] == "revive"
+    assert by_id["ipind"]["revival_path"] == "journal_change"  # then IJP after TRL5
+    assert by_id["gridguard"]["revival_path"] == "journal_change"
+    assert by_id["uavguard"]["track_mode"] == "monitor"
+    assert by_id["hqca-jmgm"]["track_mode"] == "portal_action"
+    assert by_id["fuel-incomplete-duplicate"]["track_mode"] == "portal_action"
+    force = daily.active_revive_force_items(items)
+    assert {i["id"] for i in force} == {"controltune", "ipind", "gridguard"}
+    job = remediate.build_job(by_id["ipind"], reason="force_trl5")
+    assert job["revival_path"]["suggested_journal"]
+    assert job["revival_path"]["also_trl5"] is True
+    assert "TRL5" in job["revival_path"]["label_fa"] or "دانش فنی" in job["revival_path"]["label_fa"]
+
+
 def test_classify_email_reject_and_receipt():
     stage, bucket, _ = daily.classify_email({"subject": "Decision on submission – rejected"})
     assert stage == "rejected" and bucket == "todo"

@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 (Asia/Tehran)
+Last updated: 2026-12-12 ~11:00 Asia/Tehran
 
 ## Audit worker (status content owner)
 
@@ -10,8 +10,10 @@ Last updated: 2026-12-12 (Asia/Tehran)
 | Branch | `cursor/articles-status-audit-dec12-3507` |
 | Repo | `parsasohrab1/i-petro` |
 | Owns (do **not** rewrite from daily tracker until its PR lands) | `data/articles_email_status.json`, `data/articles_registration_status.json`, `data/articles_worklist.json`, latest mirror paragraph in `ARTICLES.md` |
-| Remote | rebase tracker onto it once pushed; `audit_lock` stays **ON** until audit PR merges |
-| Revival queue | audit worker will send after its commit → consume via `--revival-queue` |
+| PR | https://github.com/parsasohrab1/i-petro/pull/116 |
+| Revival queue | `data/articles_revive_queue.json` (consume only; do not rewrite status fields) |
+| Rebase | rebase `cursor/daily-article-tracking-3b21` onto audit branch **after #116 merges** |
+| `audit_lock` | stays **ON** until #116 merges |
 
 ## Daily tracker (this work)
 
@@ -30,6 +32,15 @@ Last updated: 2026-12-12 (Asia/Tehran)
 |---|---|
 | `scientific_upgrade_trl5` | افزایش دانش فنی تا TRL5 و ثبت جدید |
 | `journal_change` | تغییر ژورنال (ژورنال پیشنهادی + دلیل) |
+
+Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damops, leakgraph-envsoft, omicsguard, barekat-crmethods, hqca-jmgm, loadrecal-ijepes, fuel-incomplete-duplicate, jimh-batch.
+
+## Credential blocker (from audit — ask user; never store in files)
+
+- Account hint: `oil.ms.sohrabi@gmail.com`
+- Need: Elsevier Editorial Manager username + password (or live SSO)
+- Sites: editorialmanager.com journals listed in `articles_revive_queue.json` → `portal_login_blocker.sites`
+- Mutating portal actions listed under `mutate_actions_awaiting_user_confirm` require explicit per-article user confirm
 
 ## User-authorized ops (coordinator)
 
