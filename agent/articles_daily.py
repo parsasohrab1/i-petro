@@ -45,6 +45,7 @@ REJECT_AUDIT = DATA_DIR / "articles_reject_audit.json"
 REASON_MAP = DATA_DIR / "articles_reject_reason_map.json"
 DAILY_STATE = DATA_DIR / "articles_daily_state.json"
 DAILY_REPORT = DATA_DIR / "articles_daily_report.json"
+GOOGLE_SHEET = DATA_DIR / "articles_google_sheet.json"
 FORCE_QUEUE = DATA_DIR / "articles_tracker_force_queue.json"
 GMAIL_OVERLAY = DATA_DIR / "articles_tracker_gmail_overlay.json"
 REVIVAL_QUEUE = DATA_DIR / "articles_tracker_revival_queue.json"
@@ -99,6 +100,87 @@ def _save(path: Path, data: Any) -> None:
     if not text.endswith("\n"):
         text += "\n"
     path.write_text(text, encoding="utf-8")
+
+
+def load_google_sheet_config() -> dict:
+    """Canonical Google Sheet mirror of exports/articles/latest.xlsx (overwrite in place)."""
+    cfg = _load(
+        GOOGLE_SHEET,
+        {
+            "title": "iPetro Articles Registry (daily)",
+            "url": None,
+            "spreadsheet_id": None,
+            "sheets": ["خلاصه", "رجیستری مقالات"],
+            "sync_mode": "browser_overwrite_in_place",
+            "note": "URL filled after first Drive upload; daily Automation overwrites same spreadsheet.",
+        },
+    )
+    return cfg
+
+
+def status_count_deltas(previous: dict, current: dict) -> dict[str, int]:
+    """Δ of Persian status counts vs the previous daily report's excel_registry."""
+    prev = ((previous or {}).get("excel_registry") or {}).get("status_counts") or {}
+    cur = (current or {}) if isinstance(current, dict) else {}
+    keys = sorted(set(prev) | set(cur))
+    return {k: int(cur.get(k, 0)) - int(prev.get(k, 0)) for k in keys}
+
+
+def build_full_daily_summary(
+    report: dict,
+    *,
+    previous_report: Optional[dict] = None,
+    google_sheet: Optional[dict] = None,
+) -> dict:
+    """Concise full daily report block for PR body / iPetro / Automation summary."""
+    excel = report.get("excel_registry") or {}
+    corr = (excel.get("correction_tasks") if excel else None) or report.get("correction_tasks") or {}
+    prev = previous_report or _load(DAILY_REPORT, {})
+    prev_corr = ((prev.get("excel_registry") or {}).get("correction_tasks") or {})
+    status_counts = excel.get("status_counts") or {}
+    mutate = report.get("mutate_actions_awaiting_user_confirm") or []
+    blocker = report.get("portal_login_blocker") or {}
+    sheet = google_sheet if google_sheet is not None else load_google_sheet_config()
+    user_input: list[str] = []
+    if blocker.get("need"):
+        user_input.append(f"portal_login: {blocker.get('need')}")
+    for m in mutate[:30]:
+        user_input.append(
+            f"mutate_confirm: {m.get('article') or m.get('id')} — {m.get('action')} ({m.get('reg')})"
+        )
+    if report.get("credential_requests_open"):
+        user_input.append(f"credential_requests_open={report.get('credential_requests_open')}")
+    asce = [
+        s for s in (blocker.get("sites") or [])
+        if "asce" in str(s).lower() or "jrnwreng" in str(s).lower()
+    ]
+    if asce:
+        user_input.append("ASCE/JRNWRENG password still pending (never store in git)")
+    return {
+        "updated": report.get("updated") or _now(),
+        "status_counts": status_counts,
+        "status_count_deltas_vs_previous": status_count_deltas(prev, status_counts),
+        "excel_path": excel.get("latest_xlsx") or "exports/articles/latest.xlsx",
+        "google_sheet": {
+            "title": sheet.get("title"),
+            "url": sheet.get("url"),
+            "spreadsheet_id": sheet.get("spreadsheet_id"),
+            "sync_mode": sheet.get("sync_mode") or "browser_overwrite_in_place",
+        },
+        "correction_tasks": {
+            "open": corr.get("open", 0),
+            "closed": corr.get("closed", 0),
+            "created_this_run": corr.get("created_this_run", 0),
+            "closed_this_run": corr.get("closed_this_run", 0),
+            "created_by_performer": corr.get("created_by_performer") or {},
+            "closed_by_performer": corr.get("closed_by_performer") or {},
+            "previous_open": prev_corr.get("open"),
+        },
+        "needs_user_input": user_input,
+        "gmail_new_messages": report.get("gmail_new_messages", 0),
+        "portal_action_ids": report.get("portal_action_ids") or [],
+        "audit_lock": report.get("audit_lock"),
+    }
 
 
 def load_sources() -> dict:
@@ -853,6 +935,23 @@ def run(
         log.append(f"excel_registry_error={exc}")
 
     report["excel_registry"] = excel_info
+    sheet_cfg = load_google_sheet_config()
+    previous_report = _load(DAILY_REPORT, {})
+    report["google_sheet"] = {
+        "title": sheet_cfg.get("title"),
+        "url": sheet_cfg.get("url"),
+        "spreadsheet_id": sheet_cfg.get("spreadsheet_id"),
+        "sync_mode": sheet_cfg.get("sync_mode") or "browser_overwrite_in_place",
+        "note": (
+            "Daily Automation must overwrite this spreadsheet in place from "
+            "exports/articles/latest.xlsx (same sheets/columns). No new Sheet versions."
+        ),
+    }
+    report["full_daily_summary"] = build_full_daily_summary(
+        report,
+        previous_report=previous_report,
+        google_sheet=sheet_cfg,
+    )
 
     if write:
         # Never touch AUDIT_OWNED_PATHS / ARTICLES.md
@@ -860,6 +959,8 @@ def run(
         _save(GMAIL_OVERLAY, sources["gmail_overlay"])
         remediate.save_queue(jobs)
         _save(DAILY_REPORT, report)
+        if not GOOGLE_SHEET.exists():
+            _save(GOOGLE_SHEET, sheet_cfg)
         _save(DATA_DIR / "articles_daily_reconciled.json", reconciled)
         _save(DATA_DIR / "articles_tracker_gmail_queries.json", {
             "updated": _now(),
@@ -872,10 +973,11 @@ def run(
 
 def notification_lines(report: dict) -> list[str]:
     lines = [
-        f"📚 مقالات — اجرای روزانه {_now()[:16]}",
+        f"مقالات — اجرای روزانه {_now()[:16]}",
         f"همگام‌سازی: {report.get('reconciled_count', 0)} مورد · نیاز به اصلاح: {report.get('needs_remediation', 0)} · "
         f"درخواست ورود باز: {report.get('credential_requests_open', 0)}",
         "تاریخچه Gmail: کامل per-reg (بدون پنجرهٔ ثابت)",
+        "پورتال: computer-use / desktop browser (EM magic-link via Gmail); mutate فقط با تأیید از پیش",
     ]
     if report.get("audit_lock"):
         lines.append(f"قفل ممیزی فعال — شاخه {report.get('audit_branch')}; فایل‌های وضعیت دست نخورده.")
@@ -915,8 +1017,29 @@ def notification_lines(report: dict) -> list[str]:
     if corr:
         cbp = corr.get("created_by_performer") or {}
         by = " · ".join(f"{k}={v}" for k, v in sorted(cbp.items())) or "—"
+        closed_by = corr.get("closed_by_performer") or {}
+        closed_txt = " · ".join(f"{k}={v}" for k, v in sorted(closed_by.items())) or "—"
         lines.append(
             f"تسک اصلاح: باز={corr.get('open', 0)} · بسته={corr.get('closed', 0)} · "
-            f"ایجاد این اجرا={corr.get('created_this_run', 0)} ({by})"
+            f"ایجاد این اجرا={corr.get('created_this_run', 0)} ({by}) · "
+            f"بسته این اجرا={corr.get('closed_this_run', 0)} ({closed_txt})"
         )
+    summary = report.get("full_daily_summary") or {}
+    deltas = summary.get("status_count_deltas_vs_previous") or {}
+    if deltas:
+        delta_bits = [f"{k}:{v:+d}" for k, v in deltas.items() if v]
+        if delta_bits:
+            lines.append("Δ وضعیت نسبت به دیروز: " + " · ".join(delta_bits[:8]))
+    sheet = report.get("google_sheet") or summary.get("google_sheet") or {}
+    if sheet.get("url"):
+        lines.append(f"Google Sheet: {sheet.get('url')}")
+    else:
+        lines.append(
+            "Google Sheet: هنوز ایجاد نشده — عنوان "
+            f"{sheet.get('title') or 'iPetro Articles Registry (daily)'} "
+            "(overwrite in place پس از ایجاد)"
+        )
+    needs = summary.get("needs_user_input") or []
+    if needs:
+        lines.append("نیاز به ورودی کاربر: " + " · ".join(needs[:6]))
     return lines
