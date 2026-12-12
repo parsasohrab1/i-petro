@@ -1,5 +1,5 @@
 {
-  "_note": "Seed list researched 2026-10-18/19. Iranian events always carry date_fa (Persian date with year). 'tba' = next edition not announced; date_fa then states the last known edition with its year.",
+  "_note": "Iran AI event calendar expanded on 2026-12-12. Persian dates and source links are retained; unverified/conflicting dates are explicitly marked to_verify. Iran events held during Jalali 1405 remain visible in the dashboard after completion.",
   "events": [
     {
       "id": "adipec-2026",
@@ -520,6 +520,284 @@
       "url": "https://access.online-registry.net/icimth2027/",
       "source": "https://access.online-registry.net/icimth2027/",
       "note": "Call for papers open; full/short paper submission deadline 2027-03-01."
+    },
+    {
+      "id": "iran-national-ai-exhibition-1405",
+      "name": "Iran National AI Achievements Exhibition 1405",
+      "name_fa": "نمایشگاه ملی دستاوردهای هوش مصنوعی ایران",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران، کاخ نیاوران",
+      "start": "2026-11-29",
+      "end": "2026-12-02",
+      "date_fa": "۸ تا ۱۱ آذر ۱۴۰۵ – مجموعه فرهنگی‌تاریخی کاخ نیاوران، تهران",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "نمایشگاه ملی تخصصی",
+      "why_fa": "معرفی محصولات و ظرفیت‌های شرکت‌های دانش‌بنیان و دستگاه‌های اجرایی؛ فرصت ارتباط مستقیم با تصمیم‌گیران دولتی و مشتریان سازمانی.",
+      "participation_fa": "بازدید و پیگیری ارتباط با شرکت‌کنندگان و نهادهای حامی؛ رویداد برگزار شده است.",
+      "url": "",
+      "source": "https://farsi.iranpress.ir/content/322729/نمایشگاه-ملی-دستاوردهای-هوش-مصنوعی-ایران-برگزار-شد"
+    },
+    {
+      "id": "iran-ai-software-engineering-2026",
+      "name": "3rd International Conference on AI and Software Engineering",
+      "name_fa": "سومین کنفرانس بین‌المللی هوش مصنوعی و مهندسی نرم‌افزار",
+      "region": "iran",
+      "country": "ایران",
+      "city": "شیراز، دانشگاه شیراز",
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "date_fa": "۱۸ و ۱۹ آذر ۱۴۰۵ – دانشگاه شیراز، شیراز",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس علمی بین‌المللی",
+      "why_fa": "رویداد مستقیم در حوزه هوش مصنوعی و مهندسی نرم‌افزار؛ مناسب برای شبکه‌سازی دانشگاهی، معرفی توان فنی و یافتن همکار پژوهشی.",
+      "participation_fa": "ارائه مقاله و شرکت علمی؛ مهلت ارسال مقاله اعلام‌شده ۱۵ آبان ۱۴۰۵ بوده است.",
+      "url": "https://aisoft26.shirazu.ac.ir",
+      "source": "https://aisoft26.shirazu.ac.ir"
+    },
+    {
+      "id": "iran-ai-health-conference-1405",
+      "name": "National Conference on AI in Healthcare 1405",
+      "name_fa": "همایش ملی هوش مصنوعی در نظام سلامت",
+      "region": "iran",
+      "country": "ایران",
+      "city": "ساری، دانشگاه آزاد اسلامی",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "date_fa": "۲۲ آذر ۱۴۰۵ – ساری، دانشگاه آزاد اسلامی واحد ساری",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "همایش ملی",
+      "why_fa": "کاربرد مستقیم هوش مصنوعی در سلامت؛ برای محصولات تشخیصی، تحلیل داده و سلامت دیجیتال فرصت ارتباط با مراکز درمانی و دانشگاهی ایجاد می‌کند.",
+      "participation_fa": "شرکت یا ارائه مقاله؛ مهلت ارسال مقاله ۳۰ آبان ۱۴۰۵ گزارش شده و پیش از اقدام باید وضعیت نهایی رویداد بررسی شود.",
+      "url": "",
+      "source": "https://search-t.me/channel/eventai"
+    },
+    {
+      "id": "iran-ai-datascience-1405",
+      "name": "International Conference on AI, Data Science and Machine Learning",
+      "name_fa": "همایش بین‌المللی هوش مصنوعی، علوم داده و یادگیری ماشین",
+      "region": "iran",
+      "country": "ایران",
+      "city": "مشهد",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "date_fa": "۲۰ دی ۱۴۰۵ – مشهد",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "همایش بین‌المللی",
+      "why_fa": "محورهای مستقیم هوش مصنوعی، علوم داده و یادگیری ماشین؛ مناسب برای معرفی توانمندی‌های فنی و ارتباط با برگزارکنندگان و پژوهشگران.",
+      "participation_fa": "شرکت‌کننده یا ارائه‌دهنده؛ جزئیات ثبت‌نام و پذیرش مقاله از سایت برگزارکننده کنترل شود.",
+      "url": "https://heavadig.ir/event3/",
+      "source": "https://telegram.me/s/eventai/1772"
+    },
+    {
+      "id": "iran-national-informatics-1405",
+      "name": "8th National Informatics Conference of Iran",
+      "name_fa": "هشتمین کنفرانس ملی انفورماتیک ایران",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران، پژوهشگاه دانش‌های بنیادی",
+      "start": "2027-01-27",
+      "end": "2027-01-28",
+      "date_fa": "۷ و ۸ بهمن ۱۴۰۵ – پژوهشگاه دانش‌های بنیادی، تهران",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس ملی",
+      "why_fa": "رویداد جامع علوم کامپیوتر و انفورماتیک با ارتباط موضوعی با هوش مصنوعی؛ مناسب برای شبکه‌سازی علمی و ارائه پژوهش‌های محاسباتی.",
+      "participation_fa": "شرکت علمی یا ارائه مقاله؛ محورهای دقیق پذیرش و مهلت‌ها در وب‌سایت رسمی بررسی شود.",
+      "url": "https://cs.ipm.ac.ir/nic/1405/",
+      "source": "https://cs.ipm.ac.ir/nic/1405/"
+    },
+    {
+      "id": "iran-ai-basic-sciences-1405",
+      "name": "3rd National Conference on AI in Basic Sciences and Engineering",
+      "name_fa": "سومین کنفرانس ملی هوش مصنوعی در پژوهش‌های علوم پایه و مهندسی: از ایده تا فناوری",
+      "region": "iran",
+      "country": "ایران",
+      "city": "شیراز",
+      "start": "2027-01-28",
+      "end": "2027-01-28",
+      "date_fa": "۸ بهمن ۱۴۰۵ – شیراز",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس ملی",
+      "why_fa": "تمرکز صریح بر هوش مصنوعی در علوم پایه و مهندسی؛ مناسب برای ارائه کاربردهای صنعتی، شبیه‌سازی، بهینه‌سازی و یادگیری ماشین.",
+      "participation_fa": "ارائه مقاله یا شرکت‌کننده؛ جزئیات و محل دقیق برگزاری با برگزارکننده تطبیق داده شود.",
+      "url": "https://eng.isctdm.ir/",
+      "source": "https://telegram.me/s/eventai/1774"
+    },
+    {
+      "id": "iran-ai-computer-it-1405",
+      "name": "10th National Conference on Computer, IT and AI Applications",
+      "name_fa": "دهمین کنفرانس ملی کامپیوتر، فناوری اطلاعات و کاربردهای هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اهواز، دانشگاه شهید چمران",
+      "start": "2027-02-03",
+      "end": "2027-02-03",
+      "date_fa": "۱۴ بهمن ۱۴۰۵ – دانشگاه شهید چمران اهواز",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس ملی",
+      "why_fa": "عنوان رویداد به‌طور مشخص کاربردهای هوش مصنوعی را پوشش می‌دهد؛ فرصت ارائه پروژه‌های صنعتی و ارتباط با دانشگاه.",
+      "participation_fa": "ارسال مقاله یا شرکت علمی؛ مهلت ارسال مقاله ۳۰ دی ۱۴۰۵ گزارش شده است.",
+      "url": "https://cita2027.scu.ac.ir",
+      "source": "https://cita2027.scu.ac.ir"
+    },
+    {
+      "id": "iran-ai-governance-1405",
+      "name": "National Conference on AI and Big Data in Resilient Governance",
+      "name_fa": "اولین همایش ملی نقش هوش مصنوعی و کلان‌داده در حکمرانی تاب‌آور و مدیریت دولتی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "همدان، دانشگاه پیام نور",
+      "start": "2027-02-06",
+      "end": "2027-02-06",
+      "date_fa": "۱۷ بهمن ۱۴۰۵ – همدان، دانشگاه پیام نور استان همدان",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "همایش ملی",
+      "why_fa": "کاربرد هوش مصنوعی و کلان‌داده در حکمرانی و مدیریت دولتی؛ مناسب برای معرفی راهکارهای تصمیم‌یار، پیش‌بینی و تحلیل سیاستی.",
+      "participation_fa": "ارائه مقاله یا شرکت؛ مهلت ارسال مقاله ۷ بهمن ۱۴۰۵ اعلام شده است.",
+      "url": "https://managementai.conf.pnu.ac.ir",
+      "source": "https://telemetr.io/fa/channels/1008678760-iran_conferences"
+    },
+    {
+      "id": "iran-ai-problem-challenge-1405",
+      "name": "Iran AI Problem-Solving Challenge 1405",
+      "name_fa": "رویداد مسئله‌محور هوش مصنوعی ایران",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران، پژوهشگاه ارتباطات و فناوری اطلاعات",
+      "start": "2027-02-18",
+      "end": "2027-02-18",
+      "date_fa": "۲۹ بهمن ۱۴۰۵ – پژوهشگاه ارتباطات و فناوری اطلاعات، تهران",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "مسابقه و چالش مسئله‌محور",
+      "why_fa": "چالش حل مسائل واقعی و ارزیابی راهکارهای هوشمند؛ فرصت نمایش توان اجرایی، یافتن مسئله صنعتی و ارتباط با اکوسیستم ملی AI.",
+      "participation_fa": "ثبت‌نام از ۱ دی؛ ارسال نتایج تا ۲۰ بهمن؛ زمان‌بندی و ظرفیت ثبت‌نام را در درگاه رسمی کنترل کنید.",
+      "url": "https://challenges.iranailab.ir",
+      "source": "https://telegram.me/s/IEEEiransection?q=%23%D9%BE%DA%98%D9%88%D9%87%D8%B4%DA%AF%D8%A7%D9%87"
+    },
+    {
+      "id": "iran-ai-research-webinar-1405",
+      "name": "Cochrane AI in Evidence Synthesis Webinar",
+      "name_fa": "وبینار کاکرین: ابزارهای هوش مصنوعی برای مرورهای نظام‌مند",
+      "region": "iran",
+      "country": "ایران",
+      "city": "آنلاین، به وقت تهران",
+      "start": "2027-02-09",
+      "end": "2027-02-09",
+      "date_fa": "۲۰ بهمن ۱۴۰۵ – آنلاین، ساعت ۱۷:۳۰ تا ۱۸:۳۰",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "وبینار تخصصی",
+      "why_fa": "کاربرد AI برای خودکارسازی و نیمه‌خودکارسازی مرورهای نظام‌مند شواهد؛ موضوعی تخصصی در تلاقی هوش مصنوعی و سلامت.",
+      "participation_fa": "ثبت‌نام و حضور آنلاین؛ مناسب تیم‌های سلامت و پژوهش.",
+      "url": "https://iran.cochrane.org/fa/training/cochrane-learning-live",
+      "source": "https://iran.cochrane.org/fa/training/cochrane-learning-live"
+    },
+    {
+      "id": "iran-ai-workshop-research-1405",
+      "name": "4th Workshop on AI in Research",
+      "name_fa": "چهارمین کارگاه آموزشی کاربرد هوش مصنوعی در پژوهش",
+      "region": "iran",
+      "country": "ایران",
+      "city": "آنلاین، دانشگاه علامه امینی",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "date_fa": "۲۱ آذر ۱۴۰۵ – آنلاین، دانشگاه علامه امینی بهنمیر",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کارگاه آموزشی آنلاین",
+      "why_fa": "کارگاه کاربردی برای آشنایی و مهارت‌افزایی در استفاده از هوش مصنوعی در پژوهش؛ رویداد عمومی و قابل دسترس آنلاین.",
+      "participation_fa": "حضور مجازی آزاد؛ ساعت ۱۰ تا ۱۲.",
+      "url": "https://fanotech.ir/9s65y",
+      "source": "https://aab.ac.ir/اطلاعیه/11/"
+    },
+    {
+      "id": "iran-ai-expo-1405",
+      "name": "Iran AI Exhibition 1405",
+      "name_fa": "نمایشگاه هوش مصنوعی ۱۴۰۵ (عنوان درج‌شده در تقویم نمایشگاهی)",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران، محل دائمی نمایشگاه‌های بین‌المللی",
+      "start": "2026-12-26",
+      "end": "2026-12-29",
+      "date_fa": "۵ تا ۸ دی ۱۴۰۵ – محل دائمی نمایشگاه‌های بین‌المللی تهران (تاریخ مورد اختلاف با فهرست دیگری که ۱۲ تا ۱۵ دی درج کرده است)",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting",
+        "oil_gas",
+        "medical",
+        "urban"
+      ],
+      "type": "نمایشگاه تخصصی هوش مصنوعی",
+      "why_fa": "رویداد نمایشگاهی مستقیم در حوزه هوش مصنوعی؛ برای معرفی محصولات صنعتی، مذاکره با مشتریان و شرکای فناوری اهمیت بالقوه دارد.",
+      "participation_fa": "پیش از رزرو غرفه یا سفر، تاریخ، برگزارکننده و مجوز رویداد را مستقیماً تأیید کنید.",
+      "url": "https://expo-hub.ir/events.html?id=irfair-live-36",
+      "source": "https://digifair.ir/exhibition/131?tab=contributors"
+    },
+    {
+      "id": "iran-ai-chemistry-1405",
+      "name": "Digital Chemistry and Artificial Intelligence",
+      "name_fa": "نشست شیمی دیجیتال و هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "آنلاین",
+      "start": "",
+      "end": "",
+      "date_fa": "آبان ۱۴۰۵ – تاریخ دقیق در اطلاعیه بازنشرشده درج نشده است",
+      "date_status": "tba",
+      "usual_period_fa": "تاریخ دقیق اعلام/تأیید نشده",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "نشست تخصصی آنلاین",
+      "why_fa": "پیوند هوش مصنوعی با شیمی دیجیتال؛ می‌تواند برای کاربردهای پتروشیمی، مواد و فرایندهای صنعتی مرتبط باشد.",
+      "participation_fa": "تاریخ و لینک جلسه را از برگزارکننده/صفحه اعلام‌کننده استعلام کنید.",
+      "url": "https://skyroom.online/ch/ias/chem",
+      "source": "https://search-t.me/channel/eventai"
     }
   ]
 }
