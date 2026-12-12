@@ -46,3 +46,6 @@ Still With Editor / Submitted (do not resubmit): CO2 `JGGC-D-26-01307`, Gas `JGS
 - Packs live in articles-manuscripts `*-upload/برای-ثبت` (branch `cursor/remaining-packs-shard-a-046a` / PR #9).
 - Actions: `{"adwr-jhe": "updated:2", "avguard": "updated:1", "eign-methanol": "updated:1", "inescape": "updated:1", "lnp-stereo": "updated:1", "spe-routing": "updated:1"}`.
 - Rebased onto main after shard C merge; both shards kept.
+
+### Remaining packs shard B (12 Dec 2026 Asia/Tehran)
+AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydrologic Engineering (ASCE); `cart` → Cytotherapy; `global-eor` → Journal of Petroleum Exploration and Production Technology; `intellisys-uav` → Journal of Intelligent & Robotic Systems; `neuropredict` → Journal of Medical Systems; `stratguard-reliability` → Petroleum Geoscience. Status `pack_ready`. Packs in articles-manuscripts `*-upload/برای-ثبت` (PR #10 merged). No portal Submit/Withdraw.
