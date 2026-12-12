@@ -1487,5 +1487,37 @@
       "global-eor-jpept",
       "leakgraph-hydro"
     ]
+  },
+  "retargeted_q1_energy_dec13": {
+    "updated": "2026-12-12T20:22+00:00",
+    "executor": "AI agent (Cursor)",
+    "outcome": "pack_ready — Q1 fee-free retarget",
+    "slugs": [
+      "adwr-jhe",
+      "adwr-streamflow",
+      "eign-methanol",
+      "spe-routing",
+      "global-eor",
+      "stratguard-reliability",
+      "ccus"
+    ],
+    "journals": {
+      "adwr-jhe": "Journal of Hydrology",
+      "adwr-streamflow": "Journal of Water Resources Planning and Management (ASCE)",
+      "eign-methanol": "Chemical Engineering Journal",
+      "spe-routing": "Geoenergy Science and Engineering",
+      "global-eor": "Fuel",
+      "stratguard-reliability": "Geoenergy Science and Engineering",
+      "ccus": "Journal of Cleaner Production"
+    },
+    "actions": {
+      "adwr-jhe": "appended",
+      "adwr-streamflow": "updated:1",
+      "eign-methanol": "updated:1",
+      "spe-routing": "updated:1",
+      "global-eor": "updated:2",
+      "stratguard-reliability": "updated:1",
+      "ccus": "updated:1"
+    }
   }
 }
