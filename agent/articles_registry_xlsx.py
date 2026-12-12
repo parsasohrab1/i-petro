@@ -14,9 +14,8 @@ One row per tracked article. Sources (read-only; never writes audit-owned status
   articles/ (articles-manuscripts submodule)
   optional portal overlay JSON (EM read-only pass)
 
-Output:
+Output (overwrite in place — never create dated/versioned copies):
   exports/articles/latest.xlsx
-  exports/articles/articles-registry-YYYY-MM-DD.xlsx
   data/articles_registry_rows.json  (machine-readable mirror of Excel rows)
 """
 from __future__ import annotations
@@ -167,10 +166,6 @@ AUTHOR_LINE_RE = re.compile(
 
 def _now() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes")
-
-
-def _today() -> str:
-    return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
 
 
 def _load(path: Path, default: Any) -> Any:
@@ -955,10 +950,8 @@ def export_registry(
     )
     export_dir.mkdir(parents=True, exist_ok=True)
     latest = export_dir / "latest.xlsx"
-    dated = export_dir / f"articles-registry-{_today()}.xlsx"
     notes = list(pending_notes or [])
     write_xlsx(rows, latest, pending_notes=notes)
-    write_xlsx(rows, dated, pending_notes=notes)
     json_path = None
     if write_json:
         json_path = write_rows_json(rows)
@@ -968,7 +961,6 @@ def export_registry(
         "count": len(rows),
         "status_counts": {k: counts.get(k, 0) for k in STATUS_VALUES},
         "latest_xlsx": str(latest.relative_to(ROOT)),
-        "dated_xlsx": str(dated.relative_to(ROOT)),
         "rows_json": str(json_path.relative_to(ROOT)) if json_path else None,
         "export_dir": str(export_dir.relative_to(ROOT)),
     }

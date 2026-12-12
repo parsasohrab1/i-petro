@@ -14,7 +14,7 @@
    - **افزایش دانش فنی تا TRL5 و ثبت جدید** (`scientific_upgrade_trl5`)
    - یا **تغییر ژورنال** (`journal_change`) با ژورنال پیشنهادی + دلیل
 4. اگر ورود مسدود بود: از کاربر نام‌کاربری/رمز بخواهد، **هرگز** رمز را در فایل/ریپو ذخیره نکند؛ و **هرگز** بدون تأیید صریح کاربر submit / withdraw / approve نکند.
-5. رجیستری اکسل فارسی همه مقالات را در `exports/articles/` بازتولید کند (`latest.xlsx` + نسخهٔ تاریخ‌دار) و مسیر را در خلاصهٔ اجرا/PR بنویسد. پوشهٔ محلی ویندوز کاربر از کلود در دسترس نیست.
+5. رجیستری اکسل فارسی همه مقالات را فقط در `exports/articles/latest.xlsx` بازنویسی کند (بدون فایل تاریخ‌دار/نسخه‌دار) و مسیر را در خلاصهٔ اجرا/PR بنویسد. پوشهٔ محلی ویندوز کاربر از کلود در دسترس نیست.
 
 ## مالکیت فایل‌ها (تا اتمام پاس ممیزی)
 
@@ -37,7 +37,7 @@
 | وضعیت اجرای روزانه | `data/articles_daily_state.json` |
 | گزارش روزانه | `data/articles_daily_report.json` |
 | صف اصلاح / احیا | `data/articles_remediation_queue.json` |
-| اکسل رجیستری | `exports/articles/latest.xlsx` (+ `articles-registry-YYYY-MM-DD.xlsx`) |
+| اکسل رجیستری | `exports/articles/latest.xlsx` (بازنویسی روزانه؛ بدون نسخهٔ تاریخ‌دار) |
 | مدل داده اکسل | `data/articles_registry_rows.json` |
 | هماهنگی زنده | `docs/state.md` |
 
@@ -112,9 +112,10 @@ Run the daily rejected/remediated article process for i-petro.
    put credentials only in env for this run; never commit secrets; never submit/withdraw/approve
    without explicit user confirmation naming the article and action.
 8) For TRL5 / journal-change jobs: prepare packs on articles-manuscripts via branch+PR only.
-9) Regenerate the Persian Excel registry (openpyxl) via the daily command; ensure exports/articles/latest.xlsx
-   and a dated copy exist; also refresh data/articles_registry_rows.json. State the folder path
-   exports/articles/ in the run summary / PR / notification. Do not rely on the user's Windows clones path
+9) Regenerate the Persian Excel registry (openpyxl) via the daily command; overwrite ONLY
+   exports/articles/latest.xlsx (never create dated/versioned xlsx files); also refresh
+   data/articles_registry_rows.json. State the path exports/articles/latest.xlsx in the run
+   summary / PR / notification. Do not rely on the user's Windows clones path
    (C:\Users\asus\Documents\companies\petro pala toos\AI\products\clones\articles-products-dev\) — cloud cannot write there.
 10) Commit tracker-owned outputs (overlay, daily_*.json, remediation_queue, exports/articles/, articles_registry_rows.json).
     Summarize in short Persian with status counts.

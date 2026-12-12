@@ -150,5 +150,5 @@ jobs:
       - name: Summarize Excel path
         if: success()
         run: |
-          echo "::notice::Articles Excel registry folder: exports/articles/ (latest.xlsx + dated copy)"
+          echo "::notice::Articles Excel registry: exports/articles/latest.xlsx (overwrite only; no dated copies)"
           ls -la exports/articles/ || true

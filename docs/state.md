@@ -60,7 +60,7 @@ Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damop
 
 | Field | Value |
 |---|---|
-| Repo folder | `exports/articles/` (`latest.xlsx` + `articles-registry-YYYY-MM-DD.xlsx`) |
+| Repo folder | `exports/articles/latest.xlsx` (single file, overwritten daily — no dated copies) |
 | Rows JSON | `data/articles_registry_rows.json` |
 | Builder | `agent/articles_registry_xlsx.py` (invoked by `python -m agent articles-daily`) |
 | Project store copy | `/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/docs/articles-registry.xlsx` |
