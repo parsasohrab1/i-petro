@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-12T11:41+00:00",
+  "updated": "2026-12-12T11:57+00:00",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -1068,5 +1068,69 @@
       },
       "updated": "2026-12-12 15:11 Asia/Tehran"
     }
+  },
+  "remaining_packs_shard_c_dec12": {
+    "updated": "2026-12-12 15:27 Asia/Tehran",
+    "executor": "AI agent (Cursor)",
+    "packs": [
+      {
+        "slug": "applied-energy-petro",
+        "journal": "Journal of Cleaner Production",
+        "portal": "https://www.editorialmanager.com/jclepro/",
+        "pack": "applied-energy-petro-upload/برای-ثبت",
+        "status": "pack_ready",
+        "note": "pack_ready · mutex with ccus (same iEMS product)"
+      },
+      {
+        "slug": "ccus",
+        "journal": "Carbon Capture Science & Technology",
+        "portal": "https://www.editorialmanager.com/ccst/",
+        "pack": "ccus-upload/برای-ثبت",
+        "status": "pack_ready",
+        "note": "pack_ready_mutex_with_applied-energy-petro"
+      },
+      {
+        "slug": "healthinfo",
+        "journal": "BMC Medical Informatics and Decision Making",
+        "portal": "https://bmcmedinformdecismak.biomedcentral.com/",
+        "pack": "healthinfo-upload/برای-ثبت",
+        "status": "pack_ready",
+        "note": "pack_ready · HEALTHINFO abstract VERIFY dual-pub rules"
+      },
+      {
+        "slug": "ioch",
+        "journal": "SLAS Technology",
+        "portal": "https://mc.manuscriptcentral.com/slas",
+        "pack": "ioch-upload/برای-ثبت",
+        "status": "pack_ready",
+        "note": "pack_ready · simulated TRL5 re-run PASS 2026-12-12"
+      },
+      {
+        "slug": "nuclear-openset",
+        "journal": "Nuclear Engineering and Design",
+        "portal": "https://www.editorialmanager.com/nued/",
+        "pack": "nuclear-openset-upload/برای-ثبت",
+        "status": "pack_ready",
+        "note": "pack_ready · distinct from blocked npp-hmi"
+      },
+      {
+        "slug": "xai-clinical",
+        "journal": "Engineering Applications of Artificial Intelligence",
+        "portal": "https://www.editorialmanager.com/eaai/",
+        "pack": "xai-clinical-upload/برای-ثبت",
+        "status": "registered_do_not_resubmit",
+        "note": "Gmail Submission Confirmation 2026-12-03 — do not resubmit; pack archival",
+        "reg": "EAAI-26-40341"
+      }
+    ],
+    "matched_rows": {
+      "applied-energy-petro": 1,
+      "ccus": 1,
+      "healthinfo": 1,
+      "ioch": 1,
+      "nuclear-openset": 1,
+      "xai-clinical": 1
+    },
+    "note": "xai-clinical found already submitted as EAAI-26-40341 after Gmail check; other 5 remain pack_ready"
   }
 }
