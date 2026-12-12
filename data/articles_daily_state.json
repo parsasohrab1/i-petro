@@ -1,10 +1,11 @@
 {
-  "updated": "2026-12-12T07:20+00:00",
+  "updated": "2026-12-12T13:15+03:30",
   "credential_requests": [],
   "portal_lock": {
-    "audit_lock": true,
-    "note": "Default ON so the Article status audit worker can finish the first full portal pass without duplicate logins. Set --no-audit-lock after that pass lands.",
-    "updated": "2026-12-12T07:20+00:00"
+    "audit_lock": false,
+    "note": "Cleared after mutate pass 12 Dec: items 2–10 done; 1C JPC draft held (no final Submit until JGGC-01308 withdraw confirmed); 1A/11/12 still open. Daily tracker may write again.",
+    "updated": "2026-12-12T13:15+03:30",
+    "cleared_by": "bc-60c236a1-4e71-583e-8e72-e80de3a53507"
   },
   "rules": [
     "Never store portal passwords in this file",

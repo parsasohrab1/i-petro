@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~12:40 Asia/Tehran
+Last updated: 2026-12-12 ~13:20 Asia/Tehran
 
 ## Merged PRs (status + Excel)
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-12 ~12:40 Asia/Tehran
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
 | Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
-| `audit_lock` | **ON** until user finishes per-article portal mutate approvals |
+| `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
 
 ## Cursor Automation
 
@@ -54,14 +54,28 @@ Last updated: 2026-12-12 ~12:40 Asia/Tehran
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
 
-## Pending user actions
+## Mutate pass (12 Dec)
 
+Board: store `internal/portal-mutate-status-dec12.md`
+
+| Status | Items |
+|---|---|
+| done | 2 NED remove, 3 NED delete Incomplete, 5–6 transfer declines, 7–9 Incomplete deletes, 10 IJEPES abandon |
+| done_via_email | 4 NETJOURNAL-02660 withdraw emailed (portal still Submitted) |
+| held | **1C JPC Incomplete draft ready — no final Submit until JGGC-01308 withdrawn** |
+| blocked | 1A JGGC-01308 withdraw (emailed only), 12 WRENG (ASCE password) |
+| pending | 11 JMGM HQCA Incomplete |
+| skipped | 13 EGYR (not approved) |
+
+## Pending user / office actions
+
+- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
+- ASCE / JRNWRENG username+password once on desktop (item 12)
 - Google Drive password on headed Chrome (Sheet create) — never paste in chat
-- `mutate_actions_awaiting_user_confirm` in `data/articles_revive_queue.json` — explicit per-article confirm
-- ASCE / JRNWRENG username+password once on desktop
-- Clear `audit_lock` only after mutate approvals: `python -m agent articles-daily --no-audit-lock`
+- JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
 
 ## Safety
 
 - Never store portal/Google passwords in git
 - Daily run is read-only on portals unless a mutate is pre-approved for that article
+- **Never dual-submit ControlTune to JPC while JGGC-01308 is still live**

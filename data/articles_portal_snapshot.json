@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T11:55+03:30",
-  "source": "Editorial Manager author menus via Elsevier SSO one-time link (read-only)",
+  "updated": "2026-12-12T13:15+03:30",
+  "source": "Post-mutate EM iframe scrape 2026-12-12 + JPC new submission service",
   "account_hint": "oil.ms.sohrabi@gmail.com",
   "login": "Elsevier one-time link succeeded; SSO carried to most journals via 'Continue with Elsevier' (no password). Read-only; nothing clicked besides folder list pages and SSO.",
   "portals": [
@@ -8,28 +8,30 @@
       "url": "https://www.editorialmanager.com/jggc/",
       "logged_in": true,
       "menu_counts": {
-        "Submissions Being Processed": 2
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
           "id": "JGGC-D-26-01307",
-          "title": "Do Screening Intervals Cross Borders? Record Consistency and Conformal Calibration of CO2 Storage Capacity in the European CO2StoP Database",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
           "status": "With Editor",
           "folder": "Submissions Being Processed"
         },
         {
           "id": "JGGC-D-26-01308",
-          "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records (ControlTune - wrong journal)",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
           "status": "With Editor",
-          "folder": "Submissions Being Processed"
+          "folder": "Submissions Being Processed",
+          "note": "withdraw emailed, not confirmed"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/jgse/",
@@ -66,39 +68,23 @@
       "logged_in": true,
       "menu_counts": {
         "Submissions Sent Back to Author": 0,
-        "Incomplete Submissions": 1,
+        "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 0,
-        "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
         "Submissions with a Decision": 1,
-        "Submissions with Production Completed": 0
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
-          "id": null,
-          "title": "IPIND: An Intelligent Platform for Integrated Nanocarrier Design Using Generative AI and Multi-Objective Optimization",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 08, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
           "id": "JMADE-D-26-08860",
-          "title": "IPIND: Intelligent Platform for Integrated Nanocarrier Design — Public Transfection Benchmark, Component-Holdout Conformal Applicability Domain, and Honest Molecular-Dynamics Status",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 11, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "status": "Rejected",
+          "folder": "Submissions with a Decision"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/netjournal/",
@@ -108,135 +94,71 @@
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 1,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 1
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
           "id": "NETJOURNAL-D-26-02660",
-          "title": "Cover letter — complete Nuclear Engineering and Technology transfer To the Editors, Nuclear Engineering and Technology From: Mohammad Parsa Sohrabi, Petro Pala Toos, Tehran, Iran Email: oil.ms.sohrabi@gmail.com Title:...",
-          "submitted_or_began": "Dec 12, 2026",
-          "status_date": "Dec 12, 2026",
           "status": "Submitted to Journal",
-          "folder": "Submissions Being Processed"
+          "folder": "Submissions Being Processed",
+          "note": "withdraw emailed"
         },
         {
           "id": "NETJOURNAL-D-26-02604",
-          "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
-          "submitted_or_began": "Dec 08, 2026",
-          "status_date": "Dec 10, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "status": "Rejected",
+          "folder": "Submissions with a Decision"
         }
       ],
       "notes": "NETJOURNAL-D-26-02660 'Submitted to Journal' (cover-letter text used as title; Dec 12) is new; -02604 is Rejected Dec 10.",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/ned/",
       "logged_in": true,
       "menu_counts": {
         "Submissions Sent Back to Author": 0,
-        "Incomplete Submissions": 1,
-        "Submissions Waiting for Author's Approval": 1,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 0,
-        "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
         "Submissions with a Decision": 0,
-        "Submissions with Production Completed": 0
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
-      "manuscripts": [
-        {
-          "id": null,
-          "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
-          "id": null,
-          "title": "Title page Nuclear Engineering and Technology How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Mohammad Parsa Sohrabi Petro ...",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
-          "status": "Needs Approval",
-          "folder": "Submissions Waiting for Author's Approval"
-        }
-      ],
-      "notes": "Waiting-approval item shows no MS number yet (needs approval); its 'title' is the title-page text for the NPP paper (NETJOURNAL-D-26-02604 content, transfer ID ADVEI-D-26-14006) = wrong NPP draft. Also an Incomplete NPP-titled draft.",
-      "blockers": []
+      "manuscripts": [],
+      "notes": "Waiting Approval + Incomplete deleted in mutate pass",
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/meas/",
       "logged_in": true,
       "menu_counts": {
         "Submissions Sent Back to Author": 0,
-        "Incomplete Submissions": 3,
+        "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 2,
-        "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
         "Submissions with a Decision": 0,
-        "Submissions with Production Completed": 0
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
-          "id": null,
-          "title": "(Title not yet Supplied)",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 11, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
-          "id": null,
-          "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 07, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
-          "id": null,
-          "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 07, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
           "id": "MEAS-D-26-26938",
-          "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Condition? A Split-Protocol Audit on Public Laser-Doppler Vibration Data",
-          "submitted_or_began": "Dec 11, 2026",
-          "status_date": "Dec 12, 2026",
           "status": "With Editor",
           "folder": "Submissions Being Processed"
         },
         {
           "id": "MEAS-D-26-26460",
-          "title": "Title page Empty Conformal Sets as Out-of-Envelope Alarms on a Hydraulic Test Rig: A Matched Stable Hold-Out and a Sensor-Family Check Mohammad Parsa Sohrabi Petro Pala Toos, Tehran, Iran Corresponding author Mohammad...",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 08, 2026",
-          "status": "With Editor",
+          "status": "Submitted/With Editor",
           "folder": "Submissions Being Processed"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/epsr/",
@@ -272,92 +194,97 @@
     {
       "url": "https://www.editorialmanager.com/jprocont/",
       "logged_in": true,
-      "menu_counts": {},
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
+      },
       "manuscripts": [],
-      "notes": "Elsevier SSO ok but NO journal registration exists for oil.ms.sohrabi@gmail.com at JPROCONT ('Set up your journal registration' page, https://id.editorialmanager.com/?journalAcronym=jprocont...). Not created (mutating). So no ControlTune submission exists here.",
+      "notes": "Classic EM Incomplete=0. New submission service has 1 Incomplete ControlTune draft UUID e14a34f3-14aa-4a74-9d5e-b2e75e6ab756 (held — no Submit).",
       "blockers": [
-        "no JPROCONT registration; would need 'Create a new journal registration' (not clicked)"
-      ]
+        "final Submit held until JGGC-D-26-01308 withdrawn"
+      ],
+      "verified_at": "2026-12-12T13:15+03:30",
+      "new_submission_service": {
+        "url": "https://submit.editorialmanager.com/JPROCONT/submissions",
+        "incomplete": [
+          {
+            "uuid": "e14a34f3-14aa-4a74-9d5e-b2e75e6ab756",
+            "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?…",
+            "status": "Incomplete submission",
+            "last_updated": "2026-12-12",
+            "review_url": "https://submit.editorialmanager.com/JPROCONT/e14a34f3-14aa-4a74-9d5e-b2e75e6ab756/steps/review"
+          }
+        ]
+      }
     },
     {
       "url": "https://www.editorialmanager.com/ijepes/",
       "logged_in": true,
       "menu_counts": {
-        "Submissions Sent Back to Author": 1,
-        "all other folders": 0
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
-      "manuscripts": [
-        {
-          "id": null,
-          "title": "LoadRecal: Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
-          "status": "Sent Back to Author",
-          "folder": "Submissions Sent Back to Author",
-          "transferred_from": "Elsevier"
-        }
-      ],
-      "notes": "Terms/Privacy checkbox accepted + Continue (only action). Sent-back item is a transfer from Elsevier (no manuscript number yet); not edited/resubmitted. Folder page: authorSubmissionsSentBack.asp",
-      "blockers": []
+      "manuscripts": [],
+      "notes": "Sent Back abandoned; ENB-10856 is the live LoadRecal path",
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/jmgm/",
       "logged_in": true,
       "menu_counts": {
-        "Submissions Sent Back to Author": 1,
-        "all other folders": 0
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 1,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
           "id": null,
-          "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 09, 2026",
-          "status": "Sent Back to Author",
-          "folder": "Submissions Sent Back to Author",
-          "transferred_from": "Elsevier"
+          "title": "HQCA: A Hybrid Quantum-Classical Simulator…",
+          "status": "Incomplete",
+          "folder": "Incomplete Submissions"
         }
       ],
-      "notes": "Terms/Privacy checkbox accepted + Continue (only action). Sent-back item is a transfer from Elsevier (no manuscript number yet); not edited/resubmitted. Folder page: authorSubmissionsSentBack.asp",
-      "blockers": []
+      "notes": "Sent Back cleared into Incomplete after edit attempt; Authors/Ringgold save stuck — pending item 11",
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/jfue/",
       "logged_in": true,
       "menu_counts": {
         "Submissions Sent Back to Author": 0,
-        "Incomplete Submissions": 1,
+        "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 1,
-        "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
         "Submissions with a Decision": 0,
-        "Submissions with Production Completed": 0
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
-          "id": null,
-          "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
-          "submitted_or_began": "Dec 02, 2026",
-          "status_date": "Dec 02, 2026",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
-        },
-        {
           "id": "JFUE-D-26-16198",
-          "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
-          "submitted_or_began": "Dec 05, 2026",
-          "status_date": "Dec 05, 2026",
           "status": "With Editor",
           "folder": "Submissions Being Processed"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/apen/",
@@ -416,21 +343,13 @@
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 1,
-        "Submissions Needing Revision": 0,
-        "Revisions Sent Back to Author": 0,
-        "Incomplete Submissions Being Revised": 0,
-        "Revisions Waiting for Author's Approval": 0,
-        "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
         "Submissions with a Decision": 5,
-        "Submissions with Production Completed": 0
+        "Submissions Needing Revision": 0,
+        "Declined Revisions": 0
       },
       "manuscripts": [
         {
           "id": "ENB-D-26-10856",
-          "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 07, 2026",
           "status": "With Editor",
           "folder": "Submissions Being Processed"
         },
@@ -480,8 +399,9 @@
           "final_disposition": "Reject"
         }
       ],
-      "notes": "",
-      "blockers": []
+      "notes": " Being Processed verified post-mutate; decision list retained from prior snapshot.",
+      "blockers": [],
+      "verified_at": "2026-12-12T13:15+03:30"
     },
     {
       "url": "https://www.editorialmanager.com/eaai/",
@@ -571,5 +491,5 @@
       ]
     }
   ],
-  "note": "No passwords stored. No submit/withdraw/approve performed."
+  "note": "Mutate verify pass. JPC Incomplete lives on submit.editorialmanager.com (classic Incomplete=0)."
 }
