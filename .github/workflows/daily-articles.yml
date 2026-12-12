@@ -1,0 +1,133 @@
+name: daily-articles-tracker
+
+on:
+  schedule:
+    # 05:00 UTC ≈ 08:30 Asia/Tehran (standard); adjust if DST rules change
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      clear_audit_lock:
+        description: "Set true only after the Article status audit worker finished the first portal pass"
+        type: boolean
+        default: false
+      write_pack_stubs:
+        description: "Write TRL5 remediation stubs under outputs/"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily-articles-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so later `git pull --rebase` can resolve non-fast-forward pushes.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore article tracker state
+        uses: actions/cache/restore@v4
+        with:
+          # Tracker-owned paths only — never overlay audit status JSON from a stale cache.
+          path: |
+            data/articles_daily_report.json
+            data/articles_daily_state.json
+            data/articles_daily_reconciled.json
+            data/articles_remediation_queue.json
+            data/articles_tracker_gmail_overlay.json
+            data/articles_tracker_gmail_queries.json
+            data/articles_tracker_revival_queue.json
+            data/articles_gmail_export.json
+            outputs/articles_remediation_stubs
+          key: articles-tracker-state-${{ github.run_id }}
+          restore-keys: articles-tracker-state-
+
+      - name: Run articles daily tracker
+        env:
+          # Optional: if set, a future step may dump IMAP mail into an export JSON.
+          # Passwords must live only in GitHub Secrets — never commit them.
+          GMAIL_IMAP_USER: ${{ secrets.GMAIL_IMAP_USER }}
+          GMAIL_IMAP_PASSWORD: ${{ secrets.GMAIL_IMAP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          if [ "${{ github.event.inputs.clear_audit_lock || 'false' }}" = "true" ]; then
+            EXTRA+=(--no-audit-lock)
+          fi
+          if [ "${{ github.event.inputs.write_pack_stubs || 'false' }}" = "true" ]; then
+            EXTRA+=(--write-pack-stubs)
+          fi
+          # Prefer a pre-placed export from a Cursor Automation / previous step.
+          # Export may be full history or incremental; tracker dedupes by message id (no fixed date window).
+          if [ -f data/articles_gmail_export.json ]; then
+            EXTRA+=(--gmail-export data/articles_gmail_export.json)
+          fi
+          # Prefer audit worker revive queue (PR #116); fallback to tracker-local path.
+          if [ -f data/articles_revive_queue.json ]; then
+            EXTRA+=(--revival-queue data/articles_revive_queue.json)
+          elif [ -f data/articles_tracker_revival_queue.json ]; then
+            EXTRA+=(--revival-queue data/articles_tracker_revival_queue.json)
+          fi
+          python -m agent articles-daily "${EXTRA[@]}"
+
+      - name: Save article tracker state
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/articles_daily_report.json
+            data/articles_daily_state.json
+            data/articles_daily_reconciled.json
+            data/articles_remediation_queue.json
+            data/articles_tracker_gmail_overlay.json
+            data/articles_tracker_gmail_queries.json
+            data/articles_tracker_revival_queue.json
+            data/articles_gmail_export.json
+            outputs/articles_remediation_stubs
+          key: articles-tracker-state-${{ github.run_id }}
+
+      - name: Check repository visibility
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "private=$(gh api repos/${{ github.repository }} --jq .private)" >> "$GITHUB_OUTPUT"
+
+      # Never commit audit-owned status files (email_status / registration / worklist / ARTICLES.md).
+      - name: Commit tracker outputs (private repository only)
+        if: steps.vis.outputs.private == 'true'
+        run: |
+          git config user.name "articles-daily-tracker"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/articles_daily_report.json \
+                  data/articles_daily_state.json \
+                  data/articles_daily_reconciled.json \
+                  data/articles_remediation_queue.json \
+                  data/articles_tracker_gmail_overlay.json \
+                  data/articles_tracker_gmail_queries.json \
+                  data/articles_product_repo_map.json \
+                  docs/state.md \
+                  outputs/articles_remediation_stubs || true
+          git diff --cached --quiet || git commit -m "Daily articles tracker $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::could not push articles tracker results after 3 attempts"; exit 1
+
+      - name: Public repository - results kept in cache
+        if: steps.vis.outputs.private != 'true'
+        run: echo "::warning::Repository is public; article tracker outputs stayed in the Actions cache and were not committed."

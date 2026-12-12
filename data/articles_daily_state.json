@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-12T07:20+00:00",
+  "credential_requests": [],
+  "portal_lock": {
+    "audit_lock": true,
+    "note": "Default ON so the Article status audit worker can finish the first full portal pass without duplicate logins. Set --no-audit-lock after that pass lands.",
+    "updated": "2026-12-12T07:20+00:00"
+  },
+  "rules": [
+    "Never store portal passwords in this file",
+    "Never submit/withdraw/approve without explicit user confirmation"
+  ]
+}

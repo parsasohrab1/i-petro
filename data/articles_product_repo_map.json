@@ -1,0 +1,337 @@
+{
+  "updated": "2026-12-12",
+  "rule": "Map rejected/remediated article product folders to github.com/parsasohrab1 product repos. Prefer article_registry.repo_url; never invent private credentials.",
+  "owner": "parsasohrab1",
+  "manuscripts_repo": "https://github.com/parsasohrab1/articles-manuscripts",
+  "pickup_list": "آدرس-برداشت-برای-ثبت.txt (in articles-manuscripts when present)",
+  "by_product_key": {
+    "hqca": {
+      "repo_url": "https://github.com/parsasohrab1/HQCA-Hybrid-Quantum-Classical-Drug-Discovery",
+      "product_name": "HQCA – Hybrid quantum-classical drug discovery",
+      "registry_id": "s_iqim"
+    },
+    "stratguard": {
+      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "product_name": "StratGuard – Certified facies interpretation",
+      "registry_id": "s_eg"
+    },
+    "qshot": {
+      "repo_url": "https://github.com/parsasohrab1/articles-qshot-lab",
+      "product_name": "Shot-Budget Lab (qshot-lab)",
+      "registry_id": "s_qip"
+    },
+    "ipind": {
+      "repo_url": "https://github.com/parsasohrab1/N---Barekat---IPIND---Intelligent-Platform-for-Integrated-Nanocarrier-Design",
+      "product_name": "IPIND – Intelligent nanocarrier design",
+      "registry_id": "s_icmhi"
+    },
+    "apexasset": {
+      "repo_url": "https://github.com/parsasohrab1/-ApexAsset-AI",
+      "product_name": "ApexAsset AI – Asset life-cycle digital twin",
+      "registry_id": "s_isie"
+    },
+    "hydrogate": {
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "product_name": "HydroGate – Streamflow forecasting",
+      "registry_id": "s_hydro"
+    },
+    "fidps": {
+      "repo_url": "https://github.com/parsasohrab1/FIDPS---Intelligent-Formation-Integrity-damage-prevention-system-",
+      "product_name": "FIDPS / FCDD – Formation damage prevention",
+      "registry_id": "s_iai"
+    },
+    "qgridpart": {
+      "repo_url": "https://github.com/parsasohrab1/articles-qgrid-part",
+      "product_name": "QGrid-Part",
+      "registry_id": "s_iqicsa"
+    },
+    "gas_turbine": {
+      "repo_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine",
+      "product_name": "Gas turbine digital twin",
+      "registry_id": "s_mimar"
+    },
+    "lnp": {
+      "repo_url": "https://github.com/parsasohrab1/barekat-gen-therapy",
+      "product_name": "LNP – Gene-carrier design",
+      "registry_id": "s_aimh"
+    },
+    "qrngaudit": {
+      "repo_url": "https://github.com/parsasohrab1/articles-qrng-audit",
+      "product_name": "QRNG-Audit",
+      "registry_id": "s_quantics"
+    },
+    "pgx": {
+      "repo_url": "https://github.com/parsasohrab1/barekat-Genomics",
+      "product_name": "Genomics & pharmacogenomics platform",
+      "registry_id": "s_jimg"
+    },
+    "stretchwatch": {
+      "repo_url": "https://github.com/parsasohrab1/articles-stretchwatch-vqe",
+      "product_name": "StretchWatch – VQE starting-point quality",
+      "registry_id": "s_icqe"
+    },
+    "explainguard": {
+      "repo_url": "https://github.com/parsasohrab1/articles-explainguard-faithfulness",
+      "product_name": "ExplainGuard – Explanation faithfulness",
+      "registry_id": "s_cmi"
+    },
+    "nuclear": {
+      "repo_url": "https://github.com/parsasohrab1/Digital-twin---nuc---reac",
+      "product_name": "Nuclear reactor digital twin",
+      "registry_id": "s_front_nuc"
+    },
+    "terminals": {
+      "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "product_name": "Smart terminals & tanks",
+      "registry_id": "s_jpse"
+    },
+    "readmitcal": {
+      "repo_url": "https://github.com/parsasohrab1/articles-readmitcal-diabetes",
+      "product_name": "ReadmitCal – Readmission risk calibration (diabetes)",
+      "registry_id": "s_mie"
+    },
+    "wearshift": {
+      "repo_url": "https://github.com/parsasohrab1/articles-wearshift-har",
+      "product_name": "WearShift – Distribution shift in wearable HAR",
+      "registry_id": "s_npj"
+    },
+    "ilift": {
+      "repo_url": "https://github.com/parsasohrab1/i-lift---AI-Powered-Artificial-Lift-Management-Dashboard",
+      "product_name": "IntelliLift – Artificial lift management",
+      "registry_id": "s_pet"
+    },
+    "process_twin": {
+      "repo_url": "https://github.com/parsasohrab1/inno-Khalij-AryaSasol-MultiGrade-PE-Transition-Optimization-System-",
+      "product_name": "Petrochemical process digital twin",
+      "registry_id": "s_ps"
+    },
+    "intelligent-management-sys-energy-carbon-sustainability-": {
+      "repo_url": "https://github.com/parsasohrab1/intelligent-management-sys-energy-carbon-sustainability-",
+      "product_name": "Intelligent Energy, Carbon and Sustainability Management System (iEMS)",
+      "registry_id": "applied_energy_elsevier"
+    },
+    "Mili-Multi-Mode-Adaptive-Decision-System": {
+      "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
+      "product_name": "Mili Multi-Mode Adaptive Decision System",
+      "registry_id": "intellisys_2027_ml"
+    },
+    "iEOR": {
+      "repo_url": "https://github.com/parsasohrab1/iEOR",
+      "product_name": "Intelligent Enhanced Oil Recovery System",
+      "registry_id": "global_energy_show_2027"
+    },
+    "-Khalij-Apadana-Reformer-Methanol-Loop-Digital-Twin-System-": {
+      "repo_url": "https://github.com/parsasohrab1/-Khalij-Apadana-Reformer-Methanol-Loop-Digital-Twin-System-",
+      "product_name": "Reformer Tube Creep Life and Methanol Catalyst Degradation Prediction System (Generic Methods)",
+      "registry_id": "eign_2027_gas"
+    }
+  },
+  "by_folder": {
+    "hydrogate-streamflow-gating": {
+      "product_folder": "hydrogate-streamflow-gating",
+      "product_key": "hydrogate",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail?",
+      "journal": "Advances in Water Resources",
+      "host": "DO NOT resubmit to AWR; target applied hydrology journal (JoH/JH/WRR applied) with applied framing",
+      "reg": "ADWR-D-26-02170",
+      "remediation_themes": [
+        "scope",
+        "applied_vs_fundamental"
+      ],
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "hydroguard-hydraulic-diagnosis": {
+      "product_folder": "hydroguard-hydraulic-diagnosis",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
+      "journal": "Machines (MDPI)",
+      "host": null,
+      "reg": "—",
+      "remediation_themes": [
+        "discipline",
+        "novelty",
+        "general_significance"
+      ],
+      "guessed": false,
+      "note": "Pack folder in articles-manuscripts; use product_key repo when set, else extract from manuscripts pack."
+    },
+    "stratguard-facies-energy-geoscience": {
+      "product_folder": "stratguard-facies-energy-geoscience",
+      "product_key": "stratguard",
+      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "title": "Certified Facies Sets from Well Logs: Conformal Coverage, Per-Well Reliability and Stratigraphic Decoding",
+      "journal": "Energy Geoscience",
+      "host": "retarget higher-impact energy geoscience / SPE-style venue OR strengthen novelty+figures+field relevance",
+      "reg": "ENGEOS-D-26-00436",
+      "remediation_themes": [
+        "significance",
+        "appeal",
+        "scientific_level"
+      ],
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "leakgraph-battledim-alarms": {
+      "product_folder": "leakgraph-battledim-alarms",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",
+      "journal": "Expert Systems with Applications",
+      "host": null,
+      "reg": "ESWA-D-26-47625",
+      "remediation_themes": [
+        "novelty"
+      ],
+      "guessed": false,
+      "note": "Pack folder in articles-manuscripts; use product_key repo when set, else extract from manuscripts pack."
+    },
+    "cibm-hqca-affinity": {
+      "product_folder": "cibm-hqca-affinity",
+      "product_key": "hqca",
+      "repo_url": "https://github.com/parsasohrab1/HQCA-Hybrid-Quantum-Classical-Drug-Discovery",
+      "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction",
+      "journal": "Computers in Biology and Medicine",
+      "host": null,
+      "reg": "CIBM-D-26-07889",
+      "remediation_themes": [
+        "transfer_offer"
+      ],
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "damops-journal-of-hydrology": {
+      "product_folder": "damops-journal-of-hydrology",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "title": "DamOps: Conformal One-Month Inflow Forecasting and Stochastic Dynamic Programming",
+      "journal": "Advanced Engineering Informatics",
+      "host": null,
+      "reg": "ADVEI-D-26-13719",
+      "remediation_themes": [
+        "transfer_offer"
+      ],
+      "guessed": false,
+      "note": "Pack folder in articles-manuscripts; use product_key repo when set, else extract from manuscripts pack."
+    },
+    "eorscreen-field-sets": {
+      "product_folder": "eorscreen-field-sets",
+      "product_key": "iEOR",
+      "repo_url": "https://github.com/parsasohrab1/iEOR",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "journal": "Geoenergy Science and Engineering",
+      "host": null,
+      "reg": "GEOEN47559",
+      "remediation_themes": [
+        "transfer_offer"
+      ],
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "cityenergy-previous-year": {
+      "product_folder": "cityenergy-previous-year",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "title": "Previous-Year Hourly Electricity Forecasts the Next Year",
+      "journal": "Energy & Buildings",
+      "host": null,
+      "reg": "ENB-D-26-10504",
+      "remediation_themes": [
+        "unspecified_desk_or_content"
+      ],
+      "guessed": false,
+      "note": "Pack folder in articles-manuscripts; use product_key repo when set, else extract from manuscripts pack."
+    },
+    "gas-distribution-forecast": {
+      "product_folder": "gas-distribution-forecast",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "title": "Day-ahead Forecasting of Gas Distribution Offtake and the Balancing Margin",
+      "journal": "Energy",
+      "host": null,
+      "reg": "EGY-D-26-28952",
+      "remediation_themes": [
+        "unspecified_desk_or_content"
+      ],
+      "guessed": false,
+      "note": "Pack folder in articles-manuscripts; use product_key repo when set, else extract from manuscripts pack."
+    },
+    "ecm-gasturbine-aci": {
+      "product_folder": "ecm-gasturbine-aci",
+      "product_key": "gas_turbine",
+      "repo_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine",
+      "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed?",
+      "journal": "Advanced Engineering Informatics",
+      "host": null,
+      "reg": "ADVEI-D-26-14095",
+      "remediation_themes": [
+        "novelty"
+      ],
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "srmg-melt-index-soft-sensor": {
+      "product_folder": "srmg-melt-index-soft-sensor",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/srmg-melt-index-soft-sensor",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
+      "journal": "Advanced Engineering Informatics",
+      "host": null,
+      "reg": "ADVEI-D-26-14089",
+      "remediation_themes": [
+        "novelty"
+      ],
+      "guessed": true
+    },
+    "terminals-inventory-conformal": {
+      "product_folder": "terminals-inventory-conformal",
+      "product_key": "terminals",
+      "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "title": null,
+      "worklist_id": "ai-mdpi-inventory",
+      "host": "IJMEDI already pending; else applied inventory/health journal",
+      "reg": "EGYR-D-26-05441",
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "pgx-panel-equity": {
+      "product_folder": "pgx-panel-equity",
+      "product_key": "pgx",
+      "repo_url": "https://github.com/parsasohrab1/barekat-Genomics",
+      "title": null,
+      "worklist_id": "jimh-97692",
+      "host": "health informatics / medical AI journal",
+      "reg": null,
+      "guessed": false,
+      "note": "Mapped from article_registry / manuscripts INDEX."
+    },
+    "co2-storage": {
+      "product_folder": "co2-storage",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/co2-storage",
+      "title": null,
+      "worklist_id": "co2-storage",
+      "host": "International Journal of Greenhouse Gas Control",
+      "reg": "JGGC-D-26-01307",
+      "guessed": true
+    },
+    "barekat-Genomics": {
+      "product_folder": "barekat-Genomics",
+      "product_key": null,
+      "repo_url": "https://github.com/parsasohrab1/barekat-Genomics",
+      "title": null,
+      "worklist_id": "barekat-genomics-crmeth",
+      "host": "Cell Reports Methods",
+      "reg": "CR-METHODS-D-26-00833",
+      "guessed": true
+    }
+  },
+  "notes": [
+    "Prefer by_product_key from data/articles_export/article_registry.json.",
+    "by_folder maps reject-audit / worklist product folders to repos under github.com/parsasohrab1.",
+    "When product_key is null, the manuscripts pack folder is the content source until a dedicated product repo is linked.",
+    "Pickup list filename expected in articles-manuscripts: آدرس-برداشت-برای-ثبت.txt (create/locate if missing on default branch)."
+  ]
+}

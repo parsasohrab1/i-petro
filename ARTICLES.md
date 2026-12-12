@@ -8,6 +8,9 @@ The journal manuscript archive is a **subset of i-petro**, not a parallel status
 | Email sync | `data/articles_email_status.json` | Latest portal mail to `oil.ms.sohrabi@gmail.com` |
 | Worklist | `data/articles_worklist.json` | One-by-one fix → reupload → host-journal register |
 | Revive queue | `data/articles_revive_queue.json` | Reject/incomplete timelines + technical-upgrade vs change-journal paths |
+| Registration | `data/articles_registration_status.json` | Confirmed manuscript IDs / portal statuses |
+| Product → repo map | `data/articles_product_repo_map.json` | Rejected article product folder → `github.com/parsasohrab1/...` |
+| Daily tracker | `python -m agent articles-daily` + `docs/articles/daily-rejected-article-process.md` | Gmail reconcile, credential-gated portal asks, TRL5 remediation queue (never auto-submit) |
 | Manuscript files | `articles/` submodule → [articles-manuscripts](https://github.com/parsasohrab1/articles-manuscripts) | Word/PDF per product + `submission-archive/portal-ready/` |
 
 Clone with submodules:
