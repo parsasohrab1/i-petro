@@ -122,7 +122,7 @@ def main(argv=None):
         print(json.dumps({k: report[k] for k in (
             "updated", "reconciled_count", "needs_remediation", "credential_requests_open",
             "remediation_jobs", "audit_lock", "gmail_new_messages", "gmail_history_policy",
-            "revival_paths", "known_regs"
+            "revival_paths", "known_regs", "excel_registry"
         ) if k in report}, ensure_ascii=False, indent=2))
         return
     if a.cmd == "data-requests":

@@ -805,6 +805,55 @@ def run(
         "revive_queue_all": [i.get("id") for i in audit_items],
     }
 
+    # Persian Excel registry (tracker-owned outputs under exports/articles/).
+    excel_info: dict = {}
+    try:
+        from . import articles_registry_xlsx as registry_xlsx
+
+        pending_notes = [
+            f"audit_lock={'ON' if audit_lock else 'OFF'}",
+            f"mutate_actions_pending={len(mutate_pending)}",
+            "PC clones folder is not reachable from cloud; canonical export is exports/articles/",
+        ]
+        if portal_blocker.get("need"):
+            pending_notes.append(f"portal_login_blocker: {portal_blocker.get('need')}")
+        for m in mutate_pending[:20]:
+            pending_notes.append(
+                f"pending mutate: {m.get('article')} — {m.get('action')} ({m.get('reg')})"
+            )
+        if write:
+            excel_info = registry_xlsx.export_registry(
+                pending_notes=pending_notes,
+                sync_tasks=True,
+                audit_lock=audit_lock,
+            )
+            corr = excel_info.get("correction_tasks") or {}
+            log.append(
+                f"excel_registry rows={excel_info.get('count')} path={excel_info.get('latest_xlsx')}"
+            )
+            log.append(
+                f"correction_tasks open={corr.get('open', 0)} created={corr.get('created_this_run', 0)} "
+                f"by_performer={corr.get('created_by_performer')}"
+            )
+        else:
+            rows = registry_xlsx.build_rows()
+            excel_info = {
+                "count": len(rows),
+                "status_counts": {
+                    k: sum(1 for r in rows if r.get("article_status") == k)
+                    for k in registry_xlsx.STATUS_VALUES
+                },
+                "latest_xlsx": str(registry_xlsx.EXPORT_DIR.relative_to(ROOT) / "latest.xlsx"),
+                "export_dir": str(registry_xlsx.EXPORT_DIR.relative_to(ROOT)),
+                "dry_run": True,
+            }
+            log.append(f"excel_registry dry-run rows={excel_info.get('count')}")
+    except Exception as exc:  # pragma: no cover - surfaced in report/log
+        excel_info = {"error": str(exc)}
+        log.append(f"excel_registry_error={exc}")
+
+    report["excel_registry"] = excel_info
+
     if write:
         # Never touch AUDIT_OWNED_PATHS / ARTICLES.md
         _save(DAILY_STATE, sources["daily_state"])
@@ -849,4 +898,25 @@ def notification_lines(report: dict) -> list[str]:
         )
     for a in (report.get("articles_needing_attention") or [])[:8]:
         lines.append(f"- {a.get('id') or a.get('reg')}: {a.get('status')} / {a.get('email_stage') or '-'}")
+    excel = report.get("excel_registry") or {}
+    if excel.get("latest_xlsx") or excel.get("export_dir"):
+        counts = excel.get("status_counts") or {}
+        lines.append(
+            f"اکسل رجیستری: {excel.get('latest_xlsx') or excel.get('export_dir')} "
+            f"(n={excel.get('count', 0)}; "
+            f"داوری={counts.get('ثبت شده و در انتظار داوری', 0)} · "
+            f"انتظار ثبت={counts.get('در انتظار ثبت', 0)} · "
+            f"عوض ژورنال={counts.get('ثبت شده و باید ژورنال میزبان عوض شود', 0)} · "
+            f"رد فنی={counts.get('به دلیل فقدان بعد فنی رد شده است', 0)})"
+        )
+    elif excel.get("error"):
+        lines.append(f"اکسل رجیستری خطا: {excel.get('error')}")
+    corr = (excel.get("correction_tasks") if excel else None) or report.get("correction_tasks") or {}
+    if corr:
+        cbp = corr.get("created_by_performer") or {}
+        by = " · ".join(f"{k}={v}" for k, v in sorted(cbp.items())) or "—"
+        lines.append(
+            f"تسک اصلاح: باز={corr.get('open', 0)} · بسته={corr.get('closed', 0)} · "
+            f"ایجاد این اجرا={corr.get('created_this_run', 0)} ({by})"
+        )
     return lines
