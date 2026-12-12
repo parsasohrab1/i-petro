@@ -48,3 +48,11 @@ Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damop
 - Create Cursor Automation from docs prompt (authorized); ask coordinator if login needed.
 - Credentials: report exact site + needed fields to coordinator; never write passwords to files.
 - Portal submit/withdraw/approve: only after explicit user confirmation via coordinator, naming article + action.
+
+## Cursor Automation status (2026-12-12 ~11:00 Asia/Tehran)
+
+- Attempt by [Create Cursor daily Automation](bc-44828b55-d4ca-526f-a9b5-7f5c6fe9b7f3): **not created**.
+- Blocker: browser hit Cursor WorkOS login (`authenticator.cursor.sh`) + Cloudflare human check; no signed-in session on this desktop.
+- Need from user (via coordinator): signed-in Cursor session for the account that can manage Automations on `parsasohrab1/i-petro` — or one-time credentials / desktop sign-in for this run only (never store in repo).
+- Screenshots: `/opt/cursor/artifacts/automations-login-wall.png`, `/opt/cursor/artifacts/automations-headed.png`
+- Fallback already in PR: GitHub Actions `daily-articles-tracker` cron (`0 5 * * *` UTC).
