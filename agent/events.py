@@ -83,6 +83,11 @@ def is_upcoming(e):
     return not end or end >= date.today().isoformat()
 
 
+def dashboard_visible(e):
+    """Keep all Iran events dated in Jalali 1405 visible, including completed ones."""
+    return is_upcoming(e) or (e.get("region") == "iran" and "۱۴۰۵" in (e.get("date_fa") or ""))
+
+
 def due(state, cfg):
     last = state.get("updated")
     if not last:
@@ -96,7 +101,7 @@ def update(cfg, analyst, state, log):
     horizon = cfg.get("events", {}).get("horizon_months", 12)
     research = analyst._research(
         f"Today is {date.today().isoformat()}. Search the web for upcoming AI-related events in the next {horizon} "
-        "months that a young AI company from Istanbul/Iran should consider attending, exhibiting at or pitching at: "
+        "months that a young AI company from Istanbul/Iran should consider attending, exhibiting at or pitching at. In addition, build a complete retrospective-and-upcoming inventory of Iranian AI events held from 1405-01-01 through 1405-12-29 (Jalali), including events already completed in 1405; do not discard completed Iranian events in this Jalali year. Keep the existing global upcoming-event coverage: "
         "AI conferences and summits, technology exhibitions with AI tracks, startup/investor events, and industry "
         "fairs where AI is applied to oil and gas, aerospace, nuclear power, water, mining, medicine/health or smart "
         "cities. Cover Iran (Tehran exhibitions, national AI events, technology-exchange events of public bodies; "
@@ -110,7 +115,7 @@ def update(cfg, analyst, state, log):
         log("Events update: no research result")
         return 0
     found = analyst._structured(
-        f"Convert this research into the event list. Keep only events ending on or after {date.today().isoformat()}.\n\n"
+        f"Convert this research into the event list. Keep Iranian events held anywhere in Jalali 1405 even when they have ended; for all other regions keep only events ending on or after {date.today().isoformat()}. Preserve uncertainty and conflicting dates as to_verify, and never invent official dates.\n\n"
         + research, EVENT_SCHEMA, "medium")["events"]
     added = 0
     by_name = {e["name"].lower(): k for k, e in state["events"].items()}
