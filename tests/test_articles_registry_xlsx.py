@@ -27,6 +27,16 @@ def test_classify_status_buckets():
         reg.classify_status(email_stage="fixing", email_text="Decision letter Declined manuscript")
         == reg.STATUS_TECH_REJECT
     )
+    # Historical reject wording must not override an active_ok / with-editor paper.
+    assert (
+        reg.classify_status(
+            final_status="submitted_handling_editor",
+            email_stage="review",
+            email_text="Earlier reject then transfer; now with editor",
+            active_ok=True,
+        )
+        == reg.STATUS_REGISTERED_REVIEW
+    )
 
 
 def test_journal_portal_lookup():

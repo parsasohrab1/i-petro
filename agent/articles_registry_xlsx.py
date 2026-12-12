@@ -405,38 +405,54 @@ def classify_status(
     worklist_status: str = "",
     active_ok: bool = False,
 ) -> str:
-    """Map heterogeneous status signals onto exactly one Persian status label."""
+    """Map heterogeneous status signals onto exactly one Persian status label.
+
+    Historical note text must not override a live active submission.
+    """
     portal_blob = f"{_norm(portal_status)} {_norm(portal_folder)}".lower()
     final = _norm(final_status).lower()
     path = _norm(revive_path).lower()
     email = _norm(email_stage).lower()
     email_blob = _norm(email_text).lower()
     wl = _norm(worklist_status).lower()
-    blob = " ".join([portal_blob, final, path, email, email_blob, wl])
+    current_blob = " ".join([portal_blob, final, path, email, wl])
 
-    rejected = (
-        any(h in blob for h in REJECT_HINTS)
+    # Live / current rejection only (portal folder/status, stage, final_status).
+    current_rejected = (
+        any(h in portal_blob or h in final or h in email for h in REJECT_HINTS)
         or "rejected" in final
         or email in {"fixing", "rejected", "rejected_revive", "desk_reject"}
-        or "declined" in email_blob
-        or "decision" in email_blob and "reject" in email_blob
     )
-    awaiting = any(h in blob for h in AWAITING_HINTS) or wl in {
+    # Email subject/body may confirm a current reject, but only when the stage itself
+    # is already a reject/fixing signal — never when the paper is active_ok / with editor.
+    subject_rejected = False
+    if email in {"fixing", "rejected", "rejected_revive", "desk_reject"} or current_rejected:
+        subject_rejected = (
+            "declined" in email_blob
+            or ("decision" in email_blob and "reject" in email_blob)
+            or any(h in email_blob for h in REJECT_HINTS)
+        )
+    rejected = current_rejected or subject_rejected
+
+    awaiting = any(h in current_blob for h in AWAITING_HINTS) or wl in {
         "pending_register",
         "reject_remediated_ready_for_portal",
         "jmgm_sent_back",
         "enb_registered_ijepes_sent_back",
         "wrong_journal_then_jpc",
     }
-    active = active_ok or (
-        any(h in portal_blob or h in final or h in email for h in ACTIVE_HINTS) and not rejected
-    )
+    currently_active = any(h in portal_blob or h in final or h in email for h in ACTIVE_HINTS)
+    active = (active_ok or currently_active) and not current_rejected
 
     # Still live at the wrong host journal (e.g. ControlTune at IJGGC).
-    if "wrong_journal" in blob or (path == "change_journal" and active and not rejected):
+    if "wrong_journal" in current_blob or (path == "change_journal" and active and not current_rejected):
         return STATUS_CHANGE_JOURNAL
-    if path == "change_journal" and not rejected:
+    if path == "change_journal" and not current_rejected and not rejected:
         return STATUS_CHANGE_JOURNAL
+
+    # Live active submissions win over historical reject wording in notes.
+    if active:
+        return STATUS_REGISTERED_REVIEW
 
     # Rejected for technical / novelty / scope / originality reasons.
     if rejected or path in {
@@ -446,9 +462,6 @@ def classify_status(
         "scientific_upgrade_trl5",
     }:
         return STATUS_TECH_REJECT
-
-    if active:
-        return STATUS_REGISTERED_REVIEW
 
     if awaiting:
         return STATUS_AWAITING_REG
@@ -790,12 +803,12 @@ def build_rows(
             (reg and reg.upper() in active_ok_regs)
             or (aid in active_ok_ids)
         )
-        notes_blob = " ".join(_norm(n) for n in (row.get("notes") or []) if n)
         row["article_status"] = classify_status(
             portal_status=row.get("_portal_status", ""),
             portal_folder=row.get("_portal_folder", ""),
             email_stage=row.get("_email_stage", ""),
-            email_text=row.get("_email_text") or notes_blob,
+            # Only the latest email subject/note — never merged historical revive notes.
+            email_text=row.get("_email_text") or "",
             final_status=row.get("_final_status", ""),
             revive_path=row.get("_revive_path", ""),
             worklist_status=row.get("_worklist_status", ""),

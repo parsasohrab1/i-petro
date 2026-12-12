@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12T08:16+00:00",
+  "updated": "2026-12-12T08:19+00:00",
   "count": 117,
   "status_counts": {
-    "به دلیل فقدان بعد فنی رد شده است": 53,
+    "به دلیل فقدان بعد فنی رد شده است": 49,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-    "ثبت شده و در انتظار داوری": 15,
-    "در انتظار ثبت": 47
+    "ثبت شده و در انتظار داوری": 16,
+    "در انتظار ثبت": 50
   },
   "headers": [
     "نام مقاله",
@@ -100,25 +100,6 @@
       "pending": [
         "Retarget clinical-NLP / medical informatics venue with Persian resource contribution"
       ]
-    },
-    {
-      "id": "adwr-streamflow",
-      "reg": "",
-      "title": "adwr-streamflow",
-      "journal": "applied hydrology journal",
-      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "filename:real-data",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "worklist"
-      ],
-      "pending": []
     },
     {
       "id": "MEDIA-D-26-04616",
@@ -329,33 +310,6 @@
         "portal"
       ],
       "pending": [
-        "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
-      ]
-    },
-    {
-      "id": "gas-offtake",
-      "reg": "JGSE-D-26-02603",
-      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
-      "journal": "Gas Science and Engineering",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "https://www.editorialmanager.com/jgse/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "revive_queue",
-        "active_ok",
-        "worklist",
-        "portal",
-        "registration",
-        "email"
-      ],
-      "pending": [
-        "Confirm Decline all APEN transfer",
         "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
       ]
     },
@@ -1003,44 +957,6 @@
       ]
     },
     {
-      "id": "ADVEI-D-26-14005",
-      "reg": "ADVEI-D-26-14005",
-      "title": "Transfer Confirmed for IPIND to Materials & Design",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ADVEI-D-26-14006",
-      "reg": "ADVEI-D-26-14006",
-      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
       "id": "ilift-3w-geoen",
       "reg": "GEOEN47720",
       "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
@@ -1355,6 +1271,33 @@
       ]
     },
     {
+      "id": "gas-offtake",
+      "reg": "JGSE-D-26-02603",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
+      "journal": "Gas Science and Engineering",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "journal_url": "https://www.editorialmanager.com/jgse/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "revive_queue",
+        "active_ok",
+        "worklist",
+        "portal",
+        "registration",
+        "email"
+      ],
+      "pending": [
+        "Confirm Decline all APEN transfer",
+        "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
+      ]
+    },
+    {
       "id": "co2",
       "reg": "JGGC-D-26-01307",
       "title": "Do Screening Intervals Cross Borders? Record Consistency and Conformal Calibration of CO2 Storage Capacity in the European CO2StoP Database",
@@ -1565,6 +1508,25 @@
       "performer": "Mohammad Parsa Sohrabi",
       "sources": [
         "article_registry"
+      ],
+      "pending": []
+    },
+    {
+      "id": "adwr-streamflow",
+      "reg": "",
+      "title": "adwr-streamflow",
+      "journal": "applied hydrology journal",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "واقعی",
+      "data_evidence": "filename:real-data",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "worklist"
       ],
       "pending": []
     },
@@ -2402,6 +2364,44 @@
       "id": "JMGM-HQCA",
       "reg": "JMGM-HQCA",
       "title": "Submission requires action Sent Back",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ADVEI-D-26-14005",
+      "reg": "ADVEI-D-26-14005",
+      "title": "Transfer Confirmed for IPIND to Materials & Design",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ADVEI-D-26-14006",
+      "reg": "ADVEI-D-26-14006",
+      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
       "journal": "",
       "repo_url": "",
       "trl": "",
