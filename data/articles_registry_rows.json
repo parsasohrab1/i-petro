@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T08:42+00:00",
+  "updated": "2026-12-12T08:48+00:00",
   "count": 117,
   "status_counts": {
     "به دلیل فقدان بعد فنی رد شده است": 49,
@@ -362,7 +362,9 @@
         "registration",
         "email"
       ],
-      "pending": []
+      "pending": [
+        "GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders)"
+      ]
     },
     {
       "id": "CISESI-2026-12-0189",
@@ -1435,9 +1437,7 @@
         "reject_audit",
         "revive_queue"
       ],
-      "pending": [
-        "LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back)"
-      ]
+      "pending": []
     },
     {
       "id": "damops",
@@ -2410,10 +2410,10 @@
       "action_owner_stage": "Mohammad Parsa Sohrabi / در انتظار ثبت",
       "last_status_change": "",
       "evidence_id": "s_iqim",
-      "handled": "انجام‌نشده",
+      "handled": "انجام‌شده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_s_iqim",
-      "correction_task_status": "باز",
+      "correction_task_status": "بسته",
       "sources": [
         "article_registry"
       ],

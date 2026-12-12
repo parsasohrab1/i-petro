@@ -254,6 +254,49 @@ def test_awaiting_keeps_existing_open_task(tmp_path, monkeypatch):
     )
     assert second["open"] == 1
     assert second["closed_this_run"] == 0
+    # Still open on a third awaiting pass (opened_for preserved).
+    third = corr.sync_correction_tasks(
+        [awaiting], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert third["open"] == 1
+
+
+def test_plain_awaiting_closes_stale_task(tmp_path, monkeypatch):
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    tasks_path.write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {
+                        "id": "art_corr_s_iqim",
+                        "article_id": "s_iqim",
+                        "assignee_name": "Mohammad Parsa Sohrabi",
+                        "status": "باز",
+                        "required_action": corr.ACTION_RESUBMIT,
+                        "article_status": reg.STATUS_AWAITING_REG,
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    row = {
+        "id": "s_iqim",
+        "title": "IQIM",
+        "performer": "Mohammad Parsa Sohrabi",
+        "article_status": reg.STATUS_AWAITING_REG,
+        "portal_mutates": [],
+    }
+    info = corr.sync_correction_tasks(
+        [row], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert info["open"] == 0
+    assert info["closed_this_run"] >= 1
+    task = json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"][0]
+    assert task["status"] == "بسته"
+    assert task["closed_reason"] == "no_longer_needs_correction"
 
 
 def test_duplicate_reg_tasks_collapsed(tmp_path, monkeypatch):

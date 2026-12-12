@@ -230,6 +230,22 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     # Keep manuscript `reg` separate from display evidence_id (which may fall back to article id).
     reg_value = manuscript_reg_key(row) or _norm((existing or {}).get("reg")).upper()
     evidence = evidence_id_for(row)
+    correction_actions = {ACTION_TECH, ACTION_JOURNAL, ACTION_SENT_BACK, ACTION_PORTAL}
+    opened_for = _norm((existing or {}).get("opened_for"))
+    if not opened_for:
+        prev_action = _norm((existing or {}).get("required_action"))
+        if prev_action in correction_actions:
+            opened_for = prev_action
+        elif portal_mutates_for(row):
+            opened_for = ACTION_PORTAL
+        elif _is_sent_back(row):
+            opened_for = ACTION_SENT_BACK
+        elif (row.get("article_status") or "") == STATUS_CHANGE_JOURNAL:
+            opened_for = ACTION_JOURNAL
+        elif (row.get("article_status") or "") == STATUS_TECH_REJECT:
+            opened_for = ACTION_TECH
+        else:
+            opened_for = action
     task = {
         "id": tid,
         "article_id": article_id,
@@ -239,6 +255,7 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
         "assignee_name": performer,
         "assignee": PERFORMER_MEMBER_IDS.get(performer, (existing or {}).get("assignee") or ""),
         "required_action": action,
+        "opened_for": opened_for,
         "next_step": next_step_for(row, action),
         "evidence_id": evidence,
         "stage": stage_label_for(row),
@@ -344,16 +361,35 @@ def sync_correction_tasks(
             continue
 
         if not need and existing:
-            # Keep open tasks open through awaiting/resubmit until registered.
-            # Only close on registered_clean (handled above).
+            # Keep open through awaiting/resubmit only when the task was opened for a
+            # real correction (reject / journal / sent-back / portal). Otherwise close
+            # stale tasks on plain awaiting rows (e.g. s_iqim).
             task = build_task_from_row(row, existing=existing)
-            # Force stay open when still not registered.
-            if not is_registered_clean(row):
+            opened_for = _norm(existing.get("opened_for") or existing.get("required_action"))
+            # Portal-only opens close once mutates clear (need becomes false). Keep
+            # reject/journal/sent-back tasks open through awaiting resubmit.
+            keep_open = (row.get("article_status") or "") == STATUS_AWAITING_REG and opened_for in {
+                ACTION_TECH,
+                ACTION_JOURNAL,
+                ACTION_SENT_BACK,
+            }
+            if keep_open and not is_registered_clean(row):
                 task["status"] = TASK_OPEN
                 task["status_en"] = TASK_OPEN_EN
                 task.pop("closed_at", None)
                 task.pop("closed_reason", None)
-            updated += 1
+                updated += 1
+            else:
+                task["status"] = TASK_DONE
+                task["status_en"] = TASK_DONE_EN
+                if existing.get("status") != TASK_DONE:
+                    task["closed_at"] = _now()
+                    task["closed_reason"] = "no_longer_needs_correction"
+                    closed += 1
+                else:
+                    task["closed_at"] = existing.get("closed_at") or task.get("closed_at")
+                    task["closed_reason"] = existing.get("closed_reason") or "no_longer_needs_correction"
+                    updated += 1
             tasks.append(task)
             seen_task_ids.add(task["id"])
             seen_articles.add(aid)

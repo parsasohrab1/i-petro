@@ -94,6 +94,22 @@ def test_portal_mutate_product_label_scoped_match():
         mutate_article="LoadRecal",
         mutate_reg="IJEPES Sent Back",
     )
+    # Transfer-offer prose is not a Sent Back host hint (GridGuard / ADVEI).
+    assert reg.portal_mutate_matches_row(
+        article_id="gridguard",
+        reg="EPSR-D-26-12747",
+        mutate_article="GridGuard",
+        mutate_reg="ADVEI transfer reminders",
+    )
+    # JMGM Sent Back must not attach to an unrelated HQCA-product conference row.
+    assert not reg.portal_mutate_matches_row(
+        article_id="s_iqim",
+        reg="",
+        product="hqca",
+        journal="IQIM 2027",
+        mutate_article="HQCA",
+        mutate_reg="JMGM Sent Back",
+    )
     # HQCA + JMGM hint → hqca-jmgm / JMGM-HQCA, not hqca-cibm.
     assert reg.portal_mutate_matches_row(
         article_id="hqca-jmgm",

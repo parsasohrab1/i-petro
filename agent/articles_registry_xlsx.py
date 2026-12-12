@@ -338,23 +338,23 @@ def portal_mutate_matches_row(
     id_tokens = _hyphen_tokens(aid)
     if not art_tokens:
         return False
-    id_hit = aid == m_art or art_tokens <= id_tokens
-    product_hit = bool(product_l and product_l == m_art)
-    if not (id_hit or product_hit):
+    exact_hit = aid == m_art or bool(product_l and product_l == m_art)
+    token_hit = (not exact_hit) and art_tokens <= id_tokens
+    if not (exact_hit or token_hit):
         return False
 
-    # Descriptive mutate regs (IJEPES Sent Back / JMGM Sent Back) scope the product hit.
+    # Only "{JOURNAL} Sent Back" scopes the match (IJEPES/JMGM). Transfer-offer
+    # prose like "ADVEI transfer reminders" is not a host hint — GridGuard must
+    # still match — but JMGM Sent Back must not land on an unrelated HQCA product.
+    scope = None
     if m_reg:
-        hints = {
-            t
-            for t in re.findall(r"[A-Za-z]{3,}", m_reg.lower())
-            if t not in _MUTATE_REG_STOPWORDS and t not in art_tokens
-        }
-        if hints:
-            blob = f"{aid} {row_reg} {_norm(journal)}".lower()
-            primary = max(hints, key=len)
-            if primary not in blob:
-                return False
+        m_scope = re.match(r"^([A-Za-z]{2,20})\s+Sent\s+Back\b", m_reg, flags=re.I)
+        if m_scope:
+            scope = m_scope.group(1).lower()
+    if scope:
+        blob = f"{aid} {row_reg} {_norm(journal)}".lower()
+        if scope not in blob:
+            return False
     return True
 
 
@@ -389,14 +389,25 @@ def journal_portal(journal: str, explicit: str | None = None) -> str:
     return ""
 
 
-def _merge_row(dst: dict, src: dict) -> dict:
+def _merge_row(dst: dict, src: dict, *, merge_portal_mutates: bool = True) -> dict:
+    """Merge src into dst. Title-collapse passes merge_portal_mutates=False so a
+    product orphan's mutate notes cannot spill onto a different-host sibling."""
+    list_keys = {"notes", "evidence", "pending", "sources"}
+    if merge_portal_mutates:
+        list_keys = set(list_keys) | {"portal_mutates"}
     for k, v in src.items():
         if v in (None, "", [], {}):
             continue
-        if k in {"notes", "evidence", "pending", "sources", "portal_mutates"} and isinstance(v, list):
+        if k == "portal_mutates" and not merge_portal_mutates:
+            continue
+        if k in list_keys and isinstance(v, list):
             cur = dst.get(k)
             if not isinstance(cur, list):
                 cur = [cur] if cur not in (None, "", [], {}) else []
+            # When skipping portal mutate spill, also drop those labels from pending.
+            if k == "pending" and not merge_portal_mutates:
+                spill = {str(x) for x in (src.get("portal_mutates") or [])}
+                v = [item for item in v if str(item) not in spill]
             dst[k] = list(dict.fromkeys([*cur, *v]))
             continue
         if k not in dst or dst[k] in (None, "", [], {}):
@@ -1100,13 +1111,14 @@ def build_rows(
         else:
             _merge_row(prev, row)
 
-    # Also collapse duplicate titles without regs when title matches a reg row
+    # Also collapse duplicate titles without regs when title matches a reg row.
+    # Do not spill portal_mutates across title merges (different host/manuscript).
     titled = {_key_title(r.get("title") or ""): r for r in by_reg.values() if r.get("title")}
     kept_orphans = []
     for row in orphans:
         tk = _key_title(row.get("title") or "")
         if tk and tk in titled:
-            _merge_row(titled[tk], row)
+            _merge_row(titled[tk], row, merge_portal_mutates=False)
         else:
             kept_orphans.append(row)
 
