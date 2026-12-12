@@ -11,7 +11,7 @@
     "asoc_rejected": "ASOC-D-26-22354",
     "note": " | [2026-12-12 23:07 Asia/Tehran] ASOC rejected; JSTARS pack refreshed under articles-manuscripts/journal-change/aquiferguard-jstars. No Gmail ScholarOne confirmation found in this pass — user must verify portal before second submit."
   },
-  "updated": "2026-12-12T19:37+00:00",
+  "updated": "2026-12-12T20:27+00:00",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -1519,5 +1519,55 @@
       "stratguard-reliability": "updated:1",
       "ccus": "updated:1"
     }
+  },
+  "retargeted_q1_batch_b_dec13": {
+    "updated": "2026-12-12 23:57 Asia/Tehran",
+    "executor": "AI agent (Cursor)",
+    "packs": [
+      {
+        "slug": "healthinfo",
+        "journal": "IJMI",
+        "portal": "https://www.editorialmanager.com/ijmi/",
+        "pack": "retargeted-q1/healthinfo/برای-ثبت"
+      },
+      {
+        "slug": "ioch",
+        "journal": "CMPB",
+        "portal": "https://www.editorialmanager.com/cmpb/",
+        "pack": "retargeted-q1/ioch/برای-ثبت"
+      },
+      {
+        "slug": "aquiferguard-jstars",
+        "journal": "EMS",
+        "portal": "https://www.editorialmanager.com/envsoft/",
+        "pack": "retargeted-q1/aquiferguard-jstars/برای-ثبت"
+      },
+      {
+        "slug": "telecare-bmcmi",
+        "journal": "JMS",
+        "portal": "https://www.editorialmanager.com/jmeds/",
+        "pack": "retargeted-q1/telecare-bmcmi/برای-ثبت"
+      },
+      {
+        "slug": "omicsguard-bib",
+        "journal": "CBM",
+        "portal": "https://www.editorialmanager.com/cbm/",
+        "pack": "retargeted-q1/omicsguard-bib/برای-ثبت"
+      },
+      {
+        "slug": "hqca-jmgm",
+        "journal": "JCIM",
+        "portal": "https://pubs.acs.org/journal/jcisd8",
+        "pack": "retargeted-q1/hqca-jmgm/برای-ثبت",
+        "user_decision": "abandon OR complete JMGM-D-26-03651 Sent Back"
+      },
+      {
+        "slug": "leakgraph-hydro",
+        "journal": "ASCE JWRPM",
+        "portal": "https://ascelibrary.org/journal/jwrmd5",
+        "pack": "retargeted-q1/leakgraph-hydro/برای-ثبت",
+        "note": "ONE path; WRENG-8084 Sent Back"
+      }
+    ]
   }
 }
