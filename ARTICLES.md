@@ -61,3 +61,10 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Canonical packs: articles-manuscripts `retargeted-q1/<slug>/برای-ثبت` (branch `cursor/retarget-q1-energy-3eb2`). Older `*-upload` / journal-change folders marked SUPERSEDED.
 - MUTEX: adwr-jhe XOR adwr-streamflow; ccus XOR applied-energy-petro; no dual HydroGate HYDROL90703; no dual EGYR EORScreen.
 - Actions: `{"adwr-jhe": "appended", "adwr-streamflow": "updated:1", "eign-methanol": "updated:1", "spe-routing": "updated:1", "global-eor": "updated:2", "stratguard-reliability": "updated:1", "ccus": "updated:1"}`.
+
+### Retargeted Q1 fee-free Batch B (13 Dec 2026 Asia/Tehran)
+- Executor: `AI agent (Cursor)`.
+- Seven packs: healthinfo→IJMI; ioch→CMPB; aquiferguard-jstars→EMS; telecare-bmcmi→JMS; omicsguard-bib→CBM; hqca-jmgm→JCIM (pending JMGM Sent Back decision); leakgraph-hydro→ASCE JWRPM (note WRENG-8084; one path).
+- Packs in `articles-manuscripts/retargeted-q1/<slug>/برای-ثبت`.
+- Updated: 2026-12-12 23:57 Asia/Tehran.
+
