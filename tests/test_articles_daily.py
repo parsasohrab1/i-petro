@@ -88,6 +88,10 @@ def test_normalize_audit_revive_queue():
                 "id": "fuel-incomplete-duplicate",
                 "revive_path": "portal_cleanup",
             },
+            {
+                "id": "npp-anucene-prior",
+                "revive_path": "merged_into_npp-hmi",
+            },
         ]
     })
     by_id = {i["id"]: i for i in items}
@@ -96,6 +100,7 @@ def test_normalize_audit_revive_queue():
     assert by_id["ipind"]["revival_path"] == "journal_change"  # then IJP after TRL5
     assert by_id["gridguard"]["revival_path"] == "journal_change"
     assert by_id["uavguard"]["track_mode"] == "monitor"
+    assert by_id["npp-anucene-prior"]["track_mode"] == "monitor"
     assert by_id["hqca-jmgm"]["track_mode"] == "portal_action"
     assert by_id["fuel-incomplete-duplicate"]["track_mode"] == "portal_action"
     force = daily.active_revive_force_items(items)

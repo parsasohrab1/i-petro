@@ -154,7 +154,11 @@ def normalize_audit_revive_items(audit_revive: dict) -> list[dict]:
     out = []
     for row in audit_revive.get("revive_queue") or []:
         path = (row.get("revive_path") or "").strip().lower()
-        if path in MONITOR_REVIVE_PATHS or path.startswith("none_monitor"):
+        if (
+            path in MONITOR_REVIVE_PATHS
+            or path.startswith("none_monitor")
+            or path.startswith("merged_into_")
+        ):
             track_mode = "monitor"
             kind_hint = "monitor"
             force = False
