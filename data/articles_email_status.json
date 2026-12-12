@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T13:15+03:30",
+  "updated": "2026-12-12 17:54 Asia/Tehran",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
@@ -57,11 +57,11 @@
     {
       "reg": "JPSE-D-26-00829",
       "subject": "Decision JPSE rejected",
-      "bucket": "done",
-      "stage": "superseded_by_egyr",
+      "bucket": "todo",
+      "stage": "rejected",
       "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Do not return to JPSE; EGYR-D-26-05441 holds inventory paper."
+      "date": "2026-12-12",
+      "note": "Do not return to JPSE; EGYR-D-26-05441 holds inventory paper. | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "GEOEN47720",
@@ -141,22 +141,28 @@
       "reg": "ai-4753624",
       "subject": "[AI] Manuscript ID: ai-4753624 - Declined for Publication",
       "bucket": "todo",
-      "stage": "fixing",
-      "from": "mdpi.com"
+      "stage": "rejected",
+      "from": "mdpi.com",
+      "date": "2026-12-12",
+      "note": " | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "hydrology-4687792",
       "subject": "[Hydrology] Declined for Publication",
       "bucket": "todo",
-      "stage": "fixing",
-      "from": "mdpi.com"
+      "stage": "rejected",
+      "from": "mdpi.com",
+      "date": "2026-12-12",
+      "note": " | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "machines-4711156",
       "subject": "[Machines] Declined for Publication",
       "bucket": "todo",
-      "stage": "fixing",
-      "from": "mdpi.com"
+      "stage": "rejected",
+      "from": "mdpi.com",
+      "date": "2026-12-12",
+      "note": " | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "97649",
@@ -190,8 +196,10 @@
       "reg": "ADVEI-D-26-14095",
       "subject": "Decision on submission to Advanced Engineering Informatics",
       "bucket": "todo",
-      "stage": "fixing",
-      "from": "editorialmanager.com"
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-12",
+      "note": " | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "ADVEI-D-26-14089",
@@ -203,10 +211,11 @@
     {
       "reg": "ADVEI-D-26-14033",
       "subject": "Decision on submission to Advanced Engineering Informatics",
-      "bucket": "done",
-      "stage": "fixed_reuploaded",
+      "bucket": "todo",
+      "stage": "rejected",
       "from": "editorialmanager.com",
-      "note": "Rejected at Advanced Engineering Informatics. Resubmitted and registered at International Journal of Greenhouse Gas Control as JGGC-D-26-01307. Do not continue the AEI transfer."
+      "note": "Rejected at Advanced Engineering Informatics. Resubmitted and registered at International Journal of Greenhouse Gas Control as JGGC-D-26-01307. Do not continue the AEI transfer. | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12",
+      "date": "2026-12-12"
     },
     {
       "reg": "ADWR-D-26-02170",
@@ -219,8 +228,10 @@
       "reg": "APEN-D-26-30105",
       "subject": "Your submission to Applied Energy / Decision",
       "bucket": "todo",
-      "stage": "fixing",
-      "from": "editorialmanager.com"
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-12",
+      "note": " | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "EGY-D-26-28952",
@@ -368,10 +379,10 @@
     {
       "reg": "APEN-D-26-31176",
       "subject": "Portal: Completed - Reject",
-      "bucket": "doing",
-      "stage": "decline_transfer",
+      "bucket": "todo",
+      "stage": "rejected",
       "date": "2026-12-12",
-      "note": "Rejected; JGSE holds gas paper. Decline transfer reminders after confirm.",
+      "note": "Rejected; JGSE holds gas paper. Decline transfer reminders after confirm. | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12",
       "from": "editorialmanager.com"
     },
     {
@@ -512,11 +523,11 @@
     {
       "reg": "ENGEOS-D-26-00436",
       "subject": "Decision Energy Geoscience rejected",
-      "bucket": "done",
-      "stage": "superseded_by_cageo",
+      "bucket": "todo",
+      "stage": "rejected",
       "from": "editorialmanager.com",
-      "date": "2026-11-06",
-      "note": "Now CAGEO-D-26-02428"
+      "date": "2026-12-12",
+      "note": "Now CAGEO-D-26-02428 | Gmail decision = rejected; registry sync dec12 | Gmail decision = rejected; registry sync dec12"
     },
     {
       "reg": "EGYR-Incomplete",
@@ -568,6 +579,24 @@
       "date": "2026-12-12",
       "note": "Draft UUID e14a34f3… on review step. Submit only after JGGC-01308 withdraw confirmed or user override.",
       "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ENB-D-26-10504",
+      "subject": "Gmail decision = rejected (ENB-D-26-10504)",
+      "bucket": "todo",
+      "stage": "rejected",
+      "date": "2026-12-12",
+      "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12",
+      "from": "gmail-reconcile-dec12"
+    },
+    {
+      "reg": "GEOEN47559",
+      "subject": "Gmail decision = rejected (GEOEN47559)",
+      "bucket": "todo",
+      "stage": "rejected",
+      "date": "2026-12-12",
+      "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12",
+      "from": "gmail-reconcile-dec12"
     }
   ]
 }
