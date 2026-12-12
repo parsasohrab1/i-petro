@@ -41,3 +41,8 @@ Still With Editor / Submitted (do not resubmit): CO2 `JGGC-D-26-01307`, Gas `JGS
 - Manuscripts PR branch: `cursor/remaining-packs-shard-c-84e6`.
 - Updated: 2026-12-12 15:26 Asia/Tehran.
 
+### Remaining packs shard A (12 Dec 2026)
+- Updated `2026-12-12 15:31 Asia/Tehran` by AI agent: six packs marked `pack_ready` (adwr-jhe, avguard, eign-methanol, inescape, lnp-stereo, spe-routing).
+- Packs live in articles-manuscripts `*-upload/برای-ثبت` (branch `cursor/remaining-packs-shard-a-046a` / PR #9).
+- Actions: `{"adwr-jhe": "updated:2", "avguard": "updated:1", "eign-methanol": "updated:1", "inescape": "updated:1", "lnp-stereo": "updated:1", "spe-routing": "updated:1"}`.
+- Rebased onto main after shard C merge; both shards kept.
