@@ -259,7 +259,7 @@ def render(cfg, state, run_info=None):
     keep = ("id", "title", "country", "buyer", "source", "market", "line", "sector", "deadline", "deadline_fa",
             "days_left", "url", "status", "keyword_score", "domains", "analysis", "partners", "files",
             "draft_saved_to", "facts", "setad_number", "tracking")
-    ev = sorted((e for e in events.load()["events"].values() if events.is_upcoming(e)),
+    ev = sorted((e for e in events.load()["events"].values() if events.dashboard_visible(e)),
                 key=lambda e: (e.get("start") or "9999", e.get("name", "")))
     pt = sorted(partners.load()["companies"].values(), key=lambda p: (p["country"], p["name"]))
     data = {"labels": cfg.get("domain_labels_fa", {}), "statuses": store.STATUSES, "stages": store.STAGES, "active": sorted(store.ACTIVE),
