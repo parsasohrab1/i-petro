@@ -100,7 +100,7 @@ const PAGES = {
    tabs:[['all','همه'],['mine','بدون مسئول'],['overdue','سررسیدشده']]},
  investors:{note:'صندوق‌های خطرپذیر، سرمایه‌گذاران شرکتی و شتاب‌دهنده‌های جهان در حوزه‌های هوش مصنوعی شرکت – به‌روزرسانی هفتگی. ارقام از منبع ذکرشده‌اند و ممکن است قدیمی باشند؛ پیش از مذاکره با سایت رسمی تطبیق دهید.',
    tabs:[['all','همه'],['selected','منتخب (ایمیل معرفی)'],['vc','صندوق خطرپذیر'],['cvc','سرمایه‌گذار شرکتی'],['accelerator','شتاب‌دهنده']]},
- events:{note:'رویدادهای هوش مصنوعی و حوزه‌های انرژی، پزشکی، هوانوردی، هسته‌ای و شهری در ایران و جهان – به‌روزرسانی روزانه.',
+ events:{note:'تقویم رویدادهای هوش مصنوعی ایران در سال ۱۴۰۵ (شامل رویدادهای برگزارشده و پیش‌رو) و رویدادهای بین‌المللی آینده؛ تاریخ‌های تأییدنشده با برچسب نیاز به تأیید مشخص شده‌اند. به‌روزرسانی روزانه.',
    tabs:[['iran','ایران'],['world','جهان'],['all','همه']]}};
 let page='international', tab='list';
 try{const s=JSON.parse(localStorage.getItem('scb-view')||'{}');if(PAGES[s.page]){page=s.page;tab=s.tab}}catch(e){}
@@ -126,7 +126,7 @@ function tenders(){const s=sel.value,qq=q();return DATA.tenders.filter(t=>inPage
 function kpis(){let items;
  if(page==='tracking'){const a=DATA.tenders.filter(t=>ACTIVE.has(t.status)),today=new Date().toISOString().slice(0,10),c=k=>a.filter(t=>((t.tracking||{}).stage||'identified')===k).length;items=[['پروژه‌ی فعال',a.length],['بدون مسئول',a.filter(t=>!(t.tracking||{}).owner).length],['دریافت مدارک',c('documents')],['ایمیل به شریک',c('partner_email')],['پروپوزال',c('proposal')],['سررسیدشده',a.filter(t=>(t.tracking||{}).next_date&&t.tracking.next_date<=today).length]]}
  else if(page==='investors'){const v=DATA.investors,c=t=>v.filter(x=>x.type===t).length;items=[['کل',v.length],['صندوق خطرپذیر',c('vc')],['سرمایه‌گذار شرکتی',c('cvc')],['شتاب‌دهنده',c('accelerator')],['در حال مذاکره',v.filter(x=>['contacted','meeting','due_diligence','term_sheet'].includes(x.status)).length]]}
- else if(page==='events'){const e=DATA.events;items=[['رویداد پیش رو',e.length],['ایران',e.filter(x=>x.region==='iran').length],['جهان',e.filter(x=>x.region==='world').length],
+ else if(page==='events'){const e=DATA.events;items=[['کل رویدادهای نمایش‌داده‌شده',e.length],['ایران',e.filter(x=>x.region==='iran').length],['جهان',e.filter(x=>x.region==='world').length],
    ['تاریخ اعلام نشده',e.filter(x=>x.date_status==='tba').length],['در حال بررسی',e.filter(x=>x.status==='considering').length],['ثبت‌نام شد',e.filter(x=>['registered','attending'].includes(x.status)).length]]}
  else{const t=DATA.tenders.filter(inPage),c=s=>t.filter(x=>x.status===s).length;
   items=[['فعال',t.filter(x=>ACTIVE.has(x.status)).length],['جدید',c('new')],['در جست‌وجوی شریک',c('partner_search')+c('mou_negotiation')],
