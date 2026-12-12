@@ -31,6 +31,14 @@ Last updated: 2026-12-12 ~11:05 Asia/Tehran
 
 Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damops, leakgraph-envsoft, omicsguard, barekat-crmethods, hqca-jmgm, loadrecal-ijepes, fuel-incomplete-duplicate, jimh-batch.
 
+## Portal read-only pass (2026-12-12 ~11:55 Asia/Tehran)
+
+- Elsevier SSO via one-time email link succeeded; most EM journals read.
+- Snapshot: `data/articles_portal_snapshot.json`.
+- Key correction: `ENB-D-26-10852` HVAC is **Completed-Reject** on portal.
+- Still blocked: JRNWRENG ASCE username/password.
+- Mutate actions still await explicit user confirm (12-item list in revive_queue).
+
 ## Credential blocker (ask user; never store in files)
 
 - Account hint: `oil.ms.sohrabi@gmail.com`

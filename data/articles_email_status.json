@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12T11:15+03:30",
+  "updated": "2026-12-12T11:55+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Full Gmail history audited through 2026-12-12 (Asia/Tehran). Portals not re-checked inside EM (login blocked). Current status = latest message per manuscript ID. See data/articles_revive_queue.json for revive paths. Reconciled with gmail-submission-timeline-raw.json (140 envelopes / 50 decisions).",
+  "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
     {
       "reg": "amiajnl-2026-021633",
@@ -220,21 +220,19 @@
     },
     {
       "reg": "HYDROL90741",
-      "subject": "Editor decision Rejected Insufficient Impact",
+      "subject": "Portal: Rejected DamOps",
       "bucket": "todo",
       "stage": "rejected_revive",
-      "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "DamOps JoH rejected. Technical upgrade + change journal (ASCE WRPM / JoH Regional)."
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "HYDROL90703",
-      "subject": "Confirming submission to Journal of Hydrology",
-      "bucket": "doing",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-05",
-      "note": "Submission receipt only; manuscript number HYDROL90703. Editorial Manager will next assign an editor; do not label under review yet."
+      "subject": "Portal: Editor Assigned",
+      "bucket": "done",
+      "stage": "with_editor",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "ASOC-D-26-22354",
@@ -265,21 +263,20 @@
     },
     {
       "reg": "ENB-D-26-10852",
-      "subject": "Confirming HVAC Energy & Buildings",
-      "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Do not also BSERT."
+      "subject": "Portal: Completed - Reject HVAC",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "date": "2026-12-12",
+      "note": "PORTAL CORRECTION: previously treated as submitted OK; ENB shows Completed-Reject. Revive needed.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "MEAS-D-26-26460",
-      "subject": "HydroGuard Measurement submitted",
+      "subject": "Portal: With Editor HydroGuard",
       "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Not UAVGuard."
+      "stage": "with_editor",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "EGYR-D-26-05440",
@@ -307,120 +304,115 @@
     },
     {
       "reg": "ENB-D-26-10855",
-      "subject": "Confirming your submission to Energy & Buildings",
-      "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Receipt only. Gas-turbine NOx paper after ADVEI-D-26-14095. Not the propane manuscript JFUE-D-26-16198."
+      "subject": "Portal: Completed - Reject NOx ENB",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "ENB-D-26-10856",
-      "subject": "Confirming LoadRecal Energy & Buildings",
+      "subject": "Portal: With Editor LoadRecal",
       "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Keep; coordinate IJEPES Sent Back to avoid dual submission."
+      "stage": "with_editor",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JFUE-D-26-16198",
-      "subject": "Confirming Fuel propane + Editor handles; Incomplete duplicate reminder",
-      "bucket": "doing",
-      "stage": "with_editor_plus_incomplete_cleanup",
-      "from": "editorialmanager.com",
-      "date": "2026-12-09",
-      "note": "Main MS with editor. Incomplete same-title draft still open — delete after confirm."
+      "subject": "Portal: With Editor propane",
+      "bucket": "done",
+      "stage": "with_editor",
+      "date": "2026-12-12",
+      "note": "Incomplete duplicate same title still present.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JGGC-D-26-01307",
-      "subject": "Confirming / handling editor IJGGC CO2",
+      "subject": "Portal: With Editor",
       "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-09",
-      "note": "CO2 storage registered. Do not resubmit."
+      "stage": "with_editor",
+      "date": "2026-12-12",
+      "note": "Portal verified Submissions Being Processed / With Editor.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JGGC-D-26-01308",
-      "subject": "Confirming IJGGC ControlTune (WRONG journal) + author Withdrawal email",
+      "subject": "Portal: With Editor — WRONG journal ControlTune",
       "bucket": "todo",
       "stage": "wrong_journal_withdraw",
-      "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "ControlTune PI-tuning paper wrongly at IJGGC. Author emailed withdrawal 11 Dec. Await portal Withdraw confirm then submit Journal of Process Control."
+      "date": "2026-12-12",
+      "note": "Still With Editor at IJGGC. Withdraw after user confirm; then register JPC (no JPROCONT account yet).",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JGSE-D-26-02603",
-      "subject": "Confirming + Editor handles Gas Science and Engineering",
+      "subject": "Portal: With Editor",
       "bucket": "done",
       "stage": "with_editor",
-      "from": "editorialmanager.com",
-      "date": "2026-12-10",
-      "note": "Gas offtake registered. Decline APEN-D-26-31176 transfer reminders."
+      "date": "2026-12-12",
+      "note": "Gas offtake verified With Editor.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "APEN-D-26-31176",
-      "subject": "APEN desk reject + Transfer Reminder still open",
+      "subject": "Portal: Completed - Reject",
       "bucket": "doing",
       "stage": "decline_transfer",
-      "from": "submissions.elsevier.com",
-      "date": "2026-12-08",
-      "note": "Already at JGSE-D-26-02603. User must Decline all APEN transfer."
+      "date": "2026-12-12",
+      "note": "Rejected; JGSE holds gas paper. Decline transfer reminders after confirm.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JMADE-D-26-08860",
-      "subject": "Decision Materials & Design — rejected",
+      "subject": "Portal: Completed - Reject",
       "bucket": "todo",
       "stage": "rejected_revive",
-      "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "Originality/attribution + insufficient materials design rationale. Revive: rewrite + IJP Subscription. Do not pay APC."
+      "date": "2026-12-12",
+      "note": "Portal confirms Reject. Incomplete IPIND draft also present — cleanup after confirm.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "NETJOURNAL-D-26-02604",
-      "subject": "Your Submission — rejected insufficient novelty",
+      "subject": "Portal: Completed - Reject",
       "bucket": "todo",
       "stage": "rejected_revive",
-      "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "NPP-HMI rejected at NET. Transfer offer open. Do not use 02604 again without remediation."
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "NETJOURNAL-D-26-02660",
-      "subject": "manuscript number — Cover letter title (ERRONEOUS)",
+      "subject": "Portal: Submitted — cover letter title",
       "bucket": "todo",
       "stage": "erroneous_submit_withdraw",
-      "from": "editorialmanager.com",
       "date": "2026-12-12",
-      "note": "Title is Cover letter text. User must Withdraw immediately after confirm. Not a valid NPP MS."
+      "note": "Being Processed / Submitted to Journal; title is cover letter. Withdraw after confirm.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "NED-NPP-titlepage",
-      "subject": "PDF requires approval Nuclear Engineering and Design",
+      "subject": "Portal: Waiting for Author Approval",
       "bucket": "todo",
       "stage": "wrong_portal_unsubmit",
-      "from": "editorialmanager.com",
       "date": "2026-12-12",
-      "note": "Wrong journal draft still Waiting Approval (reminder 12 Dec). Do NOT Approve; Unsubmit/delete."
+      "note": "Needs Approval — do NOT Approve. Unsubmit/delete after confirm. Also Incomplete NPP draft.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "MEAS-D-26-26938",
-      "subject": "Confirming Measurement UAVGuard + handling editor",
+      "subject": "Portal: With Editor UAVGuard",
       "bucket": "done",
-      "stage": "submitted",
-      "from": "editorialmanager.com",
+      "stage": "with_editor",
       "date": "2026-12-12",
-      "note": "UAVGuard registered. Do not resubmit."
+      "from": "editorialmanager.com"
     },
     {
       "reg": "EPSR-D-26-12747",
-      "subject": "Confirming then returned — does not match journal interests",
+      "subject": "Portal: Completed - Reject GridGuard",
       "bucket": "todo",
       "stage": "rejected_revive",
-      "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "GridGuard rejected same day as Confirming. Retarget power/AI journal + technical upgrade. Decline AEI transfers."
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "ENVSOFT-D-26-04512",
@@ -433,30 +425,28 @@
     },
     {
       "reg": "EAAI-26-40341",
-      "subject": "Submission Confirmation EAAI XAI",
+      "subject": "Portal: Submitted to Journal",
       "bucket": "done",
       "stage": "submitted",
-      "from": "editorialmanager.com",
-      "date": "2026-12-03",
-      "note": "Layered XAI clinical CDS registered. Do not resubmit."
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "IJEPES-LoadRecal",
-      "subject": "Submission requires action Sent Back",
+      "subject": "Portal: Sent Back to Author (no MS number)",
       "bucket": "doing",
       "stage": "sent_back",
-      "from": "editorialmanager.com",
-      "date": "2026-12-09",
-      "note": "Complete only if intentional; ENB-D-26-10856 already registered."
+      "date": "2026-12-12",
+      "note": "Transfer draft Sent Back. ENB-D-26-10856 already With Editor — avoid dual.",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "JMGM-HQCA",
-      "subject": "Submission requires action Sent Back",
+      "subject": "Portal: Sent Back to Author (no MS number)",
       "bucket": "doing",
       "stage": "sent_back",
-      "from": "editorialmanager.com",
-      "date": "2026-12-09",
-      "note": "Complete JMGM transfer: Edit → Build → Approve after user confirm."
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
     },
     {
       "reg": "WRENG-8084",
@@ -524,6 +514,49 @@
       "stage": "incomplete_cleanup",
       "from": "editorialmanager.com",
       "date": "2026-12-10"
+    },
+    {
+      "reg": "JMADE-Incomplete-IPIND",
+      "subject": "Portal: Incomplete IPIND draft",
+      "bucket": "doing",
+      "stage": "incomplete_cleanup",
+      "date": "2026-12-12",
+      "note": "Incomplete Submissions: IPIND generative-AI title, no MS number.",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "MEAS-Incomplete-NOx",
+      "subject": "Portal: Incomplete NOx drafts (x2) + empty title",
+      "bucket": "doing",
+      "stage": "incomplete_cleanup",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "JFUE-Incomplete-propane",
+      "subject": "Portal: Incomplete propane duplicate",
+      "bucket": "doing",
+      "stage": "incomplete_cleanup",
+      "date": "2026-12-12",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "EAAI-26-37042",
+      "subject": "Portal: Submitted to Journal groundwater",
+      "bucket": "done",
+      "stage": "submitted",
+      "date": "2026-12-12",
+      "note": "Also in EAAI Being Processed (Nov 10).",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "JPROCONT",
+      "subject": "Portal: no journal registration for this email",
+      "bucket": "todo",
+      "stage": "need_registration_then_submit",
+      "date": "2026-12-12",
+      "note": "ControlTune destination empty. After Withdraw JGGC-01308, create JPC registration then submit.",
+      "from": "editorialmanager.com"
     }
   ]
 }
