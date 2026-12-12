@@ -10,16 +10,19 @@ Source of truth (shared with the Article status audit worker — do not fork):
   data/articles_reject_remediation_policy.json
   data/articles_repo.json
 
-This module:
-  1) Reconciles email evidence into articles_email_status.json
-  2) Diffs worklist vs registration vs email stages
-  3) Queues portal credential requests (never stores passwords)
-  4) Builds TRL-5 remediation jobs for delays / journal change / scientific upgrade
-  5) Writes a daily report under data/
+Hard ownership while the audit PR is open (see docs/state.md):
+  The tracker MUST NOT write:
+    data/articles_email_status.json
+    data/articles_registration_status.json
+    data/articles_worklist.json
+    ARTICLES.md (latest mirror paragraph)
+  Gmail deltas go to data/articles_tracker_gmail_overlay.json.
+  Revival jobs go to data/articles_remediation_queue.json / revival queue input.
 
-It does NOT log into journal portals by itself in the default daily run. Portal
-browser checks are opt-in via --portal-check and still cannot submit/withdraw/approve
-without --user-confirm-action.
+Gmail policy:
+  No fixed historical window (never “since 9 Dec” only).
+  For each known manuscript id / title, search the FULL mailbox history;
+  daily runs only append messages newer than the per-reg watermark.
 """
 from __future__ import annotations
 
@@ -27,7 +30,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Any, Optional
 
 from . import articles_credentials as creds
 from . import articles_remediate as remediate
@@ -40,9 +43,21 @@ REJECT_AUDIT = DATA_DIR / "articles_reject_audit.json"
 REASON_MAP = DATA_DIR / "articles_reject_reason_map.json"
 DAILY_STATE = DATA_DIR / "articles_daily_state.json"
 DAILY_REPORT = DATA_DIR / "articles_daily_report.json"
+FORCE_QUEUE = DATA_DIR / "articles_tracker_force_queue.json"
+GMAIL_OVERLAY = DATA_DIR / "articles_tracker_gmail_overlay.json"
+REVIVAL_QUEUE = DATA_DIR / "articles_tracker_revival_queue.json"
 ARTICLES_MD = ROOT / "ARTICLES.md"
 
+# Owned by Article status audit worker until its PR lands — never rewrite from this module.
+AUDIT_OWNED_PATHS = frozenset({
+    WORKLIST.resolve(),
+    EMAIL_STATUS.resolve(),
+    REG_STATUS.resolve(),
+    ARTICLES_MD.resolve(),
+})
+
 GMAIL_ACCOUNT = "oil.ms.sohrabi@gmail.com"
+AUDIT_BRANCH_DEFAULT = "cursor/articles-status-audit-dec12-3507"
 
 BUCKET_FROM_STAGE = {
     "reject": "todo",
@@ -69,6 +84,12 @@ def _load(path: Path, default: Any) -> Any:
 
 
 def _save(path: Path, data: Any) -> None:
+    """Persist JSON unless the path is audit-owned (raises if attempted)."""
+    if path.resolve() in AUDIT_OWNED_PATHS:
+        raise PermissionError(
+            f"Refusing to write audit-owned path {path}. "
+            f"Status content is owned by {AUDIT_BRANCH_DEFAULT} until that PR lands."
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=2)
     if not text.endswith("\n"):
@@ -83,63 +104,180 @@ def load_sources() -> dict:
         "registration": _load(REG_STATUS, {"registered": []}),
         "reject_audit": _load(REJECT_AUDIT, {"ready": []}),
         "reason_map": _load(REASON_MAP, {"items": []}),
-        "daily_state": _load(DAILY_STATE, {"credential_requests": [], "portal_lock": {}}),
+        "daily_state": _load(DAILY_STATE, {"credential_requests": [], "portal_lock": {}, "gmail_watermarks": {}}),
+        "force_queue": _load(FORCE_QUEUE, {"items": [], "registered_noted_for_audit": []}),
+        "gmail_overlay": _load(GMAIL_OVERLAY, {"email": GMAIL_ACCOUNT, "evidence": [], "messages": []}),
+        "revival_queue": _load(REVIVAL_QUEUE, {"items": []}),
     }
 
 
-def ingest_gmail_export(export_path: Path, email_status: dict) -> tuple[dict, int]:
-    """Merge a Gmail MCP / IMAP export into articles_email_status.json.
-
-    Expected export shape:
-      {"messages":[{"id","subject","from","date","snippet","body","reg"?}], ...}
-    or a bare list of message dicts.
-    """
-    raw = json.loads(export_path.read_text(encoding="utf-8"))
-    messages = raw.get("messages") if isinstance(raw, dict) else raw
-    if not isinstance(messages, list):
-        raise ValueError("gmail export must be a list or {messages: [...]}")
-
+def merge_email_evidence(email_status: dict, overlay: dict) -> dict:
+    """Read-only merge: audit-owned email_status + tracker overlay (overlay wins per reg)."""
     evidence = list(email_status.get("evidence") or [])
     by_reg = {e.get("reg"): i for i, e in enumerate(evidence) if e.get("reg")}
+    for row in overlay.get("evidence") or []:
+        reg = row.get("reg")
+        if not reg:
+            continue
+        if reg in by_reg:
+            evidence[by_reg[reg]] = {**evidence[by_reg[reg]], **row}
+        else:
+            evidence.append(row)
+            by_reg[reg] = len(evidence) - 1
+    out = dict(email_status)
+    out["evidence"] = evidence
+    return out
+
+
+def gmail_query_for_reg(reg: str) -> str:
+    """Full-history Gmail query for one manuscript id — no newer_than / after: window."""
+    reg = (reg or "").strip()
+    if not reg:
+        return ""
+    # Quoting keeps hyphenated IDs intact; no date operator by design.
+    return f'subject:"{reg}" OR "{reg}"'
+
+
+def gmail_queries_for_articles(regs: list[str]) -> list[dict]:
+    """Build per-article full-history queries for Cursor Automation / Gmail MCP."""
+    out = []
+    for reg in regs:
+        q = gmail_query_for_reg(reg)
+        if q:
+            out.append({"reg": reg, "query": q, "window": "full_history"})
+    return out
+
+
+def known_regs(sources: dict) -> list[str]:
+    regs = set()
+    for e in (sources["email_status"].get("evidence") or []):
+        if e.get("reg"):
+            regs.add(e["reg"])
+    for e in (sources["gmail_overlay"].get("evidence") or []):
+        if e.get("reg"):
+            regs.add(e["reg"])
+    for row in (sources["registration"].get("registered") or []):
+        if row.get("id"):
+            regs.add(row["id"])
+    for item in (sources["worklist"].get("queue") or []):
+        if item.get("reg"):
+            regs.add(item["reg"])
+    for item in (sources["force_queue"].get("items") or []):
+        if item.get("reg"):
+            regs.add(item["reg"])
+    for item in (sources["revival_queue"].get("items") or []):
+        if item.get("reg"):
+            regs.add(item["reg"])
+    for item in (sources["reason_map"].get("items") or []):
+        reg = item.get("reg")
+        if reg and reg not in {"—", "-", "n/a", "N/A"}:
+            regs.add(reg)
+    return sorted(regs)
+
+
+def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> tuple[dict, dict, int]:
+    """Merge a Gmail export into the tracker overlay only (never audit-owned email_status).
+
+    Accepts either:
+      {"messages":[...]} / bare list  — full or incremental dump
+      {"by_reg": {"EGYR-…": [messages…]}}
+
+    Incremental rule: skip message ids already seen; update per-reg watermark to newest
+    message date/id. There is NO fixed calendar lower bound.
+    """
+    raw = json.loads(export_path.read_text(encoding="utf-8"))
+    messages: list[dict] = []
+    if isinstance(raw, list):
+        messages = raw
+    elif isinstance(raw, dict):
+        if isinstance(raw.get("messages"), list):
+            messages = raw["messages"]
+        elif isinstance(raw.get("by_reg"), dict):
+            for reg, msgs in raw["by_reg"].items():
+                for m in msgs or []:
+                    messages.append({**m, "reg": m.get("reg") or reg})
+
+    seen_ids = set(overlay.get("seen_message_ids") or [])
+    evidence = list(overlay.get("evidence") or [])
+    by_reg = {e.get("reg"): i for i, e in enumerate(evidence) if e.get("reg")}
+    history = list(overlay.get("messages") or [])
     added = 0
+
     for msg in messages:
+        mid = str(msg.get("id") or msg.get("message_id") or "")
+        if mid and mid in seen_ids:
+            continue
         reg = msg.get("reg") or _guess_reg(msg.get("subject") or "", msg.get("snippet") or "", msg.get("body") or "")
         if not reg:
             continue
         stage, bucket, note = classify_email(msg)
+        reject_reason = extract_reject_reason(msg) if stage == "rejected" else (msg.get("reject_reason") or "")
         row = {
             "reg": reg,
             "subject": (msg.get("subject") or "")[:200],
             "bucket": bucket,
             "stage": stage,
             "from": _short_from(msg.get("from") or ""),
-            "date": (msg.get("date") or "")[:10],
+            "date": _msg_date(msg),
             "note": note,
-            "source": "gmail_export",
+            "reject_reason": reject_reason,
+            "source": "gmail_export_overlay",
+            "message_id": mid or None,
             "updated": _now(),
         }
         if reg in by_reg:
-            evidence[by_reg[reg]].update(row)
+            prev = evidence[by_reg[reg]]
+            # Prefer newer dated row; keep reject_reason if new one empty
+            if _date_key(row["date"]) >= _date_key(prev.get("date")):
+                merged = {**prev, **row}
+                if not merged.get("reject_reason"):
+                    merged["reject_reason"] = prev.get("reject_reason") or ""
+                evidence[by_reg[reg]] = merged
+            else:
+                if reject_reason and not prev.get("reject_reason"):
+                    evidence[by_reg[reg]]["reject_reason"] = reject_reason
         else:
             evidence.append(row)
             by_reg[reg] = len(evidence) - 1
-            added += 1
-    email_status["evidence"] = evidence
-    email_status["email"] = email_status.get("email") or GMAIL_ACCOUNT
-    email_status["updated"] = _now()
-    email_status["note"] = (
-        "Latest portal emails for "
-        f"{email_status['email']}. Confirmation receipts are not treated as under-review "
-        "unless the email says so. Current status is the latest message per manuscript ID."
+        history.append({k: row[k] for k in row if k != "note"} | {"subject": row["subject"]})
+        if mid:
+            seen_ids.add(mid)
+        wm = watermarks.get(reg) or {}
+        if _date_key(row["date"]) >= _date_key(wm.get("date")):
+            watermarks[reg] = {"date": row["date"], "message_id": mid or wm.get("message_id"), "updated": _now()}
+        added += 1
+
+    overlay["evidence"] = evidence
+    overlay["messages"] = history[-5000:]  # retain long tail; not a search window
+    overlay["seen_message_ids"] = sorted(seen_ids)[-20000:]
+    overlay["email"] = overlay.get("email") or GMAIL_ACCOUNT
+    overlay["updated"] = _now()
+    overlay["history_policy"] = "full_mailbox_per_reg_no_fixed_window"
+    overlay["note"] = (
+        "Tracker overlay only. Canonical portal-mail mirror remains data/articles_email_status.json "
+        f"(owned by audit branch {AUDIT_BRANCH_DEFAULT} until its PR lands)."
     )
-    return email_status, added
+    return overlay, watermarks, added
+
+
+def _msg_date(msg: dict) -> str:
+    raw = (msg.get("date") or "")[:25]
+    if not raw:
+        return ""
+    # Keep YYYY-MM-DD when present
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", raw)
+    return m.group(1) if m else raw[:10]
+
+
+def _date_key(value: Optional[str]) -> str:
+    return (value or "")[:10]
 
 
 _REG_RE = re.compile(
     r"\b("
-    r"[A-Z]{2,12}-[A-Z]?-?\d{2}-\d{4,6}"  # EGYR-D-26-05441, ENB-D-26-10852
-    r"|[A-Z]{3,12}\d{5,8}"                 # HYDROL90741, GEOEN47720
-    r"|[a-z]{2,12}-\d{4}-\d{5,7}"          # amiajnl-2026-021633, pr-2026-011017
+    r"[A-Z]{2,12}-[A-Z]?-?\d{2}-\d{4,6}"
+    r"|[A-Z]{3,12}\d{5,8}"
+    r"|[a-z]{2,12}-\d{4}-\d{5,7}"
     r")\b"
 )
 
@@ -164,8 +302,10 @@ def classify_email(msg: dict) -> tuple[str, str, str]:
     body = ((msg.get("snippet") or "") + " " + (msg.get("body") or "")).lower()
     blob = subject + " " + body
     note = ""
-    if "reject" in blob or "declined" in blob or "not accept" in blob:
+    if "reject" in blob or "declined" in blob or "not accept" in blob or "not suitable" in blob:
         return "rejected", "todo", "Decision: rejected (from email)."
+    if "out of scope" in blob or "does not fit" in blob or "outside the scope" in blob:
+        return "rejected", "todo", "Decision: rejected / out of scope (from email)."
     if "author attention" in blob or "unsubmitted" in blob or "requires action" in blob or "corrections" in blob:
         return "author_corrections", "doing", "Author action required."
     if "transfer" in blob:
@@ -182,10 +322,37 @@ def classify_email(msg: dict) -> tuple[str, str, str]:
     return "unknown", "doing", "Unclassified portal mail; review manually."
 
 
+def extract_reject_reason(msg: dict) -> str:
+    """Pull a short reject rationale from subject/snippet/body when present."""
+    if msg.get("reject_reason"):
+        return str(msg["reject_reason"]).strip()
+    blob = " ".join([
+        msg.get("subject") or "",
+        msg.get("snippet") or "",
+        (msg.get("body") or "")[:4000],
+    ])
+    # Common Elsevier / journal phrasings
+    patterns = [
+        r"(?:reason(?:s)? for (?:this )?decision[:\s]+)(.{40,400}?)(?:\n\n|\r\n\r\n|$)",
+        r"(?:we regret .{0,80}?because[:\s]+)(.{40,400}?)(?:\n\n|$)",
+        r"(?:not been accepted .{0,80}?[:\s]+)(.{40,400}?)(?:\n\n|$)",
+        r"(?:out of scope|does not fit|insufficient novelty|originality|overlap)(.{0,300})",
+    ]
+    for pat in patterns:
+        m = re.search(pat, blob, flags=re.I | re.S)
+        if m:
+            text = (m.group(0) if m.lastindex is None else m.group(0)).strip()
+            return re.sub(r"\s+", " ", text)[:500]
+    # Fall back to snippet
+    snip = (msg.get("snippet") or "").strip()
+    return snip[:500] if snip else ""
+
+
 def reconcile(sources: dict) -> dict:
-    """Build a unified view of each article id / reg from the SoT JSON files."""
+    """Build a unified view from SoT JSON (read-only) + overlay."""
     worklist = sources["worklist"]
-    email = {e.get("reg"): e for e in sources["email_status"].get("evidence") or [] if e.get("reg")}
+    merged_email = merge_email_evidence(sources["email_status"], sources["gmail_overlay"])
+    email = {e.get("reg"): e for e in merged_email.get("evidence") or [] if e.get("reg")}
     registered = {}
     for row in sources["registration"].get("registered") or []:
         rid = row.get("id")
@@ -197,6 +364,7 @@ def reconcile(sources: dict) -> dict:
         mail = email.get(reg) if reg else None
         reg_row = registered.get(reg) if reg else None
         need, why = remediate.needs_remediation(item)
+        revival = remediate.classify_revival_path(item, mail)
         portal_url = item.get("portal") or (reg_row or {}).get("portal")
         rows.append({
             "id": item.get("id"),
@@ -208,9 +376,11 @@ def reconcile(sources: dict) -> dict:
             "portal": portal_url,
             "email_stage": (mail or {}).get("stage"),
             "email_bucket": (mail or {}).get("bucket"),
+            "reject_reason": (mail or {}).get("reject_reason") or item.get("reason") or "",
             "registration_status": (reg_row or {}).get("status") or (reg_row or {}).get("em_status"),
             "needs_remediation": need,
             "remediation_trigger": why if need else "",
+            "revival_path": revival,
             "do_not_resubmit": item.get("action") in {
                 "already_submitted_do_not_resubmit", "do_not_autosubmit"
             } or bool(item.get("do_not_restore")),
@@ -222,15 +392,11 @@ def reconcile(sources: dict) -> dict:
         "articles": rows,
         "email_regs": sorted(email.keys()),
         "registered_ids": sorted(registered.keys()),
+        "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window",
     }
 
 
 def portal_credential_requests(reconciled: dict, daily_state: dict, *, audit_lock: bool) -> list[dict]:
-    """Queue credential asks for portals that still need a human-gated check.
-
-    When audit_lock is True (default while the first full audit pass may be running),
-    we only record *pending* requests and do not attempt browser login.
-    """
     existing = {
         r.get("portal_id"): r
         for r in daily_state.get("credential_requests") or []
@@ -240,7 +406,6 @@ def portal_credential_requests(reconciled: dict, daily_state: dict, *, audit_loc
     for art in reconciled.get("articles") or []:
         if not art.get("portal"):
             continue
-        # Skip stable done items unless email says action required
         if art.get("do_not_resubmit") and art.get("email_stage") not in {
             "author_corrections", "pdf_approval_needed", "transfer", "rejected"
         }:
@@ -278,42 +443,16 @@ def portal_credential_requests(reconciled: dict, daily_state: dict, *, audit_loc
     return out
 
 
-def apply_worklist_email_hints(worklist: dict, email_status: dict) -> int:
-    """Light touch: annotate worklist notes from newer email stages; do not flip do-not-resubmit."""
-    by_reg = {e.get("reg"): e for e in email_status.get("evidence") or [] if e.get("reg")}
-    changed = 0
-    for item in worklist.get("queue") or []:
-        reg = item.get("reg")
-        mail = by_reg.get(reg) if reg else None
-        if not mail:
-            continue
-        stage = mail.get("stage")
-        if stage == "rejected" and item.get("status") not in {"pending_register", "fixing"}:
-            if item.get("status") != "rejected_needs_remediation":
-                item["status"] = "rejected_needs_remediation"
-                item["email_stage"] = stage
-                changed += 1
-        elif stage in {"author_corrections", "pdf_approval_needed", "transfer"}:
-            item["email_stage"] = stage
-            if item.get("action") not in {"already_submitted_do_not_resubmit"}:
-                # keep action but surface urgency
-                note = item.get("note") or ""
-                marker = f"[email:{stage}]"
-                if marker not in note:
-                    item["note"] = (note + " " + marker + " " + (mail.get("note") or "")).strip()
-                    changed += 1
-        elif stage in {"review", "accepted"} and item.get("status") == "user_reported_registered_check_portal":
-            item["status"] = "registered"
-            item["email_stage"] = stage
-            changed += 1
-    if changed:
-        worklist["updated"] = _now()
-    return changed
+def load_revival_queue_file(path: Optional[Path]) -> dict:
+    if path is None:
+        return _load(REVIVAL_QUEUE, {"items": []})
+    return _load(path, {"items": []})
 
 
 def run(
     *,
     gmail_export: Optional[Path] = None,
+    revival_queue: Optional[Path] = None,
     write: bool = True,
     audit_lock: bool = True,
     write_pack_stubs: bool = False,
@@ -322,20 +461,25 @@ def run(
     user_confirm_action: Optional[str] = None,
 ) -> dict:
     sources = load_sources()
+    if revival_queue is not None:
+        sources["revival_queue"] = load_revival_queue_file(revival_queue)
     log: list[str] = []
+    log.append("gmail_history_policy=full_mailbox_per_reg_no_fixed_window")
+    log.append(f"audit_owned_paths_readonly={audit_lock or True}")
 
     gmail_added = 0
+    watermarks = dict(sources["daily_state"].get("gmail_watermarks") or {})
     if gmail_export:
-        sources["email_status"], gmail_added = ingest_gmail_export(gmail_export, sources["email_status"])
-        log.append(f"gmail export merged: {gmail_added} new regs")
+        sources["gmail_overlay"], watermarks, gmail_added = ingest_gmail_export(
+            gmail_export, sources["gmail_overlay"], watermarks
+        )
+        log.append(f"gmail overlay new messages: {gmail_added}")
 
-    wl_changed = apply_worklist_email_hints(sources["worklist"], sources["email_status"])
-    log.append(f"worklist email annotations: {wl_changed}")
-
+    # Read-only reconcile — never mutates worklist / email_status
     reconciled = reconcile(sources)
     log.append(f"reconciled articles: {reconciled['count']}")
+    log.append(f"known_regs_for_full_history_queries: {len(known_regs(sources))}")
 
-    # Credential / portal gate — never auto-act
     if user_confirm_action:
         creds.assert_action_allowed(user_confirm_action, user_confirmed=True)
         log.append(f"user confirmed action recorded (not executed by tracker): {user_confirm_action}")
@@ -349,9 +493,6 @@ def run(
             log.append(req.instruction_fa())
             sources["daily_state"].setdefault("credential_requests", []).append(req.to_public_dict())
         else:
-            # Intentionally no browser automation here: presence of credentials is recorded
-            # as "ready" without persisting the secret. A human/automation with browser tools
-            # may continue read-only after audit_lock is cleared.
             log.append(
                 f"credentials present in-memory for {continue_portal}; "
                 "portal browser check still blocked while audit_lock=" + str(audit_lock)
@@ -366,16 +507,28 @@ def run(
     )
     sources["daily_state"]["portal_lock"] = {
         "audit_lock": audit_lock,
+        "audit_branch": AUDIT_BRANCH_DEFAULT,
         "note": (
-            "Default ON so the Article status audit worker can finish the first full portal pass "
-            "without duplicate logins. Set --no-audit-lock after that pass lands."
+            "ON until audit PR lands. Tracker must not write email_status / registration / "
+            "worklist / ARTICLES.md. Clear with --no-audit-lock after merge."
         ),
         "updated": _now(),
     }
+    sources["daily_state"]["gmail_watermarks"] = watermarks
+    sources["daily_state"]["gmail_history_policy"] = "full_mailbox_per_reg_no_fixed_window"
     sources["daily_state"]["updated"] = _now()
 
-    jobs = remediate.collect_jobs(sources["worklist"], sources["reason_map"])
-    log.append(f"remediation jobs queued: {len(jobs)}")
+    jobs = remediate.collect_jobs(
+        sources["worklist"],
+        sources["reason_map"],
+        force_items=(sources["force_queue"].get("items") or []) + (sources["revival_queue"].get("items") or []),
+        email_by_reg={
+            e.get("reg"): e
+            for e in merge_email_evidence(sources["email_status"], sources["gmail_overlay"]).get("evidence") or []
+            if e.get("reg")
+        },
+    )
+    log.append(f"remediation/revival jobs queued: {len(jobs)}")
 
     stubs = []
     if write_pack_stubs:
@@ -387,8 +540,12 @@ def run(
         "updated": _now(),
         "gmail_account": GMAIL_ACCOUNT,
         "audit_lock": audit_lock,
-        "gmail_new_regs": gmail_added,
-        "worklist_annotations": wl_changed,
+        "audit_branch": AUDIT_BRANCH_DEFAULT,
+        "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window",
+        "gmail_new_messages": gmail_added,
+        "gmail_queries_sample": gmail_queries_for_articles(known_regs(sources)[:5]),
+        "known_regs": len(known_regs(sources)),
+        "worklist_annotations": 0,  # never rewrite worklist
         "reconciled_count": reconciled["count"],
         "needs_remediation": sum(1 for a in reconciled["articles"] if a["needs_remediation"]),
         "do_not_resubmit": sum(1 for a in reconciled["articles"] if a["do_not_resubmit"]),
@@ -397,9 +554,14 @@ def run(
             if r.get("status") == "awaiting_user"
         ),
         "remediation_jobs": len(jobs),
+        "revival_paths": {
+            "scientific_upgrade_trl5": sum(1 for j in jobs if j.get("revival_path", {}).get("kind") == "scientific_upgrade_trl5"),
+            "journal_change": sum(1 for j in jobs if j.get("revival_path", {}).get("kind") == "journal_change"),
+        },
         "pack_stubs": stubs,
         "rules": [
-            "Source of truth: ARTICLES.md + data/articles_*.json",
+            "Source of truth: ARTICLES.md + data/articles_*.json (audit owns status files until its PR lands)",
+            "Gmail: full history per manuscript id; daily run appends only new message ids",
             "Never store portal passwords in files/repo",
             "Never submit/withdraw/approve without --user-confirm-action",
             "Resubmission packs → articles-manuscripts branch+PR only",
@@ -414,13 +576,17 @@ def run(
     }
 
     if write:
-        _save(EMAIL_STATUS, sources["email_status"])
-        _save(WORKLIST, sources["worklist"])
+        # Never touch AUDIT_OWNED_PATHS / ARTICLES.md
         _save(DAILY_STATE, sources["daily_state"])
+        _save(GMAIL_OVERLAY, sources["gmail_overlay"])
         remediate.save_queue(jobs)
         _save(DAILY_REPORT, report)
-        # reconciled snapshot for dashboards / audit handoff
         _save(DATA_DIR / "articles_daily_reconciled.json", reconciled)
+        _save(DATA_DIR / "articles_tracker_gmail_queries.json", {
+            "updated": _now(),
+            "policy": "full_mailbox_per_reg_no_fixed_window",
+            "queries": gmail_queries_for_articles(known_regs(sources)),
+        })
 
     return report
 
@@ -430,9 +596,15 @@ def notification_lines(report: dict) -> list[str]:
         f"📚 مقالات — اجرای روزانه {_now()[:16]}",
         f"همگام‌سازی: {report.get('reconciled_count', 0)} مورد · نیاز به اصلاح: {report.get('needs_remediation', 0)} · "
         f"درخواست ورود باز: {report.get('credential_requests_open', 0)}",
+        "تاریخچه Gmail: کامل per-reg (بدون پنجرهٔ ثابت)",
     ]
     if report.get("audit_lock"):
-        lines.append("قفل ممیزی پورتال فعال است (بدون لاگین موازی).")
+        lines.append(f"قفل ممیزی فعال — شاخه {report.get('audit_branch')}; فایل‌های وضعیت دست نخورده.")
+    rp = report.get("revival_paths") or {}
+    if rp:
+        lines.append(
+            f"مسیر احیا: TRL5={rp.get('scientific_upgrade_trl5', 0)} · تغییر ژورنال={rp.get('journal_change', 0)}"
+        )
     for a in (report.get("articles_needing_attention") or [])[:8]:
         lines.append(f"- {a.get('id') or a.get('reg')}: {a.get('status')} / {a.get('email_stage') or '-'}")
     return lines

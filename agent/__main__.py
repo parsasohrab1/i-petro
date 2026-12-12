@@ -90,7 +90,10 @@ def main(argv=None):
     se.add_argument("--days", type=int, default=30, help="TED look-back in days")
     se.add_argument("--add", action="store_true", help="put hits that pass keyword screening into the pipeline")
     ad = sub.add_parser("articles-daily", help="daily rejected/remediated article status tracker")
-    ad.add_argument("--gmail-export", type=Path, help="JSON export of portal mails (from Gmail MCP / IMAP dump)")
+    ad.add_argument("--gmail-export", type=Path,
+                    help="JSON export of portal mails (full history per reg; daily dump may be incremental by message id)")
+    ad.add_argument("--revival-queue", type=Path,
+                    help="JSON revival queue from the audit worker (items with reject_reason + path)")
     ad.add_argument("--no-audit-lock", action="store_true",
                     help="allow portal credential continuation after the audit worker's first pass")
     ad.add_argument("--write-pack-stubs", action="store_true",
@@ -106,6 +109,7 @@ def main(argv=None):
         from . import articles_daily
         report = articles_daily.run(
             gmail_export=a.gmail_export,
+            revival_queue=a.revival_queue,
             write=not a.dry_run,
             audit_lock=not a.no_audit_lock,
             write_pack_stubs=a.write_pack_stubs,
@@ -117,7 +121,8 @@ def main(argv=None):
             print(line)
         print(json.dumps({k: report[k] for k in (
             "updated", "reconciled_count", "needs_remediation", "credential_requests_open",
-            "remediation_jobs", "audit_lock", "gmail_new_regs"
+            "remediation_jobs", "audit_lock", "gmail_new_messages", "gmail_history_policy",
+            "revival_paths", "known_regs"
         ) if k in report}, ensure_ascii=False, indent=2))
         return
     if a.cmd == "data-requests":

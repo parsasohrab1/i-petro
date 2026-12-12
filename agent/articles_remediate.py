@@ -1,16 +1,18 @@
-"""Remediation planning for rejected articles: delays, journal change, scientific upgrade.
+"""Remediation / revival planning for rejected articles.
 
-When an article needs more than a status refresh, map it to its product repo, plan a TRL-5
-advance, and list the technical extracts the target journal needs (methods, validation,
-data/code). Resubmission packs are prepared for articles-manuscripts on a branch + PR —
-never auto-submitted to a journal portal.
+Revival paths registered in the queue (Persian labels for Parsa):
+  1) scientific_upgrade_trl5 — «افزایش دانش فنی تا TRL5 و ثبت جدید»
+  2) journal_change — «تغییر ژورنال» (suggested journal + reason)
+
+Packs go to articles-manuscripts via branch+PR — never auto-submitted to a portal.
 """
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from .config import DATA_DIR, ROOT
 
@@ -18,7 +20,6 @@ PRODUCT_MAP = DATA_DIR / "articles_product_repo_map.json"
 POLICY = DATA_DIR / "articles_reject_remediation_policy.json"
 QUEUE_OUT = DATA_DIR / "articles_remediation_queue.json"
 
-# Worklist / note signals that mean the article needs product-repo remediation.
 NEED_REMEDIATE_ACTIONS = frozenset({
     "update_content_from_product_repo_then_new_submission",
     "scientific_upgrade",
@@ -40,6 +41,11 @@ NEED_KEYWORDS = (
     "pending_register",
     "fixing",
 )
+
+REVIVAL_LABELS_FA = {
+    "scientific_upgrade_trl5": "افزایش دانش فنی تا TRL5 و ثبت جدید",
+    "journal_change": "تغییر ژورنال",
+}
 
 
 def _now() -> str:
@@ -103,9 +109,14 @@ def needs_remediation(item: dict) -> tuple[bool, str]:
     action = (item.get("action") or "").strip()
     status = (item.get("status") or "").strip()
     note = (item.get("note") or item.get("reason") or "").lower()
+    if item.get("force_trl5") or item.get("revival_path"):
+        return True, item.get("revival_path") or "force_trl5"
     if action in NEED_REMEDIATE_ACTIONS:
         return True, action
-    if status in {"pending_register", "fixing", "needs_upgrade", "needs_journal_change", "delay"}:
+    if status in {
+        "pending_register", "fixing", "needs_upgrade", "needs_journal_change",
+        "delay", "rejected_needs_remediation",
+    }:
         return True, status
     for kw in NEED_KEYWORDS:
         if kw in action.lower() or kw in note or kw in status.lower():
@@ -127,13 +138,88 @@ def classify_need(item: dict, reason: str) -> str:
     ]).lower()
     if "delay" in blob:
         return "handle_delay"
-    if "journal" in blob and ("change" in blob or "host" in blob or "transfer" in blob):
+    if "journal" in blob and ("change" in blob or "host" in blob or "transfer" in blob or "scope" in blob):
         return "journal_change"
-    if any(t in blob for t in ("scientific", "upgrade", "novelty", "significance", "trl", "rewrite")):
+    if any(t in blob for t in ("scientific", "upgrade", "novelty", "significance", "trl", "rewrite", "originality")):
         return "scientific_upgrade"
     if "update_content_from_product_repo" in blob or "rewrite" in blob:
         return "scientific_upgrade"
     return "scientific_upgrade"
+
+
+def classify_revival_path(item: dict, mail: Optional[dict] = None) -> dict:
+    """Decide revival path from reject reason / email / explicit fields.
+
+    Returns:
+      kind: scientific_upgrade_trl5 | journal_change
+      label_fa: Persian label for the queue
+      reject_reason: short text from email/item
+      suggested_journal: host journal when journal_change
+      reason: why this path was chosen
+    """
+    mail = mail or {}
+    explicit = (item.get("revival_path") or item.get("path") or "").strip().lower()
+    reject_reason = (
+        item.get("reject_reason")
+        or mail.get("reject_reason")
+        or item.get("reason")
+        or item.get("verbatim")
+        or mail.get("note")
+        or ""
+    )
+    reject_reason = re.sub(r"\s+", " ", str(reject_reason)).strip()[:500]
+    suggested = (
+        item.get("suggested_journal")
+        or item.get("host")
+        or item.get("host_strategy")
+        or ""
+    )
+    blob = " ".join([
+        explicit,
+        reject_reason,
+        item.get("action") or "",
+        item.get("status") or "",
+        item.get("note") or "",
+        " ".join(item.get("remediation_themes") or []),
+        mail.get("stage") or "",
+    ]).lower()
+
+    scope_signals = (
+        "out of scope", "does not fit", "outside the scope", "not within the scope",
+        "scope", "wrong journal", "journal change", "transfer", "host journal",
+        "unsuitable for this journal",
+    )
+    science_signals = (
+        "novelty", "originality", "overlap", "scientific", "significance", "appeal",
+        "trl", "methods", "validation", "insufficient", "rewrite", "upgrade",
+    )
+
+    if explicit in {"journal_change", "change_journal", "تغییر ژورنال"}:
+        kind = "journal_change"
+    elif explicit in {"scientific_upgrade_trl5", "trl5", "scientific_upgrade", "افزایش دانش فنی تا trl5 و ثبت جدید"}:
+        kind = "scientific_upgrade_trl5"
+    elif any(s in blob for s in scope_signals) and not any(s in blob for s in ("novelty", "originality", "overlap")):
+        kind = "journal_change"
+    elif any(s in blob for s in science_signals):
+        kind = "scientific_upgrade_trl5"
+    elif suggested and ("host" in blob or "journal" in blob):
+        kind = "journal_change"
+    else:
+        # Default for rejected articles: raise technical readiness then re-register
+        kind = "scientific_upgrade_trl5"
+
+    reason = {
+        "scientific_upgrade_trl5": "Reject themes need stronger methods/validation/data/code → TRL5 then new submission.",
+        "journal_change": "Reject themes point to venue/scope mismatch → retarget suggested host journal.",
+    }[kind]
+
+    return {
+        "kind": kind,
+        "label_fa": REVIVAL_LABELS_FA[kind],
+        "reject_reason": reject_reason,
+        "suggested_journal": suggested if kind == "journal_change" else (suggested or ""),
+        "reason": reason,
+    }
 
 
 def trl5_checklist(item_need: str, policy: dict | None = None) -> dict:
@@ -156,8 +242,21 @@ def trl5_checklist(item_need: str, policy: dict | None = None) -> dict:
     }
 
 
-def build_job(item: dict, *, reason: str, product_map: dict | None = None, policy: dict | None = None) -> dict:
+def build_job(
+    item: dict,
+    *,
+    reason: str,
+    product_map: dict | None = None,
+    policy: dict | None = None,
+    mail: Optional[dict] = None,
+) -> dict:
     kind = classify_need(item, reason)
+    revival = classify_revival_path(item, mail)
+    # Align legacy kind with revival path
+    if revival["kind"] == "journal_change":
+        kind = "journal_change"
+    elif revival["kind"] == "scientific_upgrade_trl5":
+        kind = "scientific_upgrade"
     repo = resolve_repo(item, product_map)
     art_id = item.get("id") or item.get("reg") or item.get("product") or "unknown"
     manuscripts = (product_map or load_product_map()).get("manuscripts_repo")
@@ -168,6 +267,7 @@ def build_job(item: dict, *, reason: str, product_map: dict | None = None, polic
         "trigger": reason,
         "status": "queued",
         "created": _now(),
+        "revival_path": revival,
         "product": repo,
         "trl5": trl5_checklist(kind, policy),
         "manuscripts": {
@@ -189,30 +289,48 @@ def build_job(item: dict, *, reason: str, product_map: dict | None = None, polic
             "reg": item.get("reg"),
             "host": item.get("host"),
             "rejected_from": item.get("rejected_from"),
+            "reject_reason": revival.get("reject_reason"),
         },
     }
 
 
-def collect_jobs(worklist: dict, reason_map: dict | None = None, product_map: dict | None = None) -> list[dict]:
+def collect_jobs(
+    worklist: dict,
+    reason_map: dict | None = None,
+    product_map: dict | None = None,
+    *,
+    force_items: Optional[list] = None,
+    email_by_reg: Optional[dict] = None,
+) -> list[dict]:
     product_map = product_map or load_product_map()
     policy = load_policy()
+    email_by_reg = email_by_reg or {}
     jobs = []
     seen = set()
+
+    def _add(item: dict, why: str):
+        reg = item.get("reg")
+        mail = email_by_reg.get(reg) if reg else None
+        job = build_job(item, reason=why, product_map=product_map, policy=policy, mail=mail)
+        if job["id"] in seen:
+            return
+        seen.add(job["id"])
+        jobs.append(job)
+
+    for item in force_items or []:
+        ok, why = needs_remediation({**item, "force_trl5": item.get("force_trl5", True)})
+        if ok:
+            _add(item, why or "revival_queue")
+
     for item in worklist.get("queue") or []:
         ok, why = needs_remediation(item)
         if not ok:
             continue
-        # Skip items already registered / do-not-resubmit unless explicitly upgrade-flagged
         action = item.get("action") or ""
         if action in {"already_submitted_do_not_resubmit", "do_not_autosubmit"} and "upgrade" not in why:
             continue
-        job = build_job(item, reason=why, product_map=product_map, policy=policy)
-        if job["id"] in seen:
-            continue
-        seen.add(job["id"])
-        jobs.append(job)
-    # Reason-map is historical evidence. Only enqueue when explicitly still open
-    # (or force_trl5). Live work comes from the worklist above.
+        _add(item, why)
+
     open_reason_statuses = {
         "pending_register", "fixing", "needs_upgrade", "needs_journal_change",
         "delay", "rejected_needs_remediation", "open",
@@ -222,20 +340,14 @@ def collect_jobs(worklist: dict, reason_map: dict | None = None, product_map: di
         if not item.get("force_trl5") and status not in open_reason_statuses:
             continue
         why = status or "force_trl5"
-        job = build_job(
+        _add(
             {
                 **item,
                 "id": item.get("product_folder") or item.get("reg") or item.get("no"),
                 "product": item.get("product_folder"),
             },
-            reason=why,
-            product_map=product_map,
-            policy=policy,
+            why,
         )
-        if job["id"] in seen:
-            continue
-        seen.add(job["id"])
-        jobs.append(job)
     return jobs
 
 
@@ -244,7 +356,11 @@ def save_queue(jobs: list[dict], path: Path | None = None) -> Path:
     payload = {
         "updated": _now(),
         "count": len(jobs),
-        "rule": "Packs go to articles-manuscripts via branch+PR. Never auto-submit/withdraw/approve in portals.",
+        "rule": (
+            "Packs go to articles-manuscripts via branch+PR. Never auto-submit/withdraw/approve in portals. "
+            "Revival paths: scientific_upgrade_trl5 («افزایش دانش فنی تا TRL5 و ثبت جدید») "
+            "or journal_change («تغییر ژورنال»)."
+        ),
         "jobs": jobs,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -256,11 +372,12 @@ def save_queue(jobs: list[dict], path: Path | None = None) -> Path:
 
 
 def render_pack_stub(job: dict, dest_dir: Path) -> Path:
-    """Write a non-secret remediation stub the manuscripts PR can start from."""
     dest_dir.mkdir(parents=True, exist_ok=True)
+    revival = job.get("revival_path") or {}
     meta = {
         "article_id": job["article_id"],
         "kind": job["kind"],
+        "revival_path": revival,
         "product_repo": job["product"].get("repo_url"),
         "target_trl": 5,
         "extract": job["trl5"]["extract"],
@@ -272,7 +389,9 @@ def render_pack_stub(job: dict, dest_dir: Path) -> Path:
     readme.write_text(
         "# Resubmission pack (stub)\n\n"
         f"- Article: `{job['article_id']}`\n"
-        f"- Need: `{job['kind']}`\n"
+        f"- Revival: {revival.get('label_fa') or job['kind']}\n"
+        f"- Reject reason: {revival.get('reject_reason') or '—'}\n"
+        f"- Suggested journal: {revival.get('suggested_journal') or '—'}\n"
         f"- Product repo: {job['product'].get('repo_url')}\n"
         f"- Target: TRL 5 extracts (methods, validation, data, code)\n"
         "- **Do not** submit/withdraw/approve on the journal portal from automation.\n"

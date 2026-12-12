@@ -61,8 +61,12 @@ jobs:
             EXTRA+=(--write-pack-stubs)
           fi
           # Prefer a pre-placed export from a Cursor Automation / previous step.
+          # Export may be full history or incremental; tracker dedupes by message id (no fixed date window).
           if [ -f data/articles_gmail_export.json ]; then
             EXTRA+=(--gmail-export data/articles_gmail_export.json)
+          fi
+          if [ -f data/articles_tracker_revival_queue.json ]; then
+            EXTRA+=(--revival-queue data/articles_tracker_revival_queue.json)
           fi
           python -m agent articles-daily "${EXTRA[@]}"
 
@@ -81,6 +85,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: echo "private=$(gh api repos/${{ github.repository }} --jq .private)" >> "$GITHUB_OUTPUT"
 
+      # Never commit audit-owned status files (email_status / registration / worklist / ARTICLES.md).
       - name: Commit tracker outputs (private repository only)
         if: steps.vis.outputs.private == 'true'
         run: |
@@ -90,9 +95,10 @@ jobs:
                   data/articles_daily_state.json \
                   data/articles_daily_reconciled.json \
                   data/articles_remediation_queue.json \
-                  data/articles_email_status.json \
-                  data/articles_worklist.json \
+                  data/articles_tracker_gmail_overlay.json \
+                  data/articles_tracker_gmail_queries.json \
                   data/articles_product_repo_map.json \
+                  docs/state.md \
                   outputs/articles_remediation_stubs || true
           git diff --cached --quiet || git commit -m "Daily articles tracker $(date -u +%F)"
           for i in 1 2 3; do
