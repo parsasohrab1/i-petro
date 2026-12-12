@@ -49,3 +49,9 @@ Still With Editor / Submitted (do not resubmit): CO2 `JGGC-D-26-01307`, Gas `JGS
 
 ### Remaining packs shard B (12 Dec 2026 Asia/Tehran)
 AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydrologic Engineering (ASCE); `cart` → Cytotherapy; `global-eor` → Journal of Petroleum Exploration and Production Technology; `intellisys-uav` → Journal of Intelligent & Robotic Systems; `neuropredict` → Journal of Medical Systems; `stratguard-reliability` → Petroleum Geoscience. Status `pack_ready`. Packs in articles-manuscripts `*-upload/برای-ثبت` (PR #10 merged). No portal Submit/Withdraw.
+
+### Registered-articles list (12 Dec 2026 Asia/Tehran)
+- Gmail reconcile (`oil.ms.sohrabi@gmail.com`) → `exports/articles/registered-articles-list.xlsx` (full history: received / with-editor / rejected / withdraw).
+- Store copies: `docs/registered-articles-list-dec12.xlsx` + `.csv`.
+- Registry statuses flipped where Gmail showed rejected but Excel still said awaiting review; new Dec-12 confirmations appended to `articles_registration_status.json`.
+- Updated: 2026-12-12 17:54 Asia/Tehran.
