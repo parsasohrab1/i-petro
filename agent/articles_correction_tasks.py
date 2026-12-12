@@ -96,30 +96,57 @@ def _is_sent_back(row: dict) -> bool:
     )
 
 
+PORTAL_MUTATE_HINTS = ("withdraw", "unsubmit", "delete", "decline all", "decline transfer")
+
+
+def portal_mutates_for(row: dict) -> list[str]:
+    """Only real portal mutate actions — not revive user_must notes."""
+    out: list[str] = []
+    for item in row.get("portal_mutates") or []:
+        text = _norm(item)
+        if text:
+            out.append(text)
+    # Legacy rows may have stuffed mutates into pending; keep only mutate-like phrases.
+    for item in row.get("pending") or []:
+        text = _norm(item)
+        low = text.lower()
+        if text and any(h in low for h in PORTAL_MUTATE_HINTS):
+            out.append(text)
+    # Deduplicate while preserving order
+    return list(dict.fromkeys(out))
+
+
 def needs_correction_task(row: dict) -> bool:
     """True when the article must be corrected/resubmitted by the original performer."""
+    # Sent-back wins even if status was merged as registered/review.
+    if _is_sent_back(row):
+        return True
     status = row.get("article_status") or ""
     if status in {STATUS_TECH_REJECT, STATUS_CHANGE_JOURNAL}:
         return True
-    if status == STATUS_REGISTERED_REVIEW and not row.get("pending"):
-        return False
-    if _is_sent_back(row):
-        return True
-    if row.get("pending"):
+    if portal_mutates_for(row):
         return True
     return False
 
 
+def is_registered_clean(row: dict) -> bool:
+    return (
+        row.get("article_status") == STATUS_REGISTERED_REVIEW
+        and not _is_sent_back(row)
+        and not portal_mutates_for(row)
+    )
+
+
 def required_action_for(row: dict) -> str:
     status = row.get("article_status") or ""
-    if row.get("pending"):
-        return ACTION_PORTAL
     if status == STATUS_CHANGE_JOURNAL:
         return ACTION_JOURNAL
     if _is_sent_back(row):
         return ACTION_SENT_BACK
     if status == STATUS_TECH_REJECT:
         return ACTION_TECH
+    if portal_mutates_for(row):
+        return ACTION_PORTAL
     path = _norm(row.get("_revive_path")).lower()
     if "change_journal" in path:
         return ACTION_JOURNAL
@@ -174,7 +201,7 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     if existing and _norm(existing.get("assignee_name")):
         performer = _norm(existing.get("assignee_name"))
     action = required_action_for(row)
-    registered = row.get("article_status") == STATUS_REGISTERED_REVIEW and not row.get("pending")
+    registered = is_registered_clean(row)
     status = TASK_DONE if registered else TASK_OPEN
     status_en = TASK_DONE_EN if registered else TASK_OPEN_EN
     now = _now()
@@ -223,6 +250,7 @@ def sync_correction_tasks(
     worklist_path = worklist_path or WORKLIST
     prev = _load(path, {"tasks": []})
     by_article: dict[str, dict] = {}
+    by_reg: dict[str, dict] = {}
     by_id: dict[str, dict] = {}
     for t in prev.get("tasks") or []:
         if t.get("id"):
@@ -230,6 +258,12 @@ def sync_correction_tasks(
         aid = _norm(t.get("article_id"))
         if aid:
             by_article[aid] = t
+        reg_key = _norm(t.get("reg") or t.get("evidence_id")).upper()
+        if reg_key:
+            # Prefer an already-open task when several share a reg.
+            prev_t = by_reg.get(reg_key)
+            if not prev_t or (prev_t.get("status") == TASK_DONE and t.get("status") == TASK_OPEN):
+                by_reg[reg_key] = t
 
     tasks: list[dict] = []
     created = 0
@@ -239,42 +273,70 @@ def sync_correction_tasks(
     created_by_performer: Counter[str] = Counter()
 
     seen_articles: set[str] = set()
+    seen_regs: set[str] = set()
+    seen_task_ids: set[str] = set()
+
+    def _attach(row: dict, task: dict) -> None:
+        row["correction_owner"] = task["assignee_name"]
+        row["correction_task_id"] = task["id"]
+        row["correction_task_status"] = task["status"]
+        row["next_action"] = task["required_action"]
+        row["action_owner_stage"] = f"{task['assignee_name']} / {task.get('stage') or '—'}"
+        row["evidence_id"] = task["evidence_id"]
+        row["handled"] = HANDLED_FROM_TASK(task)
+
     for row in rows:
         aid = _norm(row.get("id"))
         if not aid:
             continue
+        reg_key = _norm(row.get("reg") or evidence_id_for(row)).upper()
         need = needs_correction_task(row)
-        existing = by_article.get(aid) or by_id.get(task_id_for(aid))
-        registered_clean = (
-            row.get("article_status") == STATUS_REGISTERED_REVIEW
-            and not row.get("pending")
-            and not _is_sent_back(row)
+        existing = (
+            by_article.get(aid)
+            or (by_reg.get(reg_key) if reg_key else None)
+            or by_id.get(task_id_for(aid))
         )
+        # Avoid creating a second open task for the same manuscript id/reg.
+        if existing and existing.get("id") in seen_task_ids:
+            # Another row already owns this task; just attach.
+            _attach(row, existing)
+            seen_articles.add(aid)
+            if reg_key:
+                seen_regs.add(reg_key)
+            continue
+
         if not need and not existing:
             continue
-        if not need and existing and registered_clean:
+
+        if not need and existing and is_registered_clean(row):
             task = build_task_from_row(row, existing=existing)
             if existing.get("status") != TASK_DONE:
                 closed += 1
             tasks.append(task)
+            seen_task_ids.add(task["id"])
             seen_articles.add(aid)
+            if reg_key:
+                seen_regs.add(reg_key)
+            _attach(row, task)
             continue
-        if not need:
-            # Keep historical closed tasks; skip orphans that no longer need work
-            # unless they were open — then close them.
-            if existing and existing.get("status") == TASK_OPEN:
-                task = dict(existing)
-                task["status"] = TASK_DONE
-                task["status_en"] = TASK_DONE_EN
-                task["updated"] = _now()
-                task["closed_at"] = _now()
-                task["closed_reason"] = "no_longer_needs_correction"
-                closed += 1
-                tasks.append(task)
-                seen_articles.add(aid)
-            elif existing:
-                tasks.append(existing)
-                seen_articles.add(aid)
+
+        if not need and existing:
+            # Keep open tasks open through awaiting/resubmit until registered.
+            # Only close on registered_clean (handled above).
+            task = build_task_from_row(row, existing=existing)
+            # Force stay open when still not registered.
+            if not is_registered_clean(row):
+                task["status"] = TASK_OPEN
+                task["status_en"] = TASK_OPEN_EN
+                task.pop("closed_at", None)
+                task.pop("closed_reason", None)
+            updated += 1
+            tasks.append(task)
+            seen_task_ids.add(task["id"])
+            seen_articles.add(aid)
+            if reg_key:
+                seen_regs.add(reg_key)
+            _attach(row, task)
             continue
 
         task = build_task_from_row(row, existing=existing)
@@ -288,21 +350,47 @@ def sync_correction_tasks(
             if existing.get("status") != TASK_DONE and task["status"] == TASK_DONE:
                 closed += 1
         tasks.append(task)
+        seen_task_ids.add(task["id"])
         seen_articles.add(aid)
-        # Attach onto row for Excel in the same pass
-        row["correction_owner"] = task["assignee_name"]
-        row["correction_task_id"] = task["id"]
-        row["correction_task_status"] = task["status"]
-        row["next_action"] = task["required_action"]
-        row["action_owner_stage"] = f"{task['assignee_name']} / {task.get('stage') or '—'}"
-        row["evidence_id"] = task["evidence_id"]
-        row["handled"] = HANDLED_FROM_TASK(task)
+        if reg_key:
+            seen_regs.add(reg_key)
+        _attach(row, task)
 
-    # Preserve tasks for articles not in this row set (should be rare)
+    # Preserve tasks not covered by current rows, but close duplicates that share a
+    # reg/article_id already represented by a kept task.
     for t in prev.get("tasks") or []:
+        tid = t.get("id")
         aid = _norm(t.get("article_id"))
-        if aid and aid not in seen_articles:
+        reg_key = _norm(t.get("reg") or t.get("evidence_id")).upper()
+        if tid and tid in seen_task_ids:
+            continue
+        if aid and aid in seen_articles:
+            if t.get("status") == TASK_OPEN:
+                dup = dict(t)
+                dup["status"] = TASK_DONE
+                dup["status_en"] = TASK_DONE_EN
+                dup["updated"] = _now()
+                dup["closed_at"] = _now()
+                dup["closed_reason"] = "duplicate_of_current_row"
+                closed += 1
+                tasks.append(dup)
+                seen_task_ids.add(tid)
+            continue
+        if reg_key and reg_key in seen_regs:
+            if t.get("status") == TASK_OPEN:
+                dup = dict(t)
+                dup["status"] = TASK_DONE
+                dup["status_en"] = TASK_DONE_EN
+                dup["updated"] = _now()
+                dup["closed_at"] = _now()
+                dup["closed_reason"] = "duplicate_reg"
+                closed += 1
+                tasks.append(dup)
+                seen_task_ids.add(tid)
+            continue
+        if tid:
             tasks.append(t)
+            seen_task_ids.add(tid)
 
     tasks.sort(key=lambda t: (0 if t.get("status") == TASK_OPEN else 1, _norm(t.get("title")).lower()))
     payload = {

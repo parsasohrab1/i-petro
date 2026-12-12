@@ -47,6 +47,23 @@ def test_classify_status_buckets():
         )
         == reg.STATUS_TECH_REJECT
     )
+    # Author corrections / plain transfer are awaiting action, not tech-reject.
+    assert (
+        reg.classify_status(
+            email_stage="author_corrections",
+            email_text="Returned for author attention – JAMIA",
+            final_status="submitted",
+        )
+        == reg.STATUS_AWAITING_REG
+    )
+    assert (
+        reg.classify_status(
+            email_stage="transfer",
+            email_text="Transfer confirmation still open",
+            final_status="submitted",
+        )
+        == reg.STATUS_AWAITING_REG
+    )
 
 
 def test_journal_portal_lookup():

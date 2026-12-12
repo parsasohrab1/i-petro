@@ -154,16 +154,20 @@ REJECT_HINTS = (
     "outside scope",
 )
 
-# Email / worklist stages that mean the current manuscript needs reject/decline handling.
-# Subject/note reject wording is trusted for these stages (not for live under-review stages).
+# Email / worklist stages that mean the current manuscript was rejected / desk-declined.
+# Do NOT include author_corrections or plain transfer — those are sent-back / in-progress.
 REJECT_STAGES = frozenset({
     "fixing",
     "rejected",
     "rejected_revive",
     "desk_reject",
     "decline_transfer",
-    "transfer",
+})
+
+# Stages that need author action but are not technical rejections.
+SENT_BACK_STAGES = frozenset({
     "author_corrections",
+    "transfer",
 })
 
 AWAITING_HINTS = (
@@ -450,18 +454,19 @@ def classify_status(
     current_blob = " ".join([portal_blob, final, path, email, wl])
 
     # Live / current rejection only (portal folder/status, stage, final_status).
-    stage_is_rejectish = (
-        email in REJECT_STAGES
-        or any(tok in email for tok in ("decline", "reject", "desk"))
+    stage_is_rejectish = email in REJECT_STAGES or any(
+        tok in email for tok in ("decline_transfer", "desk_reject", "rejected")
     )
     current_rejected = (
-        any(h in portal_blob or h in final or h in email for h in REJECT_HINTS)
+        any(h in portal_blob or h in final for h in REJECT_HINTS)
         or "rejected" in final
         or stage_is_rejectish
+        # Stage name itself may embed reject/decline (e.g. decline_transfer).
+        or any(h in email for h in ("reject", "desk reject", "desk-reject", "declined"))
     )
     # Email subject/body may confirm a current reject when the stage is rejectish /
-    # decline_transfer — never when the only signal is historical wording on an
-    # active_ok / with-editor paper.
+    # decline_transfer — never for author_corrections / plain transfer, and never
+    # when the only signal is historical wording on an active_ok paper.
     subject_rejected = False
     if stage_is_rejectish or current_rejected:
         subject_rejected = (
@@ -473,17 +478,33 @@ def classify_status(
         )
     rejected = current_rejected or subject_rejected
 
-    awaiting = any(h in current_blob for h in AWAITING_HINTS) or wl in {
-        "pending_register",
-        "reject_remediated_ready_for_portal",
-        "jmgm_sent_back",
-        "enb_registered_ijepes_sent_back",
-        "wrong_journal_then_jpc",
-    }
+    sent_back = (
+        email in SENT_BACK_STAGES
+        or "sent_back" in wl
+        or "sent back" in current_blob
+        or "author correction" in current_blob
+        or "author_corrections" in email
+    )
+    awaiting = (
+        any(h in current_blob for h in AWAITING_HINTS)
+        or sent_back
+        or wl in {
+            "pending_register",
+            "reject_remediated_ready_for_portal",
+            "jmgm_sent_back",
+            "enb_registered_ijepes_sent_back",
+            "wrong_journal_then_jpc",
+        }
+    )
     currently_active = any(h in portal_blob or h in final or h in email for h in ACTIVE_HINTS)
     # A bare registration default of "submitted" must not override decline_transfer /
     # desk-reject email stages. Only active_ok / live portal-active wins when not rejected.
-    active = (active_ok or currently_active) and not current_rejected and not rejected
+    active = (
+        (active_ok or currently_active)
+        and not current_rejected
+        and not rejected
+        and not sent_back
+    )
 
     # Still live at the wrong host journal (e.g. ControlTune at IJGGC).
     if "wrong_journal" in current_blob or (path == "change_journal" and active and not current_rejected):
@@ -494,6 +515,10 @@ def classify_status(
     # Live active submissions win over historical reject wording in notes.
     if active:
         return STATUS_REGISTERED_REVIEW
+
+    # Sent-back / author corrections / incomplete transfer → awaiting action, not tech-reject.
+    if sent_back and not rejected:
+        return STATUS_AWAITING_REG
 
     # Rejected for technical / novelty / scope / originality reasons.
     if rejected or path in {
@@ -603,7 +628,6 @@ def build_rows(
             product_folder=item.get("product_folder") or item.get("product"),
             journal_url=item.get("portal") or (item.get("portal_candidates") or [None])[0],
             notes=[item.get("reject_reason"), item.get("final_status"), item.get("user_must")],
-            pending=[item.get("user_must")] if item.get("user_must") else [],
         )
         row = by_id[aid]
         row["_revive_path"] = item.get("revive_path") or ""
@@ -745,10 +769,7 @@ def build_rows(
                     row["repo_url"] = info.get("repo_url")
 
     # Portal overlay enrichment + status classification
-    pending_mutate = [
-        f"{m.get('article')}: {m.get('action')} ({m.get('reg')})"
-        for m in revive.get("mutate_actions_awaiting_user_confirm") or []
-    ]
+    pending_mutate_rows = list(revive.get("mutate_actions_awaiting_user_confirm") or [])
 
     rows: list[dict] = []
     for aid, row in by_id.items():
@@ -857,10 +878,20 @@ def build_rows(
             active_ok=is_active,
         )
 
-        # Attach open mutate actions that mention this article (#118 portal reconcile)
-        for p in pending_mutate:
-            if (reg and reg in p) or (row.get("title") and _norm(row["title"])[:20] in p) or (aid and aid in p.lower()):
-                row.setdefault("pending", []).append(p)
+        # Attach open mutate actions (#118) by manuscript id / article id only — not loose title match.
+        portal_mutates: list[str] = []
+        for m in pending_mutate_rows:
+            m_reg = _clean_reg(m.get("reg"))
+            m_art = _norm(m.get("article")).lower()
+            label = f"{m.get('article')}: {m.get('action')} ({m.get('reg')})"
+            if (reg and m_reg and reg.upper() == m_reg.upper()) or (
+                aid and (aid.lower() == m_art or aid.lower() in m_art or m_art in aid.lower())
+            ):
+                portal_mutates.append(label)
+        row["portal_mutates"] = portal_mutates
+        # Keep pending for Excel notes only when true portal mutates exist.
+        if portal_mutates:
+            row["pending"] = list(dict.fromkeys([*(row.get("pending") or []), *portal_mutates]))
 
         # Display title preference: prefer human title over bare id
         if not row.get("title"):
@@ -870,28 +901,34 @@ def build_rows(
         row["last_status_change"] = (
             _norm(row.get("_email_date"))
             or _norm(row.get("_portal_status_date"))
-            or _norm(revive.get("updated"))
             or ""
         )
         row["evidence_id"] = reg or aid
-        if row.get("pending"):
+        wl = _norm(row.get("_worklist_status")).lower()
+        email_stage = _norm(row.get("_email_stage")).lower()
+        sent_back = (
+            "sent_back" in wl
+            or "sent back" in wl
+            or email_stage in {"author_corrections", "transfer"}
+            or "author_correction" in email_stage
+        )
+        if row.get("article_status") == STATUS_CHANGE_JOURNAL:
+            row["next_action"] = "تغییر ژورنال میزبان و ثبت مجدد"
+            row["handled"] = HANDLED_NO
+        elif sent_back:
+            row["next_action"] = "تکمیل Sent Back / اصلاح و ارسال مجدد"
+            row["handled"] = HANDLED_NO
+        elif row.get("article_status") == STATUS_TECH_REJECT:
+            row["next_action"] = "ارتقای فنی تا TRL5 و ثبت مجدد"
+            row["handled"] = HANDLED_NO
+        elif portal_mutates:
             row["next_action"] = "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد"
             row["handled"] = HANDLED_NO
         elif row.get("article_status") == STATUS_REGISTERED_REVIEW:
             row["next_action"] = "پایش پورتال / بدون اقدام اصلاحی"
             row["handled"] = HANDLED_YES
-        elif row.get("article_status") == STATUS_CHANGE_JOURNAL:
-            row["next_action"] = "تغییر ژورنال میزبان و ثبت مجدد"
-            row["handled"] = HANDLED_NO
-        elif row.get("article_status") == STATUS_TECH_REJECT:
-            row["next_action"] = "ارتقای فنی تا TRL5 و ثبت مجدد"
-            row["handled"] = HANDLED_NO
         else:
-            wl = _norm(row.get("_worklist_status")).lower()
-            if "sent_back" in wl:
-                row["next_action"] = "تکمیل Sent Back / اصلاح و ارسال مجدد"
-            else:
-                row["next_action"] = "تکمیل ثبت / ارسال مجدد"
+            row["next_action"] = "تکمیل ثبت / ارسال مجدد"
             row["handled"] = HANDLED_NO
         stage = (
             _norm(row.get("_portal_status"))

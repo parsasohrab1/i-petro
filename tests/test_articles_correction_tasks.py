@@ -89,3 +89,114 @@ def test_worklist_mirror_when_unlocked(tmp_path, monkeypatch):
     assert wl["correction_tasks"]
     assert wl["queue"][0]["correction_task_id"].startswith("art_corr_")
     assert wl["queue"][0]["assignee"] == "Mohammad Parsa Sohrabi"
+
+
+def test_pending_user_must_does_not_force_portal_task(tmp_path, monkeypatch):
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    rows = [
+        {
+            "id": "ok-paper",
+            "title": "OK",
+            "reg": "JGGC-D-26-01307",
+            "performer": "Mohammad Parsa Sohrabi",
+            "article_status": reg.STATUS_REGISTERED_REVIEW,
+            "pending": ["Confirm cover letter wording"],
+            "portal_mutates": [],
+        }
+    ]
+    info = corr.sync_correction_tasks(
+        rows, path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert info["created_this_run"] == 0
+    assert info["open"] == 0
+
+
+def test_sent_back_registered_still_needs_task(tmp_path, monkeypatch):
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    rows = [
+        {
+            "id": "jamia",
+            "title": "JAMIA",
+            "reg": "amiajnl-2026-021633",
+            "performer": "Mohammad Parsa Sohrabi",
+            "article_status": reg.STATUS_REGISTERED_REVIEW,
+            "_email_stage": "author_corrections",
+            "portal_mutates": [],
+        }
+    ]
+    assert corr.needs_correction_task(rows[0]) is True
+    info = corr.sync_correction_tasks(
+        rows, path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert info["created_this_run"] == 1
+    assert info["open"] == 1
+    assert corr.required_action_for(rows[0]) == corr.ACTION_SENT_BACK
+
+
+def test_awaiting_keeps_existing_open_task(tmp_path, monkeypatch):
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    reject_row = {
+        "id": "damops",
+        "title": "DamOps",
+        "reg": "HYDROL90741",
+        "performer": "Mohammad Parsa Sohrabi",
+        "article_status": reg.STATUS_TECH_REJECT,
+        "portal_mutates": [],
+    }
+    corr.sync_correction_tasks(
+        [reject_row], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    awaiting = {
+        **reject_row,
+        "article_status": reg.STATUS_AWAITING_REG,
+        "_worklist_status": "pending_register",
+    }
+    second = corr.sync_correction_tasks(
+        [awaiting], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert second["open"] == 1
+    assert second["closed_this_run"] == 0
+
+
+def test_duplicate_reg_tasks_collapsed(tmp_path, monkeypatch):
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    # Seed two open tasks for the same manuscript identity.
+    tasks_path.write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {
+                        "id": "art_corr_old",
+                        "article_id": "old-id",
+                        "reg": "JGGC-D-26-01308",
+                        "evidence_id": "JGGC-D-26-01308",
+                        "assignee_name": "Mohammad Parsa Sohrabi",
+                        "status": "باز",
+                        "required_action": corr.ACTION_JOURNAL,
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    rows = [
+        {
+            "id": "controltune",
+            "title": "ControlTune",
+            "reg": "JGGC-D-26-01308",
+            "performer": "Mohammad Parsa Sohrabi",
+            "article_status": reg.STATUS_CHANGE_JOURNAL,
+            "portal_mutates": [],
+        }
+    ]
+    info = corr.sync_correction_tasks(
+        rows, path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    open_tasks = [t for t in json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"] if t["status"] == "باز"]
+    assert len(open_tasks) == 1
+    assert info["open"] == 1
