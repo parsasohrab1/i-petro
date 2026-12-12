@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T12:00+03:30",
-  "source": "Gmail full history + live EM portal read-only pass 2026-12-12",
+  "updated": "2026-12-12T13:15+03:30",
+  "source": "Portal mutate pass 2026-12-12 (approved items 1–11; hold JPC Submit) + prior Gmail/portal audit",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
     "elsevier_sso": "resolved_via_one_time_link_2026-12-12",
@@ -25,92 +25,128 @@
       "reg": "JGGC-D-26-01308",
       "portal": "jggc",
       "action": "Withdraw (wrong journal; still With Editor)",
-      "then": "Create JPROCONT registration + new submit from controltune-upload"
+      "then": "Submit held JPC Incomplete draft after withdraw confirmed",
+      "status": "blocked",
+      "result": "No Withdraw/Send-Email in author UI. Emails to Krevor 11+12 Dec; Researcher Support ticket 261212-007342 auto-ack only. Still With Editor as of 13:15 Asia/Tehran."
+    },
+    {
+      "n": "1C",
+      "article": "ControlTune",
+      "reg": "JPROCONT draft e14a34f3-14aa-4a74-9d5e-b2e75e6ab756",
+      "portal": "submit.editorialmanager.com/JPROCONT",
+      "action": "Prepare JPC submit — DO NOT final Submit/Approve until JGGC-01308 withdrawn",
+      "status": "pending",
+      "result": "Research Paper; files uploaded; all wizard steps Done; parked on /steps/review. Incomplete on new submission service. Dual-submit risk if Submit now.",
+      "hold": "no_final_submit_until_jggc_01308_withdrawn"
     },
     {
       "n": 2,
       "article": "NPP-HMI",
-      "reg": "NED Waiting Approval (no MS#)",
+      "reg": "NED Waiting Approval",
       "portal": "ned",
-      "action": "Unsubmit/Remove — do NOT Approve PDF"
+      "action": "Unsubmit/Remove — do NOT Approve PDF",
+      "status": "done",
+      "result": "Waiting Approval → 0"
     },
     {
       "n": 3,
       "article": "NPP-HMI",
-      "reg": "NED Incomplete draft (no MS#)",
+      "reg": "NED Incomplete",
       "portal": "ned",
-      "action": "Delete Incomplete draft"
+      "action": "Delete Incomplete draft",
+      "status": "done",
+      "result": "Incomplete → 0"
     },
     {
       "n": 4,
       "article": "NPP-HMI",
       "reg": "NETJOURNAL-D-26-02660",
       "portal": "netjournal",
-      "action": "Withdraw (title is Cover letter; Submitted to Journal)"
+      "action": "Withdraw (cover-letter title)",
+      "status": "done_via_email",
+      "result": "Ad Hoc email to journal support. Portal still shows Submitted/Being Processed until office acts. Keep 02604 Reject."
     },
     {
       "n": 5,
       "article": "Gas offtake",
-      "reg": "APEN-D-26-31176 transfer offers",
+      "reg": "APEN-D-26-31176 transfers",
       "portal": "Elsevier Transfer",
-      "action": "Decline all (JGSE-D-26-02603 already With Editor)"
+      "action": "Decline all",
+      "status": "done",
+      "result": "Declined; JGSE-D-26-02603 kept"
     },
     {
       "n": 6,
       "article": "GridGuard / tumour / ward",
-      "reg": "ADVEI transfer reminders",
+      "reg": "ADVEI transfers",
       "portal": "Elsevier Transfer",
-      "action": "Decline all open AEI transfers unless intentional"
+      "action": "Decline all open AEI transfers",
+      "status": "done",
+      "result": "Declined"
     },
     {
       "n": 7,
       "article": "Fuel propane",
-      "reg": "JFUE Incomplete duplicate",
+      "reg": "JFUE Incomplete",
       "portal": "jfue",
-      "action": "Delete Incomplete (keep JFUE-D-26-16198 With Editor)"
+      "action": "Delete Incomplete",
+      "status": "done",
+      "result": "Incomplete → 0; JFUE-D-26-16198 With Editor kept"
     },
     {
       "n": 8,
       "article": "IPIND",
-      "reg": "JMADE Incomplete draft",
+      "reg": "JMADE Incomplete",
       "portal": "jmade",
-      "action": "Delete Incomplete (rejected JMADE-D-26-08860 stays)"
+      "action": "Delete Incomplete",
+      "status": "done",
+      "result": "Incomplete → 0; JMADE-D-26-08860 Reject kept"
     },
     {
       "n": 9,
       "article": "Measurement",
-      "reg": "3 Incomplete drafts (empty + 2× NOx)",
+      "reg": "3× MEAS Incomplete",
       "portal": "meas",
-      "action": "Delete Incomplete drafts (keep MEAS-D-26-26938/26460)"
+      "action": "Delete Incomplete drafts",
+      "status": "done",
+      "result": "Incomplete → 0; MEAS-D-26-26938/26460 kept"
     },
     {
       "n": 10,
       "article": "LoadRecal",
-      "reg": "IJEPES Sent Back (no MS#)",
+      "reg": "IJEPES Sent Back",
       "portal": "ijepes",
-      "action": "Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual)"
+      "action": "Abandon Sent Back (ENB-10856 already active)",
+      "status": "done",
+      "result": "Sent Back → 0; ENB-D-26-10856 kept"
     },
     {
       "n": 11,
       "article": "HQCA",
-      "reg": "JMGM Sent Back (no MS#)",
+      "reg": "JMGM Incomplete (was Sent Back)",
       "portal": "jmgm",
-      "action": "Edit Sent Back → complete → Build PDF → Approve"
+      "action": "Complete → Build PDF → Approve",
+      "status": "pending",
+      "result": "Edit started; now Incomplete; Authors/Ringgold save stuck. Excel worker may take."
     },
     {
       "n": 12,
       "article": "WRENG-8084",
       "reg": "WRENG-8084",
       "portal": "jrnwreng",
-      "action": "After ASCE password: Edit Sent Back corrections → resubmit",
-      "blocker": "need jrnwreng username+password"
+      "action": "Sent Back corrections → resubmit",
+      "status": "blocked",
+      "blocker": "ASCE username+password on desktop only",
+      "result": "Not attempted"
     },
     {
       "n": 13,
       "article": "Energy Reports",
-      "reg": "EGYR Incomplete draft (email 10 Dec; portal not re-opened this pass)",
+      "reg": "EGYR Incomplete",
       "portal": "egyr",
-      "action": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
+      "action": "Not user-approved",
+      "status": "skipped",
+      "result": "Left alone"
     }
   ],
   "active_ok_do_not_resubmit": [
@@ -157,7 +193,7 @@
       "journal": "Fuel",
       "status": "with_editor",
       "since": "2026-12-05",
-      "note": "Incomplete draft of same title still exists — clean up"
+      "note": "Incomplete draft deleted 12 Dec; keep With Editor"
     },
     {
       "id": "eaai-xai",
@@ -227,17 +263,30 @@
         {
           "date": "2026-12-11",
           "event": "Author emailed Withdrawal request to editor Krevor"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "Follow-up withdraw email to Krevor + Researcher Support ticket 261212-007342 (auto-ack only)"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "JPROCONT registration created; Incomplete draft UUID e14a34f3-14aa-4a74-9d5e-b2e75e6ab756 ready on /steps/review — final Submit HELD until 01308 withdrawn"
         }
       ],
-      "final_status": "wrong_journal_active; JPC Confirming not found",
+      "final_status": "wrong_journal_still_with_editor; JPC Incomplete draft held (no Submit)",
       "reject_reason": "AEI: novelty for Informatics; IJGGC is wrong venue (process-control paper)",
       "revive_path": "change_journal",
       "suggested_journal": "Journal of Process Control",
       "portal": "https://www.editorialmanager.com/jprocont/",
       "pack": "controltune-upload/برای-ثبت",
-      "user_must": "Confirm Withdraw JGGC-D-26-01308 then new submit to jprocont",
+      "user_must": "Wait for JGGC-D-26-01308 withdraw confirmation (Gmail), then Submit JPC draft; do not dual-submit",
       "deadline": "فوری — قبل از داوری IJGGC روی مقاله نامرتبط",
-      "technical_notes": "Scientific fix of 9 Dec already in pack; no TRL5 block for retarget"
+      "technical_notes": "Scientific fix of 9 Dec already in pack; no TRL5 block for retarget",
+      "jpc_draft": {
+        "uuid": "e14a34f3-14aa-4a74-9d5e-b2e75e6ab756",
+        "url": "https://submit.editorialmanager.com/JPROCONT/e14a34f3-14aa-4a74-9d5e-b2e75e6ab756/steps/review",
+        "status": "Incomplete submission — ready to submit, held"
+      }
     },
     {
       "id": "gridguard",
@@ -290,6 +339,10 @@
         {
           "date": "2026-12-11",
           "event": "JMADE rejected — originality/attribution concerns + insufficient design rationale for materials design journal"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "JMADE Incomplete deleted; rejected 08860 remains"
         }
       ],
       "final_status": "rejected_jmade",
@@ -334,9 +387,17 @@
         {
           "date": "2026-12-12",
           "event": "NETJOURNAL-D-26-02660 assigned — TITLE IS COVER LETTER (erroneous)"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "NED Waiting Approval + Incomplete deleted"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "NETJOURNAL-D-26-02660 withdraw requested via Ad Hoc email (still Submitted on portal)"
         }
       ],
-      "final_status": "02604 rejected; 02660 erroneous cover-letter submit; NED draft still open",
+      "final_status": "ned_cleaned; net_02660_withdraw_emailed; 02604 rejected — remediating",
       "reject_reason": "NET: lack of sufficient novelty (within aim/scope but declined)",
       "revive_path": "cleanup_then_technical_upgrade_then_change_journal",
       "suggested_journal": "Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft)",
@@ -444,9 +505,13 @@
         {
           "date": "2026-12-09",
           "event": "Transfer Confirmed to JMGM; Sent Back — action required"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "JMGM Sent Back opened → Incomplete; Authors/Ringgold stuck — pending"
         }
       ],
-      "final_status": "sent_back_jmgm_incomplete",
+      "final_status": "jmgm_incomplete_pending_complete",
       "reject_reason": "N/A (transfer incomplete)",
       "revive_path": "complete_portal_then_monitor",
       "suggested_journal": "Journal of Molecular Graphics and Modelling (complete current transfer)",
@@ -492,6 +557,10 @@
         {
           "date": "2026-12-09",
           "event": "Incomplete submission Reminder for same title"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "JFUE Incomplete duplicate deleted; JFUE-D-26-16198 kept"
         }
       ],
       "final_status": "main_ms_with_editor; incomplete_duplicate_open",
@@ -719,7 +788,7 @@
       "revive_path": "complete_portal_then_monitor",
       "suggested_journal": "Journal of Water Resources Planning and Management (complete Sent Back)",
       "portal": "https://www.editorialmanager.com/JRNWRENG/",
-      "user_must": "Confirm: Edit Sent Back corrections → resubmit (cc ahmadpooramirtaha)"
+      "user_must": "Provide ASCE JRNWRENG username+password on desktop; then Edit Sent Back → resubmit"
     },
     {
       "id": "npp-anucene-prior",
@@ -818,15 +887,24 @@
     "distinct_decision_regs": 34
   },
   "portal_pass": {
-    "date": "2026-12-12T11:55+03:30",
-    "method": "Elsevier SSO one-time link + Continue with Elsevier",
+    "date": "2026-12-12T13:15+03:30",
+    "method": "Elsevier SSO + CDP Playwright verify after mutate",
     "snapshot": "data/articles_portal_snapshot.json",
     "key_corrections": [
-      "ENB-D-26-10852 HVAC is Completed-Reject (was assumed submitted OK)",
-      "ENB-D-26-10855 NOx Completed-Reject",
-      "JPROCONT has no registration — ControlTune not submitted there",
-      "IJEPES/JMGM Sent Back confirmed (no MS numbers yet)",
-      "NETJOURNAL-D-26-02660 still Submitted with cover-letter title"
+      "NED Waiting Approval + Incomplete cleared (0/0)",
+      "JFUE/JMADE/MEAS Incomplete drafts deleted",
+      "IJEPES Sent Back abandoned (0)",
+      "JMGM now Incomplete (HQCA) — pending complete",
+      "JPROCONT registration exists; Incomplete draft on new submit service (held)",
+      "JGGC-D-26-01308 still With Editor — withdraw not confirmed",
+      "NETJOURNAL-D-26-02660 still Submitted after withdraw email"
     ]
+  },
+  "mutate_pass": {
+    "date": "2026-12-12T13:15+03:30",
+    "worker": "bc-60c236a1-4e71-583e-8e72-e80de3a53507",
+    "status_board": "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/portal-mutate-status-dec12.md",
+    "summary": "2–10 done; 4 done_via_email; 1A blocked; 1C held (draft ready, no Submit); 11 pending; 12 blocked; 13 skipped",
+    "hard_rule": "Do not Submit JPC while JGGC-D-26-01308 still With Editor unless user overrides"
   }
 }

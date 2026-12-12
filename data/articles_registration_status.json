@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-12T12:00+03:30",
+  "updated": "2026-12-12T13:15+03:30",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -148,9 +148,9 @@
     {
       "id": "NETJOURNAL-D-26-02660",
       "journal": "Nuclear Engineering and Technology",
-      "status": "erroneous_cover_letter_submit",
+      "status": "withdraw_requested_via_email",
       "submitted_local": "2026-12-12",
-      "note": "Withdraw after user confirm. Title is Cover letter."
+      "note": "Ad Hoc withdraw email 12 Dec; portal still Submitted/Being Processed until office acts."
     },
     {
       "id": "MEAS-D-26-26938",
@@ -172,10 +172,10 @@
     {
       "id": "JGGC-D-26-01308",
       "journal": "International Journal of Greenhouse Gas Control",
-      "status": "wrong_journal_with_editor",
+      "status": "wrong_journal_with_editor_withdraw_emailed",
       "submitted_local": "2026-12-09",
       "pack": "controltune-upload/برای-ثبت",
-      "note": "ControlTune. Withdraw then JPC.",
+      "note": "ControlTune. Withdraw emailed 11+12 Dec (support auto-ack only). JPC Incomplete draft held — do not Submit until withdrawn.",
       "em_status": "With Editor"
     },
     {
@@ -191,7 +191,7 @@
       "status": "with_editor",
       "submitted_local": "2026-12-05",
       "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
-      "note": "Incomplete duplicate open."
+      "note": "Incomplete duplicate deleted 12 Dec."
     },
     {
       "id": "EGYR-D-26-05440",
@@ -217,6 +217,16 @@
       "status": "submitted",
       "submitted_local": "2026-12-07",
       "note": "LoadRecal ENB path."
+    },
+    {
+      "id": "JPROCONT-DRAFT-e14a34f3",
+      "journal": "Journal of Process Control",
+      "portal": "https://submit.editorialmanager.com/JPROCONT/",
+      "status": "incomplete_draft_held",
+      "submitted_local": null,
+      "pack": "controltune-upload/برای-ثبت",
+      "note": "UUID e14a34f3-14aa-4a74-9d5e-b2e75e6ab756 on /steps/review. Ready but NOT submitted — waiting JGGC-01308 withdraw confirmation.",
+      "em_status": "Incomplete submission"
     }
   ],
   "report_fa": "پاس پورتال ۱۲ دسامبر: CO2/Gas/UAVGuard/HydroGuard/Fuel/LoadRecal-ENB/EAAI/HydroGate با ادیتور یا Submitted. HVAC ENB-10852 و NOx ENB-10855 رد پورتال. ControlTune هنوز JGGC-01308 With Editor. NPP: 02604 رد؛ 02660 Submitted کاورلتر؛ NED Waiting Approval. IJEPES/JMGM Sent Back تأیید شد.",
@@ -261,7 +271,7 @@
   ],
   "agent_publish_queue": [],
   "removed_from_agent_queue_at": "2026-12-07T19:14+03:30",
-  "pending_user_confirms": "See data/articles_revive_queue.json mutate_actions_awaiting_user_confirm",
+  "pending_user_confirms": "See mutate_actions in articles_revive_queue.json — remaining: 1A withdraw confirm, 1C JPC Submit after that, 11 JMGM, 12 WRENG",
   "revive_file": "data/articles_revive_queue.json",
-  "portal_verified": "2026-12-12T11:55+03:30"
+  "portal_verified": "2026-12-12T13:15+03:30"
 }

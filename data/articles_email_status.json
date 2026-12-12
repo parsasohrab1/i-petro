@@ -1,8 +1,17 @@
 {
-  "updated": "2026-12-12T12:00+03:30",
+  "updated": "2026-12-12T13:15+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
+    {
+      "reg": "MUTATE-PASS-2026-12-12",
+      "subject": "Portal mutate pass complete (hold JPC Submit)",
+      "bucket": "done",
+      "stage": "mutate_pass",
+      "date": "2026-12-12",
+      "note": "Done: 2,3,5–10. done_via_email: 4. held: 1C. blocked: 1A,12. pending: 11. skipped: 13. Board: portal-mutate-status-dec12.md",
+      "from": "portal-mutate-worker"
+    },
     {
       "reg": "amiajnl-2026-021633",
       "subject": "Returned for author attention – JAMIA",
@@ -340,11 +349,11 @@
     },
     {
       "reg": "JGGC-D-26-01308",
-      "subject": "Portal: With Editor — WRONG journal ControlTune",
-      "bucket": "todo",
-      "stage": "wrong_journal_withdraw",
+      "subject": "Portal: Still With Editor — withdraw emailed, not confirmed",
+      "bucket": "blocked",
+      "stage": "withdraw_emailed_awaiting_office",
       "date": "2026-12-12",
-      "note": "Still With Editor at IJGGC. Withdraw after user confirm; then register JPC (no JPROCONT account yet).",
+      "note": "Krevor emails 11+12 Dec; support ticket 261212-007342 auto-ack only. Do not Submit JPC yet.",
       "from": "editorialmanager.com"
     },
     {
@@ -384,11 +393,11 @@
     },
     {
       "reg": "NETJOURNAL-D-26-02660",
-      "subject": "Portal: Submitted — cover letter title",
-      "bucket": "todo",
-      "stage": "erroneous_submit_withdraw",
+      "subject": "Portal: Still Submitted — Ad Hoc withdraw emailed",
+      "bucket": "waiting",
+      "stage": "withdraw_emailed_awaiting_office",
       "date": "2026-12-12",
-      "note": "Being Processed / Submitted to Journal; title is cover letter. Withdraw after confirm.",
+      "note": "Withdraw via Ad Hoc email 12 Dec; office action pending.",
       "from": "editorialmanager.com"
     },
     {
@@ -553,11 +562,11 @@
     },
     {
       "reg": "JPROCONT",
-      "subject": "Portal: no journal registration for this email",
-      "bucket": "todo",
-      "stage": "need_registration_then_submit",
+      "subject": "JPC Incomplete draft ready — HOLD final Submit",
+      "bucket": "held",
+      "stage": "incomplete_draft_ready_hold_submit",
       "date": "2026-12-12",
-      "note": "ControlTune destination empty. After Withdraw JGGC-01308, create JPC registration then submit.",
+      "note": "Draft UUID e14a34f3… on review step. Submit only after JGGC-01308 withdraw confirmed or user override.",
       "from": "editorialmanager.com"
     }
   ]
