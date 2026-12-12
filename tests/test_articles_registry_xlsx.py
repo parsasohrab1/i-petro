@@ -23,11 +23,25 @@ def test_classify_status_buckets():
         reg.classify_status(worklist_status="pending_register", final_status="incomplete")
         == reg.STATUS_AWAITING_REG
     )
+    assert (
+        reg.classify_status(email_stage="fixing", email_text="Decision letter Declined manuscript")
+        == reg.STATUS_TECH_REJECT
+    )
 
 
 def test_journal_portal_lookup():
     assert "jggc" in reg.journal_portal("International Journal of Greenhouse Gas Control")
     assert reg.journal_portal("", "https://www.editorialmanager.com/meas/").endswith("/")
+    # Short names must not hijack longer journal keys.
+    assert reg.journal_portal("Energy") == ""
+    assert "enb" in reg.journal_portal("Energy & Buildings")
+
+
+def test_clean_reg_ignores_placeholders():
+    assert reg._clean_reg("—") == ""
+    assert reg._clean_reg("-") == ""
+    assert reg._clean_reg("N/A") == ""
+    assert reg._clean_reg("JGGC-D-26-01307") == "JGGC-D-26-01307"
 
 
 def test_export_registry_writes_xlsx(tmp_path, monkeypatch):

@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12T08:11+00:00",
-  "count": 116,
+  "updated": "2026-12-12T08:16+00:00",
+  "count": 117,
   "status_counts": {
-    "به دلیل فقدان بعد فنی رد شده است": 47,
+    "به دلیل فقدان بعد فنی رد شده است": 53,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-    "ثبت شده و در انتظار داوری": 16,
-    "در انتظار ثبت": 51
+    "ثبت شده و در انتظار داوری": 15,
+    "در انتظار ثبت": 47
   },
   "headers": [
     "نام مقاله",
@@ -18,6 +18,44 @@
     "نام انجام‌دهنده مقاله"
   ],
   "rows": [
+    {
+      "id": "hydrology-4687792",
+      "reg": "hydrology-4687792",
+      "title": "[Hydrology] Declined for Publication",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "machines-4711156",
+      "reg": "machines-4711156",
+      "title": "[Machines] Declined for Publication",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
     {
       "id": "ward-census-advei",
       "reg": "ADVEI-D-26-13653",
@@ -37,7 +75,8 @@
         "email"
       ],
       "pending": [
-        "Decline or carefully accept AEI transfer; prefer health-ops journal"
+        "Decline or carefully accept AEI transfer; prefer health-ops journal",
+        "Ward census: Decline all or accept only intentional transfer (ADVEI-D-26-13653 transfer)"
       ]
     },
     {
@@ -60,29 +99,6 @@
       ],
       "pending": [
         "Retarget clinical-NLP / medical informatics venue with Persian resource contribution"
-      ]
-    },
-    {
-      "id": "enb-nox-10855",
-      "reg": "ENB-D-26-10855",
-      "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-      "journal": "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "https://www.editorialmanager.com/enb/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "revive_queue",
-        "portal",
-        "email"
-      ],
-      "pending": [
-        "Clean MEAS Incomplete duplicates; choose one host; do not dual-submit"
       ]
     },
     {
@@ -146,6 +162,26 @@
       ]
     },
     {
+      "id": "hydroguard-hydraulic-diagnosis",
+      "reg": "",
+      "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
+      "journal": "Machines (MDPI)",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "واقعی",
+      "data_evidence": "filename:real-data",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "reject_audit",
+        "product_repo_map"
+      ],
+      "pending": []
+    },
+    {
       "id": "tumour-conformal-advei",
       "reg": "ADVEI-D-26-14021",
       "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types…",
@@ -164,7 +200,8 @@
         "email"
       ],
       "pending": [
-        "Decline AEI transfer or pick bioinformatics host; do not resubmit AEI"
+        "Decline AEI transfer or pick bioinformatics host; do not resubmit AEI",
+        "Tumour conformal: Decline all or accept only intentional transfer (ADVEI-D-26-14021 transfer)"
       ]
     },
     {
@@ -189,7 +226,7 @@
       ],
       "pending": [
         "Choose host; Decline AEI transfer; do not resubmit AEI/EPSR same framing",
-        "GridGuard / tumour / ward: Decline all open AEI transfers unless intentional (ADVEI transfer reminders)"
+        "GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders)"
       ]
     },
     {
@@ -215,6 +252,26 @@
     {
       "id": "ENB-D-26-10731",
       "reg": "ENB-D-26-10731",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "https://www.editorialmanager.com/enb/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email",
+        "portal"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ENB-D-26-10855",
+      "reg": "ENB-D-26-10855",
       "title": "Confirming your submission to Energy & Buildings",
       "journal": "",
       "repo_url": "",
@@ -272,7 +329,34 @@
         "portal"
       ],
       "pending": [
-        "Gas offtake: Decline all (JGSE-D-26-02603 already With Editor) (APEN-D-26-31176 transfer offers)"
+        "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
+      ]
+    },
+    {
+      "id": "gas-offtake",
+      "reg": "JGSE-D-26-02603",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
+      "journal": "Gas Science and Engineering",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "https://www.editorialmanager.com/jgse/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "revive_queue",
+        "active_ok",
+        "worklist",
+        "portal",
+        "registration",
+        "email"
+      ],
+      "pending": [
+        "Confirm Decline all APEN transfer",
+        "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
       ]
     },
     {
@@ -344,8 +428,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -364,8 +448,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -384,8 +468,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -404,8 +488,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -538,11 +622,11 @@
       "pending": []
     },
     {
-      "id": "—",
-      "reg": "—",
+      "id": "hydrogate-streamflow-gating",
+      "reg": "",
       "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
       "journal": "Hydrology (MDPI)",
-      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
@@ -552,13 +636,9 @@
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
       "sources": [
-        "reject_audit",
-        "product_repo_map"
+        "reject_audit"
       ],
-      "pending": [
-        "NPP-HMI: Unsubmit/Remove — do NOT Approve PDF (NED Waiting Approval (no MS#))",
-        "LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))"
-      ]
+      "pending": []
     },
     {
       "id": "GEOEN47559",
@@ -581,28 +661,26 @@
       "pending": []
     },
     {
-      "id": "hvac-enb",
+      "id": "ENB-D-26-10852",
       "reg": "ENB-D-26-10852",
-      "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
-      "journal": "Building Services Engineering Research & Technology OR Journal of Building Engineering",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "journal": "Energy & Buildings",
       "repo_url": "",
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "filename:21-hvac-bsert-REALDATA-manuscript.docx",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "https://www.editorialmanager.com/enb/",
       "performer": "Mohammad Parsa Sohrabi",
       "sources": [
-        "revive_queue",
-        "portal",
         "registration",
-        "email"
+        "email",
+        "portal",
+        "active_ok"
       ],
-      "pending": [
-        "Read reject letter; retarget; do not resubmit ENB same framing"
-      ]
+      "pending": []
     },
     {
       "id": "npp-anucene-prior",
@@ -625,9 +703,8 @@
       "pending": [
         "See npp-hmi",
         "Confirm: Unsubmit NED draft; Withdraw 02660; Decline or carefully pick NET transfer; then remediated new submit",
-        "NPP-HMI: Unsubmit/Remove — do NOT Approve PDF (NED Waiting Approval (no MS#))",
-        "NPP-HMI: Delete Incomplete draft (NED Incomplete draft (no MS#))",
-        "NPP-HMI: Withdraw (title is Cover letter; Submitted to Journal) (NETJOURNAL-D-26-02660)"
+        "NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))",
+        "NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)"
       ]
     },
     {
@@ -668,8 +745,7 @@
         "revive_queue"
       ],
       "pending": [
-        "Do not pay JMADE APC; remediate MS then IJP Subscription",
-        "IPIND: Delete Incomplete (rejected JMADE-D-26-08860 stays) (JMADE Incomplete draft)"
+        "Do not pay JMADE APC; remediate MS then IJP Subscription"
       ]
     },
     {
@@ -787,7 +863,7 @@
       "data_status": "واقعی",
       "data_evidence": "filename:22-gas-apen-REALDATA-manuscript.docx",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "https://www.editorialmanager.com/enb/",
+      "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
       "sources": [
         "email",
@@ -879,7 +955,7 @@
         "portal"
       ],
       "pending": [
-        "IPIND: Delete Incomplete (rejected JMADE-D-26-08860 stays) (JMADE Incomplete draft)"
+        "GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders)"
       ]
     },
     {
@@ -901,7 +977,9 @@
         "email",
         "portal"
       ],
-      "pending": []
+      "pending": [
+        "NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))"
+      ]
     },
     {
       "id": "telecare-aiim",
@@ -923,6 +1001,44 @@
       "pending": [
         "Remediate then new host; JMS amendment path may also apply if still open"
       ]
+    },
+    {
+      "id": "ADVEI-D-26-14005",
+      "reg": "ADVEI-D-26-14005",
+      "title": "Transfer Confirmed for IPIND to Materials & Design",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ADVEI-D-26-14006",
+      "reg": "ADVEI-D-26-14006",
+      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "sources": [
+        "email"
+      ],
+      "pending": []
     },
     {
       "id": "ilift-3w-geoen",
@@ -1034,7 +1150,7 @@
         "worklist"
       ],
       "pending": [
-        "ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308)"
+        "ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)"
       ]
     },
     {
@@ -1056,7 +1172,7 @@
       ],
       "pending": [
         "Confirm Withdraw JGGC-D-26-01308 then new submit to jprocont",
-        "ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308)"
+        "ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)"
       ]
     },
     {
@@ -1144,9 +1260,7 @@
         "active_ok",
         "worklist"
       ],
-      "pending": [
-        "Energy Reports: Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete (EGYR Incomplete draft (email 10 Dec; portal not re-opened this pass))"
-      ]
+      "pending": []
     },
     {
       "id": "EGYR-D-26-05441",
@@ -1193,7 +1307,7 @@
         "worklist"
       ],
       "pending": [
-        "LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))"
+        "LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back)"
       ]
     },
     {
@@ -1237,34 +1351,7 @@
         "portal"
       ],
       "pending": [
-        "NPP-HMI: Withdraw (title is Cover letter; Submitted to Journal) (NETJOURNAL-D-26-02660)"
-      ]
-    },
-    {
-      "id": "gas-offtake",
-      "reg": "JGSE-D-26-02603",
-      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
-      "journal": "Gas Science and Engineering",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "ثبت شده و در انتظار داوری",
-      "journal_url": "https://www.editorialmanager.com/jgse/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "revive_queue",
-        "active_ok",
-        "worklist",
-        "portal",
-        "registration",
-        "email"
-      ],
-      "pending": [
-        "Confirm Decline all APEN transfer",
-        "Gas offtake: Decline all (JGSE-D-26-02603 already With Editor) (APEN-D-26-31176 transfer offers)"
+        "NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)"
       ]
     },
     {
@@ -1337,8 +1424,7 @@
         "worklist"
       ],
       "pending": [
-        "No resubmit",
-        "Measurement: Delete Incomplete drafts (keep MEAS-D-26-26938/26460) (3 Incomplete drafts (empty + 2× NOx))"
+        "No resubmit"
       ]
     },
     {
@@ -1403,7 +1489,7 @@
         "active_ok"
       ],
       "pending": [
-        "Fuel propane: Delete Incomplete (keep JFUE-D-26-16198 With Editor) (JFUE Incomplete duplicate)"
+        "Fuel propane: Delete Incomplete draft OR complete if distinct (Incomplete duplicate of JFUE-D-26-16198)"
       ]
     },
     {
@@ -1418,44 +1504,6 @@
       "data_status": "",
       "data_evidence": "insufficient local evidence",
       "article_status": "ثبت شده و در انتظار داوری",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "hydrology-4687792",
-      "reg": "hydrology-4687792",
-      "title": "[Hydrology] Declined for Publication",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "machines-4711156",
-      "reg": "machines-4711156",
-      "title": "[Machines] Declined for Publication",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
       "sources": [
@@ -1529,8 +1577,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://www.globalenergyshow.com",
       "performer": "Mohammad Parsa Sohrabi",
@@ -2010,8 +2058,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://saiconference.com/IntelliSys",
       "performer": "Mohammad Parsa Sohrabi",
@@ -2143,8 +2191,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "واقعی",
+      "data_evidence": "insufficient local evidence",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://www.editorialmanager.com/JRNWRENG/",
       "performer": "Mohammad Parsa Sohrabi",
@@ -2154,7 +2202,7 @@
       ],
       "pending": [
         "Confirm: Edit Sent Back corrections → resubmit (cc ahmadpooramirtaha)",
-        "WRENG-8084: After ASCE password: Edit Sent Back corrections → resubmit (WRENG-8084)",
+        "WRENG-8084 LeakGraph: Edit Sent Back corrections and resubmit (WRENG-8084)",
         "Retarget applied water-network journal"
       ]
     },
@@ -2264,8 +2312,8 @@
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "سنتتیک",
-      "data_evidence": "title/product synthetic marker (estimate)",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://qipconference.org/2027/call",
       "performer": "Mohammad Parsa Sohrabi",
@@ -2354,44 +2402,6 @@
       "id": "JMGM-HQCA",
       "reg": "JMGM-HQCA",
       "title": "Submission requires action Sent Back",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ADVEI-D-26-14005",
-      "reg": "ADVEI-D-26-14005",
-      "title": "Transfer Confirmed for IPIND to Materials & Design",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ADVEI-D-26-14006",
-      "reg": "ADVEI-D-26-14006",
-      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
       "journal": "",
       "repo_url": "",
       "trl": "",

@@ -119,26 +119,26 @@ jobs:
         run: echo "private=$(gh api repos/${{ github.repository }} --jq .private)" >> "$GITHUB_OUTPUT"
 
       # Never commit audit-owned status files (email_status / registration / worklist / ARTICLES.md).
-      # Always commit Excel registry under exports/articles/ (public or private) — no secrets.
+      # Public repos: only Excel + rows JSON. Private: fuller tracker outputs (still no secrets).
       - name: Commit tracker outputs
         run: |
           git config user.name "articles-daily-tracker"
           git config user.email "actions@users.noreply.github.com"
-          git add data/articles_daily_report.json \
-                  data/articles_daily_state.json \
-                  data/articles_daily_reconciled.json \
-                  data/articles_remediation_queue.json \
-                  data/articles_tracker_gmail_overlay.json \
-                  data/articles_tracker_gmail_queries.json \
-                  data/articles_registry_rows.json \
-                  data/articles_product_repo_map.json \
-                  exports/articles \
-                  docs/state.md \
-                  outputs/articles_remediation_stubs || true
-          # On public repos, still allow Excel + rows JSON; skip only if nothing staged.
-          if [ "${{ steps.vis.outputs.private }}" != "true" ]; then
-            # Keep public commits limited to Excel registry + non-sensitive tracker summaries.
-            git reset HEAD -- data/articles_tracker_gmail_overlay.json data/articles_gmail_export.json 2>/dev/null || true
+          if [ "${{ steps.vis.outputs.private }}" = "true" ]; then
+            git add data/articles_daily_report.json \
+                    data/articles_daily_state.json \
+                    data/articles_daily_reconciled.json \
+                    data/articles_remediation_queue.json \
+                    data/articles_tracker_gmail_overlay.json \
+                    data/articles_tracker_gmail_queries.json \
+                    data/articles_registry_rows.json \
+                    data/articles_product_repo_map.json \
+                    exports/articles \
+                    docs/state.md \
+                    outputs/articles_remediation_stubs || true
+          else
+            git add exports/articles \
+                    data/articles_registry_rows.json || true
           fi
           git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
           for i in 1 2 3; do

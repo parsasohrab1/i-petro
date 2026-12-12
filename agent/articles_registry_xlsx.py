@@ -178,6 +178,18 @@ def _norm(text: Any) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
 
+def _clean_reg(reg: Any) -> str:
+    """Return a usable manuscript id, or '' for placeholders like '—' / 'N/A'."""
+    value = _norm(reg)
+    if not value:
+        return ""
+    if value.lower() in {"—", "–", "-", "−", "n/a", "na", "none", "null", "?", "؟"}:
+        return ""
+    if set(value) <= {"-", "—", "–", "_", ".", " "}:
+        return ""
+    return value
+
+
 def _key_title(title: str) -> str:
     t = _norm(title).lower()
     t = re.sub(r"[^\w\s\-]", "", t)
@@ -192,9 +204,20 @@ def journal_portal(journal: str, explicit: str | None = None) -> str:
         return ""
     if j in JOURNAL_PORTALS:
         return JOURNAL_PORTALS[j]
+    # Prefer longest map key contained in the journal name (never match short names
+    # like "Energy" into "Energy & Buildings").
+    best_key = ""
+    best_url = ""
     for key, url in JOURNAL_PORTALS.items():
-        if key in j or j in key:
-            return url
+        if key in j and len(key) > len(best_key):
+            best_key, best_url = key, url
+    if best_url:
+        return best_url
+    # Only allow reverse containment when the journal token itself is long/specific.
+    if len(j) >= 16:
+        for key, url in JOURNAL_PORTALS.items():
+            if j in key:
+                return url
     return ""
 
 
@@ -376,6 +399,7 @@ def classify_status(
     portal_status: str = "",
     portal_folder: str = "",
     email_stage: str = "",
+    email_text: str = "",
     final_status: str = "",
     revive_path: str = "",
     worklist_status: str = "",
@@ -386,10 +410,17 @@ def classify_status(
     final = _norm(final_status).lower()
     path = _norm(revive_path).lower()
     email = _norm(email_stage).lower()
+    email_blob = _norm(email_text).lower()
     wl = _norm(worklist_status).lower()
-    blob = " ".join([portal_blob, final, path, email, wl])
+    blob = " ".join([portal_blob, final, path, email, email_blob, wl])
 
-    rejected = any(h in blob for h in REJECT_HINTS) or "rejected" in final
+    rejected = (
+        any(h in blob for h in REJECT_HINTS)
+        or "rejected" in final
+        or email in {"fixing", "rejected", "rejected_revive", "desk_reject"}
+        or "declined" in email_blob
+        or "decision" in email_blob and "reject" in email_blob
+    )
     awaiting = any(h in blob for h in AWAITING_HINTS) or wl in {
         "pending_register",
         "reject_remediated_ready_for_portal",
@@ -494,15 +525,16 @@ def build_rows(
         return row
 
     active_ok_regs = {
-        str(x.get("reg")).upper()
+        _clean_reg(x.get("reg")).upper()
         for x in revive.get("active_ok_do_not_resubmit") or []
-        if x.get("reg")
+        if _clean_reg(x.get("reg"))
     }
     active_ok_ids = {str(x.get("id")) for x in revive.get("active_ok_do_not_resubmit") or [] if x.get("id")}
 
     # 1) Revive queue (richest audit view)
     for item in revive.get("revive_queue") or []:
-        aid = item.get("id") or item.get("reg") or _key_title(item.get("title") or "unknown")
+        reg_id = _clean_reg(item.get("reg"))
+        aid = item.get("id") or reg_id or _key_title(item.get("title") or "unknown")
         journal = item.get("journal") or item.get("current_journal") or item.get("rejected_from")
         if not journal:
             # Fall back to suggested host only when no current journal is known.
@@ -512,7 +544,7 @@ def build_rows(
             source="revive_queue",
             title=item.get("title"),
             journal=journal,
-            reg=item.get("reg"),
+            reg=reg_id or None,
             product=item.get("product"),
             product_folder=item.get("product_folder") or item.get("product"),
             journal_url=item.get("portal") or (item.get("portal_candidates") or [None])[0],
@@ -524,19 +556,23 @@ def build_rows(
         row["_final_status"] = item.get("final_status") or ""
 
     for item in revive.get("active_ok_do_not_resubmit") or []:
-        aid = item.get("id") or item.get("reg")
+        reg_id = _clean_reg(item.get("reg"))
+        aid = item.get("id") or reg_id
+        if not aid:
+            continue
         upsert(
             aid,
             source="active_ok",
             title=item.get("title"),
             journal=item.get("journal"),
-            reg=item.get("reg"),
+            reg=reg_id or None,
             _final_status=item.get("status"),
         )
 
     # 2) Registration status
     for item in registration.get("registered") or []:
-        aid = item.get("id") or item.get("pack") or item.get("product") or _key_title(item.get("title") or "")
+        reg_id = _clean_reg(item.get("id"))
+        aid = reg_id or item.get("pack") or item.get("product") or _key_title(item.get("title") or "")
         if not aid:
             continue
         upsert(
@@ -544,7 +580,7 @@ def build_rows(
             source="registration",
             title=item.get("title"),
             journal=item.get("journal"),
-            reg=item.get("id"),
+            reg=reg_id or None,
             product=item.get("product") or item.get("pack"),
             journal_url=item.get("portal"),
             _final_status=item.get("status") or item.get("em_status") or "submitted",
@@ -552,7 +588,7 @@ def build_rows(
 
     # 3) Email evidence
     for item in email.get("evidence") or []:
-        reg = item.get("reg")
+        reg = _clean_reg(item.get("reg"))
         if not reg:
             continue
         title = item.get("title")
@@ -573,10 +609,16 @@ def build_rows(
             notes=[item.get("note"), item.get("subject")],
         )
         by_id[reg]["_email_stage"] = item.get("stage") or ""
+        by_id[reg]["_email_text"] = " ".join(
+            _norm(x) for x in (item.get("subject"), item.get("note"), item.get("stage")) if x
+        )
 
     # 4) Worklist
     for item in worklist.get("queue") or []:
-        aid = item.get("id") or item.get("reg") or item.get("product")
+        reg_id = _clean_reg(item.get("reg"))
+        aid = item.get("id") or reg_id or item.get("product")
+        if not aid:
+            continue
         upsert(
             aid,
             source="worklist",
@@ -584,7 +626,7 @@ def build_rows(
             journal=item.get("host") or item.get("rejected_from"),
             product=item.get("product"),
             product_folder=item.get("product"),
-            reg=item.get("reg"),
+            reg=reg_id or None,
             performer=item.get("assignee"),
             _worklist_status=item.get("status"),
             notes=[item.get("note")],
@@ -594,13 +636,16 @@ def build_rows(
     # 5) Reject audit ready packs
     for item in reject_audit.get("ready") or []:
         folder = item.get("product_folder") or item.get("id")
-        aid = item.get("reg") or folder
+        reg_id = _clean_reg(item.get("reg"))
+        aid = reg_id or folder
+        if not aid:
+            continue
         upsert(
             aid,
             source="reject_audit",
             title=item.get("title"),
             journal=item.get("journal"),
-            reg=item.get("reg"),
+            reg=reg_id or None,
             product_folder=folder,
             product=folder,
             notes=[item.get("verbatim"), item.get("remediation")],
@@ -625,7 +670,8 @@ def build_rows(
 
     # 7) Product map folders
     for folder, info in (product_map.get("by_folder") or {}).items():
-        aid = info.get("reg") or info.get("worklist_id") or folder
+        reg_id = _clean_reg(info.get("reg"))
+        aid = reg_id or info.get("worklist_id") or folder
         upsert(
             aid,
             source="product_repo_map",
@@ -634,7 +680,7 @@ def build_rows(
             repo_url=info.get("repo_url"),
             product=info.get("product_key") or folder,
             product_folder=folder,
-            reg=info.get("reg"),
+            reg=reg_id or None,
         )
     for key, info in (product_map.get("by_product_key") or {}).items():
         # Attach repo to matching product rows
@@ -718,7 +764,7 @@ def build_rows(
             if any(x in blob for x in ("usgs", "chembl", "eia", "force", "resops", "3w", "nasa")):
                 row["data_status"] = DATA_REAL
                 row["data_evidence"] = "title/product open-data marker (estimate)"
-            elif any(x in blob for x in ("synthetic", "simulation", "jimh")):
+            elif any(x in blob for x in ("synthetic", "simulation only", "synthetic-only")):
                 row["data_status"] = DATA_SYNTHETIC
                 row["data_evidence"] = "title/product synthetic marker (estimate)"
             else:
@@ -738,14 +784,18 @@ def build_rows(
         row["journal_url"] = journal_portal(row.get("journal") or "", row.get("journal_url"))
 
         # Status
+        reg = _clean_reg(row.get("reg"))
+        row["reg"] = reg
         is_active = bool(
             (reg and reg.upper() in active_ok_regs)
             or (aid in active_ok_ids)
         )
+        notes_blob = " ".join(_norm(n) for n in (row.get("notes") or []) if n)
         row["article_status"] = classify_status(
             portal_status=row.get("_portal_status", ""),
             portal_folder=row.get("_portal_folder", ""),
             email_stage=row.get("_email_stage", ""),
+            email_text=row.get("_email_text") or notes_blob,
             final_status=row.get("_final_status", ""),
             revive_path=row.get("_revive_path", ""),
             worklist_status=row.get("_worklist_status", ""),
@@ -767,7 +817,8 @@ def build_rows(
     by_reg: dict[str, dict] = {}
     orphans: list[dict] = []
     for row in rows:
-        reg = _norm(row.get("reg")).upper()
+        reg = _clean_reg(row.get("reg")).upper()
+        row["reg"] = _clean_reg(row.get("reg"))
         if not reg:
             orphans.append(row)
             continue
