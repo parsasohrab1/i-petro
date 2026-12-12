@@ -1,0 +1,529 @@
+{
+  "updated": "2026-12-12T07:20+00:00",
+  "count": 6,
+  "rule": "Packs go to articles-manuscripts via branch+PR. Never auto-submit/withdraw/approve in portals.",
+  "jobs": [
+    {
+      "id": "remediate-jimh-97649",
+      "article_id": "jimh-97649",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": null,
+        "product_folder": null,
+        "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+        "source": "manuscripts_fallback"
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-jimh-97649-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/jimh-97649/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "health informatics / medical AI journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "pending_register",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "health informatics / medical AI journal",
+        "rejected_from": "JIMH"
+      }
+    },
+    {
+      "id": "remediate-jimh-97690",
+      "article_id": "jimh-97690",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": null,
+        "product_folder": null,
+        "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+        "source": "manuscripts_fallback"
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-jimh-97690-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/jimh-97690/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "health informatics / medical AI journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "pending_register",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "health informatics / medical AI journal",
+        "rejected_from": "JIMH"
+      }
+    },
+    {
+      "id": "remediate-jimh-97692",
+      "article_id": "jimh-97692",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": "pgx",
+        "product_folder": "pgx-panel-equity",
+        "repo_url": "https://github.com/parsasohrab1/barekat-Genomics",
+        "product_name": null,
+        "source": "by_folder",
+        "note": "Mapped from article_registry / manuscripts INDEX."
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-jimh-97692-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/jimh-97692/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "health informatics / medical AI journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "pending_register",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "health informatics / medical AI journal",
+        "rejected_from": "JIMH"
+      }
+    },
+    {
+      "id": "remediate-jimh-97653",
+      "article_id": "jimh-97653",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": null,
+        "product_folder": null,
+        "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+        "source": "manuscripts_fallback"
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-jimh-97653-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/jimh-97653/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "emergency / clinical decision-support journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "pending_register",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "emergency / clinical decision-support journal",
+        "rejected_from": "JIMH"
+      }
+    },
+    {
+      "id": "remediate-pi-tuning",
+      "article_id": "pi-tuning",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": null,
+        "product_folder": "srmg-melt-index-soft-sensor",
+        "repo_url": "https://github.com/parsasohrab1/srmg-melt-index-soft-sensor",
+        "product_name": null,
+        "source": "by_folder",
+        "note": null
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-pi-tuning-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/pi-tuning/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "applied process-control journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "pending_register",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "applied process-control journal",
+        "rejected_from": "ADVEI PI Tuning"
+      }
+    },
+    {
+      "id": "remediate-adwr-streamflow",
+      "article_id": "adwr-streamflow",
+      "kind": "scientific_upgrade",
+      "trigger": "update_content_from_product_repo_then_new_submission",
+      "status": "queued",
+      "created": "2026-12-12T07:20+00:00",
+      "product": {
+        "product_key": "hydrogate",
+        "product_folder": "hydrogate-streamflow-gating",
+        "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+        "product_name": null,
+        "source": "by_folder",
+        "note": "Mapped from article_registry / manuscripts INDEX."
+      },
+      "trl5": {
+        "target_trl": 5,
+        "meaning_fa": "اعتبارسنجی در محیط مرتبط (داده/کد واقعی محصول، نه فقط سینتتیک)",
+        "kind": "scientific_upgrade",
+        "extract": [
+          {
+            "id": "methods",
+            "required": true,
+            "from": "product repo docs + src",
+            "into": "Methods section"
+          },
+          {
+            "id": "validation",
+            "required": true,
+            "from": "tests / evaluation / TRL.md",
+            "into": "Results + validation claims"
+          },
+          {
+            "id": "data",
+            "required": true,
+            "from": "real or public datasets cited by product",
+            "into": "Data availability + figures"
+          },
+          {
+            "id": "code",
+            "required": true,
+            "from": "reproducible CLI/tests",
+            "into": "Reproducibility appendix / supplement"
+          }
+        ],
+        "figures_per_article": {
+          "min": 5,
+          "max": 7
+        },
+        "policy_required_steps": [
+          "Extract verbatim reject criteria from email/portal PDF",
+          "Map each criterion to concrete manuscript changes",
+          "Fix placeholders, wrong affiliation, missing figures, unmeasured claims",
+          "Require 5-7 descriptive publication figures from real product data",
+          "Save remediation JSON beside META.json",
+          "Write cover letter stating how prior reject themes are addressed (without shopping tone)",
+          "Then submit; answer YES to reviewer willingness"
+        ],
+        "policy_never": [
+          "Resubmit unchanged content to a new host",
+          "Invent metrics",
+          "Leave [to be measured] or author placeholders",
+          "Use health affiliation for energy papers or vice versa"
+        ],
+        "auto_submit": false,
+        "user_must_approve_portal": true
+      },
+      "manuscripts": {
+        "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+        "branch_suggestion": "cursor/rereg-adwr-streamflow-trl5",
+        "pack_dir_suggestion": "submission-archive/rereg-from-scratch/adwr-streamflow/",
+        "open_pr": true,
+        "auto_merge": false
+      },
+      "portal": {
+        "url": "applied hydrology journal",
+        "auto_submit": false,
+        "auto_withdraw": false,
+        "auto_approve": false
+      },
+      "source_item": {
+        "status": "reject_remediated_ready_for_portal",
+        "action": "update_content_from_product_repo_then_new_submission",
+        "reg": null,
+        "host": "applied hydrology journal",
+        "rejected_from": "Advances in Water Resources"
+      }
+    }
+  ]
+}

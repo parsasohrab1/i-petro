@@ -17,6 +17,8 @@
   python -m agent save-drafts <zip|folder|file.eml>          put .eml drafts (e.g. the partners-tab ZIP) into the parsaint.group Drafts folder
   python -m agent investor <investor-id> <status>            researching | contacted | meeting | due_diligence | term_sheet | declined
   python -m agent investor-outreach [--check] [--no-decks]   rebuild pitch decks + per-investor drafts with deck attached, then push them to the info@parsaint.group Drafts folder (IMAP). --check only tests the IMAP login.
+  python -m agent articles-daily [--gmail-export PATH] [--no-audit-lock] [--write-pack-stubs]
+      Daily rejected/remediated article tracker (Gmail evidence + SoT JSON; credential-gated portals).
 """
 import json
 import argparse
@@ -87,7 +89,37 @@ def main(argv=None):
     se.add_argument("--source", choices=("ted", "worldbank", "all"), default="all")
     se.add_argument("--days", type=int, default=30, help="TED look-back in days")
     se.add_argument("--add", action="store_true", help="put hits that pass keyword screening into the pipeline")
+    ad = sub.add_parser("articles-daily", help="daily rejected/remediated article status tracker")
+    ad.add_argument("--gmail-export", type=Path, help="JSON export of portal mails (from Gmail MCP / IMAP dump)")
+    ad.add_argument("--no-audit-lock", action="store_true",
+                    help="allow portal credential continuation after the audit worker's first pass")
+    ad.add_argument("--write-pack-stubs", action="store_true",
+                    help="write TRL5 remediation stubs under outputs/articles_remediation_stubs/")
+    ad.add_argument("--continue-portal", help="portal id waiting on credentials (env JOURNAL_PORTAL_<ID>_*)")
+    ad.add_argument("--prompt-credentials", action="store_true",
+                    help="ask for username/password interactively (never written to disk)")
+    ad.add_argument("--user-confirm-action",
+                    help="explicit user approval token for a portal mutation (submit/withdraw/approve); tracker still does not execute it")
+    ad.add_argument("--dry-run", action="store_true", help="compute report without writing data/*.json")
     a = p.parse_args(argv)
+    if a.cmd == "articles-daily":
+        from . import articles_daily
+        report = articles_daily.run(
+            gmail_export=a.gmail_export,
+            write=not a.dry_run,
+            audit_lock=not a.no_audit_lock,
+            write_pack_stubs=a.write_pack_stubs,
+            continue_portal=a.continue_portal,
+            prompt_credentials=a.prompt_credentials,
+            user_confirm_action=a.user_confirm_action,
+        )
+        for line in articles_daily.notification_lines(report):
+            print(line)
+        print(json.dumps({k: report[k] for k in (
+            "updated", "reconciled_count", "needs_remediation", "credential_requests_open",
+            "remediation_jobs", "audit_lock", "gmail_new_regs"
+        ) if k in report}, ensure_ascii=False, indent=2))
+        return
     if a.cmd == "data-requests":
         from . import data_requests
         if a.check is not None:
