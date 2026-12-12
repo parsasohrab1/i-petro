@@ -74,6 +74,85 @@ def test_journal_portal_lookup():
     assert "enb" in reg.journal_portal("Energy & Buildings")
 
 
+def test_portal_mutate_product_label_scoped_match():
+    # Product label + journal hint reaches IJEPES-LoadRecal, not an unrelated ENB id.
+    assert reg.portal_mutate_matches_row(
+        article_id="IJEPES-LoadRecal",
+        reg="IJEPES-LoadRecal",
+        mutate_article="LoadRecal",
+        mutate_reg="IJEPES Sent Back",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="ENB-D-26-10856",
+        reg="ENB-D-26-10856",
+        mutate_article="LoadRecal",
+        mutate_reg="IJEPES Sent Back",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="loadrecal-enb",
+        reg="",
+        mutate_article="LoadRecal",
+        mutate_reg="IJEPES Sent Back",
+    )
+    # HQCA + JMGM hint → hqca-jmgm / JMGM-HQCA, not hqca-cibm.
+    assert reg.portal_mutate_matches_row(
+        article_id="hqca-jmgm",
+        reg="",
+        journal="Journal of Molecular Graphics and Modelling",
+        mutate_article="HQCA",
+        mutate_reg="JMGM Sent Back",
+    )
+    assert reg.portal_mutate_matches_row(
+        article_id="JMGM-HQCA",
+        reg="JMGM-HQCA",
+        mutate_article="HQCA",
+        mutate_reg="JMGM Sent Back",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="hqca-cibm",
+        reg="",
+        journal="biomedical informatics host",
+        mutate_article="HQCA",
+        mutate_reg="JMGM Sent Back",
+    )
+    # Exact manuscript reg still wins for NPP withdraw — not a bare product slug.
+    assert reg.portal_mutate_matches_row(
+        article_id="NETJOURNAL-D-26-02660",
+        reg="NETJOURNAL-D-26-02660",
+        mutate_article="NPP-HMI",
+        mutate_reg="NETJOURNAL-D-26-02660",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="npp-hmi",
+        reg="",
+        mutate_article="NPP-HMI",
+        mutate_reg="NETJOURNAL-D-26-02660",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="npp-anucene-prior",
+        reg="ANUCENE-D-26-01912",
+        product="npp-hmi-upload",
+        journal="Nuclear Engineering and Design (not current NED title-page draft)",
+        mutate_article="NPP-HMI",
+        mutate_reg="NETJOURNAL-D-26-02660",
+    )
+    # Prose mutate regs with an embedded manuscript id only attach to that id.
+    assert reg.portal_mutate_matches_row(
+        article_id="NETJOURNAL-D-26-02604",
+        reg="NETJOURNAL-D-26-02604",
+        mutate_article="NPP-HMI",
+        mutate_reg="NED draft (title-page / NETJOURNAL-D-26-02604 text)",
+    )
+    assert not reg.portal_mutate_matches_row(
+        article_id="npp-anucene-prior",
+        reg="ANUCENE-D-26-01912",
+        product="npp-hmi-upload",
+        journal="Nuclear Engineering and Design (not current NED title-page draft)",
+        mutate_article="NPP-HMI",
+        mutate_reg="NED draft (title-page / NETJOURNAL-D-26-02604 text)",
+    )
+
+
 def test_clean_reg_ignores_placeholders():
     assert reg._clean_reg("—") == ""
     assert reg._clean_reg("-") == ""

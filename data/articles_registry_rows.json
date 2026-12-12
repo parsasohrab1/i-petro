@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T08:34+00:00",
+  "updated": "2026-12-12T08:42+00:00",
   "count": 117,
   "status_counts": {
     "به دلیل فقدان بعد فنی رد شده است": 49,
@@ -189,7 +189,9 @@
         "revive_queue",
         "email"
       ],
-      "pending": []
+      "pending": [
+        "Ward census: Decline all or accept only intentional transfer (ADVEI-D-26-13653 transfer)"
+      ]
     },
     {
       "id": "persian-discharge-jbi",
@@ -328,7 +330,9 @@
         "revive_queue",
         "email"
       ],
-      "pending": []
+      "pending": [
+        "Tumour conformal: Decline all or accept only intentional transfer (ADVEI-D-26-14021 transfer)"
+      ]
     },
     {
       "id": "gridguard",
@@ -358,9 +362,7 @@
         "registration",
         "email"
       ],
-      "pending": [
-        "GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders)"
-      ]
+      "pending": []
     },
     {
       "id": "CISESI-2026-12-0189",
@@ -982,10 +984,7 @@
         "revive_queue",
         "email"
       ],
-      "pending": [
-        "NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))",
-        "NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)"
-      ]
+      "pending": []
     },
     {
       "id": "CIBM-D-26-07889",
@@ -1351,7 +1350,9 @@
         "email",
         "portal"
       ],
-      "pending": []
+      "pending": [
+        "NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))"
+      ]
     },
     {
       "id": "telecare-aiim",
@@ -1434,7 +1435,9 @@
         "reject_audit",
         "revive_queue"
       ],
-      "pending": []
+      "pending": [
+        "LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back)"
+      ]
     },
     {
       "id": "damops",
@@ -1544,7 +1547,7 @@
       "next_action": "تغییر ژورنال میزبان و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / wrong_journal_active; JPC Confirming not found",
       "last_status_change": "",
-      "evidence_id": "JGGC-D-26-01308",
+      "evidence_id": "controltune",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_controltune",
@@ -1552,9 +1555,7 @@
       "sources": [
         "revive_queue"
       ],
-      "pending": [
-        "ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)"
-      ]
+      "pending": []
     },
     {
       "id": "EAAI-26-40341",
@@ -1784,10 +1785,10 @@
       "action_owner_stage": "Mohammad Parsa Sohrabi / Submitted to Journal",
       "last_status_change": "2026-12-12",
       "evidence_id": "NETJOURNAL-D-26-02660",
-      "handled": "انجام‌شده",
+      "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_NETJOURNAL-D-26-02660",
-      "correction_task_status": "بسته",
+      "correction_task_status": "باز",
       "sources": [
         "registration",
         "email",
@@ -1811,14 +1812,14 @@
       "article_status": "ثبت شده و در انتظار داوری",
       "journal_url": "https://www.editorialmanager.com/jgse/",
       "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "پایش پورتال / بدون اقدام اصلاحی",
+      "next_action": "تکمیل ثبت / ارسال مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
       "last_status_change": "2026-12-10",
       "evidence_id": "JGSE-D-26-02603",
       "handled": "انجام‌شده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_gas-offtake",
+      "correction_task_status": "بسته",
       "sources": [
         "revive_queue",
         "active_ok",
@@ -1995,21 +1996,23 @@
       "article_status": "ثبت شده و در انتظار داوری",
       "journal_url": "https://www.editorialmanager.com/jfue/",
       "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "پایش پورتال / بدون اقدام اصلاحی",
+      "next_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
       "last_status_change": "2026-12-09",
       "evidence_id": "JFUE-D-26-16198",
-      "handled": "انجام‌شده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_JFUE-D-26-16198",
+      "correction_task_status": "باز",
       "sources": [
         "registration",
         "email",
         "portal",
         "active_ok"
       ],
-      "pending": []
+      "pending": [
+        "Fuel propane: Delete Incomplete draft OR complete if distinct (Incomplete duplicate of JFUE-D-26-16198)"
+      ]
     },
     {
       "id": "EAAI-S-26-47311",
@@ -2404,13 +2407,13 @@
       "journal_url": "https://www.myhuiban.com/conference/5789?lang=en-us",
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / —",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / در انتظار ثبت",
       "last_status_change": "",
       "evidence_id": "s_iqim",
       "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_s_iqim",
+      "correction_task_status": "باز",
       "sources": [
         "article_registry"
       ],
@@ -2522,7 +2525,9 @@
       "sources": [
         "revive_queue"
       ],
-      "pending": []
+      "pending": [
+        "HQCA: Edit submission → Build PDF → Approve (JMGM Sent Back)"
+      ]
     },
     {
       "id": "EGYR-Incomplete",
@@ -3310,7 +3315,9 @@
       "sources": [
         "email"
       ],
-      "pending": []
+      "pending": [
+        "LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back)"
+      ]
     },
     {
       "id": "JMGM-HQCA",
@@ -3337,7 +3344,9 @@
       "sources": [
         "email"
       ],
-      "pending": []
+      "pending": [
+        "HQCA: Edit submission → Build PDF → Approve (JMGM Sent Back)"
+      ]
     },
     {
       "id": "ADVEI-D-26-14005",

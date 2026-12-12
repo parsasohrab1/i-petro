@@ -226,6 +226,138 @@ def _clean_reg(reg: Any) -> str:
     return value
 
 
+_MUTATE_REG_STOPWORDS = frozenset(
+    {
+        "sent",
+        "back",
+        "draft",
+        "title",
+        "page",
+        "text",
+        "incomplete",
+        "duplicate",
+        "transfer",
+        "reminders",
+        "reminder",
+        "or",
+        "and",
+        "the",
+        "from",
+        "already",
+        "exists",
+        "approval",
+        "waiting",
+        "do",
+        "not",
+        "approve",
+        "only",
+        "if",
+        "intentional",
+        "edit",
+        "submission",
+        "build",
+        "pdf",
+        "withdraw",
+        "unsubmit",
+        "delete",
+        "decline",
+        "all",
+        "cover",
+        "letter",
+        "erroneous",
+        "resubmit",
+        "after",
+        "reject",
+        "manuscript",
+        "is",
+        "of",
+        "for",
+        "with",
+        "wrong",
+        "journal",
+    }
+)
+
+
+def _hyphen_tokens(value: str) -> set[str]:
+    return {t for t in re.split(r"[\s_/\-]+", _norm(value).lower()) if t}
+
+
+_MANUSCRIPT_ID_RE = re.compile(r"[A-Za-z]{2,}[A-Za-z0-9\-]*\d{3,}")
+
+
+def _looks_like_manuscript_reg(reg: str) -> bool:
+    """True for compact ids like JGGC-D-26-01308 — not prose like 'IJEPES Sent Back'."""
+    value = _clean_reg(reg)
+    if not value or " " in value or "(" in value or len(value) > 48:
+        return False
+    return bool(re.match(r"^[A-Za-z]{2,}[A-Za-z0-9\-]*\d{2,}", value))
+
+
+def _embedded_manuscript_ids(reg: str) -> list[str]:
+    return _MANUSCRIPT_ID_RE.findall(_clean_reg(reg) or "")
+
+
+def portal_mutate_matches_row(
+    *,
+    article_id: str,
+    reg: str,
+    product: str = "",
+    journal: str = "",
+    mutate_article: str,
+    mutate_reg: str,
+) -> bool:
+    """Attach a #118 mutate action to the intended row only.
+
+    Compact manuscript regs (JGGC-D-26-01308) and prose regs that embed one
+    (NETJOURNAL-D-26-02604 text) only attach by that id — never via a bare product
+    slug like `npp-hmi` that later title-merges into a sibling paper.
+
+    Descriptive product actions (LoadRecal / IJEPES Sent Back) match hyphenated
+    article ids as whole tokens and require the longest journal hint on the row.
+    """
+    m_art = _norm(mutate_article).lower()
+    m_reg = _clean_reg(mutate_reg)
+    aid = _norm(article_id).lower()
+    row_reg = _clean_reg(reg)
+    product_l = _norm(product).lower()
+
+    # Compact manuscript id → exact reg only (blocks product-orphan spill).
+    if m_reg and _looks_like_manuscript_reg(m_reg):
+        return bool(row_reg and row_reg.upper() == m_reg.upper())
+
+    # Prose reg with embedded manuscript id(s) → exact id/reg only.
+    embedded = _embedded_manuscript_ids(m_reg) if m_reg else []
+    if embedded:
+        targets = {row_reg.upper(), aid.upper()} - {""}
+        return any(emb.upper() in targets for emb in embedded)
+
+    if not m_art:
+        return False
+    art_tokens = _hyphen_tokens(m_art)
+    id_tokens = _hyphen_tokens(aid)
+    if not art_tokens:
+        return False
+    id_hit = aid == m_art or art_tokens <= id_tokens
+    product_hit = bool(product_l and product_l == m_art)
+    if not (id_hit or product_hit):
+        return False
+
+    # Descriptive mutate regs (IJEPES Sent Back / JMGM Sent Back) scope the product hit.
+    if m_reg:
+        hints = {
+            t
+            for t in re.findall(r"[A-Za-z]{3,}", m_reg.lower())
+            if t not in _MUTATE_REG_STOPWORDS and t not in art_tokens
+        }
+        if hints:
+            blob = f"{aid} {row_reg} {_norm(journal)}".lower()
+            primary = max(hints, key=len)
+            if primary not in blob:
+                return False
+    return True
+
+
 def _key_title(title: str) -> str:
     t = _norm(title).lower()
     t = re.sub(r"[^\w\s\-]", "", t)
@@ -261,11 +393,14 @@ def _merge_row(dst: dict, src: dict) -> dict:
     for k, v in src.items():
         if v in (None, "", [], {}):
             continue
+        if k in {"notes", "evidence", "pending", "sources", "portal_mutates"} and isinstance(v, list):
+            cur = dst.get(k)
+            if not isinstance(cur, list):
+                cur = [cur] if cur not in (None, "", [], {}) else []
+            dst[k] = list(dict.fromkeys([*cur, *v]))
+            continue
         if k not in dst or dst[k] in (None, "", [], {}):
             dst[k] = v
-        elif k in {"notes", "evidence", "pending", "sources"} and isinstance(v, list):
-            dst.setdefault(k, [])
-            dst[k] = list(dict.fromkeys([*(dst.get(k) or []), *v]))
     return dst
 
 
@@ -878,15 +1013,18 @@ def build_rows(
             active_ok=is_active,
         )
 
-        # Attach open mutate actions (#118) by exact manuscript reg or exact article id only.
+        # Attach open mutate actions (#118): exact id/reg, or scoped product-label match.
         portal_mutates: list[str] = []
         for m in pending_mutate_rows:
-            m_reg = _clean_reg(m.get("reg"))
-            m_art = _norm(m.get("article")).lower()
             label = f"{m.get('article')}: {m.get('action')} ({m.get('reg')})"
-            exact_reg = bool(reg and m_reg and reg.upper() == m_reg.upper())
-            exact_id = bool(aid and m_art and aid.lower() == m_art)
-            if exact_reg or exact_id:
+            if portal_mutate_matches_row(
+                article_id=aid,
+                reg=reg,
+                product=_norm(row.get("product")),
+                journal=_norm(row.get("journal")),
+                mutate_article=_norm(m.get("article")),
+                mutate_reg=_norm(m.get("reg")),
+            ):
                 portal_mutates.append(label)
         row["portal_mutates"] = portal_mutates
         # Keep pending for Excel notes only when true portal mutates exist.

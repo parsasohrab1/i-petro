@@ -1,17 +1,15 @@
 {
-  "updated": "2026-12-12T08:34+00:00",
+  "updated": "2026-12-12T08:42+00:00",
   "source": "articles_daily_correction_sync",
   "rule": "same_original_performer_must_correct_and_resubmit",
-  "count": 62,
-  "open": 60,
+  "count": 65,
+  "open": 63,
   "closed": 2,
-  "created_this_run": 2,
-  "updated_this_run": 57,
-  "closed_this_run": 2,
+  "created_this_run": 0,
+  "updated_this_run": 62,
+  "closed_this_run": 0,
   "reopened_this_run": 0,
-  "created_by_performer": {
-    "Mohammad Parsa Sohrabi": 2
-  },
+  "created_by_performer": {},
   "tasks": [
     {
       "id": "art_corr_hydrology-4687792",
@@ -34,7 +32,7 @@
       "related_record_id": "hydrology-4687792",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_machines-4711156",
@@ -57,7 +55,7 @@
       "related_record_id": "machines-4711156",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ward-census-advei",
@@ -68,7 +66,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care · مسیر احیا: change_journal",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care · پورتال: Ward census: Decline all or accept only intentional transfer (ADVEI-D-26-13653 transfer) · مسیر احیا: change_journal",
       "evidence_id": "ADVEI-D-26-13653",
       "stage": "rejected_revive",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -80,7 +78,7 @@
       "related_record_id": "ward-census-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_persian-discharge-jbi",
@@ -103,7 +101,7 @@
       "related_record_id": "persian-discharge-jbi",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_MEDIA-D-26-04616",
@@ -126,7 +124,7 @@
       "related_record_id": "MEDIA-D-26-04616",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_barekat-crmethods",
@@ -149,7 +147,7 @@
       "related_record_id": "barekat-crmethods",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_hydroguard-hydraulic-diagnosis",
@@ -172,7 +170,7 @@
       "related_record_id": "hydroguard-hydraulic-diagnosis",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_tumour-conformal-advei",
@@ -183,7 +181,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Bioinformatics OR Briefings in Bioinformatics OR Computers in Biology and Medicine · مسیر احیا: change_journal",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Bioinformatics OR Briefings in Bioinformatics OR Computers in Biology and Medicine · پورتال: Tumour conformal: Decline all or accept only intentional transfer (ADVEI-D-26-14021 transfer) · مسیر احیا: change_journal",
       "evidence_id": "ADVEI-D-26-14021",
       "stage": "rejected_revive",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -195,7 +193,7 @@
       "related_record_id": "tumour-conformal-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_gridguard",
@@ -206,7 +204,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Electrical Power & Energy Systems OR Electric Power Components and Systems OR IEEE Access (power/AI) · پورتال: GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders) · مسیر احیا: change_journal_plus_technical_upgrade",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Electrical Power & Energy Systems OR Electric Power Components and Systems OR IEEE Access (power/AI) · مسیر احیا: change_journal_plus_technical_upgrade",
       "evidence_id": "EPSR-D-26-12747",
       "stage": "Completed - Reject",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -218,7 +216,7 @@
       "related_record_id": "gridguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_CISESI-2026-12-0189",
@@ -241,7 +239,7 @@
       "related_record_id": "CISESI-2026-12-0189",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_JGGC-D-26-01308",
@@ -264,7 +262,7 @@
       "related_record_id": "JGGC-D-26-01308",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10731",
@@ -287,7 +285,7 @@
       "related_record_id": "ENB-D-26-10731",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_enb-nox-10855",
@@ -310,7 +308,30 @@
       "related_record_id": "ENB-D-26-10855",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
+    },
+    {
+      "id": "art_corr_NETJOURNAL-D-26-02660",
+      "article_id": "NETJOURNAL-D-26-02660",
+      "title": "Cover letter title (ERRONEOUS)",
+      "journal": "Nuclear Engineering and Technology",
+      "reg": "NETJOURNAL-D-26-02660",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
+      "next_step": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد · مقصد: Nuclear Engineering and Technology · پورتال: NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)",
+      "evidence_id": "NETJOURNAL-D-26-02660",
+      "stage": "Submitted to Journal",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "NETJOURNAL-D-26-02660",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:29+00:00",
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13719",
@@ -333,7 +354,7 @@
       "related_record_id": "ADVEI-D-26-13719",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-31176",
@@ -356,7 +377,7 @@
       "related_record_id": "APEN-D-26-31176",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13970",
@@ -379,7 +400,7 @@
       "related_record_id": "ADVEI-D-26-13970",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_AIIM-D-26-07903",
@@ -402,7 +423,7 @@
       "related_record_id": "AIIM-D-26-07903",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ENGEOS-D-26-00436",
@@ -425,7 +446,7 @@
       "related_record_id": "ENGEOS-D-26-00436",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_97649",
@@ -448,7 +469,7 @@
       "related_record_id": "97649",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_97653",
@@ -471,7 +492,7 @@
       "related_record_id": "97653",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_97690",
@@ -494,7 +515,7 @@
       "related_record_id": "97690",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_97692",
@@ -517,7 +538,7 @@
       "related_record_id": "97692",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14095",
@@ -540,7 +561,7 @@
       "related_record_id": "ADVEI-D-26-14095",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14089",
@@ -563,7 +584,7 @@
       "related_record_id": "ADVEI-D-26-14089",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14033",
@@ -586,7 +607,7 @@
       "related_record_id": "ADVEI-D-26-14033",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADWR-D-26-02170",
@@ -609,7 +630,7 @@
       "related_record_id": "ADWR-D-26-02170",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ENVSOFT-D-26-04512",
@@ -632,7 +653,7 @@
       "related_record_id": "ENVSOFT-D-26-04512",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ai-4753624",
@@ -655,7 +676,30 @@
       "related_record_id": "ai-4753624",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
+    },
+    {
+      "id": "art_corr_s_iqim",
+      "article_id": "s_iqim",
+      "title": "Distribution-Free Uncertainty Intervals for Binding-Affinity Predictions: Global versus Mondrian Conformal Calibration on COX-2 and EGFR",
+      "journal": "IQIM 2027 – International Conference on Quantum Information and Mechanics",
+      "reg": "",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "تکمیل ثبت / ارسال مجدد",
+      "next_step": "تکمیل ثبت / ارسال مجدد · مقصد: IQIM 2027 – International Conference on Quantum Information and Mechanics",
+      "evidence_id": "s_iqim",
+      "stage": "در انتظار ثبت",
+      "article_status": "در انتظار ثبت",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "s_iqim",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:40+00:00",
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_hydrogate-streamflow-gating",
@@ -678,7 +722,7 @@
       "related_record_id": "hydrogate-streamflow-gating",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_GEOEN47559",
@@ -701,7 +745,7 @@
       "related_record_id": "GEOEN47559",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_hvac-enb",
@@ -724,7 +768,7 @@
       "related_record_id": "ENB-D-26-10852",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_controltune",
@@ -735,8 +779,8 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
-      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: Journal of Process Control · پورتال: ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308) · مسیر احیا: change_journal",
-      "evidence_id": "JGGC-D-26-01308",
+      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: Journal of Process Control · مسیر احیا: change_journal",
+      "evidence_id": "controltune",
       "stage": "wrong_journal_active; JPC Confirming not found",
       "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
       "due": "2026-12-19",
@@ -747,7 +791,7 @@
       "related_record_id": "controltune",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_npp-anucene-prior",
@@ -758,7 +802,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft) · پورتال: NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text)) · مسیر احیا: merged_into_npp-hmi",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft) · مسیر احیا: merged_into_npp-hmi",
       "evidence_id": "ANUCENE-D-26-01912",
       "stage": "rejected_prior",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -770,7 +814,7 @@
       "related_record_id": "npp-anucene-prior",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_hqca-cibm",
@@ -793,7 +837,7 @@
       "related_record_id": "hqca-cibm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_CIBM-D-26-07889",
@@ -816,7 +860,7 @@
       "related_record_id": "CIBM-D-26-07889",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_hqca-jmgm",
@@ -827,7 +871,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Molecular Graphics and Modelling (complete current transfer) · مسیر احیا: complete_portal_then_monitor",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Molecular Graphics and Modelling (complete current transfer) · پورتال: HQCA: Edit submission → Build PDF → Approve (JMGM Sent Back) · مسیر احیا: complete_portal_then_monitor",
       "evidence_id": "hqca-jmgm",
       "stage": "sent_back_jmgm_incomplete",
       "article_status": "در انتظار ثبت",
@@ -839,7 +883,7 @@
       "related_record_id": "hqca-jmgm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_JMADE-Incomplete-IPIND",
@@ -885,7 +929,7 @@
       "related_record_id": "ipind",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_amiajnl-2026-021633",
@@ -908,7 +952,7 @@
       "related_record_id": "amiajnl-2026-021633",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_jimh-batch",
@@ -931,7 +975,7 @@
       "related_record_id": "jimh-batch",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_jpse-inventory",
@@ -954,7 +998,7 @@
       "related_record_id": "jpse-inventory",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ESWA-D-26-47625",
@@ -977,7 +1021,7 @@
       "related_record_id": "ESWA-D-26-47625",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_CR-METHODS-D-26-00833",
@@ -1000,7 +1044,7 @@
       "related_record_id": "CR-METHODS-D-26-00833",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_omicsguard",
@@ -1023,7 +1067,7 @@
       "related_record_id": "omicsguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_EGY-D-26-28952",
@@ -1046,7 +1090,7 @@
       "related_record_id": "EGY-D-26-28952",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_pr-2026-011017",
@@ -1069,7 +1113,7 @@
       "related_record_id": "pr-2026-011017",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_mrna-delivery-advei",
@@ -1092,7 +1136,7 @@
       "related_record_id": "mrna-delivery-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_wreng-8084",
@@ -1115,7 +1159,7 @@
       "related_record_id": "wreng-8084",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10504",
@@ -1138,7 +1182,7 @@
       "related_record_id": "ENB-D-26-10504",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_JMADE-D-26-08860",
@@ -1161,7 +1205,7 @@
       "related_record_id": "JMADE-D-26-08860",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02604",
@@ -1172,7 +1216,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Nuclear Engineering and Technology",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Nuclear Engineering and Technology · پورتال: NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))",
       "evidence_id": "NETJOURNAL-D-26-02604",
       "stage": "Completed - Reject",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -1184,7 +1228,30 @@
       "related_record_id": "NETJOURNAL-D-26-02604",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
+    },
+    {
+      "id": "art_corr_JFUE-D-26-16198",
+      "article_id": "JFUE-D-26-16198",
+      "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "journal": "Fuel",
+      "reg": "JFUE-D-26-16198",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
+      "next_step": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد · مقصد: Fuel · پورتال: Fuel propane: Delete Incomplete draft OR complete if distinct (Incomplete duplicate of JFUE-D-26-16198)",
+      "evidence_id": "JFUE-D-26-16198",
+      "stage": "With Editor",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "JFUE-D-26-16198",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:40+00:00",
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_IJEPES-LoadRecal",
@@ -1195,7 +1262,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · پورتال: LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back)",
       "evidence_id": "IJEPES-LoadRecal",
       "stage": "sent_back",
       "article_status": "در انتظار ثبت",
@@ -1207,7 +1274,7 @@
       "related_record_id": "IJEPES-LoadRecal",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_JMGM-HQCA",
@@ -1218,7 +1285,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · پورتال: HQCA: Edit submission → Build PDF → Approve (JMGM Sent Back)",
       "evidence_id": "JMGM-HQCA",
       "stage": "sent_back",
       "article_status": "در انتظار ثبت",
@@ -1230,7 +1297,7 @@
       "related_record_id": "JMGM-HQCA",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_telecare-aiim",
@@ -1253,7 +1320,7 @@
       "related_record_id": "telecare-aiim",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14005",
@@ -1276,7 +1343,7 @@
       "related_record_id": "ADVEI-D-26-14005",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:34+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14006",
@@ -1299,7 +1366,7 @@
       "related_record_id": "ADVEI-D-26-14006",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:34+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ilift-3w-geoen",
@@ -1322,7 +1389,7 @@
       "related_record_id": "ilift-3w-geoen",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105_APEN-D-26-30617",
@@ -1333,7 +1400,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy · مسیر احیا: technical_upgrade",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy · پورتال: LoadRecal: Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists) (IJEPES Sent Back) · مسیر احیا: technical_upgrade",
       "evidence_id": "APEN-D-26-30105 · APEN-D-26-30617",
       "stage": "rejected",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -1345,7 +1412,7 @@
       "related_record_id": "APEN-D-26-30105 · APEN-D-26-30617",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_damops",
@@ -1368,7 +1435,7 @@
       "related_record_id": "damops",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105",
@@ -1391,7 +1458,7 @@
       "related_record_id": "APEN-D-26-30105",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00"
+      "updated": "2026-12-12T08:42+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10856",
@@ -1414,33 +1481,33 @@
       "related_record_id": "ENB-D-26-10856",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00",
+      "updated": "2026-12-12T08:42+00:00",
       "closed_at": "2026-12-12T08:34+00:00",
       "closed_reason": "article_registered"
     },
     {
-      "id": "art_corr_NETJOURNAL-D-26-02660",
-      "article_id": "NETJOURNAL-D-26-02660",
-      "title": "Cover letter title (ERRONEOUS)",
-      "journal": "Nuclear Engineering and Technology",
-      "reg": "NETJOURNAL-D-26-02660",
+      "id": "art_corr_gas-offtake",
+      "article_id": "gas-offtake",
+      "title": "Day-Ahead Gas Distribution Offtake Forecasts…",
+      "journal": "Gas Science and Engineering",
+      "reg": "JGSE-D-26-02603",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
-      "next_step": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد · مقصد: Nuclear Engineering and Technology · پورتال: NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)",
-      "evidence_id": "NETJOURNAL-D-26-02660",
-      "stage": "Submitted to Journal",
+      "required_action": "تکمیل ثبت / ارسال مجدد",
+      "next_step": "تکمیل ثبت / ارسال مجدد · مقصد: Gas Science and Engineering · مسیر احیا: none_monitor_plus_decline_apen_transfer",
+      "evidence_id": "JGSE-D-26-02603",
+      "stage": "With Editor",
       "article_status": "ثبت شده و در انتظار داوری",
       "due": "2026-12-19",
       "status": "بسته",
       "status_en": "done",
       "kind": "submit",
       "related_record_type": "article",
-      "related_record_id": "NETJOURNAL-D-26-02660",
+      "related_record_id": "gas-offtake",
       "source": "articles_daily_correction_sync",
-      "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:34+00:00",
-      "closed_at": "2026-12-12T08:34+00:00",
+      "created": "2026-12-12T08:40+00:00",
+      "updated": "2026-12-12T08:42+00:00",
+      "closed_at": "2026-12-12T08:41+00:00",
       "closed_reason": "article_registered"
     }
   ]

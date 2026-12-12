@@ -168,7 +168,7 @@ def test_live_registered_ignores_inherited_sent_back_noise(tmp_path, monkeypatch
         "performer": "Mohammad Parsa Sohrabi",
         "article_status": reg.STATUS_REGISTERED_REVIEW,
         "_email_stage": "author_corrections",  # inherited noise; classify would not leave this as registered
-        "portal_mutates": ["other-id: withdraw (OTHER-REG)"],
+        "portal_mutates": [],
     }
     assert corr.needs_correction_task(row) is False
     info = corr.sync_correction_tasks(
@@ -176,6 +176,58 @@ def test_live_registered_ignores_inherited_sent_back_noise(tmp_path, monkeypatch
     )
     assert info["created_this_run"] == 0
     assert info["open"] == 0
+
+
+def test_registered_with_portal_mutate_keeps_open_task(tmp_path, monkeypatch):
+    """Erroneous cover-letter submissions still need withdraw even if status looks registered."""
+    tasks_path = tmp_path / "t.json"
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", tmp_path / "pex")
+    row = {
+        "id": "NETJOURNAL-D-26-02660",
+        "title": "Cover letter",
+        "reg": "NETJOURNAL-D-26-02660",
+        "performer": "Mohammad Parsa Sohrabi",
+        "article_status": reg.STATUS_REGISTERED_REVIEW,
+        "portal_mutates": [
+            "NPP-HMI: Withdraw — manuscript title is Cover letter (NETJOURNAL-D-26-02660)"
+        ],
+    }
+    assert corr.needs_correction_task(row) is True
+    assert corr.is_registered_clean(row) is False
+    info = corr.sync_correction_tasks(
+        [row], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
+    )
+    assert info["created_this_run"] == 1
+    assert info["open"] == 1
+    assert corr.required_action_for(row) == corr.ACTION_PORTAL
+
+
+def test_apply_tasks_prefers_open_over_closed_duplicate():
+    rows = [{"id": "controltune", "article_status": reg.STATUS_CHANGE_JOURNAL, "performer": "X"}]
+    tasks = [
+        {
+            "id": "art_corr_controltune",
+            "article_id": "controltune",
+            "status": "باز",
+            "assignee_name": "امیر طاها",
+            "required_action": corr.ACTION_JOURNAL,
+            "evidence_id": "JGGC-D-26-01308",
+            "stage": "open",
+        },
+        {
+            "id": "art_corr_old_closed",
+            "article_id": "controltune",
+            "status": "بسته",
+            "assignee_name": "امیر طاها",
+            "required_action": corr.ACTION_JOURNAL,
+            "evidence_id": "JGGC-D-26-01308",
+            "stage": "closed",
+        },
+    ]
+    corr.apply_tasks_to_rows(rows, tasks)
+    assert rows[0]["correction_task_id"] == "art_corr_controltune"
+    assert rows[0]["correction_task_status"] == "باز"
+    assert rows[0]["handled"] == "انجام‌نشده"
 
 
 def test_awaiting_keeps_existing_open_task(tmp_path, monkeypatch):

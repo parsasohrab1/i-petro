@@ -112,9 +112,12 @@ def portal_mutates_for(row: dict) -> list[str]:
 def needs_correction_task(row: dict) -> bool:
     """True when the article must be corrected/resubmitted by the original performer.
 
-    Trust the classified article_status: a live registered/review row does not get a
-    task from inherited merge noise. True sent-back is classified as awaiting.
+    Exact portal mutates always need action (e.g. withdraw a cover-letter submission).
+    Otherwise trust classified registered/review — do not open from inherited sent-back noise.
+    True sent-back/transfer rows classify as awaiting and still get tasks.
     """
+    if portal_mutates_for(row):
+        return True
     status = row.get("article_status") or ""
     if status == STATUS_REGISTERED_REVIEW:
         return False
@@ -122,14 +125,33 @@ def needs_correction_task(row: dict) -> bool:
         return True
     if _is_sent_back(row):
         return True
-    if portal_mutates_for(row):
-        return True
     return False
 
 
 def is_registered_clean(row: dict) -> bool:
-    """Close when the classified status is registered/review (authoritative after classify)."""
-    return row.get("article_status") == STATUS_REGISTERED_REVIEW
+    """Close only when registered/review and no outstanding portal mutate actions."""
+    return row.get("article_status") == STATUS_REGISTERED_REVIEW and not portal_mutates_for(row)
+
+
+def prefer_task(existing: Optional[dict], candidate: dict) -> dict:
+    """When several tasks share an article/reg key, keep an open task over a closed one."""
+    if not existing:
+        return candidate
+    if existing.get("status") == TASK_OPEN:
+        return existing
+    if candidate.get("status") == TASK_OPEN:
+        return candidate
+    return existing
+
+
+def index_tasks_by_article(tasks: list[dict]) -> dict[str, dict]:
+    by_aid: dict[str, dict] = {}
+    for t in tasks:
+        aid = _norm(t.get("article_id"))
+        if not aid:
+            continue
+        by_aid[aid] = prefer_task(by_aid.get(aid), t)
+    return by_aid
 
 
 def manuscript_reg_key(row: dict) -> str:
@@ -260,14 +282,11 @@ def sync_correction_tasks(
             by_id[t["id"]] = t
         aid = _norm(t.get("article_id"))
         if aid:
-            by_article[aid] = t
+            by_article[aid] = prefer_task(by_article.get(aid), t)
         # Index only real manuscript regs — never evidence_id / article-id fallbacks.
         reg_key = _norm(t.get("reg")).upper()
         if reg_key:
-            # Prefer an already-open task when several share a reg.
-            prev_t = by_reg.get(reg_key)
-            if not prev_t or (prev_t.get("status") == TASK_DONE and t.get("status") == TASK_OPEN):
-                by_reg[reg_key] = t
+            by_reg[reg_key] = prefer_task(by_reg.get(reg_key), t)
 
     tasks: list[dict] = []
     created = 0
@@ -427,8 +446,9 @@ def sync_correction_tasks(
     if write_platform_export:
         platform_writes = export_platform_tasks(tasks)
 
-    # Attach task fields for rows that already had tasks from previous runs
-    by_aid = {_norm(t.get("article_id")): t for t in tasks}
+    # Attach task fields for rows that already had tasks from previous runs.
+    # Prefer open tasks when closed duplicates share the same article_id.
+    by_aid = index_tasks_by_article(tasks)
     for row in rows:
         aid = _norm(row.get("id"))
         t = by_aid.get(aid)
@@ -471,8 +491,12 @@ def mirror_into_worklist(tasks: list[dict], worklist_path: Path = WORKLIST) -> b
     wl = _load(worklist_path, {"queue": []})
     wl["correction_tasks"] = tasks
     wl["correction_tasks_updated"] = _now()
-    by_aid = {_norm(t.get("article_id")): t for t in tasks}
-    by_reg = {_norm(t.get("reg")).upper(): t for t in tasks if t.get("reg")}
+    by_aid = index_tasks_by_article(tasks)
+    by_reg: dict[str, dict] = {}
+    for t in tasks:
+        reg_key = _norm(t.get("reg")).upper()
+        if reg_key:
+            by_reg[reg_key] = prefer_task(by_reg.get(reg_key), t)
     for item in wl.get("queue") or []:
         aid = _norm(item.get("id"))
         reg_id = _norm(item.get("reg")).upper()
@@ -545,7 +569,7 @@ def export_platform_tasks(tasks: list[dict], export_dir: Path | None = None) -> 
 def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> list[dict]:
     if tasks is None:
         tasks = _load(CORRECTION_TASKS, {"tasks": []}).get("tasks") or []
-    by_aid = {_norm(t.get("article_id")): t for t in tasks}
+    by_aid = index_tasks_by_article(tasks)
     for row in rows:
         t = by_aid.get(_norm(row.get("id")))
         if not t:
