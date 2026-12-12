@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12T11:00+03:30",
+  "updated": "2026-12-12T11:15+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Full Gmail history audited through 2026-12-12 (Asia/Tehran). Portals not re-checked inside EM (login blocked). Current status = latest message per manuscript ID. See data/articles_revive_queue.json for revive paths.",
+  "note": "Full Gmail history audited through 2026-12-12 (Asia/Tehran). Portals not re-checked inside EM (login blocked). Current status = latest message per manuscript ID. See data/articles_revive_queue.json for revive paths. Reconciled with gmail-submission-timeline-raw.json (140 envelopes / 50 decisions).",
   "evidence": [
     {
       "reg": "amiajnl-2026-021633",
@@ -54,10 +54,11 @@
     },
     {
       "reg": "GEOEN47720",
-      "subject": "GEOEN47720 - Acknowledgement of receipt",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Reject GEOEN 3W classifier rebranding/scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-03"
     },
     {
       "reg": "pr-2026-011017",
@@ -88,10 +89,11 @@
     },
     {
       "reg": "ADVEI-D-26-14021",
-      "subject": "Confirming / with editor (ADVEI tumour types)",
-      "bucket": "done",
-      "stage": "review",
-      "from": "editorialmanager.com"
+      "subject": "Decision AEI tumour conformal out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-08"
     },
     {
       "reg": "ADVEI-D-26-13970",
@@ -464,6 +466,64 @@
       "from": "editorialmanager.com",
       "date": "2026-12-11",
       "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean."
+    },
+    {
+      "reg": "ANUCENE-D-26-01912",
+      "subject": "ANUCENE decision — not admitted to peer review",
+      "bucket": "todo",
+      "stage": "rejected_prior",
+      "from": "editorialmanager.com",
+      "date": "2026-11-15",
+      "note": "Prior NPP reject; see npp-hmi revive"
+    },
+    {
+      "reg": "AIIM-D-26-07903",
+      "subject": "Decision AIIM TeleCare rejected",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-19"
+    },
+    {
+      "reg": "JBI-26-4453",
+      "subject": "Decision JBI outside scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-23"
+    },
+    {
+      "reg": "ADVEI-D-26-13657",
+      "subject": "Decision AEI mRNA delivery out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-11-23"
+    },
+    {
+      "reg": "ADVEI-D-26-13653",
+      "subject": "Decision AEI ward census out of scope",
+      "bucket": "todo",
+      "stage": "rejected_revive",
+      "from": "editorialmanager.com",
+      "date": "2026-12-08"
+    },
+    {
+      "reg": "ENGEOS-D-26-00436",
+      "subject": "Decision Energy Geoscience rejected",
+      "bucket": "done",
+      "stage": "superseded_by_cageo",
+      "from": "editorialmanager.com",
+      "date": "2026-11-06",
+      "note": "Now CAGEO-D-26-02428"
+    },
+    {
+      "reg": "EGYR-Incomplete",
+      "subject": "Incomplete submission to Energy Reports",
+      "bucket": "doing",
+      "stage": "incomplete_cleanup",
+      "from": "editorialmanager.com",
+      "date": "2026-12-10"
     }
   ]
 }

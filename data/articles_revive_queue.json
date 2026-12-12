@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:00+03:30",
+  "updated": "2026-12-12T11:15+03:30",
   "source": "gmail oil.ms.sohrabi@gmail.com full history + Dec9 pickup list; portals blocked pending Elsevier EM login",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
@@ -71,6 +71,30 @@
       "reg": "JMGM Sent Back",
       "action": "Edit submission → Build PDF → Approve",
       "portal": "jmgm"
+    },
+    {
+      "article": "WRENG-8084 LeakGraph",
+      "reg": "WRENG-8084",
+      "action": "Edit Sent Back corrections and resubmit",
+      "portal": "JRNWRENG"
+    },
+    {
+      "article": "Energy Reports",
+      "reg": "Incomplete draft",
+      "action": "Delete Incomplete if duplicate of 05440/41/42",
+      "portal": "egyr"
+    },
+    {
+      "article": "Ward census",
+      "reg": "ADVEI-D-26-13653 transfer",
+      "action": "Decline all or accept only intentional transfer",
+      "portal": "transfer service"
+    },
+    {
+      "article": "Tumour conformal",
+      "reg": "ADVEI-D-26-14021 transfer",
+      "action": "Decline all or accept only intentional transfer",
+      "portal": "transfer service"
     }
   ],
   "active_ok_do_not_resubmit": [
@@ -565,6 +589,183 @@
         }
       ],
       "revive_path": "none_monitor"
+    },
+    {
+      "id": "telecare-aiim",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework…",
+      "timeline": [
+        {
+          "date": "2026-11-19",
+          "event": "AIIM-D-26-07903 rejected Artificial Intelligence In Medicine"
+        }
+      ],
+      "final_status": "rejected_aiim",
+      "reject_reason": "Not suitable for AIIM (desk/editor reject)",
+      "revive_path": "change_journal_plus_technical_upgrade",
+      "suggested_journal": "Journal of Medical Systems OR BMC Medical Informatics and Decision Making",
+      "technical_upgrade": "Strengthen clinical validation / TRL5 evidence from product; keep resource-constrained framing",
+      "user_must": "Remediate then new host; JMS amendment path may also apply if still open"
+    },
+    {
+      "id": "persian-discharge-jbi",
+      "title": "A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries…",
+      "reg": "JBI-26-4453",
+      "timeline": [
+        {
+          "date": "2026-11-23",
+          "event": "JBI-26-4453 decision — outside scientific scope of JBI"
+        }
+      ],
+      "final_status": "rejected_jbi_scope",
+      "reject_reason": "Outside Journal of Biomedical Informatics scientific scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Biomedical Semantics OR International Journal of Medical Informatics OR Language Resources and Evaluation (clinical NLP)",
+      "user_must": "Retarget clinical-NLP / medical informatics venue with Persian resource contribution"
+    },
+    {
+      "id": "mrna-delivery-advei",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
+      "reg": "ADVEI-D-26-13657",
+      "timeline": [
+        {
+          "date": "2026-11-23",
+          "event": "ADVEI-D-26-13657 rejected — out of AEI scope"
+        }
+      ],
+      "final_status": "rejected_advei_scope",
+      "reject_reason": "Out of Advanced Engineering Informatics scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Controlled Release OR International Journal of Pharmaceutics OR Biomaterials Science",
+      "user_must": "Retarget pharmaceutics/materials delivery journal; do not return to AEI"
+    },
+    {
+      "id": "ward-census-advei",
+      "title": "A Data-Driven Seven-Day Ward Census Forecast and Discharge Candidate Recommender…",
+      "reg": "ADVEI-D-26-13653",
+      "timeline": [
+        {
+          "date": "2026-12-08",
+          "event": "ADVEI-D-26-13653 rejected — out of AEI scope"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Elsevier transfer reminder still open"
+        }
+      ],
+      "final_status": "rejected_advei_transfer_open",
+      "reject_reason": "Out of AEI scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care",
+      "user_must": "Decline or carefully accept AEI transfer; prefer health-ops journal"
+    },
+    {
+      "id": "tumour-conformal-advei",
+      "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types…",
+      "reg": "ADVEI-D-26-14021",
+      "timeline": [
+        {
+          "date": "2026-12-08",
+          "event": "ADVEI-D-26-14021 rejected — out of AEI scope"
+        },
+        {
+          "date": "2026-12-11",
+          "event": "Transfer reminder open"
+        }
+      ],
+      "final_status": "rejected_advei_transfer_open",
+      "reject_reason": "Out of AEI scope",
+      "revive_path": "change_journal",
+      "suggested_journal": "Bioinformatics OR Briefings in Bioinformatics OR Computers in Biology and Medicine",
+      "user_must": "Decline AEI transfer or pick bioinformatics host; do not resubmit AEI"
+    },
+    {
+      "id": "ilift-3w-geoen",
+      "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
+      "reg": "GEOEN47720",
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "event": "GEOEN47720 rejected — out of scope due to rebranding"
+        }
+      ],
+      "final_status": "rejected_geoen",
+      "reject_reason": "Geoenergy Science and Engineering out of scope / rebranding",
+      "revive_path": "change_journal",
+      "suggested_journal": "Journal of Petroleum Science and Engineering OR SPE Journal OR Computers & Geosciences (petroleum ML)",
+      "pack": "ilift-3w-conformal-alarm",
+      "user_must": "Retarget petroleum ML journal from product repo"
+    },
+    {
+      "id": "wreng-8084",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
+      "reg": "WRENG-8084",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "event": "WRENG-8084 Sent Back to Author Reminder (ASCE J. Water Resources Planning and Management)"
+        }
+      ],
+      "final_status": "sent_back_wreng",
+      "reject_reason": "N/A — corrections required",
+      "revive_path": "complete_portal_then_monitor",
+      "suggested_journal": "Journal of Water Resources Planning and Management (complete Sent Back)",
+      "portal": "https://www.editorialmanager.com/JRNWRENG/",
+      "user_must": "Confirm: Edit Sent Back corrections → resubmit (cc ahmadpooramirtaha)"
+    },
+    {
+      "id": "npp-anucene-prior",
+      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis…",
+      "reg": "ANUCENE-D-26-01912",
+      "timeline": [
+        {
+          "date": "2026-11-15",
+          "event": "ANUCENE-D-26-01912 rejected at Annals of Nuclear Energy — not admitted to peer review"
+        }
+      ],
+      "final_status": "prior_reject_same_npp_family",
+      "reject_reason": "Not admitted to formal peer review at Annals of Nuclear Energy",
+      "revive_path": "merged_into_npp-hmi",
+      "note": "Same NPP-HMI family; follow npp-hmi cleanup+upgrade path; do not resubmit ANUCENE without major upgrade",
+      "user_must": "See npp-hmi"
+    },
+    {
+      "id": "stratguard-engeos-superseded",
+      "reg": "ENGEOS-D-26-00436",
+      "final_status": "rejected_then_cageo_registered",
+      "timeline": [
+        {
+          "date": "2026-11-06",
+          "event": "ENGEOS rejected — content/appeal insufficient"
+        },
+        {
+          "date": "2026-12-07",
+          "event": "CAGEO-D-26-02428 Confirming"
+        }
+      ],
+      "revive_path": "none_monitor",
+      "note": "Now at Computers and Geosciences CAGEO-D-26-02428"
+    },
+    {
+      "id": "egyr-incomplete",
+      "title": "Incomplete submission to Energy Reports",
+      "timeline": [
+        {
+          "date": "2026-12-10",
+          "event": "Incomplete submission to Energy Reports reminder"
+        }
+      ],
+      "final_status": "incomplete_draft_open",
+      "reject_reason": "N/A",
+      "revive_path": "portal_cleanup",
+      "portal": "https://www.editorialmanager.com/egyr/",
+      "user_must": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
     }
-  ]
+  ],
+  "gmail_raw_dump": "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/gmail-submission-timeline-raw.json",
+  "gmail_raw_counts": {
+    "envelopes": 140,
+    "decisions": 50,
+    "confirmings": 91,
+    "distinct_decision_regs": 34
+  }
 }
