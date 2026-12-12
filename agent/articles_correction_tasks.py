@@ -742,4 +742,28 @@ def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> li
         )
         row["evidence_id"] = t.get("evidence_id") or evidence_id_for(row)
         row["handled"] = HANDLED_FROM_TASK(t)
+        # User-registered / do-not-resubmit outcomes must show as under-review,
+        # even when the revive path still carries a historical tech-reject label.
+        outcome_l = _norm(row.get("correction_outcome")).lower()
+        if "already registered" in outcome_l or "do not resubmit" in outcome_l:
+            row["article_status"] = STATUS_REGISTERED_REVIEW
+            row["handled"] = "انجام‌شده"
+            if t.get("target_journal"):
+                row["journal"] = t.get("target_journal")
+            if t.get("reg") and _looks_like_live_reg(t.get("reg")):
+                row["reg"] = t.get("reg")
+                row["evidence_id"] = t.get("reg")
+            row["next_action"] = t.get("next_step") or "پایش پورتال / بدون اقدام اصلاحی — ارسال مجدد نکنید"
+            row["journal_url"] = row.get("journal_url") or ""
     return rows
+
+
+def _looks_like_live_reg(value: str) -> bool:
+    """Avoid overwriting evidence with placeholder task regs like BAREKAT-CRMETHODS."""
+    v = _norm(value)
+    if not v:
+        return False
+    if v.upper().startswith("USER-REG-"):
+        return False
+    # Prefer real portal IDs (contain a digit and a hyphen/letter pattern).
+    return any(ch.isdigit() for ch in v) and ("-" in v or any(ch.isalpha() for ch in v))
