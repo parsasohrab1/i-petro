@@ -1,17 +1,15 @@
 {
-  "updated": "2026-12-12T08:23+00:00",
+  "updated": "2026-12-12T08:25+00:00",
   "source": "articles_daily_correction_sync",
   "rule": "same_original_performer_must_correct_and_resubmit",
-  "count": 66,
-  "open": 66,
+  "count": 70,
+  "open": 70,
   "closed": 0,
-  "created_this_run": 66,
-  "updated_this_run": 0,
+  "created_this_run": 0,
+  "updated_this_run": 68,
   "closed_this_run": 0,
-  "reopened_this_run": 0,
-  "created_by_performer": {
-    "Mohammad Parsa Sohrabi": 66
-  },
+  "reopened_this_run": 1,
+  "created_by_performer": {},
   "tasks": [
     {
       "id": "art_corr_hydrology-4687792",
@@ -34,7 +32,7 @@
       "related_record_id": "hydrology-4687792",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_machines-4711156",
@@ -57,7 +55,7 @@
       "related_record_id": "machines-4711156",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ward-census-advei",
@@ -80,7 +78,7 @@
       "related_record_id": "ward-census-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_persian-discharge-jbi",
@@ -103,7 +101,7 @@
       "related_record_id": "persian-discharge-jbi",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_enb-nox-10855",
@@ -126,7 +124,7 @@
       "related_record_id": "enb-nox-10855",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_MEDIA-D-26-04616",
@@ -149,7 +147,7 @@
       "related_record_id": "MEDIA-D-26-04616",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_barekat-crmethods",
@@ -172,7 +170,7 @@
       "related_record_id": "barekat-crmethods",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_hydroguard-hydraulic-diagnosis",
@@ -195,7 +193,7 @@
       "related_record_id": "hydroguard-hydraulic-diagnosis",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_tumour-conformal-advei",
@@ -218,7 +216,7 @@
       "related_record_id": "tumour-conformal-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_gridguard",
@@ -241,7 +239,7 @@
       "related_record_id": "gridguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_CISESI-2026-12-0189",
@@ -264,7 +262,7 @@
       "related_record_id": "CISESI-2026-12-0189",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_EGYR-D-26-05440",
@@ -287,7 +285,30 @@
       "related_record_id": "EGYR-D-26-05440",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
+    },
+    {
+      "id": "art_corr_ENB-D-26-10855",
+      "article_id": "ENB-D-26-10855",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "reg": "ENB-D-26-10855",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "evidence_id": "ENB-D-26-10855",
+      "stage": "Completed - Reject",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ENB-D-26-10855",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:24+00:00",
+      "updated": "2026-12-12T08:24+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02660",
@@ -310,7 +331,7 @@
       "related_record_id": "NETJOURNAL-D-26-02660",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13719",
@@ -333,7 +354,7 @@
       "related_record_id": "ADVEI-D-26-13719",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-31176",
@@ -356,7 +377,7 @@
       "related_record_id": "APEN-D-26-31176",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_gas-offtake",
@@ -379,7 +400,7 @@
       "related_record_id": "gas-offtake",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13970",
@@ -402,7 +423,7 @@
       "related_record_id": "ADVEI-D-26-13970",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_AIIM-D-26-07903",
@@ -425,7 +446,7 @@
       "related_record_id": "AIIM-D-26-07903",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ENGEOS-D-26-00436",
@@ -448,7 +469,7 @@
       "related_record_id": "ENGEOS-D-26-00436",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_97649",
@@ -471,7 +492,7 @@
       "related_record_id": "97649",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_97653",
@@ -494,7 +515,7 @@
       "related_record_id": "97653",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_97690",
@@ -517,7 +538,7 @@
       "related_record_id": "97690",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_97692",
@@ -540,7 +561,7 @@
       "related_record_id": "97692",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14095",
@@ -563,7 +584,7 @@
       "related_record_id": "ADVEI-D-26-14095",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14089",
@@ -586,7 +607,7 @@
       "related_record_id": "ADVEI-D-26-14089",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14033",
@@ -609,7 +630,7 @@
       "related_record_id": "ADVEI-D-26-14033",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ADWR-D-26-02170",
@@ -632,7 +653,7 @@
       "related_record_id": "ADWR-D-26-02170",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ENVSOFT-D-26-04512",
@@ -655,7 +676,7 @@
       "related_record_id": "ENVSOFT-D-26-04512",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ai-4753624",
@@ -678,7 +699,7 @@
       "related_record_id": "ai-4753624",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_hydrogate-streamflow-gating",
@@ -701,7 +722,7 @@
       "related_record_id": "hydrogate-streamflow-gating",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_GEOEN47559",
@@ -724,7 +745,7 @@
       "related_record_id": "GEOEN47559",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_hvac-enb",
@@ -747,7 +768,30 @@
       "related_record_id": "hvac-enb",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
+    },
+    {
+      "id": "art_corr_ENB-D-26-10852",
+      "article_id": "ENB-D-26-10852",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "journal": "Energy & Buildings",
+      "reg": "ENB-D-26-10852",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Energy & Buildings",
+      "evidence_id": "ENB-D-26-10852",
+      "stage": "Completed - Reject",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ENB-D-26-10852",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:24+00:00",
+      "updated": "2026-12-12T08:24+00:00"
     },
     {
       "id": "art_corr_uavguard",
@@ -770,7 +814,7 @@
       "related_record_id": "uavguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_controltune",
@@ -793,7 +837,7 @@
       "related_record_id": "controltune",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_npp-anucene-prior",
@@ -816,7 +860,7 @@
       "related_record_id": "npp-anucene-prior",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_hqca-cibm",
@@ -839,7 +883,7 @@
       "related_record_id": "hqca-cibm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_CIBM-D-26-07889",
@@ -862,7 +906,7 @@
       "related_record_id": "CIBM-D-26-07889",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_hqca-jmgm",
@@ -885,7 +929,7 @@
       "related_record_id": "hqca-jmgm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_EGYR-Incomplete",
@@ -908,7 +952,7 @@
       "related_record_id": "EGYR-Incomplete",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ipind",
@@ -931,7 +975,7 @@
       "related_record_id": "ipind",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_amiajnl-2026-021633",
@@ -945,7 +989,7 @@
       "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
       "evidence_id": "amiajnl-2026-021633",
       "stage": "author_corrections",
-      "article_status": "در انتظار ثبت",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "due": "2026-12-19",
       "status": "باز",
       "status_en": "open",
@@ -954,7 +998,7 @@
       "related_record_id": "amiajnl-2026-021633",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_jimh-batch",
@@ -977,7 +1021,7 @@
       "related_record_id": "jimh-batch",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_jpse-inventory",
@@ -1000,7 +1044,7 @@
       "related_record_id": "jpse-inventory",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ESWA-D-26-47625",
@@ -1023,7 +1067,7 @@
       "related_record_id": "ESWA-D-26-47625",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_CR-METHODS-D-26-00833",
@@ -1046,7 +1090,7 @@
       "related_record_id": "CR-METHODS-D-26-00833",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_omicsguard",
@@ -1069,7 +1113,7 @@
       "related_record_id": "omicsguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_EGY-D-26-28952",
@@ -1092,7 +1136,7 @@
       "related_record_id": "EGY-D-26-28952",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_pr-2026-011017",
@@ -1115,7 +1159,7 @@
       "related_record_id": "pr-2026-011017",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_mrna-delivery-advei",
@@ -1138,7 +1182,7 @@
       "related_record_id": "mrna-delivery-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_wreng-8084",
@@ -1161,7 +1205,7 @@
       "related_record_id": "wreng-8084",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10504",
@@ -1184,7 +1228,7 @@
       "related_record_id": "ENB-D-26-10504",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_JMADE-D-26-08860",
@@ -1207,7 +1251,7 @@
       "related_record_id": "JMADE-D-26-08860",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02604",
@@ -1230,7 +1274,7 @@
       "related_record_id": "NETJOURNAL-D-26-02604",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10731",
@@ -1253,7 +1297,7 @@
       "related_record_id": "ENB-D-26-10731",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_IJEPES-LoadRecal",
@@ -1276,7 +1320,7 @@
       "related_record_id": "IJEPES-LoadRecal",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_JMGM-HQCA",
@@ -1299,7 +1343,7 @@
       "related_record_id": "JMGM-HQCA",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_JFUE-D-26-16198",
@@ -1322,7 +1366,7 @@
       "related_record_id": "JFUE-D-26-16198",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_fuel-incomplete-duplicate",
@@ -1345,7 +1389,7 @@
       "related_record_id": "fuel-incomplete-duplicate",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_EAAI-26-37042",
@@ -1368,7 +1412,7 @@
       "related_record_id": "EAAI-26-37042",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_telecare-aiim",
@@ -1391,7 +1435,53 @@
       "related_record_id": "telecare-aiim",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
+    },
+    {
+      "id": "art_corr_ADVEI-D-26-14005",
+      "article_id": "ADVEI-D-26-14005",
+      "title": "Transfer Confirmed for IPIND to Materials & Design",
+      "journal": "",
+      "reg": "ADVEI-D-26-14005",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "evidence_id": "ADVEI-D-26-14005",
+      "stage": "transfer",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ADVEI-D-26-14005",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:24+00:00",
+      "updated": "2026-12-12T08:25+00:00"
+    },
+    {
+      "id": "art_corr_ADVEI-D-26-14006",
+      "article_id": "ADVEI-D-26-14006",
+      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
+      "journal": "",
+      "reg": "ADVEI-D-26-14006",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "evidence_id": "ADVEI-D-26-14006",
+      "stage": "transfer",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ADVEI-D-26-14006",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:24+00:00",
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ilift-3w-geoen",
@@ -1414,7 +1504,7 @@
       "related_record_id": "ilift-3w-geoen",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105_APEN-D-26-30617",
@@ -1437,7 +1527,7 @@
       "related_record_id": "APEN-D-26-30105 · APEN-D-26-30617",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10856",
@@ -1460,7 +1550,7 @@
       "related_record_id": "ENB-D-26-10856",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_damops",
@@ -1483,7 +1573,7 @@
       "related_record_id": "damops",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_JGGC-D-26-01308",
@@ -1506,7 +1596,7 @@
       "related_record_id": "JGGC-D-26-01308",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105",
@@ -1529,7 +1619,7 @@
       "related_record_id": "APEN-D-26-30105",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:23+00:00",
-      "updated": "2026-12-12T08:23+00:00"
+      "updated": "2026-12-12T08:25+00:00"
     }
   ]
 }

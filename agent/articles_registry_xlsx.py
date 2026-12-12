@@ -145,12 +145,26 @@ REJECT_HINTS = (
     "rejected",
     "completed - reject",
     "completed-reject",
-    "desk",
+    "desk reject",
+    "desk-reject",
     "declined",
+    "decline",
     "not suitable",
     "out of interest",
     "outside scope",
 )
+
+# Email / worklist stages that mean the current manuscript needs reject/decline handling.
+# Subject/note reject wording is trusted for these stages (not for live under-review stages).
+REJECT_STAGES = frozenset({
+    "fixing",
+    "rejected",
+    "rejected_revive",
+    "desk_reject",
+    "decline_transfer",
+    "transfer",
+    "author_corrections",
+})
 
 AWAITING_HINTS = (
     "incomplete",
@@ -436,17 +450,24 @@ def classify_status(
     current_blob = " ".join([portal_blob, final, path, email, wl])
 
     # Live / current rejection only (portal folder/status, stage, final_status).
+    stage_is_rejectish = (
+        email in REJECT_STAGES
+        or any(tok in email for tok in ("decline", "reject", "desk"))
+    )
     current_rejected = (
         any(h in portal_blob or h in final or h in email for h in REJECT_HINTS)
         or "rejected" in final
-        or email in {"fixing", "rejected", "rejected_revive", "desk_reject"}
+        or stage_is_rejectish
     )
-    # Email subject/body may confirm a current reject, but only when the stage itself
-    # is already a reject/fixing signal — never when the paper is active_ok / with editor.
+    # Email subject/body may confirm a current reject when the stage is rejectish /
+    # decline_transfer — never when the only signal is historical wording on an
+    # active_ok / with-editor paper.
     subject_rejected = False
-    if email in {"fixing", "rejected", "rejected_revive", "desk_reject"} or current_rejected:
+    if stage_is_rejectish or current_rejected:
         subject_rejected = (
             "declined" in email_blob
+            or "desk reject" in email_blob
+            or "desk-reject" in email_blob
             or ("decision" in email_blob and "reject" in email_blob)
             or any(h in email_blob for h in REJECT_HINTS)
         )
@@ -460,7 +481,9 @@ def classify_status(
         "wrong_journal_then_jpc",
     }
     currently_active = any(h in portal_blob or h in final or h in email for h in ACTIVE_HINTS)
-    active = (active_ok or currently_active) and not current_rejected
+    # A bare registration default of "submitted" must not override decline_transfer /
+    # desk-reject email stages. Only active_ok / live portal-active wins when not rejected.
+    active = (active_ok or currently_active) and not current_rejected and not rejected
 
     # Still live at the wrong host journal (e.g. ControlTune at IJGGC).
     if "wrong_journal" in current_blob or (path == "change_journal" and active and not current_rejected):

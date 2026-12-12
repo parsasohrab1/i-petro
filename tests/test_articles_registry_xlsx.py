@@ -37,6 +37,16 @@ def test_classify_status_buckets():
         )
         == reg.STATUS_REGISTERED_REVIEW
     )
+    # Desk-reject + decline_transfer must not be labeled under review just because
+    # registration defaults to "submitted" and portal snapshot is missing.
+    assert (
+        reg.classify_status(
+            email_stage="decline_transfer",
+            email_text="APEN desk reject + Transfer Reminder still open",
+            final_status="submitted",
+        )
+        == reg.STATUS_TECH_REJECT
+    )
 
 
 def test_journal_portal_lookup():

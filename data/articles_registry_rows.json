@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-12T08:23+00:00",
+  "updated": "2026-12-12T08:25+00:00",
   "count": 122,
   "status_counts": {
-    "به دلیل فقدان بعد فنی رد شده است": 49,
+    "به دلیل فقدان بعد فنی رد شده است": 52,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
     "ثبت شده و در انتظار داوری": 17,
-    "در انتظار ثبت": 54
+    "در انتظار ثبت": 51
   },
   "journal_counts": {
     "—": 25,
@@ -1037,6 +1037,33 @@
       ]
     },
     {
+      "id": "amiajnl-2026-021633",
+      "reg": "amiajnl-2026-021633",
+      "title": "JAMIA",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / author_corrections",
+      "last_status_change": "2026-12-07",
+      "evidence_id": "amiajnl-2026-021633",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_amiajnl-2026-021633",
+      "correction_task_status": "باز",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
       "id": "jimh-batch",
       "reg": "",
       "title": "jimh-batch",
@@ -1411,6 +1438,60 @@
       "pending": [
         "Remediate then new host; JMS amendment path may also apply if still open"
       ]
+    },
+    {
+      "id": "ADVEI-D-26-14005",
+      "reg": "ADVEI-D-26-14005",
+      "title": "Transfer Confirmed for IPIND to Materials & Design",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / transfer",
+      "last_status_change": "2026-12-07",
+      "evidence_id": "ADVEI-D-26-14005",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ADVEI-D-26-14005",
+      "correction_task_status": "باز",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ADVEI-D-26-14006",
+      "reg": "ADVEI-D-26-14006",
+      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / transfer",
+      "last_status_change": "2026-12-07",
+      "evidence_id": "ADVEI-D-26-14006",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ADVEI-D-26-14006",
+      "correction_task_status": "باز",
+      "sources": [
+        "email"
+      ],
+      "pending": []
     },
     {
       "id": "ilift-3w-geoen",
@@ -2773,33 +2854,6 @@
       "pending": []
     },
     {
-      "id": "amiajnl-2026-021633",
-      "reg": "amiajnl-2026-021633",
-      "title": "JAMIA",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / author_corrections",
-      "last_status_change": "2026-12-07",
-      "evidence_id": "amiajnl-2026-021633",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_amiajnl-2026-021633",
-      "correction_task_status": "باز",
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
       "id": "jimh-97649",
       "reg": "",
       "title": "jimh-97649",
@@ -3506,60 +3560,6 @@
       "correction_task_status": null,
       "sources": [
         "article_registry"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ADVEI-D-26-14005",
-      "reg": "ADVEI-D-26-14005",
-      "title": "Transfer Confirmed for IPIND to Materials & Design",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / transfer",
-      "last_status_change": "2026-12-07",
-      "evidence_id": "ADVEI-D-26-14005",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ADVEI-D-26-14006",
-      "reg": "ADVEI-D-26-14006",
-      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / transfer",
-      "last_status_change": "2026-12-07",
-      "evidence_id": "ADVEI-D-26-14006",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
       ],
       "pending": []
     },
