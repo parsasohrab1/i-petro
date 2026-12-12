@@ -1,0 +1,96 @@
+"""Tests for Persian articles registry Excel builder."""
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+from agent import articles_registry_xlsx as reg
+
+
+def test_classify_status_buckets():
+    assert (
+        reg.classify_status(final_status="wrong_journal_active", revive_path="change_journal", active_ok=True)
+        == reg.STATUS_CHANGE_JOURNAL
+    )
+    assert (
+        reg.classify_status(portal_status="Completed - Reject", revive_path="change_journal_plus_technical_upgrade")
+        == reg.STATUS_TECH_REJECT
+    )
+    assert (
+        reg.classify_status(final_status="submitted_handling_editor", active_ok=True)
+        == reg.STATUS_REGISTERED_REVIEW
+    )
+    assert (
+        reg.classify_status(worklist_status="pending_register", final_status="incomplete")
+        == reg.STATUS_AWAITING_REG
+    )
+
+
+def test_journal_portal_lookup():
+    assert "jggc" in reg.journal_portal("International Journal of Greenhouse Gas Control")
+    assert reg.journal_portal("", "https://www.editorialmanager.com/meas/").endswith("/")
+
+
+def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    data.mkdir()
+    arts = tmp_path / "articles"
+    arts.mkdir()
+    (arts / "paper-drafts").mkdir()
+    (arts / "paper-drafts" / "demo.md").write_text(
+        "Status: proof of concept (TRL 3). Uses real USGS gauges and synthetic baselines.\n",
+        encoding="utf-8",
+    )
+    export_dir = tmp_path / "exports" / "articles"
+
+    (data / "articles_worklist.json").write_text(
+        '{"queue":[{"id":"demo","product":"demo","title":"Demo Streamflow Paper","host":"Journal of Hydrology","status":"pending_register","assignee":"امیر طاها"}]}',
+        encoding="utf-8",
+    )
+    (data / "articles_email_status.json").write_text('{"evidence":[]}', encoding="utf-8")
+    (data / "articles_registration_status.json").write_text(
+        '{"registered":[{"id":"JGGC-D-26-01307","title":"CO2 storage intervals","journal":"International Journal of Greenhouse Gas Control","status":"submitted_handling_editor","portal":"https://www.editorialmanager.com/jggc/"}]}',
+        encoding="utf-8",
+    )
+    (data / "articles_revive_queue.json").write_text(
+        '{"active_ok_do_not_resubmit":[{"id":"co2","reg":"JGGC-D-26-01307","journal":"International Journal of Greenhouse Gas Control","status":"submitted_handling_editor"}],'
+        '"revive_queue":[{"id":"controltune","title":"ControlTune PI","reg":"JGGC-D-26-01308","final_status":"wrong_journal_active","revive_path":"change_journal","portal":"https://www.editorialmanager.com/jprocont/"}],'
+        '"mutate_actions_awaiting_user_confirm":[]}',
+        encoding="utf-8",
+    )
+    (data / "articles_reject_audit.json").write_text('{"ready":[]}', encoding="utf-8")
+    (data / "articles_product_repo_map.json").write_text(
+        '{"by_product_key":{"demo":{"repo_url":"https://github.com/parsasohrab1/articles-hydrogate-streamflow"}},"by_folder":{}}',
+        encoding="utf-8",
+    )
+    (data / "articles_export").mkdir()
+    (data / "articles_export" / "article_registry.json").write_text('{"list":[]}', encoding="utf-8")
+
+    monkeypatch.setattr(reg, "DATA_DIR", data)
+    monkeypatch.setattr(reg, "WORKLIST", data / "articles_worklist.json")
+    monkeypatch.setattr(reg, "EMAIL_STATUS", data / "articles_email_status.json")
+    monkeypatch.setattr(reg, "REG_STATUS", data / "articles_registration_status.json")
+    monkeypatch.setattr(reg, "REVIVE_QUEUE", data / "articles_revive_queue.json")
+    monkeypatch.setattr(reg, "REJECT_AUDIT", data / "articles_reject_audit.json")
+    monkeypatch.setattr(reg, "PRODUCT_MAP", data / "articles_product_repo_map.json")
+    monkeypatch.setattr(reg, "ARTICLE_REGISTRY", data / "articles_export" / "article_registry.json")
+    monkeypatch.setattr(reg, "PORTAL_SNAPSHOT", data / "missing-portal.json")
+    monkeypatch.setattr(reg, "ROWS_JSON", data / "articles_registry_rows.json")
+    monkeypatch.setattr(reg, "MANUSCRIPTS", arts)
+    monkeypatch.setattr(reg, "EXPORT_DIR", export_dir)
+    monkeypatch.setattr(reg, "ROOT", tmp_path)
+
+    info = reg.export_registry(export_dir=export_dir, pending_notes=["test pending"])
+    assert info["count"] >= 2
+    latest = tmp_path / info["latest_xlsx"]
+    assert latest.exists()
+    wb = load_workbook(latest)
+    ws = wb[wb.sheetnames[0]]
+    assert ws.sheet_view.rightToLeft is True
+    assert ws["A1"].value == "نام مقاله"
+    assert ws.auto_filter.ref
+    assert ws.freeze_panes == "A2"
+    statuses = {ws.cell(r, 6).value for r in range(2, ws.max_row + 1)}
+    assert reg.STATUS_REGISTERED_REVIEW in statuses
+    assert reg.STATUS_CHANGE_JOURNAL in statuses
+    rows_json = data / "articles_registry_rows.json"
+    assert rows_json.exists()

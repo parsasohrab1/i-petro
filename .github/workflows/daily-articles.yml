@@ -52,6 +52,8 @@ jobs:
             data/articles_tracker_gmail_queries.json
             data/articles_tracker_revival_queue.json
             data/articles_gmail_export.json
+            data/articles_registry_rows.json
+            exports/articles
             outputs/articles_remediation_stubs
           key: articles-tracker-state-${{ github.run_id }}
           restore-keys: articles-tracker-state-
@@ -97,8 +99,18 @@ jobs:
             data/articles_tracker_gmail_queries.json
             data/articles_tracker_revival_queue.json
             data/articles_gmail_export.json
+            data/articles_registry_rows.json
+            exports/articles
             outputs/articles_remediation_stubs
           key: articles-tracker-state-${{ github.run_id }}
+
+      - name: Upload Excel registry artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: articles-registry-xlsx
+          path: exports/articles/
+          if-no-files-found: warn
 
       - name: Check repository visibility
         id: vis
@@ -107,8 +119,8 @@ jobs:
         run: echo "private=$(gh api repos/${{ github.repository }} --jq .private)" >> "$GITHUB_OUTPUT"
 
       # Never commit audit-owned status files (email_status / registration / worklist / ARTICLES.md).
-      - name: Commit tracker outputs (private repository only)
-        if: steps.vis.outputs.private == 'true'
+      # Always commit Excel registry under exports/articles/ (public or private) — no secrets.
+      - name: Commit tracker outputs
         run: |
           git config user.name "articles-daily-tracker"
           git config user.email "actions@users.noreply.github.com"
@@ -118,16 +130,25 @@ jobs:
                   data/articles_remediation_queue.json \
                   data/articles_tracker_gmail_overlay.json \
                   data/articles_tracker_gmail_queries.json \
+                  data/articles_registry_rows.json \
                   data/articles_product_repo_map.json \
+                  exports/articles \
                   docs/state.md \
                   outputs/articles_remediation_stubs || true
-          git diff --cached --quiet || git commit -m "Daily articles tracker $(date -u +%F)"
+          # On public repos, still allow Excel + rows JSON; skip only if nothing staged.
+          if [ "${{ steps.vis.outputs.private }}" != "true" ]; then
+            # Keep public commits limited to Excel registry + non-sensitive tracker summaries.
+            git reset HEAD -- data/articles_tracker_gmail_overlay.json data/articles_gmail_export.json 2>/dev/null || true
+          fi
+          git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
             sleep $((i * 5))
           done
           echo "::error::could not push articles tracker results after 3 attempts"; exit 1
 
-      - name: Public repository - results kept in cache
-        if: steps.vis.outputs.private != 'true'
-        run: echo "::warning::Repository is public; article tracker outputs stayed in the Actions cache and were not committed."
+      - name: Summarize Excel path
+        if: success()
+        run: |
+          echo "::notice::Articles Excel registry folder: exports/articles/ (latest.xlsx + dated copy)"
+          ls -la exports/articles/ || true

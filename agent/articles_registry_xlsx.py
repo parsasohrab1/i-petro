@@ -1,0 +1,996 @@
+"""Build the Persian articles registry Excel (.xlsx) for iPetro.
+
+One row per tracked article. Sources (read-only; never writes audit-owned status files):
+  data/articles_worklist.json
+  data/articles_email_status.json
+  data/articles_registration_status.json
+  data/articles_revive_queue.json
+  data/articles_repo.json
+  data/articles_product_repo_map.json
+  data/articles_reject_audit.json
+  data/articles_export/article_registry.json
+  data/articles_portal_snapshot.json (when present — audit portal pass)
+  ARTICLES.md
+  articles/ (articles-manuscripts submodule)
+  optional portal overlay JSON (EM read-only pass)
+
+Output:
+  exports/articles/latest.xlsx
+  exports/articles/articles-registry-YYYY-MM-DD.xlsx
+  data/articles_registry_rows.json  (machine-readable mirror of Excel rows)
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+from .config import DATA_DIR, ROOT
+
+try:
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+except ImportError as exc:  # pragma: no cover
+    raise SystemExit(
+        "openpyxl is required for the articles registry Excel. "
+        "Install with: pip install openpyxl"
+    ) from exc
+
+EXPORT_DIR = ROOT / "exports" / "articles"
+ROWS_JSON = DATA_DIR / "articles_registry_rows.json"
+PORTAL_SNAPSHOT = DATA_DIR / "articles_portal_snapshot.json"
+PRODUCT_MAP = DATA_DIR / "articles_product_repo_map.json"
+WORKLIST = DATA_DIR / "articles_worklist.json"
+EMAIL_STATUS = DATA_DIR / "articles_email_status.json"
+REG_STATUS = DATA_DIR / "articles_registration_status.json"
+REVIVE_QUEUE = DATA_DIR / "articles_revive_queue.json"
+REJECT_AUDIT = DATA_DIR / "articles_reject_audit.json"
+ARTICLE_REGISTRY = DATA_DIR / "articles_export" / "article_registry.json"
+ARTICLES_MD = ROOT / "ARTICLES.md"
+MANUSCRIPTS = ROOT / "articles"
+
+HEADERS = [
+    "نام مقاله",
+    "نام ژورنال",
+    "ریپوی محصول مقاله (GitHub URL)",
+    "بلوغ فناوری (TRL)",
+    "وضعیت داده",
+    "وضعیت مقاله",
+    "لینک ژورنال",
+    "نام انجام‌دهنده مقاله",
+]
+
+STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
+STATUS_AWAITING_REG = "در انتظار ثبت"
+STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
+STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
+STATUS_VALUES = (
+    STATUS_REGISTERED_REVIEW,
+    STATUS_AWAITING_REG,
+    STATUS_CHANGE_JOURNAL,
+    STATUS_TECH_REJECT,
+)
+
+DATA_SYNTHETIC = "سنتتیک"
+DATA_REAL = "واقعی"
+DATA_BOTH = "هر دو"
+
+DEFAULT_AUTHOR = "Mohammad Parsa Sohrabi"
+
+# Journal home / submission portal URLs (verified public EM/ScholarOne/MDPI pages).
+JOURNAL_PORTALS: dict[str, str] = {
+    "international journal of greenhouse gas control": "https://www.editorialmanager.com/jggc/",
+    "gas science and engineering": "https://www.editorialmanager.com/jgse/",
+    "measurement": "https://www.editorialmanager.com/meas/",
+    "energy & buildings": "https://www.editorialmanager.com/enb/",
+    "energy and buildings": "https://www.editorialmanager.com/enb/",
+    "fuel": "https://www.editorialmanager.com/jfue/",
+    "engineering applications of artificial intelligence": "https://www.editorialmanager.com/eaai/",
+    "energy reports": "https://www.editorialmanager.com/egyr/",
+    "computers and geosciences": "https://www.editorialmanager.com/cageo/",
+    "applied soft computing": "https://www.editorialmanager.com/asoc/",
+    "journal of hydrology": "https://www.editorialmanager.com/hydrol/",
+    "materials & design": "https://www.editorialmanager.com/jmade/",
+    "materials and design": "https://www.editorialmanager.com/jmade/",
+    "nuclear engineering and technology": "https://www.editorialmanager.com/netjournal/",
+    "nuclear engineering and design": "https://www.editorialmanager.com/ned/",
+    "electric power systems research": "https://www.editorialmanager.com/epsr/",
+    "journal of process control": "https://www.editorialmanager.com/jprocont/",
+    "international journal of electrical power & energy systems": "https://www.editorialmanager.com/ijepes/",
+    "journal of molecular graphics and modelling": "https://www.editorialmanager.com/jmgm/",
+    "applied energy": "https://www.editorialmanager.com/apen/",
+    "environmental modelling & software": "https://www.editorialmanager.com/envsoft/",
+    "cell reports methods": "https://www.editorialmanager.com/crmethods/",
+    "journal of proteome research": "https://pubs.acs.org/journal/jprobs",
+    "ieee jstars": "https://mc.manuscriptcentral.com/jstars",
+    "jamia": "https://mc.manuscriptcentral.com/jamia",
+    "journal of water resources planning and management": "https://www.editorialmanager.com/jrnwreng/",
+    "advanced engineering informatics": "https://www.editorialmanager.com/advei/",
+    "geoenergy science and engineering": "https://www.editorialmanager.com/geoen/",
+    "computers in biology and medicine": "https://www.editorialmanager.com/cibm/",
+    "international journal of pharmaceutics": "https://www.editorialmanager.com/ijpharm/",
+}
+
+CHANGE_JOURNAL_PATHS = {
+    "change_journal",
+    "journal_change",
+    "wrong_journal",
+    "change_journal_plus_technical_upgrade",
+    "technical_upgrade_then_change_journal",
+}
+
+REJECT_HINTS = (
+    "reject",
+    "rejected",
+    "completed - reject",
+    "completed-reject",
+    "desk",
+    "declined",
+    "not suitable",
+    "out of interest",
+    "outside scope",
+)
+
+AWAITING_HINTS = (
+    "incomplete",
+    "waiting",
+    "approval",
+    "sent back",
+    "pending_register",
+    "pending",
+    "not_submitted",
+    "awaiting_reg",
+    "draft",
+)
+
+ACTIVE_HINTS = (
+    "with editor",
+    "submitted",
+    "under review",
+    "handling editor",
+    "editor assigned",
+    "being processed",
+    "registered",
+    "review",
+)
+
+TRL_RE = re.compile(r"\bTRL\s*([1-9])\b", re.I)
+AUTHOR_LINE_RE = re.compile(
+    r"(Mohammad\s+Parsa\s+Sohrabi|Parsa\s+Sohrabi|امیر\s*طاها|Amir\s*Taha)",
+    re.I,
+)
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes")
+
+
+def _today() -> str:
+    return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
+
+
+def _load(path: Path, default: Any) -> Any:
+    if not path or not Path(path).exists():
+        return default
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _norm(text: Any) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def _key_title(title: str) -> str:
+    t = _norm(title).lower()
+    t = re.sub(r"[^\w\s\-]", "", t)
+    return t[:96]
+
+
+def journal_portal(journal: str, explicit: str | None = None) -> str:
+    if explicit and str(explicit).startswith("http"):
+        return str(explicit).rstrip("/") + ("/" if "editorialmanager.com" in explicit else "")
+    j = _norm(journal).lower()
+    if not j:
+        return ""
+    if j in JOURNAL_PORTALS:
+        return JOURNAL_PORTALS[j]
+    for key, url in JOURNAL_PORTALS.items():
+        if key in j or j in key:
+            return url
+    return ""
+
+
+def _merge_row(dst: dict, src: dict) -> dict:
+    for k, v in src.items():
+        if v in (None, "", [], {}):
+            continue
+        if k not in dst or dst[k] in (None, "", [], {}):
+            dst[k] = v
+        elif k in {"notes", "evidence", "pending", "sources"} and isinstance(v, list):
+            dst.setdefault(k, [])
+            dst[k] = list(dict.fromkeys([*(dst.get(k) or []), *v]))
+    return dst
+
+
+def index_portal_mss(portal_snapshot: dict, portal_overlay: dict | None = None) -> dict[str, dict]:
+    """Map manuscript id / title → latest portal row."""
+    by: dict[str, dict] = {}
+    portals = []
+    if portal_snapshot:
+        portals.extend(portal_snapshot.get("portals") or [])
+    if portal_overlay:
+        portals.extend(portal_overlay.get("portals") or [])
+    for portal in portals:
+        url = portal.get("url") or ""
+        for m in portal.get("manuscripts") or []:
+            row = {
+                "id": m.get("id"),
+                "title": m.get("title"),
+                "status": m.get("status"),
+                "folder": m.get("folder"),
+                "portal_url": url,
+                "source": "portal",
+            }
+            if m.get("id"):
+                by[str(m["id"]).upper()] = row
+            tk = _key_title(m.get("title") or "")
+            if tk:
+                by.setdefault(f"T:{tk}", row)
+    return by
+
+
+def collect_author_cache(manuscripts_root: Path = MANUSCRIPTS) -> dict[str, str]:
+    """Best-effort title-page author extraction from local manuscripts."""
+    cache: dict[str, str] = {}
+    if not manuscripts_root.exists():
+        return cache
+    try:
+        from docx import Document  # type: ignore
+    except ImportError:
+        return cache
+
+    for path in manuscripts_root.rglob("*.docx"):
+        if path.name.startswith("~") or path.stat().st_size > 8_000_000:
+            continue
+        try:
+            doc = Document(str(path))
+        except Exception:
+            continue
+        authors: list[str] = []
+        for para in doc.paragraphs[:30]:
+            text = _norm(para.text)
+            if not text:
+                continue
+            m = AUTHOR_LINE_RE.search(text)
+            if m:
+                authors.append(_norm(m.group(1)))
+        if not authors:
+            continue
+        # Prefer unique ordered names
+        uniq = list(dict.fromkeys(authors))
+        author = " · ".join(uniq[:3])
+        folder = path.relative_to(manuscripts_root).parts[0] if path.is_relative_to(manuscripts_root) else path.stem
+        cache[folder] = author
+        cache[path.stem.lower()] = author
+        # also by parent product folder stem
+        cache[path.parent.name] = author
+    return cache
+
+
+def collect_trl_evidence(manuscripts_root: Path = MANUSCRIPTS) -> dict[str, dict]:
+    """TRL numbers found in manuscripts / paper-drafts — never guessed without a source tag."""
+    found: dict[str, dict] = {}
+    if not manuscripts_root.exists():
+        return found
+    roots = [manuscripts_root / "paper-drafts", manuscripts_root]
+    for root in roots:
+        if not root.exists():
+            continue
+        for path in root.rglob("*"):
+            if path.suffix.lower() not in {".md", ".txt", ".json"}:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                continue
+            matches = TRL_RE.findall(text)
+            if not matches:
+                continue
+            # Prefer explicit "TRL فعلی N" / "proof of concept (TRL N)"
+            level = int(matches[0])
+            key_bits = [path.stem.lower(), path.parent.name]
+            for bit in key_bits:
+                found[bit] = {
+                    "trl": level,
+                    "trl_confidence": "verified",
+                    "trl_evidence": str(path.relative_to(manuscripts_root)),
+                }
+    return found
+
+
+def collect_data_status_evidence(manuscripts_root: Path = MANUSCRIPTS) -> dict[str, dict]:
+    evidence: dict[str, dict] = {}
+    if not manuscripts_root.exists():
+        return evidence
+
+    def put(key: str, status: str, note: str) -> None:
+        if not key:
+            return
+        prev = evidence.get(key)
+        if prev and prev.get("data_status") == DATA_BOTH:
+            return
+        if prev and prev["data_status"] != status and status != prev["data_status"]:
+            evidence[key] = {"data_status": DATA_BOTH, "data_evidence": note}
+        else:
+            evidence[key] = {"data_status": status, "data_evidence": note}
+
+    for path in manuscripts_root.rglob("*"):
+        name = path.name.lower()
+        folder = path.parent.name if path.parent != manuscripts_root else path.stem
+        if "realdata" in name or "real-data" in name:
+            put(folder, DATA_REAL, f"filename:{path.name}")
+            put(path.stem.lower(), DATA_REAL, f"filename:{path.name}")
+        if path.suffix.lower() in {".md", ".txt", ".json"} and path.stat().st_size < 2_000_000:
+            try:
+                text = path.read_text(encoding="utf-8", errors="ignore").lower()
+            except Exception:
+                continue
+            real_hit = any(
+                t in text
+                for t in (
+                    "real data",
+                    "real experimental",
+                    "usgs",
+                    "chembl",
+                    "eia ",
+                    "open data",
+                    "field data",
+                    "nasa power",
+                    "resopsus",
+                    "force 2020",
+                    "seg 2016",
+                    "3w ",
+                    "petrobras",
+                )
+            )
+            synth_hit = any(
+                t in text
+                for t in (
+                    "synthetic",
+                    "simulation only",
+                    "simulated inputs",
+                    "سنتتیک",
+                    "synthetic-only",
+                    "synthetic honesty",
+                )
+            )
+            if real_hit and synth_hit:
+                put(folder, DATA_BOTH, str(path.relative_to(manuscripts_root)))
+            elif real_hit:
+                put(folder, DATA_REAL, str(path.relative_to(manuscripts_root)))
+            elif synth_hit:
+                put(folder, DATA_SYNTHETIC, str(path.relative_to(manuscripts_root)))
+    return evidence
+
+
+def classify_status(
+    *,
+    portal_status: str = "",
+    portal_folder: str = "",
+    email_stage: str = "",
+    final_status: str = "",
+    revive_path: str = "",
+    worklist_status: str = "",
+    active_ok: bool = False,
+) -> str:
+    """Map heterogeneous status signals onto exactly one Persian status label."""
+    portal_blob = f"{_norm(portal_status)} {_norm(portal_folder)}".lower()
+    final = _norm(final_status).lower()
+    path = _norm(revive_path).lower()
+    email = _norm(email_stage).lower()
+    wl = _norm(worklist_status).lower()
+    blob = " ".join([portal_blob, final, path, email, wl])
+
+    rejected = any(h in blob for h in REJECT_HINTS) or "rejected" in final
+    awaiting = any(h in blob for h in AWAITING_HINTS) or wl in {
+        "pending_register",
+        "reject_remediated_ready_for_portal",
+        "jmgm_sent_back",
+        "enb_registered_ijepes_sent_back",
+        "wrong_journal_then_jpc",
+    }
+    active = active_ok or (
+        any(h in portal_blob or h in final or h in email for h in ACTIVE_HINTS) and not rejected
+    )
+
+    # Still live at the wrong host journal (e.g. ControlTune at IJGGC).
+    if "wrong_journal" in blob or (path == "change_journal" and active and not rejected):
+        return STATUS_CHANGE_JOURNAL
+    if path == "change_journal" and not rejected:
+        return STATUS_CHANGE_JOURNAL
+
+    # Rejected for technical / novelty / scope / originality reasons.
+    if rejected or path in {
+        "technical_upgrade",
+        "technical_upgrade_then_change_journal",
+        "change_journal_plus_technical_upgrade",
+        "scientific_upgrade_trl5",
+    }:
+        return STATUS_TECH_REJECT
+
+    if active:
+        return STATUS_REGISTERED_REVIEW
+
+    if awaiting:
+        return STATUS_AWAITING_REG
+
+    if path in CHANGE_JOURNAL_PATHS:
+        return STATUS_CHANGE_JOURNAL
+
+    return STATUS_AWAITING_REG
+
+
+def _article_skeleton(article_id: str) -> dict:
+    return {
+        "id": article_id,
+        "title": "",
+        "journal": "",
+        "repo_url": "",
+        "trl": "",
+        "trl_confidence": "estimate",
+        "trl_evidence": "",
+        "data_status": "",
+        "data_evidence": "",
+        "article_status": STATUS_AWAITING_REG,
+        "journal_url": "",
+        "performer": "",
+        "reg": "",
+        "product": "",
+        "product_folder": "",
+        "sources": [],
+        "notes": [],
+        "pending": [],
+    }
+
+
+def build_rows(
+    *,
+    portal_snapshot_path: Optional[Path] = None,
+    portal_overlay_path: Optional[Path] = None,
+    revive_queue_path: Optional[Path] = None,
+    email_status_path: Optional[Path] = None,
+    registration_path: Optional[Path] = None,
+    manuscripts_root: Path = MANUSCRIPTS,
+) -> list[dict]:
+    worklist = _load(WORKLIST, {"queue": []})
+    email = _load(email_status_path or EMAIL_STATUS, {"evidence": []})
+    registration = _load(registration_path or REG_STATUS, {"registered": []})
+    revive = _load(revive_queue_path or REVIVE_QUEUE, {})
+    reject_audit = _load(REJECT_AUDIT, {"ready": []})
+    product_map = _load(PRODUCT_MAP, {"by_product_key": {}, "by_folder": {}})
+    art_reg = _load(ARTICLE_REGISTRY, {"list": []})
+    portal_snapshot = _load(portal_snapshot_path or PORTAL_SNAPSHOT, {})
+    portal_overlay = _load(portal_overlay_path, {}) if portal_overlay_path else {}
+    store_overlay = Path(
+        "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/em-portal-readonly.json"
+    )
+    if not portal_overlay and store_overlay.exists():
+        portal_overlay = _load(store_overlay, {})
+
+    portal_idx = index_portal_mss(portal_snapshot, portal_overlay)
+    authors = collect_author_cache(manuscripts_root)
+    trl_ev = collect_trl_evidence(manuscripts_root)
+    data_ev = collect_data_status_evidence(manuscripts_root)
+
+    by_id: dict[str, dict] = {}
+
+    def upsert(aid: str, **fields: Any) -> dict:
+        aid = str(aid)
+        row = by_id.setdefault(aid, _article_skeleton(aid))
+        src = fields.pop("source", None)
+        if src:
+            row.setdefault("sources", [])
+            if src not in row["sources"]:
+                row["sources"].append(src)
+        _merge_row(row, fields)
+        return row
+
+    active_ok_regs = {
+        str(x.get("reg")).upper()
+        for x in revive.get("active_ok_do_not_resubmit") or []
+        if x.get("reg")
+    }
+    active_ok_ids = {str(x.get("id")) for x in revive.get("active_ok_do_not_resubmit") or [] if x.get("id")}
+
+    # 1) Revive queue (richest audit view)
+    for item in revive.get("revive_queue") or []:
+        aid = item.get("id") or item.get("reg") or _key_title(item.get("title") or "unknown")
+        journal = item.get("journal") or item.get("current_journal") or item.get("rejected_from")
+        if not journal:
+            # Fall back to suggested host only when no current journal is known.
+            journal = item.get("suggested_journal")
+        upsert(
+            aid,
+            source="revive_queue",
+            title=item.get("title"),
+            journal=journal,
+            reg=item.get("reg"),
+            product=item.get("product"),
+            product_folder=item.get("product_folder") or item.get("product"),
+            journal_url=item.get("portal") or (item.get("portal_candidates") or [None])[0],
+            notes=[item.get("reject_reason"), item.get("final_status"), item.get("user_must")],
+            pending=[item.get("user_must")] if item.get("user_must") else [],
+        )
+        row = by_id[aid]
+        row["_revive_path"] = item.get("revive_path") or ""
+        row["_final_status"] = item.get("final_status") or ""
+
+    for item in revive.get("active_ok_do_not_resubmit") or []:
+        aid = item.get("id") or item.get("reg")
+        upsert(
+            aid,
+            source="active_ok",
+            title=item.get("title"),
+            journal=item.get("journal"),
+            reg=item.get("reg"),
+            _final_status=item.get("status"),
+        )
+
+    # 2) Registration status
+    for item in registration.get("registered") or []:
+        aid = item.get("id") or item.get("pack") or item.get("product") or _key_title(item.get("title") or "")
+        if not aid:
+            continue
+        upsert(
+            aid,
+            source="registration",
+            title=item.get("title"),
+            journal=item.get("journal"),
+            reg=item.get("id"),
+            product=item.get("product") or item.get("pack"),
+            journal_url=item.get("portal"),
+            _final_status=item.get("status") or item.get("em_status") or "submitted",
+        )
+
+    # 3) Email evidence
+    for item in email.get("evidence") or []:
+        reg = item.get("reg")
+        if not reg:
+            continue
+        title = item.get("title")
+        if not title:
+            # Recover a readable label from the subject when no title was stored.
+            subj = _norm(item.get("subject"))
+            for sep in (" - ", " – ", " — ", ": "):
+                if sep in subj:
+                    subj = subj.split(sep, 1)[-1].strip()
+                    break
+            title = subj or None
+        upsert(
+            reg,
+            source="email",
+            reg=reg,
+            title=title,
+            _email_stage=item.get("stage"),
+            notes=[item.get("note"), item.get("subject")],
+        )
+        by_id[reg]["_email_stage"] = item.get("stage") or ""
+
+    # 4) Worklist
+    for item in worklist.get("queue") or []:
+        aid = item.get("id") or item.get("reg") or item.get("product")
+        upsert(
+            aid,
+            source="worklist",
+            title=item.get("title"),
+            journal=item.get("host") or item.get("rejected_from"),
+            product=item.get("product"),
+            product_folder=item.get("product"),
+            reg=item.get("reg"),
+            performer=item.get("assignee"),
+            _worklist_status=item.get("status"),
+            notes=[item.get("note")],
+        )
+        by_id[aid]["_worklist_status"] = item.get("status") or ""
+
+    # 5) Reject audit ready packs
+    for item in reject_audit.get("ready") or []:
+        folder = item.get("product_folder") or item.get("id")
+        aid = item.get("reg") or folder
+        upsert(
+            aid,
+            source="reject_audit",
+            title=item.get("title"),
+            journal=item.get("journal"),
+            reg=item.get("reg"),
+            product_folder=folder,
+            product=folder,
+            notes=[item.get("verbatim"), item.get("remediation")],
+            _final_status="rejected",
+            _revive_path="technical_upgrade",
+        )
+
+    # 6) Article export registry (seed / product map)
+    for item in art_reg.get("list") or []:
+        aid = item.get("id") or item.get("product_key")
+        upsert(
+            aid,
+            source="article_registry",
+            title=item.get("title"),
+            journal=item.get("venue"),
+            repo_url=(item.get("repo_url") or "").split("/tree/")[0],
+            product=item.get("product_key"),
+            product_folder=item.get("product_key"),
+            journal_url=item.get("url"),
+            performer=DEFAULT_AUTHOR,
+        )
+
+    # 7) Product map folders
+    for folder, info in (product_map.get("by_folder") or {}).items():
+        aid = info.get("reg") or info.get("worklist_id") or folder
+        upsert(
+            aid,
+            source="product_repo_map",
+            title=info.get("title"),
+            journal=info.get("journal") or info.get("host"),
+            repo_url=info.get("repo_url"),
+            product=info.get("product_key") or folder,
+            product_folder=folder,
+            reg=info.get("reg"),
+        )
+    for key, info in (product_map.get("by_product_key") or {}).items():
+        # Attach repo to matching product rows
+        for row in by_id.values():
+            if row.get("product") == key or row.get("product_folder") == key or row.get("id") == key:
+                if not row.get("repo_url"):
+                    row["repo_url"] = info.get("repo_url")
+
+    # Portal overlay enrichment + status classification
+    pending_mutate = [
+        f"{m.get('article')}: {m.get('action')} ({m.get('reg')})"
+        for m in revive.get("mutate_actions_awaiting_user_confirm") or []
+    ]
+
+    rows: list[dict] = []
+    for aid, row in by_id.items():
+        reg = _norm(row.get("reg"))
+        title = _norm(row.get("title"))
+        portal = None
+        if reg and reg.upper() in portal_idx:
+            portal = portal_idx[reg.upper()]
+        elif title and f"T:{_key_title(title)}" in portal_idx:
+            portal = portal_idx[f"T:{_key_title(title)}"]
+        if portal:
+            row.setdefault("sources", []).append("portal")
+            if portal.get("id") and not row.get("reg"):
+                row["reg"] = portal["id"]
+            if portal.get("title") and (
+                not title or title.lower().startswith("title page") or "cover letter" in title.lower()
+            ):
+                # Keep better title if portal title is substantive
+                pt = _norm(portal.get("title"))
+                if pt and "cover letter" not in pt.lower():
+                    row["title"] = pt
+            if portal.get("portal_url") and not row.get("journal_url"):
+                row["journal_url"] = portal["portal_url"]
+            row["_portal_status"] = portal.get("status") or ""
+            row["_portal_folder"] = portal.get("folder") or ""
+
+        # Repo fallback via product key / folder
+        if not row.get("repo_url"):
+            pk = row.get("product") or row.get("product_folder")
+            by_key = product_map.get("by_product_key") or {}
+            by_folder = product_map.get("by_folder") or {}
+            if pk in by_key:
+                row["repo_url"] = by_key[pk].get("repo_url")
+            elif pk in by_folder:
+                row["repo_url"] = by_folder[pk].get("repo_url")
+
+        # TRL
+        folder = row.get("product_folder") or row.get("product") or ""
+        trl_hit = trl_ev.get(str(folder).lower()) or trl_ev.get(str(row.get("id")).lower())
+        if not trl_hit:
+            for k, v in trl_ev.items():
+                if folder and folder.lower() in k:
+                    trl_hit = v
+                    break
+        if trl_hit:
+            row["trl"] = trl_hit["trl"]
+            row["trl_confidence"] = trl_hit["trl_confidence"]
+            row["trl_evidence"] = trl_hit["trl_evidence"]
+        else:
+            # Honest unknown — do not invent a number
+            row["trl"] = ""
+            row["trl_confidence"] = "unverified"
+            row["trl_evidence"] = "no TRL.md / paper-draft TRL statement found in local manuscripts"
+
+        # Data status
+        d_hit = data_ev.get(str(folder)) or data_ev.get(str(folder).lower())
+        if not d_hit:
+            for k, v in data_ev.items():
+                if folder and str(folder).lower() in k.lower():
+                    d_hit = v
+                    break
+        if d_hit:
+            row["data_status"] = d_hit["data_status"]
+            row["data_evidence"] = d_hit.get("data_evidence")
+        else:
+            # Infer lightly from known open-data titles without claiming certainty
+            blob = f"{row.get('title')} {folder}".lower()
+            if any(x in blob for x in ("usgs", "chembl", "eia", "force", "resops", "3w", "nasa")):
+                row["data_status"] = DATA_REAL
+                row["data_evidence"] = "title/product open-data marker (estimate)"
+            elif any(x in blob for x in ("synthetic", "simulation", "jimh")):
+                row["data_status"] = DATA_SYNTHETIC
+                row["data_evidence"] = "title/product synthetic marker (estimate)"
+            else:
+                row["data_status"] = ""
+                row["data_evidence"] = "insufficient local evidence"
+
+        # Performer
+        if not row.get("performer"):
+            row["performer"] = (
+                authors.get(str(folder))
+                or authors.get(str(row.get("product") or ""))
+                or authors.get(str(aid))
+                or DEFAULT_AUTHOR
+            )
+
+        # Journal URL
+        row["journal_url"] = journal_portal(row.get("journal") or "", row.get("journal_url"))
+
+        # Status
+        is_active = bool(
+            (reg and reg.upper() in active_ok_regs)
+            or (aid in active_ok_ids)
+        )
+        row["article_status"] = classify_status(
+            portal_status=row.get("_portal_status", ""),
+            portal_folder=row.get("_portal_folder", ""),
+            email_stage=row.get("_email_stage", ""),
+            final_status=row.get("_final_status", ""),
+            revive_path=row.get("_revive_path", ""),
+            worklist_status=row.get("_worklist_status", ""),
+            active_ok=is_active,
+        )
+
+        # Attach open mutate actions that mention this article
+        for p in pending_mutate:
+            if (reg and reg in p) or (row.get("title") and _norm(row["title"])[:20] in p) or (aid and aid in p.lower()):
+                row.setdefault("pending", []).append(p)
+
+        # Display title preference: prefer human title over bare id
+        if not row.get("title"):
+            row["title"] = aid
+
+        rows.append(row)
+
+    # Deduplicate near-identical regs: prefer revive/portal-enriched rows
+    by_reg: dict[str, dict] = {}
+    orphans: list[dict] = []
+    for row in rows:
+        reg = _norm(row.get("reg")).upper()
+        if not reg:
+            orphans.append(row)
+            continue
+        prev = by_reg.get(reg)
+        if not prev:
+            by_reg[reg] = row
+            continue
+        # Prefer row with more sources / revive path
+        score = lambda r: len(r.get("sources") or []) + (2 if r.get("_revive_path") else 0) + (2 if r.get("_portal_status") else 0)
+        if score(row) >= score(prev):
+            _merge_row(row, prev)
+            by_reg[reg] = row
+        else:
+            _merge_row(prev, row)
+
+    # Also collapse duplicate titles without regs when title matches a reg row
+    titled = {_key_title(r.get("title") or ""): r for r in by_reg.values() if r.get("title")}
+    kept_orphans = []
+    for row in orphans:
+        tk = _key_title(row.get("title") or "")
+        if tk and tk in titled:
+            _merge_row(titled[tk], row)
+        else:
+            kept_orphans.append(row)
+
+    final_rows = list(by_reg.values()) + kept_orphans
+    final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
+    return final_rows
+
+
+def row_to_excel_values(row: dict) -> list[str]:
+    trl = row.get("trl")
+    conf = row.get("trl_confidence") or "unverified"
+    if trl in (None, ""):
+        trl_cell = f"نامشخص ({conf})"
+    else:
+        tag = "verified" if conf == "verified" else "estimate"
+        trl_cell = f"TRL {trl} ({tag})"
+        if row.get("trl_evidence"):
+            trl_cell += f" — {row['trl_evidence']}"
+
+    data = row.get("data_status") or "نامشخص"
+    if row.get("data_evidence") and data != "نامشخص":
+        # keep cell readable; evidence lives in JSON mirror
+        pass
+
+    return [
+        _norm(row.get("title")),
+        _norm(row.get("journal")),
+        _norm(row.get("repo_url")),
+        trl_cell,
+        data if data in {DATA_SYNTHETIC, DATA_REAL, DATA_BOTH} else "نامشخص",
+        row.get("article_status") or STATUS_AWAITING_REG,
+        _norm(row.get("journal_url")),
+        _norm(row.get("performer") or DEFAULT_AUTHOR),
+    ]
+
+
+def write_xlsx(rows: list[dict], path: Path, *, pending_notes: list[str] | None = None) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "رجیستری مقالات"
+    ws.sheet_view.rightToLeft = True
+
+    header_font = Font(name="Tahoma", bold=True, size=11, color="FFFFFF")
+    header_fill = PatternFill("solid", fgColor="1F4E79")
+    body_font = Font(name="Tahoma", size=10)
+    wrap = Alignment(wrap_text=True, vertical="top", readingOrder=2)
+    thin = Border(
+        left=Side(style="thin", color="D9D9D9"),
+        right=Side(style="thin", color="D9D9D9"),
+        top=Side(style="thin", color="D9D9D9"),
+        bottom=Side(style="thin", color="D9D9D9"),
+    )
+
+    for col, header in enumerate(HEADERS, 1):
+        cell = ws.cell(1, col, header)
+        cell.font = header_font
+        cell.fill = header_fill
+        cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center", readingOrder=2)
+
+    for r_idx, row in enumerate(rows, 2):
+        values = row_to_excel_values(row)
+        for c_idx, value in enumerate(values, 1):
+            cell = ws.cell(r_idx, c_idx, value)
+            cell.font = body_font
+            cell.alignment = wrap
+            cell.border = thin
+
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = f"A1:H{max(1, len(rows) + 1)}"
+
+    widths = [48, 28, 42, 28, 14, 36, 36, 28]
+    for i, w in enumerate(widths, 1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    ws.row_dimensions[1].height = 28
+    for r in range(2, len(rows) + 2):
+        ws.row_dimensions[r].height = 36
+
+    # Status counts + pending sheet
+    meta = wb.create_sheet("خلاصه")
+    meta.sheet_view.rightToLeft = True
+    meta["A1"] = "شمارش وضعیت مقاله"
+    meta["A1"].font = Font(name="Tahoma", bold=True, size=12)
+    counts = Counter(r.get("article_status") for r in rows)
+    meta["A2"] = "وضعیت"
+    meta["B2"] = "تعداد"
+    for i, status in enumerate(STATUS_VALUES, 3):
+        meta.cell(i, 1, status).font = body_font
+        meta.cell(i, 2, counts.get(status, 0)).font = body_font
+    meta.cell(7, 1, "جمع").font = Font(name="Tahoma", bold=True)
+    meta.cell(7, 2, len(rows)).font = Font(name="Tahoma", bold=True)
+    meta.cell(9, 1, "به‌روزرسانی")
+    meta.cell(9, 2, _now())
+    meta.cell(10, 1, "مسیر خروجی")
+    meta.cell(10, 2, "exports/articles/latest.xlsx")
+    meta.cell(12, 1, "موارد در انتظار / قفل ممیزی")
+    meta["A12"].font = Font(name="Tahoma", bold=True)
+    notes = pending_notes or []
+    for i, note in enumerate(notes, 13):
+        meta.cell(i, 1, note).alignment = wrap
+    meta.column_dimensions["A"].width = 70
+    meta.column_dimensions["B"].width = 18
+
+    wb.save(path)
+    return path
+
+
+def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
+    path = path or ROWS_JSON
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "updated": _now(),
+        "count": len(rows),
+        "status_counts": dict(Counter(r.get("article_status") for r in rows)),
+        "headers": HEADERS,
+        "rows": [
+            {
+                "id": r.get("id"),
+                "reg": r.get("reg"),
+                "title": r.get("title"),
+                "journal": r.get("journal"),
+                "repo_url": r.get("repo_url"),
+                "trl": r.get("trl"),
+                "trl_confidence": r.get("trl_confidence"),
+                "trl_evidence": r.get("trl_evidence"),
+                "data_status": r.get("data_status"),
+                "data_evidence": r.get("data_evidence"),
+                "article_status": r.get("article_status"),
+                "journal_url": r.get("journal_url"),
+                "performer": r.get("performer"),
+                "sources": r.get("sources"),
+                "pending": r.get("pending"),
+            }
+            for r in rows
+        ],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
+def export_registry(
+    *,
+    portal_snapshot_path: Optional[Path] = None,
+    portal_overlay_path: Optional[Path] = None,
+    revive_queue_path: Optional[Path] = None,
+    email_status_path: Optional[Path] = None,
+    registration_path: Optional[Path] = None,
+    export_dir: Path = EXPORT_DIR,
+    write_json: bool = True,
+    pending_notes: list[str] | None = None,
+) -> dict:
+    rows = build_rows(
+        portal_snapshot_path=portal_snapshot_path,
+        portal_overlay_path=portal_overlay_path,
+        revive_queue_path=revive_queue_path,
+        email_status_path=email_status_path,
+        registration_path=registration_path,
+    )
+    export_dir.mkdir(parents=True, exist_ok=True)
+    latest = export_dir / "latest.xlsx"
+    dated = export_dir / f"articles-registry-{_today()}.xlsx"
+    notes = list(pending_notes or [])
+    write_xlsx(rows, latest, pending_notes=notes)
+    write_xlsx(rows, dated, pending_notes=notes)
+    json_path = None
+    if write_json:
+        json_path = write_rows_json(rows)
+    counts = Counter(r.get("article_status") for r in rows)
+    return {
+        "updated": _now(),
+        "count": len(rows),
+        "status_counts": {k: counts.get(k, 0) for k in STATUS_VALUES},
+        "latest_xlsx": str(latest.relative_to(ROOT)),
+        "dated_xlsx": str(dated.relative_to(ROOT)),
+        "rows_json": str(json_path.relative_to(ROOT)) if json_path else None,
+        "export_dir": str(export_dir.relative_to(ROOT)),
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    p = argparse.ArgumentParser(description="Export Persian articles registry Excel")
+    p.add_argument("--portal-snapshot", type=Path, default=None)
+    p.add_argument("--portal-overlay", type=Path, default=None)
+    p.add_argument("--revive-queue", type=Path, default=None)
+    p.add_argument("--export-dir", type=Path, default=EXPORT_DIR)
+    args = p.parse_args()
+    info = export_registry(
+        portal_snapshot_path=args.portal_snapshot,
+        portal_overlay_path=args.portal_overlay,
+        revive_queue_path=args.revive_queue,
+        export_dir=args.export_dir,
+        pending_notes=[
+            "audit_lock may still be ON — status files owned by audit worker until mutate approvals finish",
+            "PC folder C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\ is not reachable from cloud; use exports/articles/ in repo",
+        ],
+    )
+    print(json.dumps(info, ensure_ascii=False, indent=2))

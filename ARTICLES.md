@@ -11,6 +11,7 @@ The journal manuscript archive is a **subset of i-petro**, not a parallel status
 | Registration | `data/articles_registration_status.json` | Confirmed manuscript IDs / portal statuses |
 | Product → repo map | `data/articles_product_repo_map.json` | Rejected article product folder → `github.com/parsasohrab1/...` |
 | Daily tracker | `python -m agent articles-daily` + `docs/articles/daily-rejected-article-process.md` | Gmail reconcile, credential-gated portal asks, TRL5 remediation queue (never auto-submit) |
+| Excel registry | `exports/articles/latest.xlsx` (+ dated copy) · `data/articles_registry_rows.json` | All tracked articles; Persian headers; regenerated every daily run |
 | Manuscript files | `articles/` submodule → [articles-manuscripts](https://github.com/parsasohrab1/articles-manuscripts) | Word/PDF per product + `submission-archive/portal-ready/` |
 
 Clone with submodules:

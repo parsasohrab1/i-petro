@@ -14,6 +14,7 @@
    - **افزایش دانش فنی تا TRL5 و ثبت جدید** (`scientific_upgrade_trl5`)
    - یا **تغییر ژورنال** (`journal_change`) با ژورنال پیشنهادی + دلیل
 4. اگر ورود مسدود بود: از کاربر نام‌کاربری/رمز بخواهد، **هرگز** رمز را در فایل/ریپو ذخیره نکند؛ و **هرگز** بدون تأیید صریح کاربر submit / withdraw / approve نکند.
+5. رجیستری اکسل فارسی همه مقالات را در `exports/articles/` بازتولید کند (`latest.xlsx` + نسخهٔ تاریخ‌دار) و مسیر را در خلاصهٔ اجرا/PR بنویسد. پوشهٔ محلی ویندوز کاربر از کلود در دسترس نیست.
 
 ## مالکیت فایل‌ها (تا اتمام پاس ممیزی)
 
@@ -36,6 +37,8 @@
 | وضعیت اجرای روزانه | `data/articles_daily_state.json` |
 | گزارش روزانه | `data/articles_daily_report.json` |
 | صف اصلاح / احیا | `data/articles_remediation_queue.json` |
+| اکسل رجیستری | `exports/articles/latest.xlsx` (+ `articles-registry-YYYY-MM-DD.xlsx`) |
+| مدل داده اکسل | `data/articles_registry_rows.json` |
 | هماهنگی زنده | `docs/state.md` |
 
 ## Gmail — بدون پنجرهٔ تاریخی ثابت
@@ -109,7 +112,12 @@ Run the daily rejected/remediated article process for i-petro.
    put credentials only in env for this run; never commit secrets; never submit/withdraw/approve
    without explicit user confirmation naming the article and action.
 8) For TRL5 / journal-change jobs: prepare packs on articles-manuscripts via branch+PR only.
-9) Commit only tracker-owned outputs (overlay, daily_*.json, remediation_queue). Summarize in short Persian.
+9) Regenerate the Persian Excel registry (openpyxl) via the daily command; ensure exports/articles/latest.xlsx
+   and a dated copy exist; also refresh data/articles_registry_rows.json. State the folder path
+   exports/articles/ in the run summary / PR / notification. Do not rely on the user's Windows clones path
+   (C:\Users\asus\Documents\companies\petro pala toos\AI\products\clones\articles-products-dev\) — cloud cannot write there.
+10) Commit tracker-owned outputs (overlay, daily_*.json, remediation_queue, exports/articles/, articles_registry_rows.json).
+    Summarize in short Persian with status counts.
 ```
 
 ### ۳) جایگزین محلی
@@ -123,6 +131,8 @@ Run the daily rejected/remediated article process for i-petro.
 | Tracker | `agent/articles_daily.py` |
 | Credential gate | `agent/articles_credentials.py` |
 | Revival / TRL5 | `agent/articles_remediate.py` |
+| Excel registry | `agent/articles_registry_xlsx.py` → `exports/articles/` |
 | CLI | `python -m agent articles-daily` |
 | CI schedule | `.github/workflows/daily-articles.yml` |
-| تست | `tests/test_articles_daily.py` |
+| Cursor Automation | `558db564-00bc-42ee-a28f-824a89920806` (prompt in this doc) |
+| تست | `tests/test_articles_daily.py`, `tests/test_articles_registry_xlsx.py` |

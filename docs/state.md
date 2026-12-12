@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~11:05 Asia/Tehran
+Last updated: 2026-12-12 ~12:15 Asia/Tehran
 
 ## Audit worker (status content — merged)
 
@@ -56,7 +56,23 @@ Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damop
 - Created by [Create Cursor daily Automation](bc-44828b55-d4ca-526f-a9b5-7f5c6fe9b7f3) after Cursor email OTP via Gmail MCP
 - Fallback still present: GitHub Actions `daily-articles-tracker` cron (`0 5 * * *` UTC)
 
+## Excel registry (daily)
+
+| Field | Value |
+|---|---|
+| Repo folder | `exports/articles/` (`latest.xlsx` + `articles-registry-YYYY-MM-DD.xlsx`) |
+| Rows JSON | `data/articles_registry_rows.json` |
+| Builder | `agent/articles_registry_xlsx.py` (invoked by `python -m agent articles-daily`) |
+| Project store copy | `/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/docs/articles-registry.xlsx` |
+| User PC path | `C:\Users\asus\Documents\companies\petro pala toos\AI\products\clones\articles-products-dev\` — **not reachable from cloud** |
+
+## Pending audit follow-ups (do not guess)
+
+- Open PR [#118](https://github.com/parsasohrab1/i-petro/pull/118) (`cursor/portal-readonly-reconcile-3507`): portal-verified HVAC/NOx reject + snapshot; rebase Excel after it merges.
+- `mutate_actions_awaiting_user_confirm` still pending explicit user approvals (Withdraw/Unsubmit/Decline/cleanup).
+- JRNWRENG needs separate ASCE username/password (not Elsevier SSO).
+
 ## audit_lock (do not clear yet)
 
-- Still **ON** — audit worker portal pass has **not** landed: EM login blocker still needs Elsevier credentials; `mutate_actions_awaiting_user_confirm` still has pending items in `data/articles_revive_queue.json`.
-- Clear only after user finishes portal login + per-article mutate approvals (`python -m agent articles-daily --no-audit-lock`).
+- Still **ON** — portal mutate approvals not finished; tracker must not rewrite audit-owned status JSON / `ARTICLES.md` latest mirror.
+- Clear only after user finishes per-article mutate approvals (`python -m agent articles-daily --no-audit-lock`).
