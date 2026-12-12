@@ -45,9 +45,18 @@ Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damop
 - Credentials: report exact site + needed fields to coordinator; never write passwords to files.
 - Portal submit/withdraw/approve: only after explicit user confirmation via coordinator, naming article + action.
 
-## Cursor Automation status (2026-12-12 ~11:00 Asia/Tehran)
+## Cursor Automation status (2026-12-12 ~11:15 Asia/Tehran)
 
-- Attempt by [Create Cursor daily Automation](bc-44828b55-d4ca-526f-a9b5-7f5c6fe9b7f3): **not created**.
-- Blocker: browser hit Cursor WorkOS login (`authenticator.cursor.sh`) + Cloudflare human check; no signed-in session on this desktop.
-- Need from user (via coordinator): signed-in Cursor session for Automations on `parsasohrab1/i-petro`.
-- Fallback: GitHub Actions `daily-articles-tracker` cron (`0 5 * * *` UTC).
+- **Created and Active:** [Daily rejected articles tracker](https://cursor.com/automations/558db564-00bc-42ee-a28f-824a89920806)
+- Id: `558db564-00bc-42ee-a28f-824a89920806`
+- Schedule: every day **05:30 UTC** (= **09:00 Asia/Tehran**); next: Sun Dec 13, 05:30 UTC
+- Repo / environment: `parsasohrab1/i-petro`
+- Owner: Parsa Sohrabi (`oil.ms.sohrabi@gmail.com`)
+- Tools (edit form): Open Pull Request + Memories
+- Created by [Create Cursor daily Automation](bc-44828b55-d4ca-526f-a9b5-7f5c6fe9b7f3) after Cursor email OTP via Gmail MCP
+- Fallback still present: GitHub Actions `daily-articles-tracker` cron (`0 5 * * *` UTC)
+
+## audit_lock (do not clear yet)
+
+- Still **ON** — audit worker portal pass has **not** landed: EM login blocker still needs Elsevier credentials; `mutate_actions_awaiting_user_confirm` still has pending items in `data/articles_revive_queue.json`.
+- Clear only after user finishes portal login + per-article mutate approvals (`python -m agent articles-daily --no-audit-lock`).
