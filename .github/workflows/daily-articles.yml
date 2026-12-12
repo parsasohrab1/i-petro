@@ -133,6 +133,7 @@ jobs:
                     data/articles_tracker_gmail_queries.json \
                     data/articles_registry_rows.json \
                     data/articles_correction_tasks.json \
+                    data/articles_google_sheet.json \
                     data/articles_product_repo_map.json \
                     exports/articles \
                     docs/state.md \
@@ -140,7 +141,8 @@ jobs:
           else
             git add exports/articles \
                     data/articles_registry_rows.json \
-                    data/articles_correction_tasks.json || true
+                    data/articles_correction_tasks.json \
+                    data/articles_google_sheet.json || true
           fi
           git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
           for i in 1 2 3; do

@@ -1,0 +1,10 @@
+{
+  "title": "iPetro Articles Registry (daily)",
+  "url": null,
+  "spreadsheet_id": null,
+  "sheets": ["خلاصه", "رجیستری مقالات"],
+  "sync_mode": "browser_overwrite_in_place",
+  "source_xlsx": "exports/articles/latest.xlsx",
+  "owner_email": "oil.ms.sohrabi@gmail.com",
+  "note": "URL/spreadsheet_id filled after first Drive upload as oil.ms.sohrabi@gmail.com. Daily Automation overwrites the same spreadsheet in place (no new versions). Never store Google passwords in git."
+}

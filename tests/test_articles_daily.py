@@ -261,3 +261,42 @@ def test_ingest_goes_to_overlay_not_email_status(tmp_path, monkeypatch):
     # Incremental: second run with same ids adds 0
     report2 = daily.run(gmail_export=export, write=True, audit_lock=True)
     assert report2["gmail_new_messages"] == 0
+
+
+def test_status_count_deltas_and_full_summary():
+    prev = {
+        "excel_registry": {
+            "status_counts": {
+                "در انتظار ثبت": 10,
+                "به دلیل فقدان بعد فنی رد شده است": 5,
+            }
+        }
+    }
+    cur_counts = {
+        "در انتظار ثبت": 12,
+        "به دلیل فقدان بعد فنی رد شده است": 4,
+        "ثبت شده و در انتظار داوری": 1,
+    }
+    deltas = daily.status_count_deltas(prev, cur_counts)
+    assert deltas["در انتظار ثبت"] == 2
+    assert deltas["به دلیل فقدان بعد فنی رد شده است"] == -1
+    assert deltas["ثبت شده و در انتظار داوری"] == 1
+
+    summary = daily.build_full_daily_summary(
+        {
+            "updated": "2026-12-12T12:00+03:30",
+            "excel_registry": {"status_counts": cur_counts, "latest_xlsx": "exports/articles/latest.xlsx"},
+            "mutate_actions_awaiting_user_confirm": [
+                {"article": "GridGuard", "action": "Decline transfer", "reg": "EPSR-D-26-12747"}
+            ],
+            "portal_login_blocker": {"need": "ASCE password"},
+            "gmail_new_messages": 3,
+            "audit_lock": True,
+        },
+        previous_report=prev,
+        google_sheet={"title": "iPetro Articles Registry (daily)", "url": None, "spreadsheet_id": None},
+    )
+    assert summary["status_counts"]["در انتظار ثبت"] == 12
+    assert summary["status_count_deltas_vs_previous"]["در انتظار ثبت"] == 2
+    assert any("GridGuard" in x for x in summary["needs_user_input"])
+    assert summary["google_sheet"]["title"].startswith("iPetro")
