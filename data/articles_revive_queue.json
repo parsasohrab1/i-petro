@@ -1,100 +1,116 @@
 {
-  "updated": "2026-12-12T11:15+03:30",
-  "source": "gmail oil.ms.sohrabi@gmail.com full history + Dec9 pickup list; portals blocked pending Elsevier EM login",
+  "updated": "2026-12-12T12:00+03:30",
+  "source": "Gmail full history + live EM portal read-only pass 2026-12-12",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
-    "need": "Elsevier Editorial Manager username+password or live SSO session",
+    "elsevier_sso": "resolved_via_one_time_link_2026-12-12",
+    "need": "ASCE Editorial Manager username + password (fields: username, password)",
     "sites": [
-      "https://www.editorialmanager.com/jggc/",
-      "https://www.editorialmanager.com/jgse/",
-      "https://www.editorialmanager.com/jmade/",
-      "https://www.editorialmanager.com/netjournal/",
-      "https://www.editorialmanager.com/ned/",
-      "https://www.editorialmanager.com/meas/",
-      "https://www.editorialmanager.com/epsr/",
-      "https://www.editorialmanager.com/jprocont/",
-      "https://www.editorialmanager.com/ijepes/",
-      "https://www.editorialmanager.com/jmgm/",
-      "https://www.editorialmanager.com/jfue/",
-      "https://www.editorialmanager.com/apen/",
-      "https://www.editorialmanager.com/enb/",
-      "https://www.editorialmanager.com/eaai/",
-      "https://www.editorialmanager.com/hydrol/"
+      "https://www.editorialmanager.com/jrnwreng/login.asp"
     ],
-    "note": "Do not store credentials in repo. Mutating portal actions require explicit user confirm."
+    "still_blocked": [
+      {
+        "portal_id": "jrnwreng",
+        "portal_url": "https://www.editorialmanager.com/jrnwreng/login.asp",
+        "need": "ASCE Editorial Manager username + password (fields: username, password)",
+        "reason": "No Elsevier SSO; separate login for WRENG-8084"
+      }
+    ],
+    "note": "Elsevier EM journals resolved via SSO. Remaining blocker is ASCE JRNWRENG only. Do not store credentials in repo."
   },
   "mutate_actions_awaiting_user_confirm": [
     {
+      "n": 1,
       "article": "ControlTune",
       "reg": "JGGC-D-26-01308",
-      "action": "Withdraw from IJGGC (wrong journal)",
-      "portal": "jggc"
+      "portal": "jggc",
+      "action": "Withdraw (wrong journal; still With Editor)",
+      "then": "Create JPROCONT registration + new submit from controltune-upload"
     },
     {
+      "n": 2,
       "article": "NPP-HMI",
-      "reg": "NED draft (title-page / NETJOURNAL-D-26-02604 text)",
-      "action": "Unsubmit/delete Waiting Approval — do NOT Approve",
-      "portal": "ned"
+      "reg": "NED Waiting Approval (no MS#)",
+      "portal": "ned",
+      "action": "Unsubmit/Remove — do NOT Approve PDF"
     },
     {
+      "n": 3,
+      "article": "NPP-HMI",
+      "reg": "NED Incomplete draft (no MS#)",
+      "portal": "ned",
+      "action": "Delete Incomplete draft"
+    },
+    {
+      "n": 4,
       "article": "NPP-HMI",
       "reg": "NETJOURNAL-D-26-02660",
-      "action": "Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject)",
-      "portal": "netjournal"
+      "portal": "netjournal",
+      "action": "Withdraw (title is Cover letter; Submitted to Journal)"
     },
     {
+      "n": 5,
       "article": "Gas offtake",
-      "reg": "APEN-D-26-31176",
-      "action": "Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603)",
-      "portal": "transfer service"
+      "reg": "APEN-D-26-31176 transfer offers",
+      "portal": "Elsevier Transfer",
+      "action": "Decline all (JGSE-D-26-02603 already With Editor)"
     },
     {
-      "article": "GridGuard",
+      "n": 6,
+      "article": "GridGuard / tumour / ward",
       "reg": "ADVEI transfer reminders",
-      "action": "Decline all AEI transfer offers (EPSR already rejected)",
-      "portal": "transfer service"
+      "portal": "Elsevier Transfer",
+      "action": "Decline all open AEI transfers unless intentional"
     },
     {
+      "n": 7,
       "article": "Fuel propane",
-      "reg": "Incomplete duplicate of JFUE-D-26-16198",
-      "action": "Delete Incomplete draft OR complete if distinct",
-      "portal": "jfue"
+      "reg": "JFUE Incomplete duplicate",
+      "portal": "jfue",
+      "action": "Delete Incomplete (keep JFUE-D-26-16198 With Editor)"
     },
     {
+      "n": 8,
+      "article": "IPIND",
+      "reg": "JMADE Incomplete draft",
+      "portal": "jmade",
+      "action": "Delete Incomplete (rejected JMADE-D-26-08860 stays)"
+    },
+    {
+      "n": 9,
+      "article": "Measurement",
+      "reg": "3 Incomplete drafts (empty + 2× NOx)",
+      "portal": "meas",
+      "action": "Delete Incomplete drafts (keep MEAS-D-26-26938/26460)"
+    },
+    {
+      "n": 10,
       "article": "LoadRecal",
-      "reg": "IJEPES Sent Back",
-      "action": "Edit submission → Build PDF → Approve (only if transfer intentional; ENB-D-26-10856 already exists)",
-      "portal": "ijepes"
+      "reg": "IJEPES Sent Back (no MS#)",
+      "portal": "ijepes",
+      "action": "Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual)"
     },
     {
+      "n": 11,
       "article": "HQCA",
-      "reg": "JMGM Sent Back",
-      "action": "Edit submission → Build PDF → Approve",
-      "portal": "jmgm"
+      "reg": "JMGM Sent Back (no MS#)",
+      "portal": "jmgm",
+      "action": "Edit Sent Back → complete → Build PDF → Approve"
     },
     {
-      "article": "WRENG-8084 LeakGraph",
+      "n": 12,
+      "article": "WRENG-8084",
       "reg": "WRENG-8084",
-      "action": "Edit Sent Back corrections and resubmit",
-      "portal": "JRNWRENG"
+      "portal": "jrnwreng",
+      "action": "After ASCE password: Edit Sent Back corrections → resubmit",
+      "blocker": "need jrnwreng username+password"
     },
     {
+      "n": 13,
       "article": "Energy Reports",
-      "reg": "Incomplete draft",
-      "action": "Delete Incomplete if duplicate of 05440/41/42",
-      "portal": "egyr"
-    },
-    {
-      "article": "Ward census",
-      "reg": "ADVEI-D-26-13653 transfer",
-      "action": "Decline all or accept only intentional transfer",
-      "portal": "transfer service"
-    },
-    {
-      "article": "Tumour conformal",
-      "reg": "ADVEI-D-26-14021 transfer",
-      "action": "Decline all or accept only intentional transfer",
-      "portal": "transfer service"
+      "reg": "EGYR Incomplete draft (email 10 Dec; portal not re-opened this pass)",
+      "portal": "egyr",
+      "action": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
     }
   ],
   "active_ok_do_not_resubmit": [
@@ -125,13 +141,6 @@
       "id": "hydroguard",
       "reg": "MEAS-D-26-26460",
       "journal": "Measurement",
-      "status": "submitted",
-      "since": "2026-12-07"
-    },
-    {
-      "id": "hvac",
-      "reg": "ENB-D-26-10852",
-      "journal": "Energy & Buildings",
       "status": "submitted",
       "since": "2026-12-07"
     },
@@ -759,6 +768,46 @@
       "revive_path": "portal_cleanup",
       "portal": "https://www.editorialmanager.com/egyr/",
       "user_must": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
+    },
+    {
+      "id": "hvac-enb",
+      "reg": "ENB-D-26-10852",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
+      "timeline": [
+        {
+          "date": "2026-12-07",
+          "event": "ENB-D-26-10852 Confirming"
+        },
+        {
+          "date": "2026-12-12",
+          "event": "Portal: Completed - Reject (also prior ENB-D-26-10731/10658 rejects)"
+        }
+      ],
+      "final_status": "rejected_enb_portal_verified",
+      "reject_reason": "Energy & Buildings Completed-Reject (portal; decision letter may be unread)",
+      "revive_path": "change_journal_plus_technical_upgrade",
+      "suggested_journal": "Building Services Engineering Research & Technology OR Journal of Building Engineering",
+      "technical_upgrade": "Check ENB decision mail; strengthen building-energy contribution / TRL5 measurement framing",
+      "user_must": "Read reject letter; retarget; do not resubmit ENB same framing",
+      "deadline": "صف احیا",
+      "product": "hvac-opening-hours",
+      "pack": "hvac-opening-hours",
+      "product_folder": "hvac-opening-hours"
+    },
+    {
+      "id": "enb-nox-10855",
+      "reg": "ENB-D-26-10855",
+      "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
+      "final_status": "rejected_enb_portal_verified",
+      "reject_reason": "ENB Completed-Reject; incomplete MEAS drafts of same title also open",
+      "revive_path": "change_journal",
+      "suggested_journal": "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)",
+      "user_must": "Clean MEAS Incomplete duplicates; choose one host; do not dual-submit",
+      "deadline": "صف احیا",
+      "product": "gas-turbine-adaptive-conformal",
+      "pack": "gas-turbine-adaptive-conformal",
+      "product_folder": "gas-turbine-adaptive-conformal",
+      "note": " NOx conformal intervals paper (not UAVGuard/propeller)."
     }
   ],
   "gmail_raw_dump": "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/gmail-submission-timeline-raw.json",
@@ -767,5 +816,17 @@
     "decisions": 50,
     "confirmings": 91,
     "distinct_decision_regs": 34
+  },
+  "portal_pass": {
+    "date": "2026-12-12T11:55+03:30",
+    "method": "Elsevier SSO one-time link + Continue with Elsevier",
+    "snapshot": "data/articles_portal_snapshot.json",
+    "key_corrections": [
+      "ENB-D-26-10852 HVAC is Completed-Reject (was assumed submitted OK)",
+      "ENB-D-26-10855 NOx Completed-Reject",
+      "JPROCONT has no registration — ControlTune not submitted there",
+      "IJEPES/JMGM Sent Back confirmed (no MS numbers yet)",
+      "NETJOURNAL-D-26-02660 still Submitted with cover-letter title"
+    ]
   }
 }

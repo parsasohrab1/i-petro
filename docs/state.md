@@ -31,11 +31,19 @@ Last updated: 2026-12-12 ~12:15 Asia/Tehran
 
 Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damops, leakgraph-envsoft, omicsguard, barekat-crmethods, hqca-jmgm, loadrecal-ijepes, fuel-incomplete-duplicate, jimh-batch.
 
+## Portal read-only pass (2026-12-12 ~11:55 Asia/Tehran)
+
+- Elsevier SSO via one-time email link succeeded; most EM journals read.
+- Snapshot: `data/articles_portal_snapshot.json`.
+- Key correction: `ENB-D-26-10852` HVAC is **Completed-Reject** on portal.
+- Still blocked: JRNWRENG ASCE username/password.
+- Mutate actions still await explicit user confirm (12-item list in revive_queue).
+
 ## Credential blocker (ask user; never store in files)
 
 - Account hint: `oil.ms.sohrabi@gmail.com`
-- Need: Elsevier Editorial Manager username + password (or live SSO)
-- Sites: `articles_revive_queue.json` → `portal_login_blocker.sites`
+- Elsevier EM SSO: **resolved** 12 Dec via one-time link (most journals readable)
+- Remaining need: ASCE `jrnwreng` username + password — see `portal_login_blocker.need` / `.sites` / `.still_blocked`
 - Mutating portal actions under `mutate_actions_awaiting_user_confirm` require explicit per-article user confirm
 
 ## User-authorized ops (coordinator)
