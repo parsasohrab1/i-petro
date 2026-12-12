@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:55+03:30",
+  "updated": "2026-12-12T12:00+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
@@ -14,11 +14,13 @@
     },
     {
       "reg": "ENB-D-26-10731",
-      "subject": "ENB-D-26-10731 - Confirming your submission to Energy & Buildings",
-      "bucket": "done",
-      "stage": "review",
+      "subject": "Portal: Completed - Reject (prior HVAC attempt)",
+      "bucket": "todo",
+      "stage": "rejected",
       "from": "editorialmanager.com",
-      "also": "Confirming handling editor for submission to Energy & Buildings"
+      "also": "Confirming handling editor for submission to Energy & Buildings",
+      "date": "2026-12-12",
+      "note": "Portal snapshot shows Completed-Reject; superseded by ENB-D-26-10852 which also rejected."
     },
     {
       "reg": "ENB-S-26-11055",

@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-12T11:55+03:30",
+  "updated": "2026-12-12T12:00+03:30",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -42,11 +42,13 @@
       "journal": "Journal of Hydrology",
       "article_type": "Research paper",
       "pack": "damops-joh",
-      "em_status": "Submitted to Journal",
+      "em_status": "Rejected",
       "upload": "C:\\Users\\asus\\Documents\\articles\\damops-joh-upload",
       "from_reject": "ADVEI-D-26-13719",
       "title": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
-      "publishing": "Subscription"
+      "publishing": "Subscription",
+      "status": "rejected_2026-12-11",
+      "note": "Portal verified Rejected (insufficient impact). Revive: technical upgrade + journal change."
     },
     {
       "journal": "IEEE JSTARS",
@@ -102,7 +104,8 @@
       "email_utc": "2026-12-07T13:20:35Z",
       "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
       "affiliation": "Petro Pala Toos, Tehran, Iran",
-      "note": "Portal Completed-Reject on 12 Dec audit."
+      "note": "Portal Completed-Reject on 12 Dec audit.",
+      "em_status": "Completed - Reject"
     },
     {
       "id": "JGGC-D-26-01307",

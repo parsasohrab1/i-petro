@@ -42,8 +42,8 @@ Focus IDs from audit revive_queue: controltune, gridguard, ipind, npp-hmi, damop
 ## Credential blocker (ask user; never store in files)
 
 - Account hint: `oil.ms.sohrabi@gmail.com`
-- Need: Elsevier Editorial Manager username + password (or live SSO)
-- Sites: `articles_revive_queue.json` → `portal_login_blocker.sites`
+- Elsevier EM SSO: **resolved** 12 Dec via one-time link (most journals readable)
+- Remaining need: ASCE `jrnwreng` username + password — see `portal_login_blocker.need` / `.sites` / `.still_blocked`
 - Mutating portal actions under `mutate_actions_awaiting_user_confirm` require explicit per-article user confirm
 
 ## User-authorized ops (coordinator)

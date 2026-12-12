@@ -1,9 +1,13 @@
 {
-  "updated": "2026-12-12T11:55+03:30",
+  "updated": "2026-12-12T12:00+03:30",
   "source": "Gmail full history + live EM portal read-only pass 2026-12-12",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
     "elsevier_sso": "resolved_via_one_time_link_2026-12-12",
+    "need": "ASCE Editorial Manager username + password (fields: username, password)",
+    "sites": [
+      "https://www.editorialmanager.com/jrnwreng/login.asp"
+    ],
     "still_blocked": [
       {
         "portal_id": "jrnwreng",
@@ -12,7 +16,7 @@
         "reason": "No Elsevier SSO; separate login for WRENG-8084"
       }
     ],
-    "note": "Do not store credentials in repo."
+    "note": "Elsevier EM journals resolved via SSO. Remaining blocker is ASCE JRNWRENG only. Do not store credentials in repo."
   },
   "mutate_actions_awaiting_user_confirm": [
     {
@@ -100,6 +104,13 @@
       "portal": "jrnwreng",
       "action": "After ASCE password: Edit Sent Back corrections → resubmit",
       "blocker": "need jrnwreng username+password"
+    },
+    {
+      "n": 13,
+      "article": "Energy Reports",
+      "reg": "EGYR Incomplete draft (email 10 Dec; portal not re-opened this pass)",
+      "portal": "egyr",
+      "action": "Confirm: delete Incomplete if duplicate of EGYR-D-26-05440/41/42; else complete"
     }
   ],
   "active_ok_do_not_resubmit": [
@@ -130,13 +141,6 @@
       "id": "hydroguard",
       "reg": "MEAS-D-26-26460",
       "journal": "Measurement",
-      "status": "submitted",
-      "since": "2026-12-07"
-    },
-    {
-      "id": "hvac",
-      "reg": "ENB-D-26-10852",
-      "journal": "Energy & Buildings",
       "status": "submitted",
       "since": "2026-12-07"
     },
@@ -785,7 +789,10 @@
       "suggested_journal": "Building Services Engineering Research & Technology OR Journal of Building Engineering",
       "technical_upgrade": "Check ENB decision mail; strengthen building-energy contribution / TRL5 measurement framing",
       "user_must": "Read reject letter; retarget; do not resubmit ENB same framing",
-      "deadline": "صف احیا"
+      "deadline": "صف احیا",
+      "product": "hvac-opening-hours",
+      "pack": "hvac-opening-hours",
+      "product_folder": "hvac-opening-hours"
     },
     {
       "id": "enb-nox-10855",
@@ -796,7 +803,11 @@
       "revive_path": "change_journal",
       "suggested_journal": "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)",
       "user_must": "Clean MEAS Incomplete duplicates; choose one host; do not dual-submit",
-      "deadline": "صف احیا"
+      "deadline": "صف احیا",
+      "product": "gas-turbine-adaptive-conformal",
+      "pack": "gas-turbine-adaptive-conformal",
+      "product_folder": "gas-turbine-adaptive-conformal",
+      "note": " NOx conformal intervals paper (not UAVGuard/propeller)."
     }
   ],
   "gmail_raw_dump": "/cursor/stores/bc-e09a7ff0-2ccf-452f-8813-dc21cad06c08/internal/gmail-submission-timeline-raw.json",
