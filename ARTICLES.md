@@ -34,3 +34,10 @@ Still With Editor / Submitted (do not resubmit): CO2 `JGGC-D-26-01307`, Gas `JGS
 - Audit: `data/articles_reject_audit.json` (collection check: all rejected MSS found)
 - Package: packs under `articles-manuscripts` `*-upload/برای-ثبت/` (Dec-12 AI rebuild) + legacy `articles/submission-archive/rereg-from-scratch/`
 - Worklist: `data/articles_worklist.json` (correction executor = AI agent; outcomes synced from slices A–D)
+
+### Remaining packs shard C (12 Dec 2026 Asia/Tehran)
+- Executor: `AI agent (Cursor)`.
+- Six packs marked `pack_ready` with chosen journals (JCP / CCST mutex / BMC MIDM / SLAS Technology / NED / EAAI).
+- Manuscripts PR branch: `cursor/remaining-packs-shard-c-84e6`.
+- Updated: 2026-12-12 15:26 Asia/Tehran.
+
