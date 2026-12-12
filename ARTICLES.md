@@ -24,9 +24,11 @@ git submodule update --init --recursive
 
 Reject rule (dashboard): rejected → extract reason → rewrite from product manuscript → register **from scratch** at host journal. All of that is tracked only in the i-petro Articles tab.
 
-Latest mirror (12 Dec 2026 ~13:20 Asia/Tehran, **post-mutate**): `audit_lock` **OFF**. Snapshot `data/articles_portal_snapshot.json`. Still With Editor / Submitted: CO2 `JGGC-D-26-01307`, ControlTune wrong-journal `JGGC-D-26-01308` (withdraw emailed, not confirmed), Gas `JGSE-D-26-02603`, UAVGuard `MEAS-D-26-26938`, HydroGuard `MEAS-D-26-26460`, Fuel `JFUE-D-26-16198`, LoadRecal-ENB `ENB-D-26-10856`, NET cover-letter `NETJOURNAL-D-26-02660` (withdraw emailed). **JPC** Incomplete draft UUID `e14a34f3…` ready on new submit service — **final Submit held** until 01308 withdrawn. Done this pass: NED cleanup, Incomplete deletes (JFUE/JMADE/MEAS), transfer declines, IJEPES abandon. Pending: JMGM HQCA Incomplete; WRENG ASCE password. Board: store `portal-mutate-status-dec12.md`; mutate list in `data/articles_revive_queue.json`.
+Latest mirror (12 Dec 2026 Asia/Tehran, **post-correction sync**): AI-agent corrections for the 62 open items executed; packs on `articles-manuscripts` main (PRs #3–#6 merged). **Correction executor / owner = `AI agent (Cursor)`** — no corrective task is assigned to any person; `نام انجام‌دهنده` remains historical only. Outcomes in `data/articles_correction_tasks.json` + Excel `نتیجه اصلاح`: ready to register · already registered / do not resubmit · blocked on portal action · needs honest data. Excel: `exports/articles/latest.xlsx` (overwrite only).
+
+Still With Editor / Submitted (do not resubmit): CO2 `JGGC-D-26-01307`, Gas `JGSE-D-26-02603`, UAVGuard `MEAS-D-26-26938`, HydroGuard `MEAS-D-26-26460`, Fuel `JFUE-D-26-16198`, LoadRecal-ENB `ENB-D-26-10856`, HydroGate `HYDROL90703`, plus Energy Reports inventory/EOR/CityEnergy actives. **ControlTune:** `JGGC-D-26-01308` still needs Withdraw (emailed; not confirmed); JPC Incomplete draft exists — **do not final Submit** until 01308 withdrawn (agent does not touch JPC draft). Remaining user portal actions: JMGM HQCA Edit→Build→Approve; WRENG-8084 Sent Back (ASCE login); confirm NETJOURNAL-D-26-02660 withdraw office action; register ready packs when chosen. Mutate board: `data/articles_revive_queue.json`.
 
 ### Rejected → re-register package
 - Audit: `data/articles_reject_audit.json` (collection check: all rejected MSS found)
-- Package: `articles/submission-archive/rereg-from-scratch/` (19 folders; each has `REWRITE-*.docx` from product repo + prior portal file)
-- Worklist: `data/articles_worklist.json` (`mode: reregister_all_rejects_from_scratch`)
+- Package: packs under `articles-manuscripts` `*-upload/برای-ثبت/` (Dec-12 AI rebuild) + legacy `articles/submission-archive/rereg-from-scratch/`
+- Worklist: `data/articles_worklist.json` (correction executor = AI agent; outcomes synced from slices A–D)
