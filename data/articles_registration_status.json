@@ -1132,5 +1132,27 @@
       "xai-clinical": 1
     },
     "note": "xai-clinical found already submitted as EAAI-26-40341 after Gmail check; other 5 remain pack_ready"
+  },
+  "remaining_packs_shard_a": {
+    "updated": "2026-12-12T12:01+00:00",
+    "executor": "AI agent (Cursor)",
+    "outcome": "pack_ready",
+    "slugs": [
+      "adwr-jhe",
+      "avguard",
+      "eign-methanol",
+      "inescape",
+      "lnp-stereo",
+      "spe-routing"
+    ],
+    "journals": {
+      "adwr-jhe": "Journal of Hydrologic Engineering (ASCE)",
+      "avguard": "Safety Science",
+      "eign-methanol": "Chemical Engineering Research and Design",
+      "inescape": "Artificial Intelligence in Medicine",
+      "lnp-stereo": "Journal of Chemical Information and Modeling",
+      "spe-routing": "Journal of Petroleum Exploration and Production Technology"
+    },
+    "note": "Exact-id matching only; uavguard restored after false avguard substring match."
   }
 }
