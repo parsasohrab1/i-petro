@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-12 15:11 Asia/Tehran",
   "count": 31,
   "list": [
     {
@@ -64,7 +64,11 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 165,
       "manuscript_file": "outputs/article_word_files/s_icmhi__ipind.docx",
-      "manuscript_words": 1713
+      "manuscript_words": 1713,
+      "status": "sent",
+      "registration_status": "registered_do_not_resubmit",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "journal": "BMC Genomics"
     },
     {
       "id": "s_isie",
@@ -114,7 +118,11 @@
       "manuscript_file": "outputs/article_word_files/s_iai__fidps.docx",
       "manuscript_words": 1621,
       "email_update_fa": "ایمیل ۲۳ نوامبر ۲۰۲۶: پذیرش چکیده برای ارائه IAI2027 در محور Industrial AI & Digitalisation؛ پذیرش متن کامل هنوز صادر نشده است.",
-      "next_action_fa": "ارسال Full Paper یا Extended Abstract تا ۳۱ دسامبر ۲۰۲۶؛ ثبت‌نام ارائه‌دهنده تا ۳۰ مارس ۲۰۲۷."
+      "next_action_fa": "ارسال Full Paper یا Extended Abstract تا ۳۱ دسامبر ۲۰۲۶؛ ثبت‌نام ارائه‌دهنده تا ۳۰ مارس ۲۰۲۷.",
+      "status": "sent",
+      "registration_status": "registered_do_not_resubmit",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "journal": "International Journal of Infectious Diseases"
     },
     {
       "id": "s_iqicsa",
@@ -162,7 +170,11 @@
       "status_fa": "ثبت خلاصه",
       "abstract_words": 164,
       "manuscript_file": "",
-      "manuscript_words": 0
+      "manuscript_words": 0,
+      "status": "sent",
+      "registration_status": "registered_do_not_resubmit",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "journal": "BMC Genomics"
     },
     {
       "id": "s_quantics",
@@ -194,7 +206,11 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 150,
       "manuscript_file": "outputs/article_word_files/s_jimg__pgx.docx",
-      "manuscript_words": 1516
+      "manuscript_words": 1516,
+      "status": "sent",
+      "registration_status": "registered_do_not_resubmit",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "journal": "BMC Genomics"
     },
     {
       "id": "s_icqe",
@@ -308,7 +324,13 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 233,
       "manuscript_file": "outputs/article_word_files/s_pet__ilift.docx",
-      "manuscript_words": 2198
+      "manuscript_words": 2198,
+      "status": "sent",
+      "registration_status": "registered_do_not_resubmit",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "journal": "Journal of Petroleum Science and Engineering",
+      "reg": "GEOEN47914",
+      "manuscript_id": "GEOEN47914"
     },
     {
       "id": "s_ps",
@@ -502,5 +524,76 @@
       "manuscript_file": "",
       "manuscript_words": 0
     }
-  ]
+  ],
+  "user_registered_10_dec12": {
+    "note": "ثبت توسط کاربر 2026-12-12",
+    "count": 10,
+    "items": [
+      {
+        "slug": "ward-census",
+        "journal": "BMC Health Services Research",
+        "reg": null,
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "tumour",
+        "journal": "Briefings in Bioinformatics",
+        "reg": "BIB-26-3308",
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "persian-discharge",
+        "journal": "Computer Methods and Programs in Biomedicine",
+        "reg": "CMPB-D-26-10836",
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "barekat-genomics",
+        "journal": "BMC Genomics",
+        "reg": null,
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "gridguard",
+        "journal": "IEEE Access",
+        "reg": null,
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "claimsguard",
+        "journal": "Journal of Biomedical Informatics",
+        "reg": "JBI-26-4826",
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "smart-triage",
+        "journal": "International Journal of Medical Informatics",
+        "reg": "IJMEDI-D-26-07707",
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "hai-sentinel",
+        "journal": "International Journal of Infectious Diseases",
+        "reg": null,
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "ilift",
+        "journal": "Journal of Petroleum Science and Engineering",
+        "reg": "GEOEN47914",
+        "status": "registered_do_not_resubmit"
+      },
+      {
+        "slug": "mrna",
+        "journal": "Journal of Controlled Release",
+        "reg": "COREL-D-26-07813",
+        "status": "registered_do_not_resubmit"
+      }
+    ]
+  },
+  "status_board": {
+    "registered_do_not_resubmit_added": 10,
+    "note": "ثبت توسط کاربر 2026-12-12",
+    "updated": "2026-12-12 15:11 Asia/Tehran"
+  }
 }

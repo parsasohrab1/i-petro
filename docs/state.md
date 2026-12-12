@@ -79,3 +79,7 @@ Board: store `internal/portal-mutate-status-dec12.md`
 - Never store portal/Google passwords in git
 - Daily run is read-only on portals unless a mutate is pre-approved for that article
 - **Never dual-submit ControlTune to JPC while JGGC-01308 is still live**
+
+## Articles registry — 2026-12-12 15:11 Asia/Tehran
+
+User registered 10 packs (`ثبت توسط کاربر 2026-12-12`). Marked `registered_do_not_resubmit` in JSON/Excel. Gmail MS# attached where found. Dashboard art_registry + Excel regenerated.

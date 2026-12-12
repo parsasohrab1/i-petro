@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T09:36+00:00",
+  "updated": "2026-12-12T11:41+00:00",
   "mode": "reregister_all_rejects_from_scratch",
   "package": "articles/submission-archive/rereg-from-scratch",
   "same_portal_not_full_rereg": [
@@ -109,39 +109,42 @@
       "order": 5,
       "id": "jimh-97649",
       "rejected_from": "JIMH",
-      "host": "Journal of Medical Systems",
+      "host": "Journal of Biomedical Informatics",
       "product": null,
       "files": [
         "JIMH-97649.docx"
       ],
-      "status": "ready_to_register",
-      "action": "register_host_journal_when_user_ready",
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
       "correction_task_id": "art_corr_97649",
       "correction_task_status": "باز",
       "correction_executor": "AI agent (Cursor)",
       "original_performer": "Mohammad Parsa Sohrabi",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_required_action": "تکمیل ثبت / ارسال مجدد",
-      "note": "AI agent correction: ready to register; ready to register · Journal of Medical Systems · gaps: TRL4 synthetic only; needs real claims for TRL5"
+      "note": "ثبت توسط کاربر 2026-12-12 · JBI-26-4826",
+      "assignee": "",
+      "reg": "JBI-26-4826"
     },
     {
       "order": 6,
       "id": "jimh-97690",
       "rejected_from": "JIMH",
-      "host": "BMC Medical Informatics and Decision Making",
+      "host": "International Journal of Infectious Diseases",
       "product": null,
       "files": [
         "JIMH-97690.docx"
       ],
-      "status": "ready_to_register",
-      "action": "register_host_journal_when_user_ready",
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
       "correction_task_id": "art_corr_97690",
       "correction_task_status": "باز",
       "correction_executor": "AI agent (Cursor)",
       "original_performer": "Mohammad Parsa Sohrabi",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_required_action": "تکمیل ثبت / ارسال مجدد",
-      "note": "AI agent correction: ready to register; ready to register · BMC Medical Informatics and Decision Making · gaps: TRL4 synthetic cultures only"
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "assignee": ""
     },
     {
       "order": 7,
@@ -167,20 +170,22 @@
       "order": 8,
       "id": "jimh-97653",
       "rejected_from": "JIMH",
-      "host": "JMIR Medical Informatics",
+      "host": "International Journal of Medical Informatics",
       "product": null,
       "files": [
         "JIMH-97653.docx"
       ],
-      "status": "ready_to_register",
-      "action": "register_host_journal_when_user_ready",
+      "status": "registered",
+      "action": "already_submitted_do_not_resubmit",
       "correction_task_id": "art_corr_97653",
       "correction_task_status": "باز",
       "correction_executor": "AI agent (Cursor)",
       "original_performer": "Mohammad Parsa Sohrabi",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_required_action": "تکمیل ثبت / ارسال مجدد",
-      "note": "AI agent correction: ready to register; ready to register · JMIR Medical Informatics · gaps: TRL4; reference labels rule-derived — not nurse validity"
+      "note": "ثبت توسط کاربر 2026-12-12 · IJMEDI-D-26-07707",
+      "assignee": "",
+      "reg": "IJMEDI-D-26-07707"
     },
     {
       "order": 9,
@@ -325,7 +330,7 @@
       "order": 16,
       "id": "barekat-genomics-crmeth",
       "rejected_from": "Molecular Genetics and Genomics (removed after missed amendment)",
-      "host": "Cell Reports Methods",
+      "host": "BMC Genomics",
       "product": "barekat-Genomics",
       "files": [
         "CRMETH-CR-METHODS-D-26-00833.pdf",
@@ -336,14 +341,15 @@
       "reg": "CR-METHODS-D-26-00833",
       "portal": "https://www.editorialmanager.com/CR-METHODS/",
       "confirmed": "2026-12-03T21:16:34Z",
-      "note": "Editorial Manager already received this manuscript. Confirmation email from Cell Reports Methods. Do not open a second submission.",
+      "note": "ثبت توسط کاربر 2026-12-12",
       "correction_task_id": "art_corr_CR-METHODS-D-26-00833",
       "correction_task_status": "باز",
       "correction_executor": "AI agent (Cursor)",
       "original_performer": "Mohammad Parsa Sohrabi",
       "correction_required_action": "تکمیل ثبت / ارسال مجدد",
-      "correction_outcome": "ready to register",
-      "correction_evidence_id": "CR-METHODS-D-26-00833"
+      "correction_outcome": "already registered / do not resubmit",
+      "correction_evidence_id": "CR-METHODS-D-26-00833",
+      "assignee": ""
     }
   ],
   "user_registering_now": [
@@ -442,7 +448,7 @@
     }
   ],
   "revive_queue_file": "data/articles_revive_queue.json",
-  "mode_note": "Dec-12 AI-agent corrections executed; packs ready on articles-manuscripts. Correction owner is AI agent (Cursor). Portal Submit/Withdraw still user-gated.",
+  "mode_note": "ثبت توسط کاربر 2026-12-12. Ten packs marked registered_do_not_resubmit. Correction owner remains AI agent (Cursor). Portal Submit/Withdraw still user-gated.",
   "correction_executor": "AI agent (Cursor)",
   "correction_tasks": [
     {

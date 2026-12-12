@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T09:36+00:00",
+  "updated": "2026-12-12T11:41+00:00",
   "source": "Portal mutate pass 2026-12-12 (approved items 1–11; hold JPC Submit) + prior Gmail/portal audit",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
@@ -244,6 +244,96 @@
       "journal": "Journal of Hydrology",
       "status": "submitted",
       "since": "2026-12-05"
+    },
+    {
+      "id": "ward-census",
+      "reg": null,
+      "journal": "BMC Health Services Research",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "ward-census-upload/برای-ثبت"
+    },
+    {
+      "id": "tumour",
+      "reg": "BIB-26-3308",
+      "journal": "Briefings in Bioinformatics",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "tumour-upload/برای-ثبت"
+    },
+    {
+      "id": "persian-discharge",
+      "reg": "CMPB-D-26-10836",
+      "journal": "Computer Methods and Programs in Biomedicine",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "persian-discharge-upload/برای-ثبت"
+    },
+    {
+      "id": "barekat-genomics",
+      "reg": null,
+      "journal": "BMC Genomics",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "barekat-genomics-upload/برای-ثبت"
+    },
+    {
+      "id": "gridguard",
+      "reg": null,
+      "journal": "IEEE Access",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "gridguard-upload/برای-ثبت"
+    },
+    {
+      "id": "claimsguard",
+      "reg": "JBI-26-4826",
+      "journal": "Journal of Biomedical Informatics",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "claimsguard-upload/برای-ثبت"
+    },
+    {
+      "id": "smart-triage",
+      "reg": "IJMEDI-D-26-07707",
+      "journal": "International Journal of Medical Informatics",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "smart-triage-upload/برای-ثبت"
+    },
+    {
+      "id": "hai-sentinel",
+      "reg": null,
+      "journal": "International Journal of Infectious Diseases",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12 · Gmail: submission received at IJID; manuscript number pending",
+      "pack": "hai-sentinel-upload/برای-ثبت"
+    },
+    {
+      "id": "ilift",
+      "reg": "GEOEN47914",
+      "journal": "Journal of Petroleum Science and Engineering",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "ilift-upload/برای-ثبت"
+    },
+    {
+      "id": "mrna",
+      "reg": "COREL-D-26-07813",
+      "journal": "Journal of Controlled Release",
+      "status": "submitted",
+      "since": "2026-12-12",
+      "note": "ثبت توسط کاربر 2026-12-12",
+      "pack": "mrna-upload/برای-ثبت"
     }
   ],
   "revive_queue": [
@@ -324,12 +414,13 @@
       ],
       "pack": "gridguard-upload/برای-ثبت",
       "technical_upgrade": "Add real/open grid case or stronger engineering decision-support framing; raise evidence toward TRL5; Decline AEI transfers",
-      "user_must": "Choose host; Decline AEI transfer; do not resubmit AEI/EPSR same framing",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
       "deadline": "فوری",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "IEEE Access",
-      "pack_path": "`/workspace/gridguard-upload/برای-ثبت`"
+      "pack_path": "`/workspace/gridguard-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "ipind",
@@ -510,12 +601,13 @@
       "revive_path": "technical_upgrade_then_change_journal",
       "suggested_journal": "BMC Genomics OR NAR Genomics and Bioinformatics OR GigaScience",
       "technical_upgrade": "Add held-out benchmarks, quantitative clinical interpretation metrics, stronger methods novelty; TRL5",
-      "user_must": "Remediate from product repo then new host",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
       "deadline": "صف احیا",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "BMC Genomics",
-      "pack_path": "`/workspace/barekat-genomics-upload/برای-ثبت`"
+      "pack_path": "`/workspace/barekat-genomics-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "hqca-jmgm",
@@ -731,7 +823,7 @@
     {
       "id": "persian-discharge-jbi",
       "title": "A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries…",
-      "reg": "JBI-26-4453",
+      "reg": "CMPB-D-26-10836",
       "timeline": [
         {
           "date": "2026-11-23",
@@ -742,16 +834,17 @@
       "reject_reason": "Outside Journal of Biomedical Informatics scientific scope",
       "revive_path": "change_journal",
       "suggested_journal": "Journal of Biomedical Semantics OR International Journal of Medical Informatics OR Language Resources and Evaluation (clinical NLP)",
-      "user_must": "Retarget clinical-NLP / medical informatics venue with Persian resource contribution",
-      "correction_outcome": "ready to register",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
-      "target_journal": "International Journal of Medical Informatics",
-      "pack_path": "`/workspace/persian-discharge-upload/برای-ثبت`"
+      "target_journal": "Computer Methods and Programs in Biomedicine",
+      "pack_path": "`/workspace/persian-discharge-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "mrna-delivery-advei",
       "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
-      "reg": "ADVEI-D-26-13657",
+      "reg": "COREL-D-26-07813",
       "timeline": [
         {
           "date": "2026-11-23",
@@ -762,11 +855,12 @@
       "reject_reason": "Out of Advanced Engineering Informatics scope",
       "revive_path": "change_journal",
       "suggested_journal": "Journal of Controlled Release OR International Journal of Pharmaceutics OR Biomaterials Science",
-      "user_must": "Retarget pharmaceutics/materials delivery journal; do not return to AEI",
-      "correction_outcome": "ready to register",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "Journal of Controlled Release",
-      "pack_path": "`/workspace/mrna-upload/برای-ثبت`"
+      "pack_path": "`/workspace/mrna-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "ward-census-advei",
@@ -786,16 +880,17 @@
       "reject_reason": "Out of AEI scope",
       "revive_path": "change_journal",
       "suggested_journal": "Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care",
-      "user_must": "Decline or carefully accept AEI transfer; prefer health-ops journal",
-      "correction_outcome": "ready to register",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "BMC Health Services Research",
-      "pack_path": "`/workspace/ward-census-upload/برای-ثبت`"
+      "pack_path": "`/workspace/ward-census-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "tumour-conformal-advei",
       "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types…",
-      "reg": "ADVEI-D-26-14021",
+      "reg": "BIB-26-3308",
       "timeline": [
         {
           "date": "2026-12-08",
@@ -810,16 +905,17 @@
       "reject_reason": "Out of AEI scope",
       "revive_path": "change_journal",
       "suggested_journal": "Bioinformatics OR Briefings in Bioinformatics OR Computers in Biology and Medicine",
-      "user_must": "Decline AEI transfer or pick bioinformatics host; do not resubmit AEI",
-      "correction_outcome": "ready to register",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "Briefings in Bioinformatics",
-      "pack_path": "`/workspace/tumour-upload/برای-ثبت`"
+      "pack_path": "`/workspace/tumour-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "ilift-3w-geoen",
       "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
-      "reg": "GEOEN47720",
+      "reg": "GEOEN47914",
       "timeline": [
         {
           "date": "2026-12-03",
@@ -831,11 +927,12 @@
       "revive_path": "change_journal",
       "suggested_journal": "Journal of Petroleum Science and Engineering OR SPE Journal OR Computers & Geosciences (petroleum ML)",
       "pack": "ilift-3w-conformal-alarm",
-      "user_must": "Retarget petroleum ML journal from product repo",
-      "correction_outcome": "ready to register",
+      "user_must": "Do not resubmit — ثبت توسط کاربر 2026-12-12",
+      "correction_outcome": "already registered / do not resubmit",
       "correction_executor": "AI agent (Cursor)",
       "target_journal": "Journal of Petroleum Science and Engineering",
-      "pack_path": "`/workspace/ilift-upload/برای-ثبت`"
+      "pack_path": "`/workspace/ilift-upload/برای-ثبت`",
+      "status": "registered_do_not_resubmit"
     },
     {
       "id": "wreng-8084",
@@ -1079,5 +1176,32 @@
       "journal": "Journal of Process Control",
       "pack_path": "`/workspace/controltune-upload/برای-ثبت`"
     }
-  ]
+  ],
+  "user_registered_10_dec12": {
+    "note": "ثبت توسط کاربر 2026-12-12",
+    "slugs": [
+      "ward-census",
+      "tumour",
+      "persian-discharge",
+      "barekat-genomics",
+      "gridguard",
+      "claimsguard",
+      "smart-triage",
+      "hai-sentinel",
+      "ilift",
+      "mrna"
+    ],
+    "gmail_regs": {
+      "ward-census": null,
+      "tumour": "BIB-26-3308",
+      "persian-discharge": "CMPB-D-26-10836",
+      "barekat-genomics": null,
+      "gridguard": null,
+      "claimsguard": "JBI-26-4826",
+      "smart-triage": "IJMEDI-D-26-07707",
+      "hai-sentinel": null,
+      "ilift": "GEOEN47914",
+      "mrna": "COREL-D-26-07813"
+    }
+  }
 }
