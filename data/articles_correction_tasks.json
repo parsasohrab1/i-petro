@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-12T08:29+00:00",
+  "updated": "2026-12-12T08:34+00:00",
   "source": "articles_daily_correction_sync",
   "rule": "same_original_performer_must_correct_and_resubmit",
-  "count": 60,
+  "count": 62,
   "open": 60,
-  "closed": 0,
-  "created_this_run": 60,
-  "updated_this_run": 0,
-  "closed_this_run": 0,
+  "closed": 2,
+  "created_this_run": 2,
+  "updated_this_run": 57,
+  "closed_this_run": 2,
   "reopened_this_run": 0,
   "created_by_performer": {
-    "Mohammad Parsa Sohrabi": 60
+    "Mohammad Parsa Sohrabi": 2
   },
   "tasks": [
     {
@@ -18,7 +18,7 @@
       "article_id": "hydrology-4687792",
       "title": "[Hydrology] Declined for Publication",
       "journal": "",
-      "reg": "hydrology-4687792",
+      "reg": "HYDROLOGY-4687792",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -34,14 +34,14 @@
       "related_record_id": "hydrology-4687792",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_machines-4711156",
       "article_id": "machines-4711156",
       "title": "[Machines] Declined for Publication",
       "journal": "",
-      "reg": "machines-4711156",
+      "reg": "MACHINES-4711156",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -57,7 +57,7 @@
       "related_record_id": "machines-4711156",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ward-census-advei",
@@ -80,7 +80,7 @@
       "related_record_id": "ward-census-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_persian-discharge-jbi",
@@ -103,30 +103,7 @@
       "related_record_id": "persian-discharge-jbi",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
-    },
-    {
-      "id": "art_corr_enb-nox-10855",
-      "article_id": "enb-nox-10855",
-      "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-      "journal": "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)",
-      "reg": "ENB-D-26-10855",
-      "assignee_name": "Mohammad Parsa Sohrabi",
-      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Fuel OR Measurement OR Applied Energy (NOx soft-sensor) · مسیر احیا: change_journal",
-      "evidence_id": "ENB-D-26-10855",
-      "stage": "Completed - Reject",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "due": "2026-12-19",
-      "status": "باز",
-      "status_en": "open",
-      "kind": "submit",
-      "related_record_type": "article",
-      "related_record_id": "enb-nox-10855",
-      "source": "articles_daily_correction_sync",
-      "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_MEDIA-D-26-04616",
@@ -149,14 +126,14 @@
       "related_record_id": "MEDIA-D-26-04616",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_barekat-crmethods",
       "article_id": "barekat-crmethods",
       "title": "barekat-Genomics: An Integrated Genomic and Pharmacogenomic Analysis Platform…",
       "journal": "BMC Genomics OR NAR Genomics and Bioinformatics OR GigaScience",
-      "reg": "barekat-crmethods",
+      "reg": "BAREKAT-CRMETHODS",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -172,14 +149,14 @@
       "related_record_id": "barekat-crmethods",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_hydroguard-hydraulic-diagnosis",
       "article_id": "hydroguard-hydraulic-diagnosis",
       "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
       "journal": "Machines (MDPI)",
-      "reg": "hydroguard-hydraulic-diagnosis",
+      "reg": "HYDROGUARD-HYDRAULIC-DIAGNOSIS",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -195,7 +172,7 @@
       "related_record_id": "hydroguard-hydraulic-diagnosis",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_tumour-conformal-advei",
@@ -218,7 +195,7 @@
       "related_record_id": "tumour-conformal-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_gridguard",
@@ -229,7 +206,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Electrical Power & Energy Systems OR Electric Power Components and Systems OR IEEE Access (power/AI) · پورتال: GridGuard / tumour / ward: Decline all open AEI transfers unless intentional (ADVEI transfer reminders) · مسیر احیا: change_journal_plus_technical_upgrade",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Electrical Power & Energy Systems OR Electric Power Components and Systems OR IEEE Access (power/AI) · پورتال: GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders) · مسیر احیا: change_journal_plus_technical_upgrade",
       "evidence_id": "EPSR-D-26-12747",
       "stage": "Completed - Reject",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -241,7 +218,7 @@
       "related_record_id": "gridguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_CISESI-2026-12-0189",
@@ -264,30 +241,76 @@
       "related_record_id": "CISESI-2026-12-0189",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
-      "id": "art_corr_NETJOURNAL-D-26-02660",
-      "article_id": "NETJOURNAL-D-26-02660",
-      "title": "cover letter title",
-      "journal": "Nuclear Engineering and Technology",
-      "reg": "NETJOURNAL-D-26-02660",
+      "id": "art_corr_JGGC-D-26-01308",
+      "article_id": "JGGC-D-26-01308",
+      "title": "Confirming IJGGC ControlTune (WRONG journal) + author Withdrawal email",
+      "journal": "International Journal of Greenhouse Gas Control",
+      "reg": "JGGC-D-26-01308",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
-      "next_step": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد · مقصد: Nuclear Engineering and Technology · پورتال: NPP-HMI: Withdraw (title is Cover letter; Submitted to Journal) (NETJOURNAL-D-26-02660)",
-      "evidence_id": "NETJOURNAL-D-26-02660",
-      "stage": "Submitted to Journal",
-      "article_status": "ثبت شده و در انتظار داوری",
+      "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
+      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: International Journal of Greenhouse Gas Control · پورتال: ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)",
+      "evidence_id": "JGGC-D-26-01308",
+      "stage": "With Editor",
+      "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
       "due": "2026-12-19",
       "status": "باز",
       "status_en": "open",
       "kind": "submit",
       "related_record_type": "article",
-      "related_record_id": "NETJOURNAL-D-26-02660",
+      "related_record_id": "JGGC-D-26-01308",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
+    },
+    {
+      "id": "art_corr_ENB-D-26-10731",
+      "article_id": "ENB-D-26-10731",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "reg": "ENB-D-26-10731",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "evidence_id": "ENB-D-26-10731",
+      "stage": "Completed - Reject",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ENB-D-26-10731",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:29+00:00",
+      "updated": "2026-12-12T08:34+00:00"
+    },
+    {
+      "id": "art_corr_enb-nox-10855",
+      "article_id": "ENB-D-26-10855",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "reg": "ENB-D-26-10855",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "evidence_id": "ENB-D-26-10855",
+      "stage": "Completed - Reject",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ENB-D-26-10855",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:29+00:00",
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13719",
@@ -310,7 +333,7 @@
       "related_record_id": "ADVEI-D-26-13719",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-31176",
@@ -321,7 +344,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy · پورتال: Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)",
       "evidence_id": "APEN-D-26-31176",
       "stage": "Completed - Reject",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -333,7 +356,7 @@
       "related_record_id": "APEN-D-26-31176",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13970",
@@ -356,7 +379,7 @@
       "related_record_id": "ADVEI-D-26-13970",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_AIIM-D-26-07903",
@@ -379,7 +402,7 @@
       "related_record_id": "AIIM-D-26-07903",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ENGEOS-D-26-00436",
@@ -402,7 +425,7 @@
       "related_record_id": "ENGEOS-D-26-00436",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_97649",
@@ -425,7 +448,7 @@
       "related_record_id": "97649",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_97653",
@@ -448,7 +471,7 @@
       "related_record_id": "97653",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_97690",
@@ -471,7 +494,7 @@
       "related_record_id": "97690",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_97692",
@@ -494,7 +517,7 @@
       "related_record_id": "97692",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14095",
@@ -517,7 +540,7 @@
       "related_record_id": "ADVEI-D-26-14095",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14089",
@@ -540,7 +563,7 @@
       "related_record_id": "ADVEI-D-26-14089",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14033",
@@ -563,7 +586,7 @@
       "related_record_id": "ADVEI-D-26-14033",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ADWR-D-26-02170",
@@ -586,7 +609,7 @@
       "related_record_id": "ADWR-D-26-02170",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ENVSOFT-D-26-04512",
@@ -609,14 +632,14 @@
       "related_record_id": "ENVSOFT-D-26-04512",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ai-4753624",
       "article_id": "ai-4753624",
       "title": "Declined for Publication",
       "journal": "AI (MDPI)",
-      "reg": "ai-4753624",
+      "reg": "AI-4753624",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -632,14 +655,14 @@
       "related_record_id": "ai-4753624",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_hydrogate-streamflow-gating",
       "article_id": "hydrogate-streamflow-gating",
       "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
       "journal": "Hydrology (MDPI)",
-      "reg": "hydrogate-streamflow-gating",
+      "reg": "HYDROGATE-STREAMFLOW-GATING",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -655,7 +678,7 @@
       "related_record_id": "hydrogate-streamflow-gating",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_GEOEN47559",
@@ -678,18 +701,18 @@
       "related_record_id": "GEOEN47559",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_hvac-enb",
-      "article_id": "hvac-enb",
-      "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
-      "journal": "Building Services Engineering Research & Technology OR Journal of Building Engineering",
+      "article_id": "ENB-D-26-10852",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "journal": "Energy & Buildings",
       "reg": "ENB-D-26-10852",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Building Services Engineering Research & Technology OR Journal of Building Engineering · مسیر احیا: change_journal_plus_technical_upgrade",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Energy & Buildings",
       "evidence_id": "ENB-D-26-10852",
       "stage": "Completed - Reject",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -698,10 +721,10 @@
       "status_en": "open",
       "kind": "submit",
       "related_record_type": "article",
-      "related_record_id": "hvac-enb",
+      "related_record_id": "ENB-D-26-10852",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_controltune",
@@ -712,7 +735,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
-      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: Journal of Process Control · پورتال: ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308) · مسیر احیا: change_journal",
+      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: Journal of Process Control · پورتال: ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308) · مسیر احیا: change_journal",
       "evidence_id": "JGGC-D-26-01308",
       "stage": "wrong_journal_active; JPC Confirming not found",
       "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
@@ -724,7 +747,7 @@
       "related_record_id": "controltune",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_npp-anucene-prior",
@@ -735,7 +758,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft) · پورتال: NPP-HMI: Unsubmit/Remove — do NOT Approve PDF (NED Waiting Approval (no MS#)) · مسیر احیا: merged_into_npp-hmi",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft) · پورتال: NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text)) · مسیر احیا: merged_into_npp-hmi",
       "evidence_id": "ANUCENE-D-26-01912",
       "stage": "rejected_prior",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -747,18 +770,18 @@
       "related_record_id": "npp-anucene-prior",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_hqca-cibm",
       "article_id": "hqca-cibm",
       "title": "hqca-cibm",
       "journal": "biomedical informatics host (no HQCA architecture disclosure)",
-      "reg": "hqca-cibm",
+      "reg": "HQCA-CIBM",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: biomedical informatics host (no HQCA architecture disclosure) · پورتال: HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#))",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: biomedical informatics host (no HQCA architecture disclosure)",
       "evidence_id": "hqca-cibm",
       "stage": "jmgm_sent_back",
       "article_status": "در انتظار ثبت",
@@ -770,7 +793,7 @@
       "related_record_id": "hqca-cibm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_CIBM-D-26-07889",
@@ -793,18 +816,18 @@
       "related_record_id": "CIBM-D-26-07889",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_hqca-jmgm",
       "article_id": "hqca-jmgm",
       "title": "HQCA: A Hybrid Quantum-Classical Simulator…",
       "journal": "Journal of Molecular Graphics and Modelling (complete current transfer)",
-      "reg": "hqca-jmgm",
+      "reg": "HQCA-JMGM",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Molecular Graphics and Modelling (complete current transfer) · پورتال: HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#)) · مسیر احیا: complete_portal_then_monitor",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Molecular Graphics and Modelling (complete current transfer) · مسیر احیا: complete_portal_then_monitor",
       "evidence_id": "hqca-jmgm",
       "stage": "sent_back_jmgm_incomplete",
       "article_status": "در انتظار ثبت",
@@ -816,7 +839,7 @@
       "related_record_id": "hqca-jmgm",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_JMADE-Incomplete-IPIND",
@@ -850,8 +873,8 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Pharmaceutics (Subscription track) — avoid Gold-OA APC unless intended · پورتال: IPIND: Delete Incomplete (rejected JMADE-D-26-08860 stays) (JMADE Incomplete draft) · مسیر احیا: technical_upgrade_then_change_journal",
-      "evidence_id": "JMADE-D-26-08860",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: International Journal of Pharmaceutics (Subscription track) — avoid Gold-OA APC unless intended · مسیر احیا: technical_upgrade_then_change_journal",
+      "evidence_id": "ipind",
       "stage": "rejected_jmade",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "due": "2026-12-19",
@@ -862,14 +885,14 @@
       "related_record_id": "ipind",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_amiajnl-2026-021633",
       "article_id": "amiajnl-2026-021633",
       "title": "JAMIA",
       "journal": "",
-      "reg": "amiajnl-2026-021633",
+      "reg": "AMIAJNL-2026-021633",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
@@ -885,14 +908,14 @@
       "related_record_id": "amiajnl-2026-021633",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_jimh-batch",
       "article_id": "jimh-batch",
       "title": "jimh-batch",
       "journal": "health informatics / medical AI hosts per worklist",
-      "reg": "jimh-batch",
+      "reg": "JIMH-BATCH",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -908,7 +931,7 @@
       "related_record_id": "jimh-batch",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_jpse-inventory",
@@ -931,7 +954,7 @@
       "related_record_id": "jpse-inventory",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ESWA-D-26-47625",
@@ -954,7 +977,7 @@
       "related_record_id": "ESWA-D-26-47625",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_CR-METHODS-D-26-00833",
@@ -977,14 +1000,14 @@
       "related_record_id": "CR-METHODS-D-26-00833",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_omicsguard",
       "article_id": "omicsguard",
       "title": "OmicsGuard: A Multi-Omics Integration Framework…",
       "journal": "Briefings in Bioinformatics OR BMC Bioinformatics (as research/software article, not unsolicited review)",
-      "reg": "omicsguard",
+      "reg": "OMICSGUARD",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -1000,7 +1023,7 @@
       "related_record_id": "omicsguard",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_EGY-D-26-28952",
@@ -1023,14 +1046,14 @@
       "related_record_id": "EGY-D-26-28952",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_pr-2026-011017",
       "article_id": "pr-2026-011017",
       "title": "outside scope",
       "journal": "Journal of Proteome Research",
-      "reg": "pr-2026-011017",
+      "reg": "PR-2026-011017",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -1046,7 +1069,7 @@
       "related_record_id": "pr-2026-011017",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_mrna-delivery-advei",
@@ -1069,7 +1092,7 @@
       "related_record_id": "mrna-delivery-advei",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_wreng-8084",
@@ -1080,7 +1103,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Water Resources Planning and Management (complete Sent Back) · پورتال: WRENG-8084: After ASCE password: Edit Sent Back corrections → resubmit (WRENG-8084) · مسیر احیا: complete_portal_then_monitor",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Journal of Water Resources Planning and Management (complete Sent Back) · پورتال: WRENG-8084 LeakGraph: Edit Sent Back corrections and resubmit (WRENG-8084) · مسیر احیا: complete_portal_then_monitor",
       "evidence_id": "WRENG-8084",
       "stage": "sent_back",
       "article_status": "در انتظار ثبت",
@@ -1092,7 +1115,7 @@
       "related_record_id": "wreng-8084",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10504",
@@ -1115,12 +1138,12 @@
       "related_record_id": "ENB-D-26-10504",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_JMADE-D-26-08860",
       "article_id": "JMADE-D-26-08860",
-      "title": "Reject",
+      "title": "rejected",
       "journal": "Materials & Design",
       "reg": "JMADE-D-26-08860",
       "assignee_name": "Mohammad Parsa Sohrabi",
@@ -1138,12 +1161,12 @@
       "related_record_id": "JMADE-D-26-08860",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02604",
       "article_id": "NETJOURNAL-D-26-02604",
-      "title": "Reject",
+      "title": "rejected insufficient novelty",
       "journal": "Nuclear Engineering and Technology",
       "reg": "NETJOURNAL-D-26-02604",
       "assignee_name": "Mohammad Parsa Sohrabi",
@@ -1161,41 +1184,18 @@
       "related_record_id": "NETJOURNAL-D-26-02604",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
-    },
-    {
-      "id": "art_corr_ENB-D-26-10731",
-      "article_id": "ENB-D-26-10731",
-      "title": "Reject (prior HVAC attempt)",
-      "journal": "",
-      "reg": "ENB-D-26-10731",
-      "assignee_name": "Mohammad Parsa Sohrabi",
-      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "evidence_id": "ENB-D-26-10731",
-      "stage": "Completed - Reject",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "due": "2026-12-19",
-      "status": "باز",
-      "status_en": "open",
-      "kind": "submit",
-      "related_record_type": "article",
-      "related_record_id": "ENB-D-26-10731",
-      "source": "articles_daily_correction_sync",
-      "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_IJEPES-LoadRecal",
       "article_id": "IJEPES-LoadRecal",
-      "title": "Sent Back to Author (no MS number)",
+      "title": "Submission requires action Sent Back",
       "journal": "",
-      "reg": "IJEPES-LoadRecal",
+      "reg": "IJEPES-LOADRECAL",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · پورتال: LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
       "evidence_id": "IJEPES-LoadRecal",
       "stage": "sent_back",
       "article_status": "در انتظار ثبت",
@@ -1207,18 +1207,18 @@
       "related_record_id": "IJEPES-LoadRecal",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_JMGM-HQCA",
       "article_id": "JMGM-HQCA",
-      "title": "Sent Back to Author (no MS number)",
+      "title": "Submission requires action Sent Back",
       "journal": "",
       "reg": "JMGM-HQCA",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · پورتال: HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#))",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
       "evidence_id": "JMGM-HQCA",
       "stage": "sent_back",
       "article_status": "در انتظار ثبت",
@@ -1230,14 +1230,14 @@
       "related_record_id": "JMGM-HQCA",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_telecare-aiim",
       "article_id": "telecare-aiim",
       "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework…",
       "journal": "Journal of Medical Systems OR BMC Medical Informatics and Decision Making",
-      "reg": "telecare-aiim",
+      "reg": "TELECARE-AIIM",
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
@@ -1253,7 +1253,53 @@
       "related_record_id": "telecare-aiim",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
+    },
+    {
+      "id": "art_corr_ADVEI-D-26-14005",
+      "article_id": "ADVEI-D-26-14005",
+      "title": "Transfer Confirmed for IPIND to Materials & Design",
+      "journal": "",
+      "reg": "ADVEI-D-26-14005",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "evidence_id": "ADVEI-D-26-14005",
+      "stage": "transfer",
+      "article_status": "در انتظار ثبت",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ADVEI-D-26-14005",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:34+00:00",
+      "updated": "2026-12-12T08:34+00:00"
+    },
+    {
+      "id": "art_corr_ADVEI-D-26-14006",
+      "article_id": "ADVEI-D-26-14006",
+      "title": "Transfer Confirmed for the PWR accident-diagnosis manuscript to Nuclear Engineering and Technology",
+      "journal": "",
+      "reg": "ADVEI-D-26-14006",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "evidence_id": "ADVEI-D-26-14006",
+      "stage": "transfer",
+      "article_status": "در انتظار ثبت",
+      "due": "2026-12-19",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ADVEI-D-26-14006",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:34+00:00",
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_ilift-3w-geoen",
@@ -1276,7 +1322,7 @@
       "related_record_id": "ilift-3w-geoen",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105_APEN-D-26-30617",
@@ -1287,7 +1333,7 @@
       "assignee_name": "Mohammad Parsa Sohrabi",
       "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy · پورتال: LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#)) · مسیر احیا: technical_upgrade",
+      "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد · مقصد: Applied Energy · مسیر احیا: technical_upgrade",
       "evidence_id": "APEN-D-26-30105 · APEN-D-26-30617",
       "stage": "rejected",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
@@ -1299,30 +1345,7 @@
       "related_record_id": "APEN-D-26-30105 · APEN-D-26-30617",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
-    },
-    {
-      "id": "art_corr_ENB-D-26-10856",
-      "article_id": "ENB-D-26-10856",
-      "title": "With Editor LoadRecal",
-      "journal": "Energy & Buildings",
-      "reg": "ENB-D-26-10856",
-      "assignee_name": "Mohammad Parsa Sohrabi",
-      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Energy & Buildings · پورتال: LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))",
-      "evidence_id": "ENB-D-26-10856",
-      "stage": "With Editor",
-      "article_status": "ثبت شده و در انتظار داوری",
-      "due": "2026-12-19",
-      "status": "باز",
-      "status_en": "open",
-      "kind": "submit",
-      "related_record_type": "article",
-      "related_record_id": "ENB-D-26-10856",
-      "source": "articles_daily_correction_sync",
-      "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_damops",
@@ -1345,30 +1368,7 @@
       "related_record_id": "damops",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
-    },
-    {
-      "id": "art_corr_JGGC-D-26-01308",
-      "article_id": "JGGC-D-26-01308",
-      "title": "WRONG journal ControlTune",
-      "journal": "International Journal of Greenhouse Gas Control",
-      "reg": "JGGC-D-26-01308",
-      "assignee_name": "Mohammad Parsa Sohrabi",
-      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
-      "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
-      "next_step": "تغییر ژورنال میزبان و ثبت مجدد · مقصد: International Journal of Greenhouse Gas Control · پورتال: ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308)",
-      "evidence_id": "JGGC-D-26-01308",
-      "stage": "With Editor",
-      "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
-      "due": "2026-12-19",
-      "status": "باز",
-      "status_en": "open",
-      "kind": "submit",
-      "related_record_type": "article",
-      "related_record_id": "JGGC-D-26-01308",
-      "source": "articles_daily_correction_sync",
-      "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
     },
     {
       "id": "art_corr_APEN-D-26-30105",
@@ -1391,7 +1391,57 @@
       "related_record_id": "APEN-D-26-30105",
       "source": "articles_daily_correction_sync",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-12T08:29+00:00"
+      "updated": "2026-12-12T08:34+00:00"
+    },
+    {
+      "id": "art_corr_ENB-D-26-10856",
+      "article_id": "ENB-D-26-10856",
+      "title": "Confirming LoadRecal Energy & Buildings",
+      "journal": "Energy & Buildings",
+      "reg": "ENB-D-26-10856",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "next_step": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Energy & Buildings",
+      "evidence_id": "ENB-D-26-10856",
+      "stage": "With Editor",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "due": "2026-12-19",
+      "status": "بسته",
+      "status_en": "done",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "ENB-D-26-10856",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:29+00:00",
+      "updated": "2026-12-12T08:34+00:00",
+      "closed_at": "2026-12-12T08:34+00:00",
+      "closed_reason": "article_registered"
+    },
+    {
+      "id": "art_corr_NETJOURNAL-D-26-02660",
+      "article_id": "NETJOURNAL-D-26-02660",
+      "title": "Cover letter title (ERRONEOUS)",
+      "journal": "Nuclear Engineering and Technology",
+      "reg": "NETJOURNAL-D-26-02660",
+      "assignee_name": "Mohammad Parsa Sohrabi",
+      "assignee": "u_wkYVENUWhKHbzAbbeiMiOg",
+      "required_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
+      "next_step": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد · مقصد: Nuclear Engineering and Technology · پورتال: NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)",
+      "evidence_id": "NETJOURNAL-D-26-02660",
+      "stage": "Submitted to Journal",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "due": "2026-12-19",
+      "status": "بسته",
+      "status_en": "done",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "NETJOURNAL-D-26-02660",
+      "source": "articles_daily_correction_sync",
+      "created": "2026-12-12T08:29+00:00",
+      "updated": "2026-12-12T08:34+00:00",
+      "closed_at": "2026-12-12T08:34+00:00",
+      "closed_reason": "article_registered"
     }
   ]
 }

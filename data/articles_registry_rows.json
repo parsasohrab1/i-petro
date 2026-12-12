@@ -1,17 +1,16 @@
 {
-  "updated": "2026-12-12T08:29+00:00",
-  "count": 122,
+  "updated": "2026-12-12T08:34+00:00",
+  "count": 117,
   "status_counts": {
     "به دلیل فقدان بعد فنی رد شده است": 49,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-    "ثبت شده و در انتظار داوری": 17,
-    "در انتظار ثبت": 54
+    "ثبت شده و در انتظار داوری": 16,
+    "در انتظار ثبت": 50
   },
   "journal_counts": {
-    "—": 25,
+    "—": 21,
     "Health Care Management Science OR BMC Health Services Research OR Operations Research for Health Care": 1,
     "Journal of Biomedical Semantics OR International Journal of Medical Informatics OR Language Resources and Evaluation (clinical NLP)": 1,
-    "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)": 1,
     "Medical Image Analysis": 1,
     "BMC Genomics OR NAR Genomics and Bioinformatics OR GigaScience": 1,
     "Machines (MDPI)": 1,
@@ -26,7 +25,7 @@
     "AI (MDPI)": 1,
     "Hydrology (MDPI)": 1,
     "Geoenergy Science and Engineering": 1,
-    "Building Services Engineering Research & Technology OR Journal of Building Engineering": 1,
+    "Energy & Buildings": 3,
     "Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft)": 1,
     "Computers in Biology and Medicine": 1,
     "International Journal of Pharmaceutics (Subscription track) — avoid Gold-OA APC unless intended": 1,
@@ -37,14 +36,13 @@
     "Energy": 1,
     "Journal of Proteome Research": 1,
     "Journal of Controlled Release OR International Journal of Pharmaceutics OR Biomaterials Science": 1,
-    "Energy & Buildings": 2,
     "Materials & Design": 1,
     "Nuclear Engineering and Technology": 2,
     "Journal of Medical Systems OR BMC Medical Informatics and Decision Making": 1,
     "Journal of Petroleum Science and Engineering OR SPE Journal OR Computers & Geosciences (petroleum ML)": 1,
     "Journal of Water Resources Planning and Management (ASCE) OR Journal of Hydrology: Regional Studies": 1,
-    "Journal of Process Control": 1,
     "International Journal of Greenhouse Gas Control": 2,
+    "Journal of Process Control": 1,
     "Engineering Applications of Artificial Intelligence": 1,
     "Computers and Geosciences": 1,
     "Energy Reports": 3,
@@ -222,35 +220,6 @@
       "pending": []
     },
     {
-      "id": "enb-nox-10855",
-      "reg": "ENB-D-26-10855",
-      "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-      "journal": "Fuel OR Measurement OR Applied Energy (NOx soft-sensor)",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "https://www.editorialmanager.com/enb/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "ENB-D-26-10855",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_enb-nox-10855",
-      "correction_task_status": "باز",
-      "sources": [
-        "revive_queue",
-        "portal",
-        "email"
-      ],
-      "pending": []
-    },
-    {
       "id": "MEDIA-D-26-04616",
       "reg": "MEDIA-D-26-04616",
       "title": "Author query MEDIA-D-26-04616 / Correction of Author Names",
@@ -377,7 +346,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-11",
       "evidence_id": "EPSR-D-26-12747",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
@@ -390,7 +359,7 @@
         "email"
       ],
       "pending": [
-        "GridGuard / tumour / ward: Decline all open AEI transfers unless intentional (ADVEI transfer reminders)"
+        "GridGuard: Decline all AEI transfer offers (EPSR already rejected) (ADVEI transfer reminders)"
       ]
     },
     {
@@ -418,6 +387,62 @@
       "sources": [
         "email",
         "reject_audit"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ENB-D-26-10731",
+      "reg": "ENB-D-26-10731",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "https://www.editorialmanager.com/enb/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
+      "last_status_change": "",
+      "evidence_id": "ENB-D-26-10731",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ENB-D-26-10731",
+      "correction_task_status": "باز",
+      "sources": [
+        "email",
+        "portal"
+      ],
+      "pending": []
+    },
+    {
+      "id": "ENB-D-26-10855",
+      "reg": "ENB-D-26-10855",
+      "title": "Confirming your submission to Energy & Buildings",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "به دلیل فقدان بعد فنی رد شده است",
+      "journal_url": "https://www.editorialmanager.com/enb/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
+      "last_status_change": "2026-12-07",
+      "evidence_id": "ENB-D-26-10855",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_enb-nox-10855",
+      "correction_task_status": "باز",
+      "sources": [
+        "email",
+        "portal"
       ],
       "pending": []
     },
@@ -465,7 +490,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-08",
       "evidence_id": "APEN-D-26-31176",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
@@ -476,7 +501,9 @@
         "email",
         "portal"
       ],
-      "pending": []
+      "pending": [
+        "Gas offtake: Decline all Elsevier transfer suggestions (already registered JGSE-D-26-02603) (APEN-D-26-31176)"
+      ]
     },
     {
       "id": "ADVEI-D-26-13970",
@@ -900,32 +927,32 @@
       "pending": []
     },
     {
-      "id": "hvac-enb",
+      "id": "ENB-D-26-10852",
       "reg": "ENB-D-26-10852",
-      "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
-      "journal": "Building Services Engineering Research & Technology OR Journal of Building Engineering",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "journal": "Energy & Buildings",
       "repo_url": "",
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "filename:21-hvac-bsert-REALDATA-manuscript.docx",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "به دلیل فقدان بعد فنی رد شده است",
       "journal_url": "https://www.editorialmanager.com/enb/",
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-07",
       "evidence_id": "ENB-D-26-10852",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_hvac-enb",
       "correction_task_status": "باز",
       "sources": [
-        "revive_queue",
-        "portal",
         "registration",
-        "email"
+        "email",
+        "portal",
+        "active_ok"
       ],
       "pending": []
     },
@@ -956,9 +983,8 @@
         "email"
       ],
       "pending": [
-        "NPP-HMI: Unsubmit/Remove — do NOT Approve PDF (NED Waiting Approval (no MS#))",
-        "NPP-HMI: Delete Incomplete draft (NED Incomplete draft (no MS#))",
-        "NPP-HMI: Withdraw (title is Cover letter; Submitted to Journal) (NETJOURNAL-D-26-02660)"
+        "NPP-HMI: Unsubmit/delete Waiting Approval — do NOT Approve (NED draft (title-page / NETJOURNAL-D-26-02604 text))",
+        "NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)"
       ]
     },
     {
@@ -1006,7 +1032,7 @@
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / rejected_jmade",
       "last_status_change": "",
-      "evidence_id": "JMADE-D-26-08860",
+      "evidence_id": "ipind",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_ipind",
@@ -1014,9 +1040,7 @@
       "sources": [
         "revive_queue"
       ],
-      "pending": [
-        "IPIND: Delete Incomplete (rejected JMADE-D-26-08860 stays) (JMADE Incomplete draft)"
-      ]
+      "pending": []
     },
     {
       "id": "jimh-batch",
@@ -1274,7 +1298,7 @@
     {
       "id": "JMADE-D-26-08860",
       "reg": "JMADE-D-26-08860",
-      "title": "Reject",
+      "title": "rejected",
       "journal": "Materials & Design",
       "repo_url": "",
       "trl": "",
@@ -1287,7 +1311,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-11",
       "evidence_id": "JMADE-D-26-08860",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
@@ -1303,7 +1327,7 @@
     {
       "id": "NETJOURNAL-D-26-02604",
       "reg": "NETJOURNAL-D-26-02604",
-      "title": "Reject",
+      "title": "rejected insufficient novelty",
       "journal": "Nuclear Engineering and Technology",
       "repo_url": "",
       "trl": "",
@@ -1316,7 +1340,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-11",
       "evidence_id": "NETJOURNAL-D-26-02604",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
@@ -1324,34 +1348,6 @@
       "correction_task_status": "باز",
       "sources": [
         "registration",
-        "email",
-        "portal"
-      ],
-      "pending": []
-    },
-    {
-      "id": "ENB-D-26-10731",
-      "reg": "ENB-D-26-10731",
-      "title": "Reject (prior HVAC attempt)",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "به دلیل فقدان بعد فنی رد شده است",
-      "journal_url": "https://www.editorialmanager.com/enb/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / Completed - Reject",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "ENB-D-26-10731",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_ENB-D-26-10731",
-      "correction_task_status": "باز",
-      "sources": [
         "email",
         "portal"
       ],
@@ -1438,9 +1434,7 @@
         "reject_audit",
         "revive_queue"
       ],
-      "pending": [
-        "LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))"
-      ]
+      "pending": []
     },
     {
       "id": "damops",
@@ -1458,7 +1452,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Rejected",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-11",
       "evidence_id": "HYDROL90741",
       "handled": "انجام‌نشده",
       "correction_owner": "Mohammad Parsa Sohrabi",
@@ -1502,6 +1496,38 @@
       "pending": []
     },
     {
+      "id": "JGGC-D-26-01308",
+      "reg": "JGGC-D-26-01308",
+      "title": "Confirming IJGGC ControlTune (WRONG journal) + author Withdrawal email",
+      "journal": "International Journal of Greenhouse Gas Control",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
+      "journal_url": "https://www.editorialmanager.com/jggc/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تغییر ژورنال میزبان و ثبت مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
+      "last_status_change": "2026-12-11",
+      "evidence_id": "JGGC-D-26-01308",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_JGGC-D-26-01308",
+      "correction_task_status": "باز",
+      "sources": [
+        "registration",
+        "email",
+        "portal",
+        "worklist"
+      ],
+      "pending": [
+        "ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)"
+      ]
+    },
+    {
       "id": "controltune",
       "reg": "",
       "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
@@ -1527,39 +1553,7 @@
         "revive_queue"
       ],
       "pending": [
-        "ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308)"
-      ]
-    },
-    {
-      "id": "JGGC-D-26-01308",
-      "reg": "JGGC-D-26-01308",
-      "title": "WRONG journal ControlTune",
-      "journal": "International Journal of Greenhouse Gas Control",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "ثبت شده و باید ژورنال میزبان عوض شود",
-      "journal_url": "https://www.editorialmanager.com/jggc/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تغییر ژورنال میزبان و ثبت مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "JGGC-D-26-01308",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_JGGC-D-26-01308",
-      "correction_task_status": "باز",
-      "sources": [
-        "registration",
-        "email",
-        "portal",
-        "worklist"
-      ],
-      "pending": [
-        "ControlTune: Withdraw (wrong journal; still With Editor) (JGGC-D-26-01308)"
+        "ControlTune: Withdraw from IJGGC (wrong journal) (JGGC-D-26-01308)"
       ]
     },
     {
@@ -1578,7 +1572,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Submitted to Journal",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-03",
       "evidence_id": "EAAI-26-40341",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1713,6 +1707,37 @@
       "pending": []
     },
     {
+      "id": "ENB-D-26-10856",
+      "reg": "ENB-D-26-10856",
+      "title": "Confirming LoadRecal Energy & Buildings",
+      "journal": "Energy & Buildings",
+      "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "واقعی",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "ثبت شده و در انتظار داوری",
+      "journal_url": "https://www.editorialmanager.com/enb/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
+      "last_status_change": "2026-12-07",
+      "evidence_id": "ENB-D-26-10856",
+      "handled": "انجام‌شده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ENB-D-26-10856",
+      "correction_task_status": "بسته",
+      "sources": [
+        "registration",
+        "email",
+        "portal",
+        "active_ok",
+        "worklist"
+      ],
+      "pending": []
+    },
+    {
       "id": "ASOC-D-26-22354",
       "reg": "ASOC-D-26-22354",
       "title": "Confirming your submission to Applied Soft Computing Journal",
@@ -1744,7 +1769,7 @@
     {
       "id": "NETJOURNAL-D-26-02660",
       "reg": "NETJOURNAL-D-26-02660",
-      "title": "cover letter title",
+      "title": "Cover letter title (ERRONEOUS)",
       "journal": "Nuclear Engineering and Technology",
       "repo_url": "",
       "trl": "",
@@ -1759,17 +1784,17 @@
       "action_owner_stage": "Mohammad Parsa Sohrabi / Submitted to Journal",
       "last_status_change": "2026-12-12",
       "evidence_id": "NETJOURNAL-D-26-02660",
-      "handled": "انجام‌نشده",
+      "handled": "انجام‌شده",
       "correction_owner": "Mohammad Parsa Sohrabi",
       "correction_task_id": "art_corr_NETJOURNAL-D-26-02660",
-      "correction_task_status": "باز",
+      "correction_task_status": "بسته",
       "sources": [
         "registration",
         "email",
         "portal"
       ],
       "pending": [
-        "NPP-HMI: Withdraw (title is Cover letter; Submitted to Journal) (NETJOURNAL-D-26-02660)"
+        "NPP-HMI: Withdraw — manuscript title is Cover letter (erroneous re-submit after 02604 reject) (NETJOURNAL-D-26-02660)"
       ]
     },
     {
@@ -1788,7 +1813,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-10",
       "evidence_id": "JGSE-D-26-02603",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1820,7 +1845,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-09",
       "evidence_id": "JGGC-D-26-01307",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1853,7 +1878,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-07",
       "evidence_id": "MEAS-D-26-26460",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1915,7 +1940,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / Editor Assigned",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-05",
       "evidence_id": "HYDROL90703",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1972,7 +1997,7 @@
       "performer": "Mohammad Parsa Sohrabi",
       "next_action": "پایش پورتال / بدون اقدام اصلاحی",
       "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
+      "last_status_change": "2026-12-09",
       "evidence_id": "JFUE-D-26-16198",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -1983,34 +2008,6 @@
         "email",
         "portal",
         "active_ok"
-      ],
-      "pending": []
-    },
-    {
-      "id": "EAAI-26-37042",
-      "reg": "EAAI-26-37042",
-      "title": "Submitted to Journal groundwater",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "ثبت شده و در انتظار داوری",
-      "journal_url": "https://www.editorialmanager.com/eaai/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / Submitted to Journal",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "EAAI-26-37042",
-      "handled": "انجام‌شده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email",
-        "portal"
       ],
       "pending": []
     },
@@ -2040,39 +2037,6 @@
         "email"
       ],
       "pending": []
-    },
-    {
-      "id": "ENB-D-26-10856",
-      "reg": "ENB-D-26-10856",
-      "title": "With Editor LoadRecal",
-      "journal": "Energy & Buildings",
-      "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "ثبت شده و در انتظار داوری",
-      "journal_url": "https://www.editorialmanager.com/enb/",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / With Editor",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "ENB-D-26-10856",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_ENB-D-26-10856",
-      "correction_task_status": "باز",
-      "sources": [
-        "registration",
-        "email",
-        "portal",
-        "active_ok",
-        "worklist"
-      ],
-      "pending": [
-        "LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))"
-      ]
     },
     {
       "id": "s_isie",
@@ -2531,9 +2495,7 @@
       "sources": [
         "worklist"
       ],
-      "pending": [
-        "HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#))"
-      ]
+      "pending": []
     },
     {
       "id": "hqca-jmgm",
@@ -2559,91 +2521,6 @@
       "correction_task_status": "باز",
       "sources": [
         "revive_queue"
-      ],
-      "pending": [
-        "HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#))"
-      ]
-    },
-    {
-      "id": "JMADE-Incomplete-IPIND",
-      "reg": "JMADE-Incomplete-IPIND",
-      "title": "Incomplete IPIND draft",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / incomplete_cleanup",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "JMADE-Incomplete-IPIND",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_JMADE-Incomplete-IPIND",
-      "correction_task_status": "باز",
-      "sources": [
-        "email"
-      ],
-      "pending": [
-        "IPIND: Delete Incomplete (rejected JMADE-D-26-08860 stays) (JMADE Incomplete draft)"
-      ]
-    },
-    {
-      "id": "MEAS-Incomplete-NOx",
-      "reg": "MEAS-Incomplete-NOx",
-      "title": "Incomplete NOx drafts (x2) + empty title",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / incomplete_cleanup",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "MEAS-Incomplete-NOx",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "JFUE-Incomplete-propane",
-      "reg": "JFUE-Incomplete-propane",
-      "title": "Incomplete propane duplicate",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / incomplete_cleanup",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "JFUE-Incomplete-propane",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
       ],
       "pending": []
     },
@@ -3001,33 +2878,6 @@
       "pending": []
     },
     {
-      "id": "JPROCONT",
-      "reg": "JPROCONT",
-      "title": "no journal registration for this email",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / need_registration_then_submit",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "JPROCONT",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
       "id": "s_front_nuc",
       "reg": "",
       "title": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?",
@@ -3072,6 +2922,33 @@
       "action_owner_stage": "Mohammad Parsa Sohrabi / fixed_reuploaded",
       "last_status_change": "",
       "evidence_id": "ENB-S-26-11055",
+      "handled": "انجام‌نشده",
+      "correction_owner": "",
+      "correction_task_id": null,
+      "correction_task_status": null,
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "NED-NPP-titlepage",
+      "reg": "NED-NPP-titlepage",
+      "title": "PDF requires approval Nuclear Engineering and Design",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تکمیل ثبت / ارسال مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / wrong_portal_unsubmit",
+      "last_status_change": "2026-12-12",
+      "evidence_id": "NED-NPP-titlepage",
       "handled": "انجام‌نشده",
       "correction_owner": "",
       "correction_task_id": null,
@@ -3162,7 +3039,7 @@
         "email"
       ],
       "pending": [
-        "WRENG-8084: After ASCE password: Edit Sent Back corrections → resubmit (WRENG-8084)"
+        "WRENG-8084 LeakGraph: Edit Sent Back corrections and resubmit (WRENG-8084)"
       ]
     },
     {
@@ -3272,64 +3149,6 @@
         "article_registry"
       ],
       "pending": []
-    },
-    {
-      "id": "IJEPES-LoadRecal",
-      "reg": "IJEPES-LoadRecal",
-      "title": "Sent Back to Author (no MS number)",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / sent_back",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "IJEPES-LoadRecal",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_IJEPES-LoadRecal",
-      "correction_task_status": "باز",
-      "sources": [
-        "email"
-      ],
-      "pending": [
-        "LoadRecal: Abandon/Remove Sent Back transfer OR complete Edit→Build→Approve — ENB-D-26-10856 already With Editor (avoid dual) (IJEPES Sent Back (no MS#))"
-      ]
-    },
-    {
-      "id": "JMGM-HQCA",
-      "reg": "JMGM-HQCA",
-      "title": "Sent Back to Author (no MS number)",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / sent_back",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "JMGM-HQCA",
-      "handled": "انجام‌نشده",
-      "correction_owner": "Mohammad Parsa Sohrabi",
-      "correction_task_id": "art_corr_JMGM-HQCA",
-      "correction_task_status": "باز",
-      "sources": [
-        "email"
-      ],
-      "pending": [
-        "HQCA: Edit Sent Back → complete → Build PDF → Approve (JMGM Sent Back (no MS#))"
-      ]
     },
     {
       "id": "fuel-incomplete-duplicate",
@@ -3467,6 +3286,60 @@
       "pending": []
     },
     {
+      "id": "IJEPES-LoadRecal",
+      "reg": "IJEPES-LoadRecal",
+      "title": "Submission requires action Sent Back",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / sent_back",
+      "last_status_change": "2026-12-09",
+      "evidence_id": "IJEPES-LoadRecal",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_IJEPES-LoadRecal",
+      "correction_task_status": "باز",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
+      "id": "JMGM-HQCA",
+      "reg": "JMGM-HQCA",
+      "title": "Submission requires action Sent Back",
+      "journal": "",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "در انتظار ثبت",
+      "journal_url": "",
+      "performer": "Mohammad Parsa Sohrabi",
+      "next_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
+      "action_owner_stage": "Mohammad Parsa Sohrabi / sent_back",
+      "last_status_change": "2026-12-09",
+      "evidence_id": "JMGM-HQCA",
+      "handled": "انجام‌نشده",
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_JMGM-HQCA",
+      "correction_task_status": "باز",
+      "sources": [
+        "email"
+      ],
+      "pending": []
+    },
+    {
       "id": "ADVEI-D-26-14005",
       "reg": "ADVEI-D-26-14005",
       "title": "Transfer Confirmed for IPIND to Materials & Design",
@@ -3485,9 +3358,9 @@
       "last_status_change": "2026-12-07",
       "evidence_id": "ADVEI-D-26-14005",
       "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ADVEI-D-26-14005",
+      "correction_task_status": "باز",
       "sources": [
         "email"
       ],
@@ -3512,36 +3385,9 @@
       "last_status_change": "2026-12-07",
       "evidence_id": "ADVEI-D-26-14006",
       "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
-      "sources": [
-        "email"
-      ],
-      "pending": []
-    },
-    {
-      "id": "NED-NPP-titlepage",
-      "reg": "NED-NPP-titlepage",
-      "title": "Waiting for Author Approval",
-      "journal": "",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "",
-      "performer": "Mohammad Parsa Sohrabi",
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / wrong_portal_unsubmit",
-      "last_status_change": "2026-12-12",
-      "evidence_id": "NED-NPP-titlepage",
-      "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "correction_owner": "Mohammad Parsa Sohrabi",
+      "correction_task_id": "art_corr_ADVEI-D-26-14006",
+      "correction_task_status": "باز",
       "sources": [
         "email"
       ],

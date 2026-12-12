@@ -878,15 +878,15 @@ def build_rows(
             active_ok=is_active,
         )
 
-        # Attach open mutate actions (#118) by manuscript id / article id only — not loose title match.
+        # Attach open mutate actions (#118) by exact manuscript reg or exact article id only.
         portal_mutates: list[str] = []
         for m in pending_mutate_rows:
             m_reg = _clean_reg(m.get("reg"))
             m_art = _norm(m.get("article")).lower()
             label = f"{m.get('article')}: {m.get('action')} ({m.get('reg')})"
-            if (reg and m_reg and reg.upper() == m_reg.upper()) or (
-                aid and (aid.lower() == m_art or aid.lower() in m_art or m_art in aid.lower())
-            ):
+            exact_reg = bool(reg and m_reg and reg.upper() == m_reg.upper())
+            exact_id = bool(aid and m_art and aid.lower() == m_art)
+            if exact_reg or exact_id:
                 portal_mutates.append(label)
         row["portal_mutates"] = portal_mutates
         # Keep pending for Excel notes only when true portal mutates exist.

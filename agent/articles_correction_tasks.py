@@ -92,7 +92,7 @@ def _is_sent_back(row: dict) -> bool:
         or "sent back" in blob
         or "author correction" in blob
         or "author_corrections" in blob
-        or email == "author_corrections"
+        or email in {"author_corrections", "transfer"}
     )
 
 
@@ -100,29 +100,27 @@ PORTAL_MUTATE_HINTS = ("withdraw", "unsubmit", "delete", "decline all", "decline
 
 
 def portal_mutates_for(row: dict) -> list[str]:
-    """Only real portal mutate actions — not revive user_must notes."""
+    """Only real portal mutate actions attached to this row — not revive user_must notes."""
     out: list[str] = []
     for item in row.get("portal_mutates") or []:
         text = _norm(item)
         if text:
             out.append(text)
-    # Legacy rows may have stuffed mutates into pending; keep only mutate-like phrases.
-    for item in row.get("pending") or []:
-        text = _norm(item)
-        low = text.lower()
-        if text and any(h in low for h in PORTAL_MUTATE_HINTS):
-            out.append(text)
-    # Deduplicate while preserving order
     return list(dict.fromkeys(out))
 
 
 def needs_correction_task(row: dict) -> bool:
-    """True when the article must be corrected/resubmitted by the original performer."""
-    # Sent-back wins even if status was merged as registered/review.
-    if _is_sent_back(row):
-        return True
+    """True when the article must be corrected/resubmitted by the original performer.
+
+    Trust the classified article_status: a live registered/review row does not get a
+    task from inherited merge noise. True sent-back is classified as awaiting.
+    """
     status = row.get("article_status") or ""
+    if status == STATUS_REGISTERED_REVIEW:
+        return False
     if status in {STATUS_TECH_REJECT, STATUS_CHANGE_JOURNAL}:
+        return True
+    if _is_sent_back(row):
         return True
     if portal_mutates_for(row):
         return True
@@ -130,11 +128,13 @@ def needs_correction_task(row: dict) -> bool:
 
 
 def is_registered_clean(row: dict) -> bool:
-    return (
-        row.get("article_status") == STATUS_REGISTERED_REVIEW
-        and not _is_sent_back(row)
-        and not portal_mutates_for(row)
-    )
+    """Close when the classified status is registered/review (authoritative after classify)."""
+    return row.get("article_status") == STATUS_REGISTERED_REVIEW
+
+
+def manuscript_reg_key(row: dict) -> str:
+    """Only a real manuscript reg — never fall back to article id / scraped pending text."""
+    return _norm(row.get("reg")).upper()
 
 
 def required_action_for(row: dict) -> str:
@@ -205,17 +205,20 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     status = TASK_DONE if registered else TASK_OPEN
     status_en = TASK_DONE_EN if registered else TASK_OPEN_EN
     now = _now()
+    # Keep manuscript `reg` separate from display evidence_id (which may fall back to article id).
+    reg_value = manuscript_reg_key(row) or _norm((existing or {}).get("reg")).upper()
+    evidence = evidence_id_for(row)
     task = {
         "id": tid,
         "article_id": article_id,
         "title": _norm(row.get("title")) or article_id,
         "journal": _norm(row.get("journal")),
-        "reg": evidence_id_for(row),
+        "reg": reg_value,
         "assignee_name": performer,
         "assignee": PERFORMER_MEMBER_IDS.get(performer, (existing or {}).get("assignee") or ""),
         "required_action": action,
         "next_step": next_step_for(row, action),
-        "evidence_id": evidence_id_for(row),
+        "evidence_id": evidence,
         "stage": stage_label_for(row),
         "article_status": row.get("article_status") or "",
         "due": (existing or {}).get("due") or due_date_iso(7),
@@ -258,7 +261,8 @@ def sync_correction_tasks(
         aid = _norm(t.get("article_id"))
         if aid:
             by_article[aid] = t
-        reg_key = _norm(t.get("reg") or t.get("evidence_id")).upper()
+        # Index only real manuscript regs — never evidence_id / article-id fallbacks.
+        reg_key = _norm(t.get("reg")).upper()
         if reg_key:
             # Prefer an already-open task when several share a reg.
             prev_t = by_reg.get(reg_key)
@@ -289,7 +293,7 @@ def sync_correction_tasks(
         aid = _norm(row.get("id"))
         if not aid:
             continue
-        reg_key = _norm(row.get("reg") or evidence_id_for(row)).upper()
+        reg_key = manuscript_reg_key(row)
         need = needs_correction_task(row)
         existing = (
             by_article.get(aid)
@@ -356,12 +360,12 @@ def sync_correction_tasks(
             seen_regs.add(reg_key)
         _attach(row, task)
 
-    # Preserve tasks not covered by current rows, but close duplicates that share a
-    # reg/article_id already represented by a kept task.
+    # Preserve tasks not covered by current rows. Close open duplicates that share a
+    # reg/article_id already represented by a kept task; always keep already-closed dups.
     for t in prev.get("tasks") or []:
         tid = t.get("id")
         aid = _norm(t.get("article_id"))
-        reg_key = _norm(t.get("reg") or t.get("evidence_id")).upper()
+        reg_key = _norm(t.get("reg")).upper()
         if tid and tid in seen_task_ids:
             continue
         if aid and aid in seen_articles:
@@ -374,6 +378,9 @@ def sync_correction_tasks(
                 dup["closed_reason"] = "duplicate_of_current_row"
                 closed += 1
                 tasks.append(dup)
+            else:
+                tasks.append(t)
+            if tid:
                 seen_task_ids.add(tid)
             continue
         if reg_key and reg_key in seen_regs:
@@ -386,6 +393,9 @@ def sync_correction_tasks(
                 dup["closed_reason"] = "duplicate_reg"
                 closed += 1
                 tasks.append(dup)
+            else:
+                tasks.append(t)
+            if tid:
                 seen_task_ids.add(tid)
             continue
         if tid:
