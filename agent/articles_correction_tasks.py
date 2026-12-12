@@ -1,0 +1,489 @@
+"""Idempotent correction tasks for rejected / journal-change / sent-back articles.
+
+Rule: the SAME original performer (نام انجام‌دهنده) owns every corrective
+resubmission. Tasks live in the articles worklist layer and are mirrored for
+Excel + optional platform import.
+
+Tracker-owned source of truth while audit_lock is ON:
+  data/articles_correction_tasks.json
+
+When audit_lock is OFF, the same list is mirrored onto
+  data/articles_worklist.json → correction_tasks
+without rewriting audit status fields on queue items except linking
+correction_task_id / assignee when missing.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+from .config import DATA_DIR, ROOT
+
+# Keep status labels as plain strings to avoid circular import with articles_registry_xlsx.
+STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
+STATUS_AWAITING_REG = "در انتظار ثبت"
+STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
+STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
+DEFAULT_AUTHOR = "Mohammad Parsa Sohrabi"
+
+CORRECTION_TASKS = DATA_DIR / "articles_correction_tasks.json"
+WORKLIST = DATA_DIR / "articles_worklist.json"
+PLATFORM_EXPORT = DATA_DIR / "platform_export" / "tasks"
+
+TASK_PREFIX = "art_corr_"
+TASK_OPEN = "باز"
+TASK_DONE = "بسته"
+TASK_OPEN_EN = "open"
+TASK_DONE_EN = "done"
+
+# Display-name → optional platform member id (assignee_name always set).
+PERFORMER_MEMBER_IDS: dict[str, str] = {
+    "Mohammad Parsa Sohrabi": "u_wkYVENUWhKHbzAbbeiMiOg",
+    "محمد پارسا سهرابی": "u_wkYVENUWhKHbzAbbeiMiOg",
+    "پارسا بابایی": "u_3czIynzDj3Ni9EAS_R637g",
+    "امیر طاها": "",
+}
+
+ACTION_TECH = "ارتقای فنی تا TRL5 و ثبت مجدد"
+ACTION_JOURNAL = "تغییر ژورنال میزبان و ثبت مجدد"
+ACTION_SENT_BACK = "تکمیل Sent Back / اصلاح و ارسال مجدد"
+ACTION_RESUBMIT = "تکمیل ثبت / ارسال مجدد"
+ACTION_PORTAL = "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد"
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="minutes")
+
+
+def _load(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _save(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    if not text.endswith("\n"):
+        text += "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def _norm(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def task_id_for(article_id: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9_\-]+", "_", str(article_id or "unknown")).strip("_")[:80]
+    return f"{TASK_PREFIX}{slug or 'unknown'}"
+
+
+def _is_sent_back(row: dict) -> bool:
+    wl = _norm(row.get("_worklist_status")).lower()
+    portal = f"{_norm(row.get('_portal_status'))} {_norm(row.get('_portal_folder'))}".lower()
+    email = _norm(row.get("_email_stage")).lower()
+    blob = " ".join([wl, portal, email, _norm(row.get("_final_status")).lower()])
+    return (
+        "sent_back" in blob
+        or "sent back" in blob
+        or "author correction" in blob
+        or "author_corrections" in blob
+        or email == "author_corrections"
+    )
+
+
+def needs_correction_task(row: dict) -> bool:
+    """True when the article must be corrected/resubmitted by the original performer."""
+    status = row.get("article_status") or ""
+    if status in {STATUS_TECH_REJECT, STATUS_CHANGE_JOURNAL}:
+        return True
+    if status == STATUS_REGISTERED_REVIEW and not row.get("pending"):
+        return False
+    if _is_sent_back(row):
+        return True
+    if row.get("pending"):
+        return True
+    return False
+
+
+def required_action_for(row: dict) -> str:
+    status = row.get("article_status") or ""
+    if row.get("pending"):
+        return ACTION_PORTAL
+    if status == STATUS_CHANGE_JOURNAL:
+        return ACTION_JOURNAL
+    if _is_sent_back(row):
+        return ACTION_SENT_BACK
+    if status == STATUS_TECH_REJECT:
+        return ACTION_TECH
+    path = _norm(row.get("_revive_path")).lower()
+    if "change_journal" in path:
+        return ACTION_JOURNAL
+    if "technical" in path or "trl" in path:
+        return ACTION_TECH
+    return ACTION_RESUBMIT
+
+
+def next_step_for(row: dict, action: str) -> str:
+    parts = [action]
+    host = _norm(row.get("journal"))
+    if host:
+        parts.append(f"مقصد: {host}")
+    pending = row.get("pending") or []
+    if pending:
+        parts.append(f"پورتال: {pending[0]}")
+    revive = _norm(row.get("_revive_path"))
+    if revive:
+        parts.append(f"مسیر احیا: {revive}")
+    return " · ".join(parts)
+
+
+def evidence_id_for(row: dict) -> str:
+    reg_id = _norm(row.get("reg"))
+    if reg_id:
+        return reg_id
+    pending = row.get("pending") or []
+    for p in pending:
+        m = re.search(r"[A-Z]{2,}[A-Z0-9\-]*\d{3,}", str(p))
+        if m:
+            return m.group(0)
+    return _norm(row.get("id"))
+
+
+def stage_label_for(row: dict) -> str:
+    for key in ("_portal_status", "_email_stage", "_worklist_status", "_final_status"):
+        val = _norm(row.get(key))
+        if val:
+            return val
+    return row.get("article_status") or ""
+
+
+def due_date_iso(days: int = 7) -> str:
+    return (datetime.now(timezone.utc).astimezone() + timedelta(days=days)).date().isoformat()
+
+
+def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
+    article_id = _norm(row.get("id")) or evidence_id_for(row) or "unknown"
+    tid = (existing or {}).get("id") or task_id_for(article_id)
+    performer = _norm(row.get("performer")) or _norm((existing or {}).get("assignee_name")) or DEFAULT_AUTHOR
+    # Never reassign away from the original performer once set.
+    if existing and _norm(existing.get("assignee_name")):
+        performer = _norm(existing.get("assignee_name"))
+    action = required_action_for(row)
+    registered = row.get("article_status") == STATUS_REGISTERED_REVIEW and not row.get("pending")
+    status = TASK_DONE if registered else TASK_OPEN
+    status_en = TASK_DONE_EN if registered else TASK_OPEN_EN
+    now = _now()
+    task = {
+        "id": tid,
+        "article_id": article_id,
+        "title": _norm(row.get("title")) or article_id,
+        "journal": _norm(row.get("journal")),
+        "reg": evidence_id_for(row),
+        "assignee_name": performer,
+        "assignee": PERFORMER_MEMBER_IDS.get(performer, (existing or {}).get("assignee") or ""),
+        "required_action": action,
+        "next_step": next_step_for(row, action),
+        "evidence_id": evidence_id_for(row),
+        "stage": stage_label_for(row),
+        "article_status": row.get("article_status") or "",
+        "due": (existing or {}).get("due") or due_date_iso(7),
+        "status": status,
+        "status_en": status_en,
+        "kind": "submit",
+        "related_record_type": "article",
+        "related_record_id": article_id,
+        "source": "articles_daily_correction_sync",
+        "created": (existing or {}).get("created") or now,
+        "updated": now,
+    }
+    if status == TASK_DONE and existing and existing.get("status") != TASK_DONE:
+        task["closed_at"] = now
+        task["closed_reason"] = "article_registered"
+    elif existing and existing.get("closed_at") and status == TASK_DONE:
+        task["closed_at"] = existing.get("closed_at")
+        task["closed_reason"] = existing.get("closed_reason") or "article_registered"
+    return task
+
+
+def sync_correction_tasks(
+    rows: list[dict],
+    *,
+    path: Path | None = None,
+    worklist_path: Path | None = None,
+    audit_lock: bool = True,
+    write_platform_export: bool = True,
+) -> dict:
+    """Create/update/close correction tasks idempotently. Returns summary + tasks."""
+    path = path or CORRECTION_TASKS
+    worklist_path = worklist_path or WORKLIST
+    prev = _load(path, {"tasks": []})
+    by_article: dict[str, dict] = {}
+    by_id: dict[str, dict] = {}
+    for t in prev.get("tasks") or []:
+        if t.get("id"):
+            by_id[t["id"]] = t
+        aid = _norm(t.get("article_id"))
+        if aid:
+            by_article[aid] = t
+
+    tasks: list[dict] = []
+    created = 0
+    updated = 0
+    closed = 0
+    reopened = 0
+    created_by_performer: Counter[str] = Counter()
+
+    seen_articles: set[str] = set()
+    for row in rows:
+        aid = _norm(row.get("id"))
+        if not aid:
+            continue
+        need = needs_correction_task(row)
+        existing = by_article.get(aid) or by_id.get(task_id_for(aid))
+        registered_clean = (
+            row.get("article_status") == STATUS_REGISTERED_REVIEW
+            and not row.get("pending")
+            and not _is_sent_back(row)
+        )
+        if not need and not existing:
+            continue
+        if not need and existing and registered_clean:
+            task = build_task_from_row(row, existing=existing)
+            if existing.get("status") != TASK_DONE:
+                closed += 1
+            tasks.append(task)
+            seen_articles.add(aid)
+            continue
+        if not need:
+            # Keep historical closed tasks; skip orphans that no longer need work
+            # unless they were open — then close them.
+            if existing and existing.get("status") == TASK_OPEN:
+                task = dict(existing)
+                task["status"] = TASK_DONE
+                task["status_en"] = TASK_DONE_EN
+                task["updated"] = _now()
+                task["closed_at"] = _now()
+                task["closed_reason"] = "no_longer_needs_correction"
+                closed += 1
+                tasks.append(task)
+                seen_articles.add(aid)
+            elif existing:
+                tasks.append(existing)
+                seen_articles.add(aid)
+            continue
+
+        task = build_task_from_row(row, existing=existing)
+        if not existing:
+            created += 1
+            created_by_performer[task["assignee_name"]] += 1
+        else:
+            updated += 1
+            if existing.get("status") == TASK_DONE and task["status"] == TASK_OPEN:
+                reopened += 1
+            if existing.get("status") != TASK_DONE and task["status"] == TASK_DONE:
+                closed += 1
+        tasks.append(task)
+        seen_articles.add(aid)
+        # Attach onto row for Excel in the same pass
+        row["correction_owner"] = task["assignee_name"]
+        row["correction_task_id"] = task["id"]
+        row["correction_task_status"] = task["status"]
+        row["next_action"] = task["required_action"]
+        row["action_owner_stage"] = f"{task['assignee_name']} / {task.get('stage') or '—'}"
+        row["evidence_id"] = task["evidence_id"]
+        row["handled"] = HANDLED_FROM_TASK(task)
+
+    # Preserve tasks for articles not in this row set (should be rare)
+    for t in prev.get("tasks") or []:
+        aid = _norm(t.get("article_id"))
+        if aid and aid not in seen_articles:
+            tasks.append(t)
+
+    tasks.sort(key=lambda t: (0 if t.get("status") == TASK_OPEN else 1, _norm(t.get("title")).lower()))
+    payload = {
+        "updated": _now(),
+        "source": "articles_daily_correction_sync",
+        "rule": "same_original_performer_must_correct_and_resubmit",
+        "count": len(tasks),
+        "open": sum(1 for t in tasks if t.get("status") == TASK_OPEN),
+        "closed": sum(1 for t in tasks if t.get("status") == TASK_DONE),
+        "created_this_run": created,
+        "updated_this_run": updated,
+        "closed_this_run": closed,
+        "reopened_this_run": reopened,
+        "created_by_performer": dict(created_by_performer),
+        "tasks": tasks,
+    }
+    _save(path, payload)
+
+    worklist_synced = False
+    if not audit_lock:
+        worklist_synced = mirror_into_worklist(tasks, worklist_path)
+
+    platform_writes = []
+    if write_platform_export:
+        platform_writes = export_platform_tasks(tasks)
+
+    # Attach task fields for rows that already had tasks from previous runs
+    by_aid = {_norm(t.get("article_id")): t for t in tasks}
+    for row in rows:
+        aid = _norm(row.get("id"))
+        t = by_aid.get(aid)
+        if not t:
+            continue
+        row["correction_owner"] = t.get("assignee_name") or row.get("performer")
+        row["correction_task_id"] = t.get("id")
+        row["correction_task_status"] = t.get("status")
+        if not row.get("next_action"):
+            row["next_action"] = t.get("required_action")
+        if not row.get("evidence_id"):
+            row["evidence_id"] = t.get("evidence_id")
+        if not row.get("handled"):
+            row["handled"] = HANDLED_FROM_TASK(t)
+
+    return {
+        "path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+        "count": len(tasks),
+        "open": payload["open"],
+        "closed": payload["closed"],
+        "created_this_run": created,
+        "updated_this_run": updated,
+        "closed_this_run": closed,
+        "reopened_this_run": reopened,
+        "created_by_performer": dict(created_by_performer),
+        "worklist_synced": worklist_synced,
+        "platform_exports": len(platform_writes),
+        "tasks": tasks,
+    }
+
+
+def HANDLED_FROM_TASK(task: dict) -> str:
+    if task.get("status") == TASK_DONE:
+        return "انجام‌شده"
+    return "انجام‌نشده"
+
+
+def mirror_into_worklist(tasks: list[dict], worklist_path: Path = WORKLIST) -> bool:
+    """Write correction_tasks onto worklist and link queue items (audit_lock OFF only)."""
+    wl = _load(worklist_path, {"queue": []})
+    wl["correction_tasks"] = tasks
+    wl["correction_tasks_updated"] = _now()
+    by_aid = {_norm(t.get("article_id")): t for t in tasks}
+    by_reg = {_norm(t.get("reg")).upper(): t for t in tasks if t.get("reg")}
+    for item in wl.get("queue") or []:
+        aid = _norm(item.get("id"))
+        reg_id = _norm(item.get("reg")).upper()
+        t = by_aid.get(aid) or by_reg.get(reg_id)
+        if not t:
+            continue
+        item["correction_task_id"] = t["id"]
+        item["correction_task_status"] = t["status"]
+        # Keep existing assignee if set; otherwise set to original performer.
+        if not item.get("assignee"):
+            item["assignee"] = t.get("assignee_name")
+        item["correction_required_action"] = t.get("required_action")
+        item["correction_evidence_id"] = t.get("evidence_id")
+    _save(worklist_path, wl)
+    return True
+
+
+def export_platform_tasks(tasks: list[dict], export_dir: Path | None = None) -> list[dict]:
+    """Create-only JSON docs for ArtifactData import (kind=submit → Articles area)."""
+    export_dir = export_dir or PLATFORM_EXPORT
+    export_dir.mkdir(parents=True, exist_ok=True)
+    writes = []
+    for t in tasks:
+        if t.get("status") != TASK_OPEN:
+            continue
+        doc_id = t["id"]
+        out = export_dir / f"{doc_id}.json"
+        # Create-only: do not overwrite member-edited platform tasks.
+        if out.exists():
+            continue
+        doc = {
+            "id": doc_id,
+            "title": f"اصلاح/ثبت مجدد: {t.get('title')}",
+            "desc": (
+                f"اقدام لازم: {t.get('required_action')}\n"
+                f"گام بعدی: {t.get('next_step')}\n"
+                f"شناسه شواهد: {t.get('evidence_id')}\n"
+                f"ژورنال: {t.get('journal')}\n"
+                f"وضعیت مقاله: {t.get('article_status')}\n"
+                f"قانون: اصلاح و ارسال مجدد فقط توسط انجام‌دهندهٔ اصلی ({t.get('assignee_name')})."
+            ),
+            "assignee": t.get("assignee") or "",
+            "assignee_name": t.get("assignee_name") or "",
+            "status": "todo",
+            "priority": "high",
+            "type": "task",
+            "kind": "submit",
+            "related_record_id": t.get("article_id"),
+            "related_record_type": "article",
+            "venue": t.get("article_id"),
+            "due": t.get("due") or "",
+            "created": t.get("created"),
+            "updated": t.get("updated"),
+            "source": "articles_correction_tasks",
+        }
+        out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        writes.append({"collection": "tasks", "doc_id": doc_id, "file_path": str(out)})
+    if writes:
+        manifest = {
+            "updated": _now(),
+            "note": "create-only; apply with ArtifactData set WITHOUT if_version",
+            "batches": [writes],
+        }
+        (export_dir.parent / "articles_correction_tasks_manifest.json").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    return writes
+
+
+def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> list[dict]:
+    if tasks is None:
+        tasks = _load(CORRECTION_TASKS, {"tasks": []}).get("tasks") or []
+    by_aid = {_norm(t.get("article_id")): t for t in tasks}
+    for row in rows:
+        t = by_aid.get(_norm(row.get("id")))
+        if not t:
+            # Still derive tracking fields without a task (registered / no correction)
+            if not row.get("next_action"):
+                row["next_action"] = (
+                    "پایش پورتال / بدون اقدام اصلاحی"
+                    if row.get("article_status") == STATUS_REGISTERED_REVIEW
+                    else required_action_for(row)
+                )
+            if not row.get("action_owner_stage"):
+                row["action_owner_stage"] = (
+                    f"{_norm(row.get('performer')) or '—'} / {stage_label_for(row) or '—'}"
+                )
+            if not row.get("evidence_id"):
+                row["evidence_id"] = evidence_id_for(row)
+            if not row.get("handled"):
+                row["handled"] = (
+                    "انجام‌شده"
+                    if row.get("article_status") == STATUS_REGISTERED_REVIEW and not row.get("pending")
+                    else "انجام‌نشده"
+                )
+            if not row.get("correction_owner"):
+                row["correction_owner"] = (
+                    _norm(row.get("performer"))
+                    if needs_correction_task(row)
+                    else ""
+                )
+            continue
+        row["correction_owner"] = t.get("assignee_name") or row.get("performer")
+        row["correction_task_id"] = t.get("id")
+        row["correction_task_status"] = t.get("status")
+        row["next_action"] = t.get("required_action") or row.get("next_action")
+        row["action_owner_stage"] = (
+            f"{t.get('assignee_name') or row.get('performer') or '—'} / {t.get('stage') or stage_label_for(row) or '—'}"
+        )
+        row["evidence_id"] = t.get("evidence_id") or evidence_id_for(row)
+        row["handled"] = HANDLED_FROM_TASK(t)
+    return rows

@@ -822,9 +822,18 @@ def run(
                 f"pending mutate: {m.get('article')} — {m.get('action')} ({m.get('reg')})"
             )
         if write:
-            excel_info = registry_xlsx.export_registry(pending_notes=pending_notes)
+            excel_info = registry_xlsx.export_registry(
+                pending_notes=pending_notes,
+                sync_tasks=True,
+                audit_lock=audit_lock,
+            )
+            corr = excel_info.get("correction_tasks") or {}
             log.append(
                 f"excel_registry rows={excel_info.get('count')} path={excel_info.get('latest_xlsx')}"
+            )
+            log.append(
+                f"correction_tasks open={corr.get('open', 0)} created={corr.get('created_this_run', 0)} "
+                f"by_performer={corr.get('created_by_performer')}"
             )
         else:
             rows = registry_xlsx.build_rows()
@@ -902,4 +911,12 @@ def notification_lines(report: dict) -> list[str]:
         )
     elif excel.get("error"):
         lines.append(f"اکسل رجیستری خطا: {excel.get('error')}")
+    corr = (excel.get("correction_tasks") if excel else None) or report.get("correction_tasks") or {}
+    if corr:
+        cbp = corr.get("created_by_performer") or {}
+        by = " · ".join(f"{k}={v}" for k, v in sorted(cbp.items())) or "—"
+        lines.append(
+            f"تسک اصلاح: باز={corr.get('open', 0)} · بسته={corr.get('closed', 0)} · "
+            f"ایجاد این اجرا={corr.get('created_this_run', 0)} ({by})"
+        )
     return lines

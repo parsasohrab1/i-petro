@@ -39,6 +39,7 @@
 | صف اصلاح / احیا | `data/articles_remediation_queue.json` |
 | اکسل رجیستری | `exports/articles/latest.xlsx` (بازنویسی روزانه؛ بدون نسخهٔ تاریخ‌دار) |
 | مدل داده اکسل | `data/articles_registry_rows.json` |
+| تسک اصلاح (همان انجام‌دهنده) | `data/articles_correction_tasks.json` (+ `worklist.correction_tasks` بعد از رفع audit_lock) |
 | هماهنگی زنده | `docs/state.md` |
 
 ## Gmail — بدون پنجرهٔ تاریخی ثابت
@@ -114,11 +115,17 @@ Run the daily rejected/remediated article process for i-petro.
 8) For TRL5 / journal-change jobs: prepare packs on articles-manuscripts via branch+PR only.
 9) Regenerate the Persian Excel registry (openpyxl) via the daily command; overwrite ONLY
    exports/articles/latest.xlsx (never create dated/versioned xlsx files); also refresh
-   data/articles_registry_rows.json. State the path exports/articles/latest.xlsx in the run
-   summary / PR / notification. Do not rely on the user's Windows clones path
-   (C:\Users\asus\Documents\companies\petro pala toos\AI\products\clones\articles-products-dev\) — cloud cannot write there.
-10) Commit tracker-owned outputs (overlay, daily_*.json, remediation_queue, exports/articles/, articles_registry_rows.json).
-    Summarize in short Persian with status counts.
+   data/articles_registry_rows.json. Include summary counts (4 statuses + per journal),
+   tracking columns (اقدام لازم / مسئول / تاریخ تغییر / شواهد / رسیدگی), status colors,
+   and correction-task columns (مسئول اصلاح / شناسه تسک / وضعیت تسک). State the path
+   exports/articles/latest.xlsx in the run summary / PR / notification. Do not rely on the
+   user's Windows clones path — cloud cannot write there.
+10) For every rejected / journal-change / sent-back article: idempotently ensure a correction
+    task assigned to the SAME original performer (نام انجام‌دهنده); close when registered.
+    Write data/articles_correction_tasks.json; after audit_lock OFF also mirror onto worklist.
+11) Commit tracker-owned outputs (overlay, daily_*.json, remediation_queue, exports/articles/,
+    articles_registry_rows.json, articles_correction_tasks.json). Summarize status counts and
+    tasks created per performer.
 ```
 
 ### ۳) جایگزین محلی
@@ -133,7 +140,8 @@ Run the daily rejected/remediated article process for i-petro.
 | Credential gate | `agent/articles_credentials.py` |
 | Revival / TRL5 | `agent/articles_remediate.py` |
 | Excel registry | `agent/articles_registry_xlsx.py` → `exports/articles/` |
+| Correction tasks | `agent/articles_correction_tasks.py` → `data/articles_correction_tasks.json` |
 | CLI | `python -m agent articles-daily` |
 | CI schedule | `.github/workflows/daily-articles.yml` |
 | Cursor Automation | `558db564-00bc-42ee-a28f-824a89920806` (prompt in this doc) |
-| تست | `tests/test_articles_daily.py`, `tests/test_articles_registry_xlsx.py` |
+| تست | `tests/test_articles_daily.py`, `tests/test_articles_registry_xlsx.py`, `tests/test_articles_correction_tasks.py` |

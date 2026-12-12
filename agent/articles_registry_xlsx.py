@@ -52,17 +52,6 @@ ARTICLE_REGISTRY = DATA_DIR / "articles_export" / "article_registry.json"
 ARTICLES_MD = ROOT / "ARTICLES.md"
 MANUSCRIPTS = ROOT / "articles"
 
-HEADERS = [
-    "نام مقاله",
-    "نام ژورنال",
-    "ریپوی محصول مقاله (GitHub URL)",
-    "بلوغ فناوری (TRL)",
-    "وضعیت داده",
-    "وضعیت مقاله",
-    "لینک ژورنال",
-    "نام انجام‌دهنده مقاله",
-]
-
 STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
 STATUS_AWAITING_REG = "در انتظار ثبت"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
@@ -73,6 +62,35 @@ STATUS_VALUES = (
     STATUS_CHANGE_JOURNAL,
     STATUS_TECH_REJECT,
 )
+
+HEADERS = [
+    "نام مقاله",
+    "نام ژورنال",
+    "ریپوی محصول مقاله (GitHub URL)",
+    "بلوغ فناوری (TRL)",
+    "وضعیت داده",
+    "وضعیت مقاله",
+    "لینک ژورنال",
+    "نام انجام‌دهنده مقاله",
+    "اقدام لازم",
+    "مسئول / مرحله اقدام",
+    "تاریخ آخرین تغییر وضعیت",
+    "آخرین شواهد پورتال/ایمیل (شناسه)",
+    "وضعیت رسیدگی",
+    "مسئول اصلاح",
+    "شناسه تسک",
+    "وضعیت تسک",
+]
+
+HANDLED_YES = "انجام‌شده"
+HANDLED_NO = "انجام‌نشده"
+
+STATUS_FILLS = {
+    STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),  # green
+    STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),  # yellow
+    STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),  # orange
+    STATUS_TECH_REJECT: PatternFill("solid", fgColor="F8CBAD"),  # red/pink
+}
 
 DATA_SYNTHETIC = "سنتتیک"
 DATA_REAL = "واقعی"
@@ -622,6 +640,7 @@ def build_rows(
             notes=[item.get("note"), item.get("subject")],
         )
         by_id[reg]["_email_stage"] = item.get("stage") or ""
+        by_id[reg]["_email_date"] = item.get("date") or ""
         by_id[reg]["_email_text"] = " ".join(
             _norm(x) for x in (item.get("subject"), item.get("note"), item.get("stage")) if x
         )
@@ -815,7 +834,7 @@ def build_rows(
             active_ok=is_active,
         )
 
-        # Attach open mutate actions that mention this article
+        # Attach open mutate actions that mention this article (#118 portal reconcile)
         for p in pending_mutate:
             if (reg and reg in p) or (row.get("title") and _norm(row["title"])[:20] in p) or (aid and aid in p.lower()):
                 row.setdefault("pending", []).append(p)
@@ -823,6 +842,42 @@ def build_rows(
         # Display title preference: prefer human title over bare id
         if not row.get("title"):
             row["title"] = aid
+
+        # Tracking defaults (correction-task sync may refine these)
+        row["last_status_change"] = (
+            _norm(row.get("_email_date"))
+            or _norm(row.get("_portal_status_date"))
+            or _norm(revive.get("updated"))
+            or ""
+        )
+        row["evidence_id"] = reg or aid
+        if row.get("pending"):
+            row["next_action"] = "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد"
+            row["handled"] = HANDLED_NO
+        elif row.get("article_status") == STATUS_REGISTERED_REVIEW:
+            row["next_action"] = "پایش پورتال / بدون اقدام اصلاحی"
+            row["handled"] = HANDLED_YES
+        elif row.get("article_status") == STATUS_CHANGE_JOURNAL:
+            row["next_action"] = "تغییر ژورنال میزبان و ثبت مجدد"
+            row["handled"] = HANDLED_NO
+        elif row.get("article_status") == STATUS_TECH_REJECT:
+            row["next_action"] = "ارتقای فنی تا TRL5 و ثبت مجدد"
+            row["handled"] = HANDLED_NO
+        else:
+            wl = _norm(row.get("_worklist_status")).lower()
+            if "sent_back" in wl:
+                row["next_action"] = "تکمیل Sent Back / اصلاح و ارسال مجدد"
+            else:
+                row["next_action"] = "تکمیل ثبت / ارسال مجدد"
+            row["handled"] = HANDLED_NO
+        stage = (
+            _norm(row.get("_portal_status"))
+            or _norm(row.get("_email_stage"))
+            or _norm(row.get("_worklist_status"))
+            or _norm(row.get("_final_status"))
+            or "—"
+        )
+        row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / {stage}"
 
         rows.append(row)
 
@@ -874,10 +929,6 @@ def row_to_excel_values(row: dict) -> list[str]:
             trl_cell += f" — {row['trl_evidence']}"
 
     data = row.get("data_status") or "نامشخص"
-    if row.get("data_evidence") and data != "نامشخص":
-        # keep cell readable; evidence lives in JSON mirror
-        pass
-
     return [
         _norm(row.get("title")),
         _norm(row.get("journal")),
@@ -887,10 +938,24 @@ def row_to_excel_values(row: dict) -> list[str]:
         row.get("article_status") or STATUS_AWAITING_REG,
         _norm(row.get("journal_url")),
         _norm(row.get("performer") or DEFAULT_AUTHOR),
+        _norm(row.get("next_action")),
+        _norm(row.get("action_owner_stage")),
+        _norm(row.get("last_status_change")),
+        _norm(row.get("evidence_id") or row.get("reg") or row.get("id")),
+        _norm(row.get("handled") or HANDLED_NO),
+        _norm(row.get("correction_owner")),
+        _norm(row.get("correction_task_id")),
+        _norm(row.get("correction_task_status")),
     ]
 
 
-def write_xlsx(rows: list[dict], path: Path, *, pending_notes: list[str] | None = None) -> Path:
+def write_xlsx(
+    rows: list[dict],
+    path: Path,
+    *,
+    pending_notes: list[str] | None = None,
+    task_summary: dict | None = None,
+) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     wb = Workbook()
     ws = wb.active
@@ -907,6 +972,7 @@ def write_xlsx(rows: list[dict], path: Path, *, pending_notes: list[str] | None 
         top=Side(style="thin", color="D9D9D9"),
         bottom=Side(style="thin", color="D9D9D9"),
     )
+    status_col = HEADERS.index("وضعیت مقاله") + 1
 
     for col, header in enumerate(HEADERS, 1):
         cell = ws.cell(1, col, header)
@@ -916,45 +982,99 @@ def write_xlsx(rows: list[dict], path: Path, *, pending_notes: list[str] | None 
 
     for r_idx, row in enumerate(rows, 2):
         values = row_to_excel_values(row)
+        status = row.get("article_status") or STATUS_AWAITING_REG
+        fill = STATUS_FILLS.get(status)
         for c_idx, value in enumerate(values, 1):
             cell = ws.cell(r_idx, c_idx, value)
             cell.font = body_font
             cell.alignment = wrap
             cell.border = thin
+            if fill:
+                cell.fill = fill
+        if fill:
+            ws.cell(r_idx, status_col).fill = fill
 
+    last_col = get_column_letter(len(HEADERS))
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:H{max(1, len(rows) + 1)}"
+    ws.auto_filter.ref = f"A1:{last_col}{max(1, len(rows) + 1)}"
 
-    widths = [48, 28, 42, 28, 14, 36, 36, 28]
+    widths = [42, 26, 36, 26, 12, 34, 32, 24, 34, 28, 16, 22, 12, 22, 22, 12]
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
-    ws.row_dimensions[1].height = 28
+    ws.row_dimensions[1].height = 32
     for r in range(2, len(rows) + 2):
-        ws.row_dimensions[r].height = 36
+        ws.row_dimensions[r].height = 40
 
-    # Status counts + pending sheet
-    meta = wb.create_sheet("خلاصه")
+    meta = wb.create_sheet("خلاصه", 0)
     meta.sheet_view.rightToLeft = True
     meta["A1"] = "شمارش وضعیت مقاله"
     meta["A1"].font = Font(name="Tahoma", bold=True, size=12)
     counts = Counter(r.get("article_status") for r in rows)
     meta["A2"] = "وضعیت"
     meta["B2"] = "تعداد"
+    meta["A2"].font = Font(name="Tahoma", bold=True)
+    meta["B2"].font = Font(name="Tahoma", bold=True)
     for i, status in enumerate(STATUS_VALUES, 3):
         meta.cell(i, 1, status).font = body_font
         meta.cell(i, 2, counts.get(status, 0)).font = body_font
+        fill = STATUS_FILLS.get(status)
+        if fill:
+            meta.cell(i, 1).fill = fill
+            meta.cell(i, 2).fill = fill
     meta.cell(7, 1, "جمع").font = Font(name="Tahoma", bold=True)
     meta.cell(7, 2, len(rows)).font = Font(name="Tahoma", bold=True)
-    meta.cell(9, 1, "به‌روزرسانی")
-    meta.cell(9, 2, _now())
-    meta.cell(10, 1, "مسیر خروجی")
-    meta.cell(10, 2, "exports/articles/latest.xlsx")
-    meta.cell(12, 1, "موارد در انتظار / قفل ممیزی")
-    meta["A12"].font = Font(name="Tahoma", bold=True)
-    notes = pending_notes or []
-    for i, note in enumerate(notes, 13):
+
+    meta["A9"] = "شمارش بر اساس ژورنال"
+    meta["A9"].font = Font(name="Tahoma", bold=True, size=12)
+    meta["A10"] = "ژورنال"
+    meta["B10"] = "تعداد"
+    meta["A10"].font = Font(name="Tahoma", bold=True)
+    meta["B10"].font = Font(name="Tahoma", bold=True)
+    journal_counts = Counter(_norm(r.get("journal")) or "—" for r in rows)
+    for i, (journal, n) in enumerate(sorted(journal_counts.items(), key=lambda x: (-x[1], x[0].lower())), 11):
+        meta.cell(i, 1, journal).font = body_font
+        meta.cell(i, 2, n).font = body_font
+    journal_end = 10 + len(journal_counts)
+
+    task_row = journal_end + 2
+    meta.cell(task_row, 1, "تسک‌های اصلاح (مسئول = انجام‌دهنده اصلی)").font = Font(
+        name="Tahoma", bold=True, size=12
+    )
+    ts = task_summary or {}
+    meta.cell(task_row + 1, 1, "باز")
+    meta.cell(task_row + 1, 2, ts.get("open", 0))
+    meta.cell(task_row + 2, 1, "بسته")
+    meta.cell(task_row + 2, 2, ts.get("closed", 0))
+    meta.cell(task_row + 3, 1, "ایجاد در این اجرا")
+    meta.cell(task_row + 3, 2, ts.get("created_this_run", 0))
+    meta.cell(task_row + 5, 1, "ایجاد به‌ازای مسئول اصلاح").font = Font(name="Tahoma", bold=True)
+    meta.cell(task_row + 6, 1, "مسئول")
+    meta.cell(task_row + 6, 2, "تعداد تسک جدید")
+    cbp = ts.get("created_by_performer") or {}
+    for i, (who, n) in enumerate(sorted(cbp.items(), key=lambda x: (-x[1], x[0])), task_row + 7):
+        meta.cell(i, 1, who).font = body_font
+        meta.cell(i, 2, n).font = body_font
+    open_by = Counter(
+        _norm(r.get("correction_owner")) or _norm(r.get("performer")) or "—"
+        for r in rows
+        if r.get("correction_task_status") == "باز"
+    )
+    open_start = task_row + 7 + max(len(cbp), 0) + 2
+    meta.cell(open_start, 1, "تسک باز به‌ازای مسئول").font = Font(name="Tahoma", bold=True)
+    for i, (who, n) in enumerate(sorted(open_by.items(), key=lambda x: (-x[1], x[0])), open_start + 1):
+        meta.cell(i, 1, who).font = body_font
+        meta.cell(i, 2, n).font = body_font
+
+    notes_start = open_start + max(len(open_by), 1) + 3
+    meta.cell(notes_start, 1, "به‌روزرسانی")
+    meta.cell(notes_start, 2, _now())
+    meta.cell(notes_start + 1, 1, "مسیر خروجی")
+    meta.cell(notes_start + 1, 2, "exports/articles/latest.xlsx")
+    meta.cell(notes_start + 3, 1, "موارد در انتظار / قفل ممیزی / پورتال (#118)")
+    meta.cell(notes_start + 3, 1).font = Font(name="Tahoma", bold=True)
+    for i, note in enumerate(pending_notes or [], notes_start + 4):
         meta.cell(i, 1, note).alignment = wrap
-    meta.column_dimensions["A"].width = 70
+    meta.column_dimensions["A"].width = 72
     meta.column_dimensions["B"].width = 18
 
     wb.save(path)
@@ -968,6 +1088,7 @@ def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
         "updated": _now(),
         "count": len(rows),
         "status_counts": dict(Counter(r.get("article_status") for r in rows)),
+        "journal_counts": dict(Counter(_norm(r.get("journal")) or "—" for r in rows)),
         "headers": HEADERS,
         "rows": [
             {
@@ -984,6 +1105,14 @@ def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
                 "article_status": r.get("article_status"),
                 "journal_url": r.get("journal_url"),
                 "performer": r.get("performer"),
+                "next_action": r.get("next_action"),
+                "action_owner_stage": r.get("action_owner_stage"),
+                "last_status_change": r.get("last_status_change"),
+                "evidence_id": r.get("evidence_id"),
+                "handled": r.get("handled"),
+                "correction_owner": r.get("correction_owner"),
+                "correction_task_id": r.get("correction_task_id"),
+                "correction_task_status": r.get("correction_task_status"),
                 "sources": r.get("sources"),
                 "pending": r.get("pending"),
             }
@@ -1004,6 +1133,8 @@ def export_registry(
     export_dir: Path = EXPORT_DIR,
     write_json: bool = True,
     pending_notes: list[str] | None = None,
+    sync_tasks: bool = True,
+    audit_lock: bool = True,
 ) -> dict:
     rows = build_rows(
         portal_snapshot_path=portal_snapshot_path,
@@ -1012,10 +1143,16 @@ def export_registry(
         email_status_path=email_status_path,
         registration_path=registration_path,
     )
+    task_info: dict = {}
+    if sync_tasks:
+        from . import articles_correction_tasks as corr
+
+        task_info = corr.sync_correction_tasks(rows, audit_lock=audit_lock)
+        corr.apply_tasks_to_rows(rows, task_info.get("tasks"))
     export_dir.mkdir(parents=True, exist_ok=True)
     latest = export_dir / "latest.xlsx"
     notes = list(pending_notes or [])
-    write_xlsx(rows, latest, pending_notes=notes)
+    write_xlsx(rows, latest, pending_notes=notes, task_summary=task_info)
     json_path = None
     if write_json:
         json_path = write_rows_json(rows)
@@ -1024,9 +1161,26 @@ def export_registry(
         "updated": _now(),
         "count": len(rows),
         "status_counts": {k: counts.get(k, 0) for k in STATUS_VALUES},
+        "journal_counts": dict(Counter(_norm(r.get("journal")) or "—" for r in rows)),
         "latest_xlsx": str(latest.relative_to(ROOT)),
         "rows_json": str(json_path.relative_to(ROOT)) if json_path else None,
         "export_dir": str(export_dir.relative_to(ROOT)),
+        "correction_tasks": {
+            k: task_info.get(k)
+            for k in (
+                "path",
+                "count",
+                "open",
+                "closed",
+                "created_this_run",
+                "updated_this_run",
+                "closed_this_run",
+                "reopened_this_run",
+                "created_by_performer",
+                "worklist_synced",
+                "platform_exports",
+            )
+        } if task_info else {},
     }
 
 
@@ -1038,15 +1192,18 @@ if __name__ == "__main__":
     p.add_argument("--portal-overlay", type=Path, default=None)
     p.add_argument("--revive-queue", type=Path, default=None)
     p.add_argument("--export-dir", type=Path, default=EXPORT_DIR)
+    p.add_argument("--no-audit-lock", action="store_true")
     args = p.parse_args()
     info = export_registry(
         portal_snapshot_path=args.portal_snapshot,
         portal_overlay_path=args.portal_overlay,
         revive_queue_path=args.revive_queue,
         export_dir=args.export_dir,
+        audit_lock=not args.no_audit_lock,
         pending_notes=[
             "audit_lock may still be ON — status files owned by audit worker until mutate approvals finish",
             "PC folder C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\ is not reachable from cloud; use exports/articles/ in repo",
+            "Correction tasks: same original performer; see data/articles_correction_tasks.json",
         ],
     )
     print(json.dumps(info, ensure_ascii=False, indent=2))

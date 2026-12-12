@@ -315,6 +315,7 @@ async function loadRepoData(){
   if(!emb.art_registry) fetch("/data/articles_export/article_registry.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.artReg=d||{list:[]};render();}).catch(()=>{});
   fetch("/data/articles_email_status.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artEmailSync=d;render();}}).catch(()=>{});
   fetch("/data/articles_worklist.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artWorklist=d;render();}}).catch(()=>{});
+  fetch("/data/articles_correction_tasks.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artCorrTasks=d;render();}}).catch(()=>{});
   for(const key of Object.keys(REPO_BASE)) mergeRepo(key);
   render();
 }
@@ -5311,9 +5312,22 @@ VIEWS["articles.overview"] = () => {
   const chip = (v,l) => `<button class="btn sm ${f===v?"":"ghost"}" data-act="ov-f" data-v="${v}">${l}</button>`;
   const needFix = SENT_ROWS.filter(r=>["fixing","rejected","ready_reupload"].includes(r.stage));
   const syncAt = (S.artEmailSync&&S.artEmailSync.updated)||"—";
+  const corr = S.artCorrTasks||(S.artWorklist&&S.artWorklist.correction_tasks?{tasks:S.artWorklist.correction_tasks}:null)||{tasks:[]};
+  const corrTasks = (corr.tasks||[]).filter(t=>t&&t.status!=="بسته");
+  const corrClosed = (corr.tasks||[]).filter(t=>t&&t.status==="بسته").length;
+  const corrBy = {};
+  for(const t of corrTasks){ const who=t.assignee_name||"—"; corrBy[who]=(corrBy[who]||0)+1; }
+  const corrBanner = corrTasks.length?`<div class="banner"><b>تسک اصلاح (همان انجام‌دهندهٔ اصلی):</b> باز ${faNum(corrTasks.length)} · بسته ${faNum(corrClosed)}. `
+    +Object.entries(corrBy).map(([w,n])=>`${esc(w)}: ${faNum(n)}`).join(" · ")
+    +`. منبع: <span class="mono">data/articles_correction_tasks.json</span> / اکسل <span class="mono">exports/articles/latest.xlsx</span>.</div>`
+    +table(["مسئول اصلاح","عنوان","اقدام لازم","شواهد","مهلت","شناسه تسک"], corrTasks.slice(0,40).map(t=>
+      `<tr>${td("مسئول",esc(t.assignee_name||"—"))}${td("عنوان",`<span dir="ltr">${esc(t.title||t.article_id||"")}</span>`,"t")}${td("اقدام",`<span class="meta">${esc(t.required_action||t.next_step||"—")}</span>`)}${td("شواهد",t.evidence_id?`<span class="mono" dir="ltr">${esc(t.evidence_id)}</span>`:"—")}${td("مهلت",esc(t.due||"—"))}${td("تسک",`<span class="mono" dir="ltr">${esc(t.id||"")}</span>`)}</tr>`
+    ), "تسک باز نیست.")
+    :`<div class="banner">تسک اصلاح بازی از صف روزانه ثبت نشده است.</div>`;
   return `<p class="note">این تب آینه‌ی وضعیت همه‌ی مقالات در <b>iPetro</b> است. آرشیو فایل منواسکریپت‌ها زیرمجموعه‌ی همین ریپو است: <span class="mono">articles/</span> (ریپوی <span class="mono" dir="ltr">articles-manuscripts</span>). همگام با ایمیل <span class="mono" dir="ltr">oil.ms.sohrabi@gmail.com</span> (آخرین: <span class="mono">${esc(syncAt)}</span>). <b>اقدام‌نشده</b> / <b>در دست انجام</b> / <b>انجام‌شده</b>. جزئیات: <span class="mono">ARTICLES.md</span> و <span class="mono">data/articles_repo.json</span>.</p>`+
-   `<div class="banner"><b>قانون ریجکت:</b> اگر مقاله انجام شده و رد شد → ۱) استخراج دلیل از ایمیل/سامانه ۲) نگارش درست و رفع عیب ۳) بارگذاری نسخه جدید در پورتال ۴) ثبت آرتیکل جدید در ژورنال میزبان. ۱۹ مقاله ردشده برای ثبت از اول در ژورنال میزبان آماده‌اند (articles/submission-archive/rereg-from-scratch). فایل‌ها از منواسکریپت محصول به‌روز شده‌اند.</div>`+
-   kpis([["اقدام‌نشده",faNum(cnt("todo")),cnt("todo")>0],["در دست انجام",faNum(cnt("doing")),cnt("doing")>0],["انجام‌شده",faNum(cnt("done"))],["جمع پرونده",faNum(SENT_ROWS.length)]])+
+   `<div class="banner"><b>قانون ریجکت:</b> اگر مقاله انجام شده و رد شد → اصلاح و ثبت مجدد فقط توسط <b>همان انجام‌دهندهٔ اصلی</b> + تسک در صف مقالات. ۱) استخراج دلیل ۲) رفع عیب / ارتقای TRL5 یا تغییر ژورنال ۳) بارگذاری نسخه جدید ۴) ثبت در ژورنال میزبان. فایل‌ها از منواسکریپت محصول به‌روز می‌شوند.</div>`+
+   corrBanner+
+   kpis([["اقدام‌نشده",faNum(cnt("todo")),cnt("todo")>0],["در دست انجام",faNum(cnt("doing")),cnt("doing")>0],["انجام‌شده",faNum(cnt("done"))],["تسک اصلاح باز",faNum(corrTasks.length),corrTasks.length>0],["جمع پرونده",faNum(SENT_ROWS.length)]])+
    `<div class="toolbar">${chip("","همه")}${chip("todo","اقدام‌نشده")}${chip("doing","در دست انجام")}${chip("done","انجام‌شده")}</div>`+
    table(["وضعیت کلی","ژورنال","عنوان","مرحله جزئی","دلیل رد / ایمیل","شماره","اقدام بعدی / ژورنال میزبان"], rows.map(r=>{
      const ov=OVERALL[r.overall]||OVERALL.doing, st=SENT_ST[r.stage]||SENT_ST.review;

@@ -103,18 +103,36 @@ def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "EXPORT_DIR", export_dir)
     monkeypatch.setattr(reg, "ROOT", tmp_path)
 
-    info = reg.export_registry(export_dir=export_dir, pending_notes=["test pending"])
+    from agent import articles_correction_tasks as corr
+
+    monkeypatch.setattr(corr, "CORRECTION_TASKS", data / "articles_correction_tasks.json")
+    monkeypatch.setattr(corr, "WORKLIST", data / "articles_worklist.json")
+    monkeypatch.setattr(corr, "PLATFORM_EXPORT", data / "platform_export" / "tasks")
+    monkeypatch.setattr(corr, "ROOT", tmp_path)
+
+    info = reg.export_registry(
+        export_dir=export_dir, pending_notes=["test pending"], sync_tasks=True, audit_lock=True
+    )
     assert info["count"] >= 2
     latest = tmp_path / info["latest_xlsx"]
     assert latest.exists()
     wb = load_workbook(latest)
-    ws = wb[wb.sheetnames[0]]
+    # خلاصه is first sheet
+    assert "خلاصه" in wb.sheetnames
+    ws = wb["رجیستری مقالات"]
     assert ws.sheet_view.rightToLeft is True
     assert ws["A1"].value == "نام مقاله"
+    assert "اقدام لازم" in [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
+    assert "مسئول اصلاح" in [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
     assert ws.auto_filter.ref
     assert ws.freeze_panes == "A2"
-    statuses = {ws.cell(r, 6).value for r in range(2, ws.max_row + 1)}
+    status_col = [ws.cell(1, c).value for c in range(1, ws.max_column + 1)].index("وضعیت مقاله") + 1
+    statuses = {ws.cell(r, status_col).value for r in range(2, ws.max_row + 1)}
     assert reg.STATUS_REGISTERED_REVIEW in statuses
     assert reg.STATUS_CHANGE_JOURNAL in statuses
+    # Conditional fill on a status cell
+    assert ws.cell(2, status_col).fill.fgColor is not None
     rows_json = data / "articles_registry_rows.json"
     assert rows_json.exists()
+    assert (data / "articles_correction_tasks.json").exists()
+    assert info.get("correction_tasks", {}).get("created_this_run", 0) >= 1
