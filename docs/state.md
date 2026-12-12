@@ -41,7 +41,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 |---|---|
 | Repo file | `exports/articles/latest.xlsx` |
 | Rows JSON | `data/articles_registry_rows.json` |
-| Correction tasks | `data/articles_correction_tasks.json` (same original performer) |
+| Correction tasks | `data/articles_correction_tasks.json` (executor = AI agent (Cursor); original performer historical) |
 | Builder | `agent/articles_registry_xlsx.py` via `python -m agent articles-daily` |
 
 ## Google Sheet (mirror)

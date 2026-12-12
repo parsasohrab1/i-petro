@@ -245,7 +245,10 @@ def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
     assert ws.sheet_view.rightToLeft is True
     assert ws["A1"].value == "نام مقاله"
     assert "اقدام لازم" in [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
-    assert "مسئول اصلاح" in [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
+    headers = [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
+    assert "مسئول اصلاح" in headers
+    assert "نتیجه اصلاح" in headers
+    assert "نام انجام‌دهنده مقاله" in headers
     assert ws.auto_filter.ref
     assert ws.freeze_panes == "A2"
     status_col = [ws.cell(1, c).value for c in range(1, ws.max_column + 1)].index("وضعیت مقاله") + 1

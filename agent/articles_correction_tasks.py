@@ -1,8 +1,8 @@
 """Idempotent correction tasks for rejected / journal-change / sent-back articles.
 
-Rule: the SAME original performer (نام انجام‌دهنده) owns every corrective
-resubmission. Tasks live in the articles worklist layer and are mirrored for
-Excel + optional platform import.
+Rule: corrective work is executed by the AI agent (Cursor). No person is
+assigned as correction owner. The original manuscript performer
+(نام انجام‌دهنده) is retained only as a historical field.
 
 Tracker-owned source of truth while audit_lock is ON:
   data/articles_correction_tasks.json
@@ -10,7 +10,7 @@ Tracker-owned source of truth while audit_lock is ON:
 When audit_lock is OFF, the same list is mirrored onto
   data/articles_worklist.json → correction_tasks
 without rewriting audit status fields on queue items except linking
-correction_task_id / assignee when missing.
+correction_task_id (never assigning a human for corrections).
 """
 from __future__ import annotations
 
@@ -29,6 +29,8 @@ STATUS_AWAITING_REG = "در انتظار ثبت"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
 STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
 DEFAULT_AUTHOR = "Mohammad Parsa Sohrabi"
+CORRECTION_EXECUTOR = "AI agent (Cursor)"
+RULE_AI_AGENT = "ai_agent_executes_corrections_original_performer_historical"
 
 CORRECTION_TASKS = DATA_DIR / "articles_correction_tasks.json"
 WORKLIST = DATA_DIR / "articles_worklist.json"
@@ -40,7 +42,7 @@ TASK_DONE = "بسته"
 TASK_OPEN_EN = "open"
 TASK_DONE_EN = "done"
 
-# Display-name → optional platform member id (assignee_name always set).
+# Historical performer display-name → optional platform member id (not used for corrections).
 PERFORMER_MEMBER_IDS: dict[str, str] = {
     "Mohammad Parsa Sohrabi": "u_wkYVENUWhKHbzAbbeiMiOg",
     "محمد پارسا سهرابی": "u_wkYVENUWhKHbzAbbeiMiOg",
@@ -110,12 +112,15 @@ def portal_mutates_for(row: dict) -> list[str]:
 
 
 def needs_correction_task(row: dict) -> bool:
-    """True when the article must be corrected/resubmitted by the original performer.
+    """True when the article still needs corrective / portal follow-up.
 
     Exact portal mutates always need action (e.g. withdraw a cover-letter submission).
+    Slice outcomes marked do-not-resubmit do not need a new correction task.
     Otherwise trust classified registered/review — do not open from inherited sent-back noise.
     True sent-back/transfer rows classify as awaiting and still get tasks.
     """
+    if is_registered_clean(row):
+        return False
     if portal_mutates_for(row):
         return True
     status = row.get("article_status") or ""
@@ -128,9 +133,22 @@ def needs_correction_task(row: dict) -> bool:
     return False
 
 
+OUTCOME_REGISTERED = "already registered / do not resubmit"
+
+
 def is_registered_clean(row: dict) -> bool:
-    """Close only when registered/review and no outstanding portal mutate actions."""
-    return row.get("article_status") == STATUS_REGISTERED_REVIEW and not portal_mutates_for(row)
+    """Close when registered/review (no portal mutates) or slice outcome says do-not-resubmit.
+
+    Slice do-not-resubmit wins over inherited portal_mutate noise on the same product family.
+    """
+    outcome = _norm(row.get("correction_outcome")).lower()
+    if outcome == OUTCOME_REGISTERED or "do not resubmit" in outcome:
+        return True
+    if portal_mutates_for(row):
+        return False
+    if row.get("article_status") == STATUS_REGISTERED_REVIEW:
+        return True
+    return False
 
 
 def prefer_task(existing: Optional[dict], candidate: dict) -> dict:
@@ -215,14 +233,41 @@ def due_date_iso(days: int = 7) -> str:
     return (datetime.now(timezone.utc).astimezone() + timedelta(days=days)).date().isoformat()
 
 
+def _historical_performer(row: dict, existing: Optional[dict] = None) -> str:
+    """Original manuscript performer — never the correction executor."""
+    for source in (
+        (existing or {}).get("original_performer"),
+        row.get("original_performer"),
+        row.get("performer"),
+    ):
+        name = _norm(source)
+        if name and name != CORRECTION_EXECUTOR:
+            return name
+    # Legacy tasks stored the human in assignee_name before AI-agent ownership.
+    legacy = _norm((existing or {}).get("assignee_name"))
+    if legacy and legacy != CORRECTION_EXECUTOR:
+        return legacy
+    return DEFAULT_AUTHOR
+
+
 def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     article_id = _norm(row.get("id")) or evidence_id_for(row) or "unknown"
     tid = (existing or {}).get("id") or task_id_for(article_id)
-    performer = _norm(row.get("performer")) or _norm((existing or {}).get("assignee_name")) or DEFAULT_AUTHOR
-    # Never reassign away from the original performer once set.
-    if existing and _norm(existing.get("assignee_name")):
-        performer = _norm(existing.get("assignee_name"))
+    original_performer = _historical_performer(row, existing)
+    outcome = _norm(row.get("correction_outcome") or (existing or {}).get("correction_outcome"))
+    portal_action = _norm(row.get("portal_action_exact") or (existing or {}).get("portal_action_exact"))
+    remaining_gaps = _norm(row.get("remaining_gaps") or (existing or {}).get("remaining_gaps"))
+    target_journal = _norm(row.get("target_journal") or row.get("journal") or (existing or {}).get("target_journal"))
+    pack_path = _norm(row.get("pack_path") or (existing or {}).get("pack_path"))
+    # Seed outcome onto the row so close/need helpers see slice results.
+    if outcome and not row.get("correction_outcome"):
+        row = {**row, "correction_outcome": outcome}
     action = required_action_for(row)
+    # Prefer slice-preserved required_action when present and outcome is set.
+    if outcome and _norm((existing or {}).get("required_action")):
+        # Keep portal / monitor wording from the slice sync for outcome rows.
+        if outcome == OUTCOME_REGISTERED or portal_action or outcome.startswith("ready"):
+            action = _norm((existing or {}).get("required_action")) or action
     registered = is_registered_clean(row)
     status = TASK_DONE if registered else TASK_OPEN
     status_en = TASK_DONE_EN if registered else TASK_OPEN_EN
@@ -246,17 +291,31 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
             opened_for = ACTION_TECH
         else:
             opened_for = action
+    next_step = _norm((existing or {}).get("next_step")) if outcome else ""
+    if not next_step:
+        next_step = next_step_for(row, action)
+        if outcome:
+            next_step = outcome if not portal_action else f"{outcome} · {portal_action}"
+            if remaining_gaps and remaining_gaps not in next_step:
+                next_step = f"{next_step} · gaps: {remaining_gaps}"
     task = {
         "id": tid,
         "article_id": article_id,
         "title": _norm(row.get("title")) or article_id,
-        "journal": _norm(row.get("journal")),
+        "journal": target_journal or _norm(row.get("journal")),
         "reg": reg_value,
-        "assignee_name": performer,
-        "assignee": PERFORMER_MEMBER_IDS.get(performer, (existing or {}).get("assignee") or ""),
+        # Correction executor is always the AI agent — never a person.
+        "assignee_name": CORRECTION_EXECUTOR,
+        "assignee": "",
+        "original_performer": original_performer,
         "required_action": action,
         "opened_for": opened_for,
-        "next_step": next_step_for(row, action),
+        "next_step": next_step,
+        "correction_outcome": outcome,
+        "portal_action_exact": portal_action,
+        "remaining_gaps": remaining_gaps,
+        "target_journal": target_journal,
+        "pack_path": pack_path,
         "evidence_id": evidence,
         "stage": stage_label_for(row),
         "article_status": row.get("article_status") or "",
@@ -267,6 +326,7 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
         "related_record_type": "article",
         "related_record_id": article_id,
         "source": "articles_daily_correction_sync",
+        "executed_by": CORRECTION_EXECUTOR,
         "created": (existing or {}).get("created") or now,
         "updated": now,
     }
@@ -317,11 +377,15 @@ def sync_correction_tasks(
     seen_task_ids: set[str] = set()
 
     def _attach(row: dict, task: dict) -> None:
-        row["correction_owner"] = task["assignee_name"]
+        row["correction_owner"] = CORRECTION_EXECUTOR
+        row["original_performer"] = task.get("original_performer") or row.get("performer") or DEFAULT_AUTHOR
         row["correction_task_id"] = task["id"]
         row["correction_task_status"] = task["status"]
-        row["next_action"] = task["required_action"]
-        row["action_owner_stage"] = f"{task['assignee_name']} / {task.get('stage') or '—'}"
+        row["correction_outcome"] = task.get("correction_outcome") or row.get("correction_outcome") or ""
+        row["portal_action_exact"] = task.get("portal_action_exact") or row.get("portal_action_exact") or ""
+        row["remaining_gaps"] = task.get("remaining_gaps") or row.get("remaining_gaps") or ""
+        row["next_action"] = task.get("next_step") or task["required_action"]
+        row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / {task.get('stage') or '—'}"
         row["evidence_id"] = task["evidence_id"]
         row["handled"] = HANDLED_FROM_TASK(task)
 
@@ -330,12 +394,24 @@ def sync_correction_tasks(
         if not aid:
             continue
         reg_key = manuscript_reg_key(row)
-        need = needs_correction_task(row)
         existing = (
             by_article.get(aid)
             or (by_reg.get(reg_key) if reg_key else None)
             or by_id.get(task_id_for(aid))
         )
+        # Carry slice outcomes from prior sync onto the row before need/close checks.
+        if existing:
+            for key in (
+                "correction_outcome",
+                "portal_action_exact",
+                "remaining_gaps",
+                "target_journal",
+                "pack_path",
+                "original_performer",
+            ):
+                if existing.get(key) and not row.get(key):
+                    row[key] = existing[key]
+        need = needs_correction_task(row)
         # Avoid creating a second open task for the same manuscript id/reg.
         if existing and existing.get("id") in seen_task_ids:
             # Another row already owns this task; just attach.
@@ -368,12 +444,18 @@ def sync_correction_tasks(
             opened_for = _norm(existing.get("opened_for") or existing.get("required_action"))
             # Portal-only opens close once mutates clear (need becomes false). Keep
             # reject/journal/sent-back tasks open through awaiting resubmit.
-            keep_open = (row.get("article_status") or "") == STATUS_AWAITING_REG and opened_for in {
-                ACTION_TECH,
-                ACTION_JOURNAL,
-                ACTION_SENT_BACK,
-            }
-            if keep_open and not is_registered_clean(row):
+            # Never keep open when slice outcome already says do-not-resubmit.
+            keep_open = (
+                (row.get("article_status") or "") == STATUS_AWAITING_REG
+                and opened_for
+                in {
+                    ACTION_TECH,
+                    ACTION_JOURNAL,
+                    ACTION_SENT_BACK,
+                }
+                and not is_registered_clean(row)
+            )
+            if keep_open:
                 task["status"] = TASK_OPEN
                 task["status_en"] = TASK_OPEN_EN
                 task.pop("closed_at", None)
@@ -401,7 +483,7 @@ def sync_correction_tasks(
         task = build_task_from_row(row, existing=existing)
         if not existing:
             created += 1
-            created_by_performer[task["assignee_name"]] += 1
+            created_by_performer[CORRECTION_EXECUTOR] += 1
         else:
             updated += 1
             if existing.get("status") == TASK_DONE and task["status"] == TASK_OPEN:
@@ -461,7 +543,8 @@ def sync_correction_tasks(
     payload = {
         "updated": _now(),
         "source": "articles_daily_correction_sync",
-        "rule": "same_original_performer_must_correct_and_resubmit",
+        "rule": RULE_AI_AGENT,
+        "correction_executor": CORRECTION_EXECUTOR,
         "count": len(tasks),
         "open": sum(1 for t in tasks if t.get("status") == TASK_OPEN),
         "closed": sum(1 for t in tasks if t.get("status") == TASK_DONE),
@@ -490,11 +573,14 @@ def sync_correction_tasks(
         t = by_aid.get(aid)
         if not t:
             continue
-        row["correction_owner"] = t.get("assignee_name") or row.get("performer")
+        row["correction_owner"] = CORRECTION_EXECUTOR
+        row["original_performer"] = t.get("original_performer") or row.get("performer")
         row["correction_task_id"] = t.get("id")
         row["correction_task_status"] = t.get("status")
+        row["correction_outcome"] = t.get("correction_outcome") or row.get("correction_outcome") or ""
+        row["portal_action_exact"] = t.get("portal_action_exact") or row.get("portal_action_exact") or ""
         if not row.get("next_action"):
-            row["next_action"] = t.get("required_action")
+            row["next_action"] = t.get("next_step") or t.get("required_action")
         if not row.get("evidence_id"):
             row["evidence_id"] = t.get("evidence_id")
         if not row.get("handled"):
@@ -541,10 +627,17 @@ def mirror_into_worklist(tasks: list[dict], worklist_path: Path = WORKLIST) -> b
             continue
         item["correction_task_id"] = t["id"]
         item["correction_task_status"] = t["status"]
-        # Keep existing assignee if set; otherwise set to original performer.
-        if not item.get("assignee"):
-            item["assignee"] = t.get("assignee_name")
+        item["correction_executor"] = CORRECTION_EXECUTOR
+        item["original_performer"] = t.get("original_performer") or item.get("original_performer")
+        # Do not assign corrections to any person.
+        if item.get("assignee") in {
+            "Mohammad Parsa Sohrabi",
+            "محمد پارسا سهرابی",
+            PERFORMER_MEMBER_IDS.get("Mohammad Parsa Sohrabi"),
+        }:
+            item["assignee"] = ""
         item["correction_required_action"] = t.get("required_action")
+        item["correction_outcome"] = t.get("correction_outcome") or ""
         item["correction_evidence_id"] = t.get("evidence_id")
     _save(worklist_path, wl)
     return True
@@ -569,13 +662,15 @@ def export_platform_tasks(tasks: list[dict], export_dir: Path | None = None) -> 
             "desc": (
                 f"اقدام لازم: {t.get('required_action')}\n"
                 f"گام بعدی: {t.get('next_step')}\n"
+                f"نتیجه اصلاح: {t.get('correction_outcome') or '—'}\n"
                 f"شناسه شواهد: {t.get('evidence_id')}\n"
                 f"ژورنال: {t.get('journal')}\n"
                 f"وضعیت مقاله: {t.get('article_status')}\n"
-                f"قانون: اصلاح و ارسال مجدد فقط توسط انجام‌دهندهٔ اصلی ({t.get('assignee_name')})."
+                f"انجام‌دهندهٔ تاریخی: {t.get('original_performer') or '—'}\n"
+                f"قانون: اصلاح توسط {CORRECTION_EXECUTOR}؛ به هیچ شخصی assign نمی‌شود."
             ),
-            "assignee": t.get("assignee") or "",
-            "assignee_name": t.get("assignee_name") or "",
+            "assignee": "",
+            "assignee_name": CORRECTION_EXECUTOR,
             "status": "todo",
             "priority": "high",
             "type": "task",
@@ -628,19 +723,22 @@ def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> li
                     if row.get("article_status") == STATUS_REGISTERED_REVIEW and not row.get("pending")
                     else "انجام‌نشده"
                 )
-            if not row.get("correction_owner"):
-                row["correction_owner"] = (
-                    _norm(row.get("performer"))
-                    if needs_correction_task(row)
-                    else ""
-                )
+            if needs_correction_task(row):
+                row["correction_owner"] = CORRECTION_EXECUTOR
+            elif not row.get("correction_owner"):
+                row["correction_owner"] = ""
+            if not row.get("original_performer"):
+                row["original_performer"] = _norm(row.get("performer")) or DEFAULT_AUTHOR
             continue
-        row["correction_owner"] = t.get("assignee_name") or row.get("performer")
+        row["correction_owner"] = CORRECTION_EXECUTOR
+        row["original_performer"] = t.get("original_performer") or row.get("performer") or DEFAULT_AUTHOR
         row["correction_task_id"] = t.get("id")
         row["correction_task_status"] = t.get("status")
-        row["next_action"] = t.get("required_action") or row.get("next_action")
+        row["correction_outcome"] = t.get("correction_outcome") or row.get("correction_outcome") or ""
+        row["portal_action_exact"] = t.get("portal_action_exact") or row.get("portal_action_exact") or ""
+        row["next_action"] = t.get("next_step") or t.get("required_action") or row.get("next_action")
         row["action_owner_stage"] = (
-            f"{t.get('assignee_name') or row.get('performer') or '—'} / {t.get('stage') or stage_label_for(row) or '—'}"
+            f"{CORRECTION_EXECUTOR} / {t.get('stage') or stage_label_for(row) or '—'}"
         )
         row["evidence_id"] = t.get("evidence_id") or evidence_id_for(row)
         row["handled"] = HANDLED_FROM_TASK(t)

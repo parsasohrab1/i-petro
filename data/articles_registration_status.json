@@ -9,7 +9,7 @@
     "journal": "IEEE JSTARS",
     "special_issue": "Foundation Models and Multi-Source Remote Sensing for Water Resources"
   },
-  "updated": "2026-12-12T13:15+03:30",
+  "updated": "2026-12-12T09:36+00:00",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -229,7 +229,7 @@
       "em_status": "Incomplete submission"
     }
   ],
-  "report_fa": "پاس پورتال ۱۲ دسامبر: CO2/Gas/UAVGuard/HydroGuard/Fuel/LoadRecal-ENB/EAAI/HydroGate با ادیتور یا Submitted. HVAC ENB-10852 و NOx ENB-10855 رد پورتال. ControlTune هنوز JGGC-01308 With Editor. NPP: 02604 رد؛ 02660 Submitted کاورلتر؛ NED Waiting Approval. IJEPES/JMGM Sent Back تأیید شد.",
+  "report_fa": "پاس پورتال ۱۲ دسامبر: CO2/Gas/UAVGuard/HydroGuard/Fuel/LoadRecal-ENB/EAAI/HydroGate با ادیتور یا Submitted. HVAC ENB-10852 و NOx ENB-10855 رد پورتال. ControlTune هنوز JGGC-01308 With Editor. NPP: 02604 رد؛ 02660 Submitted کاورلتر؛ NED Waiting Approval. IJEPES/JMGM Sent Back تأیید شد.\n\n[Dec-12 Asia/Tehran] AI-agent corrections synced from slices A–D. Executor=AI agent (Cursor). Ready=29 · Do-not-resubmit=19 · Portal-blocked=14. No portal Submit. ControlTune JPC draft untouched for final Submit.\n\n[Dec-12 Asia/Tehran] AI-agent corrections synced from slices A–D. Executor=AI agent (Cursor). Ready=29 · Do-not-resubmit=19 · Portal-blocked=14. No portal Submit. ControlTune JPC draft untouched for final Submit.",
   "any_fully_registered_this_session": true,
   "pending": {
     "JHE": "EM jrnheeng under development"
@@ -273,5 +273,641 @@
   "removed_from_agent_queue_at": "2026-12-07T19:14+03:30",
   "pending_user_confirms": "See mutate_actions in articles_revive_queue.json — remaining: 1A withdraw confirm, 1C JPC Submit after that, 11 JMGM, 12 WRENG",
   "revive_file": "data/articles_revive_queue.json",
-  "portal_verified": "2026-12-12T13:15+03:30"
+  "portal_verified": "2026-12-12T13:15+03:30",
+  "correction_executor": "AI agent (Cursor)",
+  "correction_sync_dec12": {
+    "do_not_resubmit": [
+      {
+        "article_id": "APEN-D-26-31176",
+        "reg": "APEN-D-26-31176",
+        "journal": "Gas Science and Engineering (JGSE-D-26-02603)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/gas-apen-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Decline APEN transfers only",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "IJEPES-LoadRecal",
+        "reg": "IJEPES-LOADRECAL",
+        "journal": "Energy & Buildings (ENB-D-26-10856)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/apen-load-recal/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "User abandon/remove IJEPES Sent Back",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "JFUE-D-26-16198",
+        "reg": "JFUE-D-26-16198",
+        "journal": "Fuel (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/fuel-propane-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "User delete Incomplete duplicate",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hydrology-4687792",
+        "reg": "HYDROLOGY-4687792",
+        "journal": "Journal of Hydrology (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/hydrogate-streamflow-gating` (+ `META-SLICE-A.json`)",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not resubmit; monitor JoH",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "machines-4711156",
+        "reg": "MACHINES-4711156",
+        "journal": "Measurement (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/hydroguard-hydraulic-diagnosis` (+ `META-SLICE-A.json`)",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not resubmit; monitor Measurement",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hydroguard-hydraulic-diagnosis",
+        "reg": "HYDROGUARD-HYDRAULIC-DIAGNOSIS",
+        "journal": "Measurement",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/hydroguard-hydraulic-diagnosis`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not resubmit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ENGEOS-D-26-00436",
+        "reg": "ENGEOS-D-26-00436",
+        "journal": "Computers and Geosciences (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`stratguard-facies-energy-geoscience/` (META-REGISTRATION.json)",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not open second PG track while CAGEO active",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-14095",
+        "reg": "ADVEI-D-26-14095",
+        "journal": "Measurement `MEAS-D-26-26938`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`uavguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "None for resubmit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-14033",
+        "reg": "ADVEI-D-26-14033",
+        "journal": "IJGGC `JGGC-D-26-01307`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`co2-storage-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "None for resubmit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADWR-D-26-02170",
+        "reg": "ADWR-D-26-02170",
+        "journal": "Journal of Hydrology `HYDROL90703`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`hydrogate-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not open second JoH / do not use 20-adwr-jhe stub",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ai-4753624",
+        "reg": "AI-4753624",
+        "journal": "Energy Reports `EGYR-D-26-05441`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`terminals-inventory-conformal/`",
+        "portal_action_exact": "",
+        "remaining_gaps": "None for resubmit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hydrogate-streamflow-gating",
+        "reg": "HYDROGATE-STREAMFLOW-GATING",
+        "journal": "Journal of Hydrology `HYDROL90703`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`hydrogate-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Same as ADWR row",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "GEOEN47559",
+        "reg": "GEOEN47559",
+        "journal": "Energy Reports `EGYR-D-26-05440`",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`eorscreen-field-sets/`",
+        "portal_action_exact": "",
+        "remaining_gaps": "None for resubmit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "amiajnl-2026-021633",
+        "reg": "AMIAJNL-2026-021633",
+        "journal": "JAMIA",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/persian-discharge-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not second-submit; wait for decision/Sent Back",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "jpse-inventory",
+        "reg": "JPSE-D-26-00829",
+        "journal": "Energy Reports (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/terminals-inventory-conformal`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Monitor only",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "EGY-D-26-28952",
+        "reg": "EGY-D-26-28952",
+        "journal": "Gas Science and Engineering (active)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/gas-apen-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Decline APEN transfers (user)",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ENB-D-26-10504",
+        "reg": "ENB-D-26-10504",
+        "journal": "Energy Reports (active EGYR-D-26-05442)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/cityenergy-previous-year/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not resubmit ENB/JoBE",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "APEN-D-26-30105 · APEN-D-26-30617",
+        "reg": "APEN-D-26-30105 · APEN-D-26-30617",
+        "journal": "Energy & Buildings (ENB-D-26-10856)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/apen-load-recal/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Abandon IJEPES if still open",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "APEN-D-26-30105",
+        "reg": "APEN-D-26-30105",
+        "journal": "Energy & Buildings (ENB-D-26-10856)",
+        "outcome": "already registered / do not resubmit",
+        "pack_path": "`/workspace/apen-load-recal/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Same as LoadRecal",
+        "executed_by": "AI agent (Cursor)"
+      }
+    ],
+    "ready_to_register": [
+      {
+        "article_id": "ward-census-advei",
+        "reg": "ADVEI-D-26-13653",
+        "journal": "BMC Health Services Research",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/ward-census-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Real HIS data for TRL5; Decline AEI transfer",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "persian-discharge-jbi",
+        "reg": "JBI-26-4453",
+        "journal": "International Journal of Medical Informatics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/persian-discharge-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Optional alt hosts (Biomedical Semantics / LRE)",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "enb-nox-10855",
+        "reg": "ENB-D-26-10855",
+        "journal": "Fuel",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/gasturbine-fuel-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Clean MEAS Incomplete duplicates; avoid dual host",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "MEDIA-D-26-04616",
+        "reg": "MEDIA-D-26-04616",
+        "journal": "Medical Image Analysis",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/media-imagingqc-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Upload only if portal requests; same MS#",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "barekat-crmethods",
+        "reg": "BAREKAT-CRMETHODS",
+        "journal": "BMC Genomics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/barekat-genomics-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Deeper held-out benchmarks still desirable",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "tumour-conformal-advei",
+        "reg": "ADVEI-D-26-14021",
+        "journal": "Briefings in Bioinformatics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/tumour-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Decline AEI transfer; optional multi-omics later",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "gridguard",
+        "reg": "EPSR-D-26-12747",
+        "journal": "IEEE Access",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/gridguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "No field PMU data; product repo shallow/empty of new results",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "CISESI-2026-12-0189",
+        "reg": "CISESI-2026-12-0189",
+        "journal": "Computing in Science and Engineering (IEEE)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/cisesi-caldrift-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Replace under same CISESI#; no new submission",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-13719",
+        "reg": "ADVEI-D-26-13719",
+        "journal": "Journal of Water Resources Planning and Management (ASCE)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/damops-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "ASCE portal login separate; do not resubmit JoH framing",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-13970",
+        "reg": "ADVEI-D-26-13970",
+        "journal": "IEEE Access",
+        "outcome": "ready to register",
+        "pack_path": "`gridguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "No field PMU/SCADA; decline open AEI transfers",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "AIIM-D-26-07903",
+        "reg": "AIIM-D-26-07903",
+        "journal": "BMC Medical Informatics and Decision Making (alt JMS)",
+        "outcome": "ready to register",
+        "pack_path": "`telecare-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Still TRL4 synthetic; avoid dual if JMS amendment open",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "97649",
+        "reg": "97649",
+        "journal": "Journal of Medical Systems",
+        "outcome": "ready to register",
+        "pack_path": "`claimsguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "TRL4 synthetic only; needs real claims for TRL5",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "97653",
+        "reg": "97653",
+        "journal": "JMIR Medical Informatics",
+        "outcome": "ready to register",
+        "pack_path": "`smart-triage-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "TRL4; reference labels rule-derived — not nurse validity",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "97690",
+        "reg": "97690",
+        "journal": "BMC Medical Informatics and Decision Making",
+        "outcome": "ready to register",
+        "pack_path": "`hai-sentinel-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "TRL4 synthetic cultures only",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "97692",
+        "reg": "97692",
+        "journal": "Journal of Medical Systems",
+        "outcome": "ready to register",
+        "pack_path": "`pgx-jimh-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "CPIC tables not re-run in this VM; numbers from prior equity MS",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ENVSOFT-D-26-04512",
+        "reg": "ENVSOFT-D-26-04512",
+        "journal": "Journal of Hydroinformatics",
+        "outcome": "ready to register",
+        "pack_path": "`leakgraph-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "L-Town simulation only — not field network",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hvac-enb",
+        "reg": "ENB-D-26-10852",
+        "journal": "BSERT (alt JoBE)",
+        "outcome": "ready to register",
+        "pack_path": "`hvac-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Assumed opening hours; no intervention/savings claim",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "jimh-batch",
+        "reg": "JIMH-BATCH",
+        "journal": "JMS / BMC MIDM / JMIR MI (per pack)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/claimsguard-upload/برای-ثبت`, `/workspace/hai-sentinel-upload/برای-ثبت`, `/workspace/smart-triage-upload/برای-ثبت`, `/workspace/pgx-jimh-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "ClaimsGuard still needs real claims for TRL5; HAI/triage remain synthetic TRL4",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ESWA-D-26-47625",
+        "reg": "ESWA-D-26-47625",
+        "journal": "Journal of Hydroinformatics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/leakgraph-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Simulation-only; not field network",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "CR-METHODS-D-26-00833",
+        "reg": "CR-METHODS-D-26-00833",
+        "journal": "BMC Genomics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/barekat-genomics-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Deeper held-out real-cohort benchmarks still needed",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "omicsguard",
+        "reg": "OMICSGUARD",
+        "journal": "Briefings in Bioinformatics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Optional BMC Bioinformatics alt",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "pr-2026-011017",
+        "reg": "PR-2026-011017",
+        "journal": "Briefings in Bioinformatics",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Same as omicsguard",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "mrna-delivery-advei",
+        "reg": "ADVEI-D-26-13657",
+        "journal": "Journal of Controlled Release",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/mrna-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Literature review only; no new experiments; product repo empty",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "JMADE-D-26-08860",
+        "reg": "JMADE-D-26-08860",
+        "journal": "International Journal of Pharmaceutics (Subscription)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/ipind-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Delete JMADE Incomplete; do not pay APC; 100 ns MD gate unmet (honest)",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ENB-D-26-10731",
+        "reg": "ENB-D-26-10731",
+        "journal": "Building Services Engineering Research & Technology",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/hvac-bsert-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Do not return to ENB same framing",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "telecare-aiim",
+        "reg": "TELECARE-AIIM",
+        "journal": "BMC Medical Informatics and Decision Making",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/telecare-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Synthetic validation only; avoid dual with open JMS amendment",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-14005",
+        "reg": "ADVEI-D-26-14005",
+        "journal": "International Journal of Pharmaceutics (Subscription)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/ipind-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Same as JMADE row",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ilift-3w-geoen",
+        "reg": "GEOEN47720",
+        "journal": "Journal of Petroleum Science and Engineering",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/ilift-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Optional SPE Journal / C&G alt",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "damops",
+        "reg": "HYDROL90741",
+        "journal": "Journal of Water Resources Planning and Management (ASCE)",
+        "outcome": "ready to register",
+        "pack_path": "`/workspace/damops-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "TRL4 retrospective; ASCE login separate; do not resubmit JoH framing",
+        "executed_by": "AI agent (Cursor)"
+      }
+    ],
+    "blocked_on_portal": [
+      {
+        "article_id": "NETJOURNAL-D-26-02660",
+        "reg": "NETJOURNAL-D-26-02660",
+        "journal": "Annals of Nuclear Energy",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/npp-hmi-upload/برای-ثبت`",
+        "portal_action_exact": "User Withdraw 02660 + Unsubmit NED before new submit",
+        "remaining_gaps": "User Withdraw 02660 + Unsubmit NED before new submit",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-14089",
+        "reg": "ADVEI-D-26-14089",
+        "journal": "Journal of Process Control",
+        "outcome": "blocked on portal action",
+        "pack_path": "`controltune-upload/برای-ثبت`",
+        "portal_action_exact": "Withdraw `JGGC-D-26-01308` then register jprocont",
+        "remaining_gaps": "Withdraw `JGGC-D-26-01308` then register jprocont",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "controltune",
+        "reg": "JGGC-D-26-01308",
+        "journal": "Journal of Process Control",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/controltune-upload/برای-ثبت`",
+        "portal_action_exact": "User Withdraw JGGC then register JPC",
+        "remaining_gaps": "User Withdraw JGGC then register JPC",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "npp-anucene-prior",
+        "reg": "ANUCENE-D-26-01912",
+        "journal": "Progress in Nuclear Energy",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/npp-hmi-upload/برای-ثبت`",
+        "portal_action_exact": "User Unsubmit NED + Withdraw 02660 before new submit; no plant/operator field data",
+        "remaining_gaps": "User Unsubmit NED + Withdraw 02660 before new submit; no plant/operator field data",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hqca-cibm",
+        "reg": "HQCA-CIBM",
+        "journal": "Journal of Molecular Graphics and Modelling",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/hqca-jmgm-upload/برای-ثبت`",
+        "portal_action_exact": "User complete JMGM Sent Back → Build PDF → Approve",
+        "remaining_gaps": "User complete JMGM Sent Back → Build PDF → Approve",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "CIBM-D-26-07889",
+        "reg": "CIBM-D-26-07889",
+        "journal": "JMGM (via transfer)",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/hqca-jmgm-upload/برای-ثبت`",
+        "portal_action_exact": "Same as hqca-jmgm",
+        "remaining_gaps": "Same as hqca-jmgm",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "hqca-jmgm",
+        "reg": "HQCA-JMGM",
+        "journal": "Journal of Molecular Graphics and Modelling",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/hqca-jmgm-upload/برای-ثبت`",
+        "portal_action_exact": "Portal Edit/Approve by user",
+        "remaining_gaps": "Portal Edit/Approve by user",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "JMADE-Incomplete-IPIND",
+        "reg": "JMADE-INCOMPLETE-IPIND",
+        "journal": "(cleanup only)",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/ipind-upload/برای-ثبت`",
+        "portal_action_exact": "User delete JMADE Incomplete",
+        "remaining_gaps": "User delete JMADE Incomplete",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ipind",
+        "reg": "JMADE-D-26-08860",
+        "journal": "International Journal of Pharmaceutics (Subscription)",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/ipind-upload/برای-ثبت`",
+        "portal_action_exact": "Do not pay JMADE APC; 100 ns MD gate unmet (honest)",
+        "remaining_gaps": "Do not pay JMADE APC; 100 ns MD gate unmet (honest)",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "wreng-8084",
+        "reg": "WRENG-8084",
+        "journal": "Journal of Water Resources Planning and Management (complete Sent Back)",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/leakgraph-upload/برای-ثبت`",
+        "portal_action_exact": "User/ASCE login to Edit Sent Back; simulation-only (not field)",
+        "remaining_gaps": "User/ASCE login to Edit Sent Back; simulation-only (not field)",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "NETJOURNAL-D-26-02604",
+        "reg": "NETJOURNAL-D-26-02604",
+        "journal": "Annals of Nuclear Energy",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/npp-hmi-upload/برای-ثبت`",
+        "portal_action_exact": "User Unsubmit NED + Withdraw 02660 before new submit; no plant/operator data",
+        "remaining_gaps": "User Unsubmit NED + Withdraw 02660 before new submit; no plant/operator data",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "JMGM-HQCA",
+        "reg": "JMGM-HQCA",
+        "journal": "Journal of Molecular Graphics and Modelling",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/hqca-jmgm-upload/برای-ثبت`",
+        "portal_action_exact": "User Edit → Build PDF → Approve",
+        "remaining_gaps": "User Edit → Build PDF → Approve",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "ADVEI-D-26-14006",
+        "reg": "ADVEI-D-26-14006",
+        "journal": "Annals of Nuclear Energy",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/npp-hmi-upload/برای-ثبت`",
+        "portal_action_exact": "Same as NET 02604 row",
+        "remaining_gaps": "Same as NET 02604 row",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "JGGC-D-26-01308",
+        "reg": "JGGC-D-26-01308",
+        "journal": "Journal of Process Control",
+        "outcome": "blocked on portal action",
+        "pack_path": "`/workspace/controltune-upload/برای-ثبت`",
+        "portal_action_exact": "User must Withdraw JGGC-D-26-01308 then register JPC",
+        "remaining_gaps": "User must Withdraw JGGC-D-26-01308 then register JPC",
+        "executed_by": "AI agent (Cursor)"
+      }
+    ],
+    "needs_honest_data": [],
+    "manuscripts_prs_merged": [
+      "#3",
+      "#4",
+      "#5",
+      "#6"
+    ]
+  }
 }

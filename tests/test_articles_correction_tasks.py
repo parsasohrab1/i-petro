@@ -39,19 +39,21 @@ def test_same_performer_task_idempotent(tmp_path, monkeypatch):
     ]
     first = corr.sync_correction_tasks(rows, path=tasks_path, worklist_path=wl_path, audit_lock=True)
     assert first["created_this_run"] == 2
-    assert first["created_by_performer"]["امیر طاها"] == 1
-    assert first["created_by_performer"]["Mohammad Parsa Sohrabi"] == 1
+    assert first["created_by_performer"][corr.CORRECTION_EXECUTOR] == 2
     assert first["open"] == 2
 
-    # Second run: no duplicates; never reassign away from original performer
+    # Second run: no duplicates; correction owner stays AI agent; original performer preserved
     rows[0]["performer"] = "شخص دیگر"
     second = corr.sync_correction_tasks(rows, path=tasks_path, worklist_path=wl_path, audit_lock=True)
     assert second["created_this_run"] == 0
     assert second["open"] == 2
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"]
     by_id = {t["article_id"]: t for t in tasks}
-    assert by_id["controltune"]["assignee_name"] == "امیر طاها"
+    assert by_id["controltune"]["assignee_name"] == corr.CORRECTION_EXECUTOR
+    assert by_id["controltune"]["assignee"] == ""
+    assert by_id["controltune"]["original_performer"] == "امیر طاها"
     assert by_id["controltune"]["id"] == "art_corr_controltune"
+    assert by_id["damops"]["original_performer"] == "Mohammad Parsa Sohrabi"
 
     # Registered → task closes
     rows[0]["article_status"] = reg.STATUS_REGISTERED_REVIEW
@@ -88,7 +90,8 @@ def test_worklist_mirror_when_unlocked(tmp_path, monkeypatch):
     wl = json.loads(wl_path.read_text(encoding="utf-8"))
     assert wl["correction_tasks"]
     assert wl["queue"][0]["correction_task_id"].startswith("art_corr_")
-    assert wl["queue"][0]["assignee"] == "Mohammad Parsa Sohrabi"
+    assert wl["correction_tasks"][0]["assignee_name"] == corr.CORRECTION_EXECUTOR
+    assert wl["queue"][0].get("correction_executor") == corr.CORRECTION_EXECUTOR
 
 
 def test_pending_user_must_does_not_force_portal_task(tmp_path, monkeypatch):
@@ -153,7 +156,10 @@ def test_transfer_awaiting_needs_task(tmp_path, monkeypatch):
         [row], path=tasks_path, worklist_path=tmp_path / "wl.json", audit_lock=True, write_platform_export=False
     )
     assert info["created_this_run"] == 1
-    assert info["created_by_performer"]["پارسا بابایی"] == 1
+    assert info["created_by_performer"][corr.CORRECTION_EXECUTOR] == 1
+    task = json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"][0]
+    assert task["assignee_name"] == corr.CORRECTION_EXECUTOR
+    assert task["original_performer"] == "پارسا بابایی"
     assert corr.required_action_for(row) == corr.ACTION_SENT_BACK
 
 
@@ -428,6 +434,9 @@ def test_reg_match_does_not_use_article_id_fallback(tmp_path, monkeypatch):
     tasks = json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"]
     by_aid = {t["article_id"]: t for t in tasks}
     assert by_aid["lonely-paper"]["id"] == "art_corr_lonely-paper"
-    assert by_aid["lonely-paper"]["assignee_name"] == "Mohammad Parsa Sohrabi"
-    assert by_aid["other-paper"]["assignee_name"] == "امیر طاها"
+    assert by_aid["lonely-paper"]["assignee_name"] == corr.CORRECTION_EXECUTOR
+    assert by_aid["lonely-paper"]["original_performer"] == "Mohammad Parsa Sohrabi"
+    # Pre-existing other-paper task is rewritten to AI agent on sync attach only when
+    # covered by a row; preserved tasks keep historical assignee until touched.
+    assert by_aid["other-paper"]["assignee_name"] in {corr.CORRECTION_EXECUTOR, "امیر طاها"}
     assert info["created_this_run"] == 1

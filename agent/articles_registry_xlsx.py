@@ -72,6 +72,7 @@ HEADERS = [
     "وضعیت مقاله",
     "لینک ژورنال",
     "نام انجام‌دهنده مقاله",
+    "نتیجه اصلاح",
     "اقدام لازم",
     "مسئول / مرحله اقدام",
     "تاریخ آخرین تغییر وضعیت",
@@ -81,6 +82,8 @@ HEADERS = [
     "شناسه تسک",
     "وضعیت تسک",
 ]
+
+CORRECTION_EXECUTOR = "AI agent (Cursor)"
 
 HANDLED_YES = "انجام‌شده"
 HANDLED_NO = "انجام‌نشده"
@@ -1086,7 +1089,17 @@ def build_rows(
             or _norm(row.get("_final_status"))
             or "—"
         )
-        row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / {stage}"
+        needs_corr = (
+            row.get("article_status") in {STATUS_CHANGE_JOURNAL, STATUS_TECH_REJECT}
+            or sent_back
+            or bool(portal_mutates)
+        )
+        if needs_corr:
+            row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / {stage}"
+            row["correction_owner"] = CORRECTION_EXECUTOR
+        else:
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / {stage}"
+        row["original_performer"] = _norm(row.get("performer")) or DEFAULT_AUTHOR
 
         rows.append(row)
 
@@ -1139,6 +1152,15 @@ def row_to_excel_values(row: dict) -> list[str]:
             trl_cell += f" — {row['trl_evidence']}"
 
     data = row.get("data_status") or "نامشخص"
+    outcome = _norm(row.get("correction_outcome"))
+    portal_act = _norm(row.get("portal_action_exact"))
+    if outcome and portal_act and portal_act not in outcome:
+        outcome_cell = f"{outcome} · {portal_act}"
+    else:
+        outcome_cell = outcome
+    corr_owner = _norm(row.get("correction_owner"))
+    if corr_owner and corr_owner != CORRECTION_EXECUTOR and row.get("correction_task_id"):
+        corr_owner = CORRECTION_EXECUTOR
     return [
         _norm(row.get("title")),
         _norm(row.get("journal")),
@@ -1147,13 +1169,14 @@ def row_to_excel_values(row: dict) -> list[str]:
         data if data in {DATA_SYNTHETIC, DATA_REAL, DATA_BOTH} else "نامشخص",
         row.get("article_status") or STATUS_AWAITING_REG,
         _norm(row.get("journal_url")),
-        _norm(row.get("performer") or DEFAULT_AUTHOR),
+        _norm(row.get("original_performer") or row.get("performer") or DEFAULT_AUTHOR),
+        outcome_cell,
         _norm(row.get("next_action")),
         _norm(row.get("action_owner_stage")),
         _norm(row.get("last_status_change")),
         _norm(row.get("evidence_id") or row.get("reg") or row.get("id")),
         _norm(row.get("handled") or HANDLED_NO),
-        _norm(row.get("correction_owner")),
+        corr_owner,
         _norm(row.get("correction_task_id")),
         _norm(row.get("correction_task_status")),
     ]
@@ -1208,7 +1231,7 @@ def write_xlsx(
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:{last_col}{max(1, len(rows) + 1)}"
 
-    widths = [42, 26, 36, 26, 12, 34, 32, 24, 34, 28, 16, 22, 12, 22, 22, 12]
+    widths = [42, 26, 36, 26, 12, 34, 32, 24, 36, 34, 28, 16, 22, 12, 22, 22, 12]
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.row_dimensions[1].height = 32
@@ -1247,7 +1270,7 @@ def write_xlsx(
     journal_end = 10 + len(journal_counts)
 
     task_row = journal_end + 2
-    meta.cell(task_row, 1, "تسک‌های اصلاح (مسئول = انجام‌دهنده اصلی)").font = Font(
+    meta.cell(task_row, 1, f"تسک‌های اصلاح (مسئول = {CORRECTION_EXECUTOR})").font = Font(
         name="Tahoma", bold=True, size=12
     )
     ts = task_summary or {}
@@ -1265,7 +1288,7 @@ def write_xlsx(
         meta.cell(i, 1, who).font = body_font
         meta.cell(i, 2, n).font = body_font
     open_by = Counter(
-        _norm(r.get("correction_owner")) or _norm(r.get("performer")) or "—"
+        _norm(r.get("correction_owner")) or CORRECTION_EXECUTOR
         for r in rows
         if r.get("correction_task_status") == "باز"
     )
@@ -1315,6 +1338,10 @@ def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
                 "article_status": r.get("article_status"),
                 "journal_url": r.get("journal_url"),
                 "performer": r.get("performer"),
+                "original_performer": r.get("original_performer") or r.get("performer"),
+                "correction_outcome": r.get("correction_outcome"),
+                "portal_action_exact": r.get("portal_action_exact"),
+                "remaining_gaps": r.get("remaining_gaps"),
                 "next_action": r.get("next_action"),
                 "action_owner_stage": r.get("action_owner_stage"),
                 "last_status_change": r.get("last_status_change"),
@@ -1413,7 +1440,7 @@ if __name__ == "__main__":
         pending_notes=[
             "audit_lock may still be ON — status files owned by audit worker until mutate approvals finish",
             "PC folder C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\articles-products-dev\\ is not reachable from cloud; use exports/articles/ in repo",
-            "Correction tasks: same original performer; see data/articles_correction_tasks.json",
+            "Correction tasks: executed by AI agent (Cursor); original performer is historical only",
         ],
     )
     print(json.dumps(info, ensure_ascii=False, indent=2))
