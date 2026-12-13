@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 17:54 Asia/Tehran",
+  "updated": "2026-12-13T05:30+00:00",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
@@ -258,12 +258,14 @@
     },
     {
       "reg": "ASOC-D-26-22354",
-      "subject": "ASOC-D-26-22354 - Confirming your submission to Applied Soft Computing Journal",
-      "bucket": "doing",
-      "stage": "submitted",
+      "subject": "Your Submission",
+      "bucket": "todo",
+      "stage": "rejected",
       "from": "editorialmanager.com",
-      "date": "2026-12-06",
-      "note": "Receipt only, status Submitted to Journal. The confirmed title is the AquiferGuard InSAR manuscript, not the scaffold-disjoint COX-2/EGFR manuscript. Co-author verification text is in the message; the submission is sole-author."
+      "date": "2026-12-12",
+      "note": "Rejected 2026-12-12 16:53 UTC. Reviewer note lists unmet criteria: scope/quality, novelty/impact on applied soft computing, and likelihood of acceptance in 2–3 rounds. Detailed comments are on the EM decision folder. Transfer offer was not accepted.",
+      "reject_reason": "Scope, novelty/impact, and review-bar criteria not met. Transfer not accepted.",
+      "title": "Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring"
     },
     {
       "reg": "IAI2027-paper-52",
@@ -360,12 +362,14 @@
     },
     {
       "reg": "JGGC-D-26-01308",
-      "subject": "Portal: Still With Editor — withdraw emailed, not confirmed",
-      "bucket": "blocked",
-      "stage": "withdraw_emailed_awaiting_office",
+      "subject": "Withdrawal processed for JGGC-D-26-01308 [261212-007342]",
+      "bucket": "done",
+      "stage": "withdrawn",
       "date": "2026-12-12",
-      "note": "Krevor emails 11+12 Dec; support ticket 261212-007342 auto-ack only. Do not Submit JPC yet.",
-      "from": "editorialmanager.com"
+      "note": "Researcher Support (Abhishek Pandey) confirmed 2026-12-12 13:36 UTC that withdrawal of JGGC-D-26-01308 was processed in the journal system. Portal not re-scraped on 13 Dec (computer use unavailable). JPC final Submit was not clicked.",
+      "from": "editorialmanager.com",
+      "reject_reason": "",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records"
     },
     {
       "reg": "JGSE-D-26-02603",
@@ -472,12 +476,12 @@
     },
     {
       "reg": "WRENG-8084",
-      "subject": "Sent Back to Author Reminder",
+      "subject": "WRENG-8084: Sent Back to Author Reminder",
       "bucket": "doing",
-      "stage": "sent_back",
+      "stage": "author_corrections",
       "from": "editorialmanager.com",
       "date": "2026-12-11",
-      "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean."
+      "note": "Sent-back reminder 2026-12-11. ASCE portal still pending username/password. No login attempted."
     },
     {
       "reg": "ANUCENE-D-26-01912",
@@ -597,6 +601,60 @@
       "date": "2026-12-12",
       "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12",
       "from": "gmail-reconcile-dec12"
+    },
+    {
+      "reg": "AIIM-D-26-08565",
+      "subject": "Decision on submission to Artificial Intelligence In Medicine",
+      "bucket": "todo",
+      "stage": "rejected",
+      "date": "2026-12-13",
+      "note": "Desk reject 2026-12-13 02:46 UTC by Editor in Chief Zhengxing Huang: not suitable for publication. Comments section empty. No reviewer report in the email.",
+      "reject_reason": "Not suitable for publication; editor comments empty (desk reject, no reviewer report).",
+      "title": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "AIIM-D-26-08566",
+      "subject": "Confirming handling editor for submission to Artificial Intelligence In Medicine",
+      "bucket": "done",
+      "stage": "handling editor",
+      "date": "2026-12-12",
+      "note": "Handling editor confirmed 2026-12-12 13:23 UTC. No decision email in this run.",
+      "title": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "ADVEI-D-26-14751",
+      "subject": "Decision on submission to Advanced Engineering Informatics",
+      "bucket": "todo",
+      "stage": "rejected",
+      "date": "2026-12-12",
+      "note": "Rejected 2026-12-12 14:03 UTC for textual overlap / duplicate-submission detection (iThenticate / Elsevier duplicate detection), not a technical-review report. Same ControlTune manuscript as JGGC-D-26-01308.",
+      "reject_reason": "Similarity with previously submitted work; duplicate-submission detection. Textual overlap beyond standard phrases.",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "JMGM-D-26-03651",
+      "subject": "Your manuscript has not been accepted for review",
+      "bucket": "todo",
+      "stage": "desk_reject",
+      "date": "2026-12-12",
+      "note": "Desk reject 2026-12-12 12:00 UTC (Kunal Roy): novelty/insight bar not met; results too premature. Transfer offer to AICHEM/CHEMPHYS/CPLETT/COMPTC/INSILI was not accepted. Deadline stated in the mail: 21 Apr 2027.",
+      "reject_reason": "Desk reject: insufficient novelty and insight; results too premature. Transfer not accepted.",
+      "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits",
+      "from": "editorialmanager.com"
+    },
+    {
+      "reg": "rs-12084984",
+      "subject": "Track the status of your submission to BMC Medical Informatics and Decision Making",
+      "bucket": "done",
+      "stage": "review",
+      "date": "2026-12-12",
+      "note": "Research Square dashboard notice 2026-12-12: manuscript under consideration at BMC Medical Informatics and Decision Making. Preprint was not posted. Login link not stored.",
+      "title": "Replication Code for Post-hoc Probability Calibration on Small Clinical Tabular Data: A Repeated Cross-Validation Study",
+      "from": "researchsquare.com"
     }
-  ]
+  ],
+  "gmail_reconcile": "2026-12-13 daily tracker (Gmail MCP, full history for checked REGs; watermarks start this run)"
 }

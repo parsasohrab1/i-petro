@@ -144,10 +144,16 @@ def build_full_daily_summary(
     user_input: list[str] = []
     if blocker.get("need"):
         user_input.append(f"portal_login: {blocker.get('need')}")
+    closed_mutate = {"done", "skipped", "done_via_email"}
     for m in mutate[:30]:
+        st = str(m.get("status") or "").lower()
+        if st in closed_mutate:
+            continue
         user_input.append(
-            f"mutate_confirm: {m.get('article') or m.get('id')} — {m.get('action')} ({m.get('reg')})"
+            f"mutate_confirm: {m.get('article') or m.get('id')} — {m.get('action')} ({m.get('reg')}) [{st or 'open'}]"
         )
+    if report.get("portal_gap"):
+        user_input.append(f"portal_gap: {report.get('portal_gap')}")
     if report.get("credential_requests_open"):
         user_input.append(f"credential_requests_open={report.get('credential_requests_open')}")
     asce = [

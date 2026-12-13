@@ -1,14 +1,157 @@
 {
-  "updated": "2026-12-12T13:15+03:30",
+  "updated": "2026-12-13T05:39+00:00",
   "credential_requests": [],
   "portal_lock": {
     "audit_lock": false,
-    "note": "Cleared after mutate pass 12 Dec: items 2–10 done; 1C JPC draft held (no final Submit until JGGC-01308 withdraw confirmed); 1A/11/12 still open. Daily tracker may write again.",
-    "updated": "2026-12-12T13:15+03:30",
-    "cleared_by": "bc-60c236a1-4e71-583e-8e72-e80de3a53507"
+    "note": "OFF since the 12 Dec mutate pass. This run did not turn it back on. Tracker wrote email/registration/worklist mirrors because the lock is off. Portal menus were not re-scraped.",
+    "updated": "2026-12-13T05:39+00:00"
   },
   "rules": [
     "Never store portal passwords in this file",
     "Never submit/withdraw/approve without explicit user confirmation"
-  ]
+  ],
+  "gmail_watermarks": {
+    "AIIM-D-26-08565": {
+      "date": "2026-12-13",
+      "message_id": "1a26d4b70bcce97e",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "AIIM-D-26-08566": {
+      "date": "2026-12-12",
+      "message_id": "1a26a6c4583a6298",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "ADVEI-D-26-14751": {
+      "date": "2026-12-12",
+      "message_id": "1a26a90ecfbf6a20",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "ASOC-D-26-22354": {
+      "date": "2026-12-12",
+      "message_id": "1a26b2c9b61af767",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JMGM-D-26-03651": {
+      "date": "2026-12-12",
+      "message_id": "1a26a2049f8382d8",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JGGC-D-26-01308": {
+      "date": "2026-12-12",
+      "message_id": "1a26a77ce0eaecb3",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "HYDROL90741": {
+      "date": "2026-12-11",
+      "message_id": "1a2674fc69bf49ea",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JMADE-D-26-08860": {
+      "date": "2026-12-11",
+      "message_id": "1a263c043f1424b9",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "WRENG-8084": {
+      "date": "2026-12-11",
+      "message_id": "1a263bf1bca046f2",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JGGC-D-26-01307": {
+      "date": "2026-12-09",
+      "message_id": "1a25a93b5f67abf4",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JGSE-D-26-02603": {
+      "date": "2026-12-10",
+      "message_id": "1a25fee22478a91b",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "MEAS-D-26-26938": {
+      "date": "2026-12-12",
+      "message_id": "1a2691f02ff48021",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "MEAS-D-26-26460": {
+      "date": "2026-12-09",
+      "message_id": "1a2584d4fc25e30c",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "JFUE-D-26-16198": {
+      "date": "2026-12-05",
+      "message_id": "1a246120087586a3",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "ENB-D-26-10856": {
+      "date": "2026-12-07",
+      "message_id": "1a250e913281bbf9",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "EPSR-D-26-12747": {
+      "date": "2026-12-11",
+      "message_id": "1a26600b67ce664c",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "EPSR-D-26-12783": {
+      "date": "2026-12-12",
+      "message_id": "1a26a1cad5030c55",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "EPSR-D-26-12785": {
+      "date": "2026-12-12",
+      "message_id": "1a26a40598642bf2",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "EAAI-26-40341": {
+      "date": "2026-12-03",
+      "message_id": "1a23d85076b3b3bc",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "HYDROL90703": {
+      "date": "2026-12-05",
+      "message_id": "1a246890fd295c34",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "NETJOURNAL-D-26-02660": {
+      "date": "2026-12-12",
+      "message_id": "1a2691e38d484d22",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "NETJOURNAL-D-26-02604": {
+      "date": "2026-12-12",
+      "message_id": "1a268d347e1e9de4",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "GEOEN47922": {
+      "date": "2026-12-12",
+      "message_id": "1a26a8432c2ff4ea",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "GEOEN47921": {
+      "date": "2026-12-12",
+      "message_id": "1a26a824255071ac",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "GEOEN47920": {
+      "date": "2026-12-12",
+      "message_id": "1a26a7be6ff96ca3",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "GEOEN47919": {
+      "date": "2026-12-12",
+      "message_id": "1a26a7a05f828496",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "GEOEN47918": {
+      "date": "2026-12-12",
+      "message_id": "1a26a74995aa1e06",
+      "updated": "2026-12-13T05:36+00:00"
+    },
+    "rs-12084984": {
+      "date": "2026-12-12",
+      "message_id": "1a26a5409baad2ae",
+      "updated": "2026-12-13T05:36+00:00"
+    }
+  },
+  "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window",
+  "portal_gap": "Elsevier Editorial Manager and ASCE were not opened. The desktop browser worker could not start (model usage limit). No submit, withdraw, approve, decline, or delete was clicked. JPC final Submit was not clicked. ASCE/JRNWRENG still needs a username and password typed once on the agent desktop; nothing was stored."
 }
