@@ -1440,6 +1440,38 @@
       "due": "2026-12-14",
       "created": "2026-12-12T12:00:00",
       "updated": "2026-12-12T12:00:00"
+    },
+    {
+      "id": "task_paper_aiim_08565_choose_journal",
+      "title": "انتخاب ژورنال جدید و ارسال مجدد AIIM-D-26-08565 (ExplainGuard)",
+      "desc": "مقاله‌ی AIIM-D-26-08565 با عنوان 'ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random' در Artificial Intelligence In Medicine در ۱۳ دسامبر ۲۰۲۶ توسط Editor in Chief Zhengxing Huang رد شد (بدون نظر داور). ژورنال جدید انتخاب و ارسال مجدد شود.\n\nپک: explainguard-upload/برای-ثبت",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_aiim_08565",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-13T04:46:17.000Z",
+      "updated": "2026-12-13T04:46:17.000Z"
+    },
+    {
+      "id": "task_paper_asoc_22354_transfer_decision",
+      "title": "تصمیم‌گیری انتقال یا ژورنال جدید برای ASOC-D-26-22354 (AquiferGuard InSAR)",
+      "desc": "مقاله‌ی ASOC-D-26-22354 با عنوان 'Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring' در Applied Soft Computing در ۱۲ دسامبر ۲۰۲۶ رد شد؛ نظرات داور در Editorial Manager موجود است. Elsevier Transfer Service پیشنهاد انتقال (لینک journalfinder) فرستاده؛ اختیاری است و هنوز اقدامی نشده. تصمیم‌گیری: پذیرش پیشنهاد انتقال یا انتخاب ژورنال دیگر و ارسال مجدد.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "decision",
+      "related_record_id": "paper_asoc_22354",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-13T04:46:17.000Z",
+      "updated": "2026-12-13T04:46:17.000Z"
     }
   ]
 }
