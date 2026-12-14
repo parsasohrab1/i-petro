@@ -1,14 +1,148 @@
 {
-  "updated": "2026-12-12T13:15+03:30",
+  "updated": "2026-12-14T05:42+00:00",
   "credential_requests": [],
   "portal_lock": {
     "audit_lock": false,
-    "note": "Cleared after mutate pass 12 Dec: items 2–10 done; 1C JPC draft held (no final Submit until JGGC-01308 withdraw confirmed); 1A/11/12 still open. Daily tracker may write again.",
-    "updated": "2026-12-12T13:15+03:30",
+    "audit_branch": "cursor/articles-status-audit-dec12-3507",
+    "note": "OFF. Cleared after the 12 Dec mutate pass. Daily tracker writes tracker-owned files only and still does not rewrite audit-owned status mirrors.",
+    "updated": "2026-12-14T05:42+00:00",
     "cleared_by": "bc-60c236a1-4e71-583e-8e72-e80de3a53507"
   },
   "rules": [
     "Never store portal passwords in this file",
     "Never submit/withdraw/approve without explicit user confirmation"
-  ]
+  ],
+  "gmail_watermarks": {
+    "JGGC-D-26-01308": {
+      "date": "2026-12-12",
+      "message_id": "1a26a77ce0eaecb3",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "NETJOURNAL-D-26-02660": {
+      "date": "2026-12-14",
+      "message_id": "1a271f24246e5021",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "ENB-D-26-10856": {
+      "date": "2026-12-13",
+      "message_id": "1a26ff8415019703",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JOCSCI-D-26-03942": {
+      "date": "2026-12-13",
+      "message_id": "1a27076a57274038",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "AIIM-D-26-08565": {
+      "date": "2026-12-13",
+      "message_id": "1a26d4b70bcce97e",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "ASOC-D-26-22354": {
+      "date": "2026-12-12",
+      "message_id": "1a26b2c9b61af767",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "ADVEI-D-26-14751": {
+      "date": "2026-12-12",
+      "message_id": "1a26a90ecfbf6a20",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JMGM-D-26-03651": {
+      "date": "2026-12-12",
+      "message_id": "1a26a2049f8382d8",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JMADE-D-26-08860": {
+      "date": "2026-12-11",
+      "message_id": "1a263c043f1424b9",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "WRENG-8084": {
+      "date": "2026-12-11",
+      "message_id": "1a263bf1bca046f2",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "HEENG-7366": {
+      "date": "2026-12-12",
+      "message_id": "1a26a75710b02347",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "BIB-26-3308": {
+      "date": "2026-12-12",
+      "message_id": "1a26a0437b0656a8",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JFUE-D-26-16563": {
+      "date": "2026-12-12",
+      "message_id": "1a26a423a41330c6",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "AIIM-D-26-08566": {
+      "date": "2026-12-12",
+      "message_id": "1a26a6c458c6a804",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "EPSR-D-26-12783": {
+      "date": "2026-12-12",
+      "message_id": "1a26a1cad5030c55",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "EPSR-D-26-12785": {
+      "date": "2026-12-12",
+      "message_id": "1a26a40598642bf2",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "MEAS-D-26-26938": {
+      "date": "2026-12-12",
+      "message_id": "1a2691f02ff48021",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JGSE-D-26-02603": {
+      "date": "2026-12-10",
+      "message_id": "1a25fee22478a91b",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "JGGC-D-26-01307": {
+      "date": "2026-12-09",
+      "message_id": "1a25a93b5f67abf4",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47922": {
+      "date": "2026-12-12",
+      "message_id": "1a26a8432c2ff4ea",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47921": {
+      "date": "2026-12-12",
+      "message_id": "1a26a824255071ac",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47920": {
+      "date": "2026-12-12",
+      "message_id": "1a26a7be6ff96ca3",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47919": {
+      "date": "2026-12-12",
+      "message_id": "1a26a7a05f828496",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47918": {
+      "date": "2026-12-12",
+      "message_id": "1a26a74995aa1e06",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "GEOEN47917": {
+      "date": "2026-12-12",
+      "message_id": "1a26a73a87808f00",
+      "updated": "2026-12-14T05:39+00:00"
+    },
+    "ENVSOFT-D-26-04512": {
+      "date": "2026-12-12",
+      "message_id": "1a26b28d7dd59332",
+      "updated": "2026-12-14T05:39+00:00"
+    }
+  },
+  "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window"
 }
