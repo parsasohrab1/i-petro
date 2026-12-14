@@ -1,5 +1,5 @@
 {
-  "_note": "Iran AI event calendar expanded on 2026-12-12. Persian dates and source links are retained; unverified/conflicting dates are explicitly marked to_verify. Iran events held during Jalali 1405 remain visible in the dashboard after completion.",
+  "_note": "Iran AI event calendar expanded on 2026-12-12. Persian dates and source links are retained; unverified/conflicting dates are explicitly marked to_verify. Iran events held during Jalali 1405 remain visible in the dashboard after completion. The 14 December refresh keeps both the remote calendar and the local additions; the Irandoc smart-city dates stay to_verify.",
   "events": [
     {
       "id": "adipec-2026",
@@ -311,20 +311,20 @@
       "region": "iran",
       "country": "ایران",
       "city": "تهران",
-      "start": "2026-12-20",
-      "end": "2026-12-22",
-      "date_status": "confirmed",
+      "start": "2027-01-17",
+      "end": "2027-01-19",
+      "date_status": "to_verify",
       "usual_period_fa": "",
       "categories": [
         "urban",
         "ai_cross_cutting"
       ],
       "type": "کنفرانس و نمایشگاه",
-      "why_fa": "ارتباط با شهرداری‌ها؛ رونمایی از جایزه‌ی ملی شهر هوشمند ایران",
-      "participation_fa": "غرفه یا ارسال مقاله؛ مهلت ثبت‌نام اولیه (۱۹ مهر ۱۴۰۵) گذشته – تمدید را از ghazaal.inif.ir استعلام کنید",
+      "why_fa": "ارتباط با شهرداری‌ها و شرکت‌های دانش‌بنیان در شهر هوشمند. سایت کنفرانس ایرانداک ۲۷ تا ۲۹ دی را نوشته؛ صفحه برگزارکننده نمایشگاه (smartcityxpo.com) هم ۲۰ تا ۲۲ دی و هم ۲۷ تا ۲۹ دی را آورده است. پیش از غرفه، تاریخ را تأیید کنید.",
+      "participation_fa": "غرفه یا ارسال مقاله از smartcity.irandoc.ac.ir. مهلت غزال (۱۹ مهر) گذشته است.",
       "url": "https://smartcity.irandoc.ac.ir/",
-      "source": "https://snn.ir/fa/news/1470618/",
-      "date_fa": "۲۹ آذر تا ۱ دی ۱۴۰۵ – مصلای امام خمینی (ره)، تهران"
+      "source": "https://smartcity.irandoc.ac.ir/",
+      "date_fa": "۲۷ تا ۲۹ دی ۱۴۰۵ – مصلای امام خمینی، تهران"
     },
     {
       "id": "iran-health-1406",
@@ -798,6 +798,391 @@
       "participation_fa": "تاریخ و لینک جلسه را از برگزارکننده/صفحه اعلام‌کننده استعلام کنید.",
       "url": "https://skyroom.online/ch/ias/chem",
       "source": "https://search-t.me/channel/eventai"
+    },
+    {
+      "id": "ir-aisgfhs-1405",
+      "name": "First International Conference on AI, Smart Governance and the Future of Humanity and Society",
+      "name_fa": "نخستین کنفرانس بین‌المللی هوش مصنوعی، حکمرانی هوشمند و آینده انسان و جامعه",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting",
+        "urban"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "محور کنفرانس اثر هوش مصنوعی بر حکمرانی و آینده جامعه است؛ برای محصولات تصمیم‌یار سازمانی و شهری مرتبط است.",
+      "participation_fa": "ارسال اصل مقاله تا ۲۷ آذر ۱۴۰۵ و ثبت‌نام تا روز برگزاری. شناسه ملی AISGFHS01.",
+      "url": "https://smartgovernance.info/%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3-%d8%a8%db%8c%d9%86%d8%a7%d9%84%d9%85%d9%84%d9%84%db%8c-%d9%87%d9%88%d8%b4-%d9%85%d8%b5%d9%86%d9%88%d8%b9%db%8c-%d9%88-%d8%ad%da%a9%d9%85%d8%b1/",
+      "source": "https://smartgovernance.info/%da%a9%d9%86%d9%81%d8%b1%d8%a7%d9%86%d8%b3-%d8%a8%db%8c%d9%86%d8%a7%d9%84%d9%85%d9%84%d9%84%db%8c-%d9%87%d9%88%d8%b4-%d9%85%d8%b5%d9%86%d9%88%d8%b9%db%8c-%d9%88-%d8%ad%da%a9%d9%85%d8%b1/",
+      "date_fa": "۲۸ آذر ۱۴۰۵ – تهران"
+    },
+    {
+      "id": "ir-hermes-aiexpo-dey-1405",
+      "name": "AI Exhibition (Hermes Idea Tejarat), Tehran",
+      "name_fa": "نمایشگاه هوش مصنوعی تهران (ایده تجارت هرمس)",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران",
+      "start": "2027-01-02",
+      "end": "2027-01-05",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "نمایشگاه",
+      "why_fa": "نمایشگاه داخلی هوش مصنوعی در تقویم نمایشگاه‌های ایران؛ محل معرفی محصول به بازدیدکننده صنعتی.",
+      "participation_fa": "بازدید یا غرفه. ایران‌گاه می‌گوید تاریخ ممکن است تغییر کند؛ پیش از برنامه‌ریزی با برگزارکننده (هرمس، hermesbi.com) تأیید شود.",
+      "url": "https://irangaah.ir/exhibitions/d1074-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C",
+      "source": "https://irangaah.ir/exhibitions/d1074-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C",
+      "date_fa": "۱۲ تا ۱۵ دی ۱۴۰۵ – تهران"
+    },
+    {
+      "id": "ir-aidsml01-1405",
+      "name": "International Conference on AI, Data Science and Machine Learning (AIDSML01)",
+      "name_fa": "همایش بین‌المللی هوش مصنوعی، علوم داده، یادگیری ماشین و کاربرد فناوری‌های هوشمند",
+      "region": "iran",
+      "country": "ایران",
+      "city": "مشهد",
+      "start": "2027-01-10",
+      "end": "2027-01-10",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "پوشش یادگیری ماشین و کاربرد فناوری هوشمند در حوزه‌های علمی؛ مناسب برای ارائه کاربردهای صنعتی شرکت.",
+      "participation_fa": "ارسال اصل مقاله تا ۱۳ دی ۱۴۰۵. برگزارکننده: دانش‌گستران مجازی هیوا.",
+      "url": "https://www.symposia.ir/AIDSML01",
+      "source": "https://www.symposia.ir/AIDSML01",
+      "date_fa": "۲۰ دی ۱۴۰۵ – مشهد"
+    },
+    {
+      "id": "ir-mbcaai01-1405",
+      "name": "First National Conference on Marketing and Branding in the Age of AI",
+      "name_fa": "اولین کنفرانس ملی بازاریابی و برندینگ در عصر هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "مشهد",
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "محورهای انرژی، معدن، سلامت و لجستیک در برندینگ هوشمند؛ برای معرفی محصول به بازار مرتبط است.",
+      "participation_fa": "مهلت ارسال مقاله و ثبت‌نام ۳۰ آبان ۱۴۰۵ بوده است. شناسه ملی MBCAAI01. حضور را از دبیرخانه استعلام کنید.",
+      "url": "https://www.symposia.ir/MBCAAI01",
+      "source": "https://civilica.com/l/180043/",
+      "date_fa": "۲۳ دی ۱۴۰۵ – مشهد"
+    },
+    {
+      "id": "ir-aimcnfe04-1405",
+      "name": "4th International Conference on Medicine and AI in Health Promotion",
+      "name_fa": "چهارمین کنفرانس بین‌المللی پزشکی و هوش مصنوعی در ارتقای سلامت",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اعلام نشده",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "کاربرد پزشکی هوش مصنوعی؛ مرتبط با محصولات تشخیص و سلامت دیجیتال.",
+      "participation_fa": "ارسال اصل مقاله تا ۱۷ دی ۱۴۰۵. شهر برگزاری در صفحه سمپوزیا نیامده است.",
+      "url": "https://www.symposia.ir/AIMCNFE04",
+      "source": "https://www.symposia.ir/AIMCNFE04",
+      "date_fa": "۲۵ دی ۱۴۰۵"
+    },
+    {
+      "id": "ir-isctdm-ai-1405",
+      "name": "3rd National Conference on AI in Basic Sciences and Engineering",
+      "name_fa": "سومین کنفرانس ملی هوش مصنوعی در پژوهش‌های علوم پایه و مهندسی: از ایده تا فناوری",
+      "region": "iran",
+      "country": "ایران",
+      "city": "شیراز",
+      "start": "2027-01-28",
+      "end": "2027-01-28",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "مسیر از پژوهش تا فناوری در علوم پایه و مهندسی؛ جای ارائه کاربرد صنعتی هوش مصنوعی.",
+      "participation_fa": "مهلت ارسال مقاله ۱ بهمن و پرداخت هزینه ۸ بهمن ۱۴۰۵. برگزارکننده: طلیعه دانش ماهان.",
+      "url": "https://eng.isctdm.ir/",
+      "source": "https://eng.isctdm.ir/",
+      "date_fa": "۸ بهمن ۱۴۰۵ – شیراز"
+    },
+    {
+      "id": "ir-dea-babol-1405",
+      "name": "18th International Conference on Data Envelopment Analysis and Decision Science",
+      "name_fa": "هجدهمین کنفرانس بین‌المللی تحلیل پوششی داده‌ها و علوم تصمیم",
+      "region": "iran",
+      "country": "ایران",
+      "city": "بابل",
+      "start": "2027-01-27",
+      "end": "2027-01-28",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "علوم تصمیم و هوش مصنوعی؛ مرتبط با سامانه‌های تصمیم‌یار صنعتی.",
+      "participation_fa": "ارسال مقاله تا ۲۰ دی ۱۴۰۵. دانشگاه آزاد واحد بابل. منبع تاریخ: فهرست همایش‌های هوش مصنوعی سمپوزیا.",
+      "url": "https://www.symposia.ir/ListScience/PS0606",
+      "source": "https://www.symposia.ir/ListScience/PS0606",
+      "date_fa": "۷ تا ۸ بهمن ۱۴۰۵ – بابل"
+    },
+    {
+      "id": "ir-kerman-clean-smart-1405",
+      "name": "10th National Clean Energy Conference and 2nd National Conference on Industrial Smartification",
+      "name_fa": "دهمین کنفرانس ملی سالانه انرژی پاک و دومین کنفرانس ملی هوشمندسازی در صنعت",
+      "region": "iran",
+      "country": "ایران",
+      "city": "کرمان",
+      "start": "2027-02-02",
+      "end": "2027-02-03",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting",
+        "oil_gas"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "هوشمندسازی صنعت و انرژی پاک؛ نزدیک به محصولات پایش انرژی و فرایند.",
+      "participation_fa": "مهلت ارسال مقاله ۳۰ آذر ۱۴۰۵ بوده است. دانشگاه تحصیلات تکمیلی صنعتی و فناوری پیشرفته کرمان.",
+      "url": "https://www.symposia.ir/ListMonth/1405/11",
+      "source": "https://www.symposia.ir/ListMonth/1405/11",
+      "date_fa": "۱۳ تا ۱۴ بهمن ۱۴۰۵ – کرمان"
+    },
+    {
+      "id": "ir-aietd01-1405",
+      "name": "International Conference on AI and New Technologies in Dentistry",
+      "name_fa": "همایش بین‌المللی هوش مصنوعی و فناوری‌های نوین در دندان‌پزشکی: از پژوهش تا کاربرد بالینی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "مشهد",
+      "start": "2027-01-31",
+      "end": "2027-02-01",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "کاربرد بالینی هوش مصنوعی در تصویربرداری و تصمیم‌یار؛ مرتبط با محصولات سلامت.",
+      "participation_fa": "دنسیس تاریخ را ۱۱ تا ۱۲ بهمن نوشته و سمپوزیا ۱۲ بهمن. سالن هنوز اعلام نشده. شناسه AIETD01. پیش از سفر تاریخ را با دبیرخانه چک کنید.",
+      "url": "https://www.symposia.ir/AIETD01",
+      "source": "https://www.dansis.ir/%DA%A9%D9%86%DA%AF%D8%B1%D9%87-%D9%87%D8%A7/ai-dentistry-mashhad-1405",
+      "date_fa": "۱۱ تا ۱۲ بهمن ۱۴۰۵ – مشهد"
+    },
+    {
+      "id": "ir-ahvaz-ai-apps-1405",
+      "name": "10th National Conference on Computer, IT and AI Applications",
+      "name_fa": "دهمین کنفرانس ملی کامپیوتر، فناوری اطلاعات و کاربردهای هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اهواز",
+      "start": "2027-02-03",
+      "end": "2027-02-03",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "کاربردهای هوش مصنوعی در کامپیوتر و فناوری اطلاعات؛ دانشگاه شهید چمران اهواز.",
+      "participation_fa": "مهلت ثبت‌نام ۱۵ دی و ارسال مقاله ۳۰ دی ۱۴۰۵. منبع تاریخ: فهرست همایش‌های هوش مصنوعی سمپوزیا.",
+      "url": "https://www.symposia.ir/ListScience/PS0606",
+      "source": "https://www.symposia.ir/ListScience/PS0606",
+      "date_fa": "۱۴ بهمن ۱۴۰۵ – اهواز"
+    },
+    {
+      "id": "ir-dmce03-1405",
+      "name": "3rd National Conference on AI and Data Mining in Life Sciences and Biomedical Engineering",
+      "name_fa": "سومین همایش ملی هوش مصنوعی و داده‌کاوی در علوم زیستی و مهندسی پزشکی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "خمینی‌شهر",
+      "start": "2027-02-03",
+      "end": "2027-02-04",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "یادگیری ماشین، پایش تولید و انفورماتیک پزشکی؛ هم سلامت و هم کاربرد صنعتی را پوشش می‌دهد.",
+      "participation_fa": "مهلت ارسال مقاله ۵ دی ۱۴۰۵ بوده است. شناسه DMCE03. دانشگاه آزاد خمینی‌شهر.",
+      "url": "https://conf.khsh.iau.ir/dm2026/fa",
+      "source": "https://www.symposia.ir/DMCE03",
+      "date_fa": "۱۴ تا ۱۵ بهمن ۱۴۰۵ – خمینی‌شهر"
+    },
+    {
+      "id": "ir-csit-ai-1405",
+      "name": "3rd International Conference on New Studies in Computer, IT and AI",
+      "name_fa": "سومین همایش بین‌المللی مطالعات نوین در کامپیوتر، فناوری اطلاعات و هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اعلام نشده",
+      "start": "2027-02-04",
+      "end": "2027-02-04",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "مطالعات نوین کامپیوتر و هوش مصنوعی؛ جای رصد روند فنی و ارائه مقاله.",
+      "participation_fa": "ارسال مقاله تا ۱۴ بهمن ۱۴۰۵. شهر در فهرست سمپوزیا نیامده است.",
+      "url": "https://www.symposia.ir/ListScience/PS0606",
+      "source": "https://www.symposia.ir/ListScience/PS0606",
+      "date_fa": "۱۵ بهمن ۱۴۰۵"
+    },
+    {
+      "id": "ir-ai-interdisc-1405",
+      "name": "2nd International Conference on AI and Interdisciplinary Innovations in Science and Technology",
+      "name_fa": "دومین کنفرانس بین‌المللی هوش مصنوعی و نوآوری‌های بین‌رشته‌ای در علوم و فناوری",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اعلام نشده",
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "نوآوری بین‌رشته‌ای هوش مصنوعی در علوم و فناوری.",
+      "participation_fa": "ارسال مقاله تا ۱۵ بهمن ۱۴۰۵. شهر در فهرست سمپوزیا نیامده است.",
+      "url": "https://www.symposia.ir/ListScience/PS0606",
+      "source": "https://www.symposia.ir/ListScience/PS0606",
+      "date_fa": "۲۳ بهمن ۱۴۰۵"
+    },
+    {
+      "id": "ir-aicnf05-1405",
+      "name": "5th International Conference on AI in the Age of Digital Transformation",
+      "name_fa": "پنجمین کنفرانس بین‌المللی هوش مصنوعی در عصر تحول دیجیتال",
+      "region": "iran",
+      "country": "ایران",
+      "city": "اعلام نشده",
+      "start": "2027-02-14",
+      "end": "2027-02-14",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "نوآوری، چالش و فرصت تحول دیجیتال با هوش مصنوعی.",
+      "participation_fa": "ارسال اصل مقاله تا ۱۵ بهمن ۱۴۰۵. شناسه AICNF05. شهر برگزاری در صفحه سمپوزیا نیامده است.",
+      "url": "https://www.symposia.ir/AICNF05",
+      "source": "https://www.symposia.ir/AICNF05",
+      "date_fa": "۲۵ بهمن ۱۴۰۵"
+    },
+    {
+      "id": "ir-medlife-2027",
+      "name": "MedLife 2027 First International Congress of Interdisciplinary Sciences",
+      "name_fa": "اولین کنگره بین‌المللی علوم میان‌رشته‌ای MedLife ۲۰۲۷",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران",
+      "start": "2027-02-25",
+      "end": "2027-02-25",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "medical",
+        "ai_cross_cutting"
+      ],
+      "type": "کنگره",
+      "why_fa": "علوم میان‌رشته‌ای با محور هوش مصنوعی و پزشکی.",
+      "participation_fa": "ارسال مقاله تا ۲۵ بهمن ۱۴۰۵. منبع تاریخ: فهرست رویدادهای هوش مصنوعی رشد و سمپوزیا.",
+      "url": "https://vijename.roshd.ir/fa/ai/%D8%B1%D9%88%DB%8C%D8%AF%D8%A7%D8%AF",
+      "source": "https://www.symposia.ir/ListScience/PS0606",
+      "date_fa": "۶ اسفند ۱۴۰۵ – تهران"
+    },
+    {
+      "id": "ir-ficaai01-1405",
+      "name": "National Conference on the Future of Iran's Cyberspace in the Age of AI",
+      "name_fa": "همایش ملی آینده فضای مجازی ایران در عصر هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران",
+      "start": "2027-03-08",
+      "end": "2027-03-08",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "همایش",
+      "why_fa": "حکمرانی، امنیت سایبری، اقتصاد دیجیتال و زیرساخت در عصر هوش مصنوعی.",
+      "participation_fa": "مهلت ارسال آثار ۳۰ دی ۱۴۰۵ و اعلام داوری ۲۰ بهمن. شناسه FICAAI01. پژوهشگاه فضای مجازی.",
+      "url": "https://www.symposia.ir/FICAAI01",
+      "source": "https://thecsri.ir/call/9485",
+      "date_fa": "۱۷ اسفند ۱۴۰۵ – تهران، پژوهشگاه ارتباطات و فناوری اطلاعات"
+    },
+    {
+      "id": "ir-confpet-1405",
+      "name": "National Conference on AI and Supply-Chain Optimization in the Petrochemical Industry",
+      "name_fa": "کنفرانس ملی هوش مصنوعی و بهینه‌سازی زنجیره تأمین در صنعت پتروشیمی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "تهران",
+      "start": "2027-03-15",
+      "end": "2027-03-16",
+      "date_status": "to_verify",
+      "usual_period_fa": "",
+      "categories": [
+        "oil_gas",
+        "ai_cross_cutting"
+      ],
+      "type": "کنفرانس",
+      "why_fa": "مستقیم با صنعت پتروشیمی و تصمیم‌یار زنجیره تأمین است؛ نزدیک‌ترین رویداد این بازه به محصولات انرژی شرکت.",
+      "participation_fa": "کارگاه ۲۳ اسفند. صفحه برگزارکننده مهلت ثبت‌نام را ۵ اسفند و ارسال مقاله را ۱۵ اسفند نوشته، در حالی که اعلام داوری را ۲۵ اسفند (روز کنفرانس) گذاشته است. پیش از اقدام، تاریخ را با confpet.ir تأیید کنید.",
+      "url": "https://confpet.ir/",
+      "source": "https://confpet.ir/",
+      "date_fa": "۲۴ تا ۲۵ اسفند ۱۴۰۵ – تهران، پژوهشگاه صنعت نفت"
+    },
+    {
+      "id": "ir-jiaco04-1405",
+      "name": "4th Conference on AI Futures Studies",
+      "name_fa": "چهارمین همایش آینده‌پژوهی هوش مصنوعی",
+      "region": "iran",
+      "country": "ایران",
+      "city": "بندرعباس",
+      "start": "2027-03-18",
+      "end": "2027-03-18",
+      "date_status": "confirmed",
+      "usual_period_fa": "",
+      "categories": [
+        "ai_cross_cutting"
+      ],
+      "type": "همایش",
+      "why_fa": "آینده‌پژوهی هوش مصنوعی در پایان سال ۱۴۰۵.",
+      "participation_fa": "شناسه JIACO04. برگزارکننده: مؤسسه فرهنگی هنری جستارنامه هنر.",
+      "url": "https://www.symposia.ir/JIACO04",
+      "source": "https://www.symposia.ir/JIACO04",
+      "date_fa": "۲۷ اسفند ۱۴۰۵ – بندرعباس"
     }
   ]
 }
