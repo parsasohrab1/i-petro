@@ -394,7 +394,9 @@
     "manuscript_id": "EGY-D-26-28952",
     "venue": "Energy",
     "submitted_date": "2026-11-29",
-    "status": "under_review"
+    "status": "rejected",
+    "last_update": "2026-12-13",
+    "note": "Title: 'Day-ahead forecasting of gas distribution offtake and the balancing margin it implies: an open-data study of three European zones'. REJECTED Nov 29, 2026 by Energy; Elsevier transfer offered. [Reminder Dec 13, 2026]: Elsevier transfer reminder Dec 13, 12:42 UTC."
   },
   {
     "id": "paper_geoen47720",
@@ -621,9 +623,9 @@
     "manuscript_id": "ENB-D-26-10856",
     "venue": "Energy & Buildings",
     "submitted_date": "2026-12-07",
-    "status": "under_review",
-    "last_update": "2026-12-07",
-    "note": "Submission confirmed Dec 7, 17:59 Asia/Tehran; handling editor Professor Jian-lei Niu; title: 'Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients'. Previously rejected at Applied Energy as APEN-D-26-30617."
+    "status": "rejected",
+    "last_update": "2026-12-13",
+    "note": "Submission confirmed Dec 7, 17:59 Asia/Tehran; handling editor Professor Jian-lei Niu; title: 'Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients'. Previously rejected at Applied Energy as APEN-D-26-30617. [Update Dec 13, 2026]: REJECTED Dec 13, 18:44 Asia/Tehran by Editor Jian-lei Niu (does not meet required quality; results too premature; more work needed to substantiate conclusions)."
   },
   {
     "id": "paper_cageo_02428",
@@ -693,7 +695,7 @@
     "submitted_date": "2026-12-08",
     "status": "rejected",
     "last_update": "2026-12-11",
-    "note": "Transfer submission from ADVEI-D-26-14006 (rejected at Advanced Engineering Informatics) completed. PDF approval emails Dec 8, 05:59 and 06:03 UTC, then submission confirmed and manuscript number assigned Dec 8, 06:15 UTC (09:45 Asia/Tehran). Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Cross-references ADVEI-D-26-14006. [Update Dec 11, 2026]: REJECTED 2026-12-11. Elsevier transfer service recommended transfer."
+    "note": "Transfer submission from ADVEI-D-26-14006 (rejected at Advanced Engineering Informatics) completed. PDF approval emails Dec 8, 05:59 and 06:03 UTC, then submission confirmed and manuscript number assigned Dec 8, 06:15 UTC (09:45 Asia/Tehran). Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Cross-references ADVEI-D-26-14006. [Update Dec 11, 2026]: REJECTED 2026-12-11. Elsevier transfer service recommended transfer. [Update Dec 14, 2026]: Elsevier transfer reminder received Dec 14, 04:35 UTC for NETJOURNAL-D-26-02604. A newer NET submission of the same paper, NETJOURNAL-D-26-02660, was sent back to author on Dec 14 to correct the article title in the system."
   },
   {
     "id": "paper_advei_14021",
@@ -818,5 +820,25 @@
     "last_update": "2026-12-12",
     "source": "Editorial decision",
     "note": "Title: 'Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring' (AquiferGuard). REJECTED 2026-12-12 (Area Editor Alok Singh); reviewer comments in Editorial Manager (scope/mission & soft-computing methodology fit). Elsevier Transfer Service sent a transfer recommendation (journalfinder link); optional — no author action taken yet. Decide: accept transfer recommendation or choose another journal and resubmit."
+  },
+  {
+    "id": "paper_jocsci_03942",
+    "name": "JOCSCI-D-26-03942 – Shot-Budget Allocation for Pauli-Sum Observables",
+    "manuscript_id": "JOCSCI-D-26-03942",
+    "venue": "Journal of Computational Science",
+    "submitted_date": "2026-12-12",
+    "status": "rejected",
+    "last_update": "2026-12-13",
+    "note": "Title: 'Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows'. Submission confirmed Dec 12, 2026 12:49 UTC. REJECTED Dec 13, 2026 17:32 UTC (desk reject, not sent to reviewers; outside the journal's priority list). Elsevier Transfer Your Manuscript service offered transfer recommendations (optional)."
+  },
+  {
+    "id": "paper_netjournal_02660",
+    "name": "NETJOURNAL-D-26-02660 – PWR Accident Diagnosis",
+    "manuscript_id": "NETJOURNAL-D-26-02660",
+    "venue": "Nuclear Engineering and Technology",
+    "submitted_date": "2026-12-12",
+    "status": "returned",
+    "last_update": "2026-12-14",
+    "note": "Same paper as NETJOURNAL-D-26-02604 (paper_netjournal_02604, rejected Dec 11) / ADVEI-D-26-14006. Title: 'How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data'. Manuscript number assigned Dec 12, 2026 07:18 UTC. Emails Dec 14, 2026 00:24 UTC (Editorial Manager) and 00:27 UTC (forwarded by Ji Hyun Song, NET editorial office, with screenshot 2660.png): 'Submission to Nuclear Engineering and Technology requires action'. Technical comment: 'Please correct the article title of the system.' Screenshot shows Article Title field holds cover-letter text ('Cover letter — complete Nuclear Engineering and Technology transfer To the Editors...') instead of the paper title. Submission sits in 'Submissions Sent Back to Author' at https://www.editorialmanager.com/netjournal/ and must be edited and resubmitted."
   }
 ]

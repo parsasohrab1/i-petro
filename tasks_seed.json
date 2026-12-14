@@ -1472,6 +1472,54 @@
       "due": "",
       "created": "2026-12-13T04:46:17.000Z",
       "updated": "2026-12-13T04:46:17.000Z"
+    },
+    {
+      "id": "task_paper_enb_10856_choose_journal",
+      "title": "انتخاب ژورنال جدید و ارسال مجدد ENB-D-26-10856 (Day-Ahead Load Prediction Intervals)",
+      "desc": "مقاله‌ی ENB-D-26-10856 با عنوان 'Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients' در Energy & Buildings در ۱۳ دسامبر ۲۰۲۶ (۱۸:۴۴ Asia/Tehran) توسط Editor Jian-lei Niu رد شد: کیفیت مورد نیاز رعایت نشده؛ نتایج خیلی زودرس دانسته شده و برای اثبات نتیجه‌گیری‌ها کار بیشتری لازم است. ژورنال جدید انتخاب و مقاله پس از تقویت شواهد ارسال مجدد شود.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_enb_10856",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-14T04:45:00.000Z",
+      "updated": "2026-12-14T04:45:00.000Z"
+    },
+    {
+      "id": "task_paper_jocsci_03942_choose_journal",
+      "title": "انتخاب ژورنال جدید یا انتقال برای JOCSCI-D-26-03942 (Shot-Budget Allocation)",
+      "desc": "مقاله‌ی JOCSCI-D-26-03942 با عنوان 'Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows' در Journal of Computational Science در ۱۳ دسامبر ۲۰۲۶ بدون ارسال به داوران رد شد (خارج از اولویت‌های ژورنال). پیشنهاد انتقال Elsevier اختیاری است. تصمیم‌گیری: پذیرش پیشنهاد انتقال یا انتخاب ژورنال دیگر و ارسال مجدد.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_jocsci_03942",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-14T04:45:00.000Z",
+      "updated": "2026-12-14T04:45:00.000Z"
+    },
+    {
+      "id": "task_paper_netjournal_02660_fix_title",
+      "title": "اصلاح عنوان مقاله و تکمیل ارسال NETJOURNAL-D-26-02660 به Nuclear Engineering and Technology",
+      "desc": "ارسال NETJOURNAL-D-26-02660 به Nuclear Engineering and Technology در ۱۴ دسامبر ۲۰۲۶ به نویسنده برگشت داده شد (Submissions Sent Back to Author). فیلد Article Title در سامانه به‌اشتباه متن کاور لتر را دارد نه عنوان واقعی مقاله. ورود به Editorial Manager (https://www.editorialmanager.com/netjournal/)، باز کردن ارسال برگشتی، جایگزینی عنوان سیستم با عنوان واقعی مقاله، و تکمیل ارسال.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "submit",
+      "related_record_id": "paper_netjournal_02660",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-14T04:45:00.000Z",
+      "updated": "2026-12-14T04:45:00.000Z"
     }
   ]
 }
