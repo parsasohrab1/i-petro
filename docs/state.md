@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-14 ~09:10 Asia/Tehran (daily tracker)
 
 ## Merged PRs (status + Excel)
 
@@ -17,7 +17,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 |---|---|
 | Spec | `docs/articles/daily-rejected-article-process.md` |
 | Gmail | Full history per manuscript id; watermark after first run |
-| Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
+| Portal | 14 Dec: computer use did not start (browser model usage limit). Snapshot remains 12 Dec. ASCE still pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
 | Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
@@ -61,24 +61,26 @@ Board: store `internal/portal-mutate-status-dec12.md`
 | Status | Items |
 |---|---|
 | done | 2 NED remove, 3 NED delete Incomplete, 5–6 transfer declines, 7–9 Incomplete deletes, 10 IJEPES abandon |
-| done_via_email | 4 NETJOURNAL-02660 withdraw emailed (portal still Submitted) |
-| held | **1C JPC Incomplete draft ready — no final Submit until JGGC-01308 withdrawn** |
-| blocked | 1A JGGC-01308 withdraw (emailed only), 12 WRENG (ASCE password) |
+| done_via_email | 4 NETJOURNAL-02660 withdraw emailed; **14 Dec office sent it back** to correct the article title (not edited) |
+| held | **1C JPC Incomplete draft — withdrawal of JGGC-01308 is confirmed by email; final Submit was not clicked** |
+| blocked | 1A JGGC-01308 **withdrawn in the journal system** (Elsevier support 261212-007342, 12 Dec 13:36 UTC). 12 WRENG still blocked (ASCE password) |
 | pending | 11 JMGM HQCA Incomplete |
 | skipped | 13 EGYR (not approved) |
 
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
-- JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
+- **JGGC-D-26-01308 is withdrawn** (support ticket 261212-007342). JPC final Submit was not clicked. Say if the held JPC draft should be submitted.
+- **NETJOURNAL-D-26-02660** was sent back on 14 Dec: correct the article title. The earlier request was withdrawal. Do not edit or resubmit unless you say so.
+- ASCE / JRNWRENG username+password once on desktop (item 12, WRENG-8084). Never paste it in chat.
+- Google Sheet `iPetro Articles Registry (daily)` is still not created (no Drive session on 14 Dec). Same file, no second copy.
+- JMGM HQCA Authors/Ringgold (item 11) still pending. Approve was not clicked.
+- Open transfer reminders (do not accept unless you say so): JOCSCI-D-26-03942, ASOC-D-26-22354, JMGM-D-26-03651, ENVSOFT-D-26-04512, and the NETJOURNAL-D-26-02604 reminder.
 
 ## Safety
 
 - Never store portal/Google passwords in git
 - Daily run is read-only on portals unless a mutate is pre-approved for that article
-- **Never dual-submit ControlTune to JPC while JGGC-01308 is still live**
+- JGGC-D-26-01308 is withdrawn per Elsevier support. JPC Submit stays unclicked until you explicitly say to submit.
 
 ## Articles registry — 2026-12-12 15:11 Asia/Tehran
 
