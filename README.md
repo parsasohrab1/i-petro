@@ -375,3 +375,13 @@ python -m agent dashboard       # ساخت دوباره‌ی داشبورد
 - [Architecture](products/petromind360/docs/ARCHITECTURE.md)
 - [Pilot plan](products/petromind360/docs/PILOT_PLAN.md)
 - [Product catalog](products/petromind360/catalog/PETROMIND360_CATALOG.md)
+
+
+## Daily execution monitoring and assignee notifications
+
+- Cross-tab monitor covers Articles, Scholarships, Iranian and international AI projects, AI Events/competitions, Investors & Accelerators, Web Design & SEO, and Project Tracking/Tasks.
+- The daily GitHub Actions workflow runs at 06:17 UTC after the tender and article trackers: `.github/workflows/daily-task-notifications.yml`.
+- Tasks with known assignees notify the mapped executor; tasks with no reliable assignee fall back to repository owner `parsasohrab1`.
+- Daily digest and follow-up are recorded in [Daily Execution Monitor](https://github.com/parsasohrab1/i-petro/issues/147). Articles and scholarship work have dedicated tracking issues: [Articles](https://github.com/parsasohrab1/i-petro/issues/145) and [Scholarships](https://github.com/parsasohrab1/i-petro/issues/146).
+- The public-repository digest contains aggregate counts and task IDs only. It does not publish manuscript titles, contact details, or private notes. The monitor never submits articles/applications or makes payments.
+- Implementation details: [docs/DAILY_TASK_MONITOR.md](docs/DAILY_TASK_MONITOR.md).
