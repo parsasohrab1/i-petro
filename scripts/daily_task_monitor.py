@@ -143,7 +143,7 @@ def collect_report():
     if isinstance(article_worklist, dict):
         article_worklist = dict_values(article_worklist)
     article_report = load_json(ROOT / "data" / "articles_daily_report.json", {})
-    article_open = len([x for x in article_worklist if str(x.get("status", "todo")).lower() not in CLOSED_TASK_STATES])
+    article_open = len([x for x in article_worklist if isinstance(x, dict) and str(x.get("status", "todo")).lower() not in CLOSED_TASK_STATES])
 
     return {
         "task_total": len(tasks), "task_open": len(open_tasks),
