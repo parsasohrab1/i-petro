@@ -2,7 +2,19 @@
 
 **Automation id:** `558db564-00bc-42ee-a28f-824a89920806`  
 **URL:** https://cursor.com/automations/558db564-00bc-42ee-a28f-824a89920806  
-**Canonical copy:** keep this file and the Automation UI prompt in sync. Prefer pasting the fenced `PROMPT` block below into the Automation UI.
+**Canonical copy:** keep this file and the Automation UI prompt in sync.
+
+### Option A — short UI bootstrap (preferred if paste length is awkward)
+
+Paste this as the Automation prompt so future doc edits apply without re-pasting the full text:
+
+```text
+Always git pull origin main in parsasohrab1/i-petro, then execute EXACTLY the fenced PROMPT block in docs/articles/daily-automation-prompt.md on that checkout. Do the full morning run WITHOUT waiting for the user's reply. Never start product remediation for NETJOURNAL-D-26-02676.
+```
+
+### Option B — full UI prompt
+
+Paste the fenced `PROMPT` block below into the Automation UI.
 
 ```text
 PROMPT
