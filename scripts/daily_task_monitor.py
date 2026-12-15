@@ -235,6 +235,9 @@ def render_comment(report):
 def main():
     report = collect_report()
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if os.getenv("TASK_MONITOR_DRY_RUN") == "1":
+        print(render_comment(report))
+        return
     state = load_json(STATE_PATH, {})
     today = TODAY.isoformat()
     if state.get("last_notification_date") == today:
