@@ -61,6 +61,12 @@ def test_dashboard_has_dev_subtab_and_view():
     assert 'VIEWS["basket.dev"]' in HTML
     assert "handleProdDevAct" in HTML
     assert "product_dev" in HTML
+    assert "canEditProdDev" in HTML
+    assert "canAssignOthers()?(v.assignee||S.me.id):S.me.id" in HTML
+    assert "safeUrl" in HTML
+    # basAcc-only users stay on list/data — not the maturity board
+    assert 'basAcc()&&!["list","data"].includes(k)' in HTML
+    assert 'basAcc()&&!["list","data","dev"].includes(k)' not in HTML
 
 
 def test_email_templates_are_manual_only():
