@@ -83,3 +83,11 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Script: `scripts/sync_queue_cleanup_gmail_audit_dec15.py`. Report (Library): `docs/gmail-status-report-dec15.md`.
 - No portal Submit/Withdraw/Delete; no outbound email.
 
+### Persian medical second papers → in registration (15 Dec 2026 Asia/Tehran)
+- User registered three Persian medical **second** papers on 2026-12-15: EpiWatch→KhSH dm2026/DMCE03, EduSim→AIMCNFE04, DrugTrace→MedLife 2027.
+- Status → `in registration (user, 2026-12-15)`; left ready-to-submit / awaiting queue; MS# `در انتظار شماره از سامانه`.
+- Registry IDs: `fa-dmce03-epiwatch`, `fa-aimcnfe04-edusim`, `fa-medlife2027-drugtrace`.
+- Packs: `docs/medical-articles/{4-epiwatch-khsh-dm2026,5-edusim-aimcnfe04,6-drugtrace-medlife2027}` (Library).
+- English `2-NEW-DEC15/{epi-watch,edu-sim,drug-trace}` journal drafts left untouched (still unregistered).
+- Script: `scripts/sync_persian_medical_second_papers_in_reg_dec15.py`. Excel: `exports/articles/latest.xlsx` overwrite. No portal Submit.
+
