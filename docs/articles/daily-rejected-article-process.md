@@ -2,18 +2,29 @@
 
 این سند مشخصات عملیاتی + پیاده‌سازی داخل `i-petro` است. مخاطب: پارسا و ایجنت‌های Cursor.
 
-وضعیت زندهٔ هماهنگی: [`docs/state.md`](../state.md).
+وضعیت زندهٔ هماهنگی: [`docs/state.md`](../state.md).  
+متن کامل پرامپت Automation: [`docs/articles/daily-automation-prompt.md`](daily-automation-prompt.md).
 
 ## هدف
 
-هر روز، بدون درخواست دستی کاربر، **نسخه کامل**:
+هر روز، بدون درخواست دستی کاربر و **بدون منتظر ماندن برای پاسخ کاربر**، **نسخه کامل**:
 
 1. وضعیت مقالات را از **Gmail** (`oil.ms.sohrabi@gmail.com`) و **پورتال ژورنال** (ورود واقعی با computer use) بازبینی کند.
 2. لایه‌های وضعیت iPetro را به‌روز کند (منبع حقیقت واحد) — با رعایت `audit_lock` تا وقتی mutateهای پورتال تأیید نشده‌اند.
-3. برای هر مقالهٔ رد/نیازمند اصلاح: مسیر احیا (`scientific_upgrade_trl5` یا `journal_change`) و **تسک اصلاح برای همان انجام‌دهندهٔ اصلی**.
-4. اکسل `exports/articles/latest.xlsx` و **همان محتوا در Google Sheet** (بازنویسی درجا، بدون نسخهٔ جدید) را به‌روز کند.
-5. گزارش کامل روزانه بنویسد (شمارش وضعیت، Δ نسبت به دیروز، تسک‌های جدید/بسته per performer، موارد نیازمند ورودی کاربر) در PR و `data/articles_daily_report.json`.
-6. اگر ورود مسدود بود: از کاربر رمز بخواهد (فقط روی دسکتاپ ایجنت؛ هرگز در چت/فایل/ریپو). **هرگز** بدون تأیید صریح mutate پورتال نکند.
+3. برای هر مقالهٔ رد / major revision / technical concern: **بدون بلاک روی کاربر** محصول را تا **maturity level 5** با دادهٔ عمومی واقعی ارتقا دهد، PR محصول بزند، نسخهٔ مقاله را بازنویسی کند، ژورنال no-APC مناسب‌تر (که قبلاً رد نکرده) انتخاب کند، بستهٔ journal-ready زیر `docs/articles/` و Library بسازد، و ثبت را فقط تا جایی پیش ببرد که رمز / 2FA / ORCID OAuth / پرداخت لازم نباشد.
+4. برای هر مقالهٔ رد/نیازمند اصلاح: مسیر احیا (`scientific_upgrade_trl5` یا `journal_change` در صف داخلی) و **تسک اصلاح**؛ اجرای remediation با **یک worker/subtask به ازای هر مقاله، موازی**.
+5. اکسل `exports/articles/latest.xlsx` و **همان محتوا در Google Sheet** (بازنویسی درجا، بدون نسخهٔ جدید) را به‌روز کند.
+6. **گزارش کوتاه صبحگاهی** بنویسد (چه عوض شد، چه در صف است، اقدامات فقط-کاربر) در خلاصهٔ run و PR؛ گزارش کامل روزانه در `data/articles_daily_report.json` (`full_daily_summary`) هم حفظ شود.
+7. اگر ورود مسدود بود: اقدام را در `user-only` گزارش کند (رمز فقط روی دسکتاپ ایجنت؛ هرگز در چت/فایل/ریپو). **هرگز** بدون تأیید صریح mutate پورتال نکند.
+
+### استثنا
+
+- **NETJOURNAL-D-26-02676** را برای remediation محصول / بازنویسی / ثبت مجدد اجرا نکن (کارگر دیگر در حال انجام است). به‌روزرسانی وضعیت از Gmail در صورت وجود مجاز است.
+
+### نویسنده
+
+در همهٔ فیلدهای نویسنده / کاور / فرم: **محمد پارسا سهرابی (Mohammad Parsa Sohrabi)**.  
+در ادعاهای محصول و بسته از عبارت **«maturity level N»** استفاده کن؛ هرگز «TRL4» ننویس.
 
 ## مالکیت فایل‌ها
 
@@ -33,19 +44,22 @@
 | صف احیا | `data/articles_revive_queue.json` |
 | اکسل | `exports/articles/latest.xlsx` (بازنویسی روزانه) |
 | Google Sheet | `data/articles_google_sheet.json` → URL ثابت؛ overwrite in place |
-| گزارش روزانه | `data/articles_daily_report.json` (+ `full_daily_summary`) |
+| گزارش روزانه | `data/articles_daily_report.json` (+ `full_daily_summary` + morning report) |
+| پرامپت Automation | `docs/articles/daily-automation-prompt.md` |
 | هماهنگی زنده | `docs/state.md` |
 
 ## Gmail
 
 - برای هر REG: `subject:"<REG>" OR "<REG>"` — **بدون** `newer_than` / `after:`.
 - اجرای روزانه فقط message idهای جدید را اضافه می‌کند (watermark per-reg؛ id مصنوعی برای پیام‌های بدون id).
+- Outcomes مورد توجه: decision, rejection, revise, withdrawn, desk reject, technical concern / major revision.
 
 ## پورتال (computer use)
 
 - Cursor Automation هر روز یک **Cloud Agent با desktop/browser پیش‌فرض** می‌سازد (نیازی به ابزار Browser در Tools picker نیست).
 - Elsevier EM: magic-link / OTP از Gmail — فقط read-only مگر mutate از پیش تأیید شده در `mutate_actions_awaiting_user_confirm`.
 - ASCE / JRNWRENG: رمز یک‌بار روی دسکتاپ؛ هرگز در git.
+- ثبت مجدد / registration: فقط اگر بدون password / 2FA / ORCID OAuth / payment ممکن باشد؛ وگرنه stop + لیست در morning report.
 - Fallback بدون browser: GitHub Actions + snapshot/overlay موجود.
 
 ## فرمان اجرا
@@ -62,7 +76,8 @@ python -m agent articles-daily --write-pack-stubs
 
 - رمز پورتال/جیمیل/گوگل در `data/` یا git ممنوع است.
 - `submit` / `withdraw` / `approve` / `decline` / `delete` بدون تأیید صریح کاربر ممنوع است.
-- بستهٔ ارسال مجدد فقط branch+PR روی `articles-manuscripts`.
+- بستهٔ ارسال مجدد: branch+PR روی محصول و/یا `articles-manuscripts`؛ ثبت پورتال فقط در محدودهٔ بدون credential/payment.
+- اجرای صبحگاهی را برای تأیید کاربر متوقف نکن.
 
 ## جریان روزانه (کامل)
 
@@ -75,9 +90,15 @@ python -m agent articles-daily
         │
         ├─ iPetro overlays + daily_report (+ full_daily_summary)
         ├─ overwrite exports/articles/latest.xlsx
-        ├─ correction tasks (same original performer)
-        ├─ overwrite Google Sheet in place (same tabs/columns)
-        └─ Open/update PR + concise report (counts, Δ, tasks, user-input)
+        ├─ correction tasks
+        ├─ overwrite Google Sheet in place
+        ├─ for each reject / major-revision / technical-concern
+        │     (skip NETJOURNAL-D-26-02676 product work):
+        │     parallel worker → product maturity level 5 + PR
+        │     → rewrite MS → no-APC journal → docs/articles pack
+        │     → register only if no password/2FA/ORCID/payment
+        └─ Open/update PR + short morning report
+              (changed / queued / user-only)
 ```
 
 ## زمان‌بندی
@@ -93,33 +114,23 @@ python -m agent articles-daily
 | Repo | `parsasohrab1/i-petro` |
 | Tools | Open Pull Request · Memories · **Gmail MCP** · computer use (پیش‌فرض CA) |
 
-Prompt (خلاصهٔ عملیاتی — متن کامل در UI Automation ذخیره شده):
+Prompt (خلاصه — متن کامل در [`daily-automation-prompt.md`](daily-automation-prompt.md) و UI Automation):
 
 ```text
-You are the daily rejected-articles tracker for parsasohrab1/i-petro.
+You are the daily rejected-articles tracker and remediation orchestrator for parsasohrab1/i-petro.
 
-1) Gmail MCP (oil.ms.sohrabi@gmail.com): full-history per REG; watermarks after first run.
-2) Computer use / desktop browser: Elsevier EM magic-link via Gmail (read-only).
-   ASCE/JRNWRENG: pending password on desktop once; never store secrets in git.
-   No submit/withdraw/approve/decline/delete unless pre-approved for that article.
-3) Run: python -m agent articles-daily
-   Overwrite exports/articles/latest.xlsx + correction tasks (same performer).
-4) Overwrite in place the Google Sheet titled "iPetro Articles Registry (daily)"
-   (URL/ID in data/articles_google_sheet.json and Memories) — same sheets as Excel
-   (خلاصه + رجیستری مقالات) including اقدام لازم / مسئول اصلاح / شناسه تسک / وضعیت تسک.
-5) Write full_daily_summary into the PR body and data/articles_daily_report.json:
-   status counts, deltas vs previous run, new/closed tasks per performer, needs_user_input.
-6) Open/update PR with tracker-owned files; respect audit_lock.
-7) Report Excel path + Google Sheet URL in the run summary.
+1) Gmail MCP (oil.ms.sohrabi@gmail.com): full-history per REG; capture decision/reject/revise/withdrawn/desk-reject/technical-concern; watermarks after first run.
+2) Computer use: Elsevier EM magic-link via Gmail (read-only). ASCE password = user-only. No portal mutate unless pre-approved.
+3) Run python -m agent articles-daily; overwrite Excel + Google Sheet; write full_daily_summary; open/update tracker PR; respect audit_lock.
+4) For EVERY rejection or major-revision/technical-concern (EXCEPT NETJOURNAL-D-26-02676): one parallel worker per paper — find parsasohrab1 product repo, fix gaps (reviewer comments or typical: real public data, baselines, ablations, stats, reproducibility, scope), raise to maturity level 5, open product PR, rewrite manuscript, pick better no-APC journal not previously rejected, build docs/articles + Library pack, start registration only if no password/2FA/ORCID OAuth/payment else stop and list user-only. Author: محمد پارسا سهرابی (Mohammad Parsa Sohrabi). Never write TRL4. Never wait for the user.
+5) End with a short morning report: what changed, what is queued, user-only actions.
 
-Fallback: if computer use fails, still run Gmail + articles-daily from repo state.
-GitHub Actions .github/workflows/daily-articles.yml remains offline fallback.
-Never persist credentials in the repository.
+Fallback: GH Actions daily-articles.yml. Never persist credentials.
 ```
 
 ### ۲) GitHub Actions (fallback)
 
-`.github/workflows/daily-articles.yml` — cron `0 5 * * *` UTC. بدون browser زنده؛ commit خروجی‌های tracker.
+`.github/workflows/daily-articles.yml` — cron `0 5 * * *` UTC. بدون browser زنده؛ commit خروجی‌های tracker (بدون remediation محصول موازی).
 
 ## پیاده‌سازی
 
@@ -127,10 +138,11 @@ Never persist credentials in the repository.
 |---|---|
 | Tracker | `agent/articles_daily.py` |
 | Credential gate | `agent/articles_credentials.py` |
-| Revival / TRL5 | `agent/articles_remediate.py` |
+| Revival / maturity-5 queue | `agent/articles_remediate.py` |
 | Excel registry | `agent/articles_registry_xlsx.py` |
 | Correction tasks | `agent/articles_correction_tasks.py` |
 | Google Sheet pointer | `data/articles_google_sheet.json` |
+| Automation prompt (canonical) | `docs/articles/daily-automation-prompt.md` |
 | CLI | `python -m agent articles-daily` |
 | CI schedule | `.github/workflows/daily-articles.yml` |
 | Cursor Automation | `558db564-00bc-42ee-a28f-824a89920806` |

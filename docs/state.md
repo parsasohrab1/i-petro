@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-15 ~14:15 Asia/Tehran
 
 ## Merged PRs (status + Excel)
 
@@ -10,17 +10,22 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | [#115](https://github.com/parsasohrab1/i-petro/pull/115) | Daily tracker core | **merged** |
 | [#119](https://github.com/parsasohrab1/i-petro/pull/119) | Persian Excel + correction tasks | **merged** |
 | [#118](https://github.com/parsasohrab1/i-petro/pull/118) | Portal-verified EM reconcile + snapshot | **merged** |
+| [#120](https://github.com/parsasohrab1/i-petro/pull/120) | Full daily flow + Sheet pointer + enriched report | **merged** |
 
 ## Daily tracker
 
 | Field | Value |
 |---|---|
 | Spec | `docs/articles/daily-rejected-article-process.md` |
-| Gmail | Full history per manuscript id; watermark after first run |
+| Prompt (canonical) | `docs/articles/daily-automation-prompt.md` |
+| Gmail | Full history per manuscript id; watermark after first run; outcomes: decision/reject/revise/withdrawn/desk-reject/technical-concern |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
+| Remediation | On reject / major-revision / technical-concern: parallel worker per paper → product **maturity level 5** + PR → rewrite → no-APC journal → `docs/articles/` pack → register only if no password/2FA/ORCID/payment |
+| Skip product work | `NETJOURNAL-D-26-02676` (handled elsewhere) |
+| Author | محمد پارسا سهرابی (Mohammad Parsa Sohrabi) |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
 | Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
-| Report | `data/articles_daily_report.json` → `full_daily_summary` |
+| Report | `data/articles_daily_report.json` → `full_daily_summary` + short morning report (changed / queued / user-only) |
 | `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
 
 ## Cursor Automation
@@ -33,6 +38,8 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Schedule | **05:30 UTC** daily (= **09:00 Asia/Tehran**) |
 | Repo | `parsasohrab1/i-petro` |
 | Tools | Open Pull Request · Memories · Gmail MCP · computer use (default on CA) |
+| Prompt source | Paste from `docs/articles/daily-automation-prompt.md` (must match UI) |
+| Behavior | Tracker + automatic maturity-level-5 remediation; never wait for user reply |
 | Fallback | `.github/workflows/daily-articles.yml` cron `0 5 * * *` UTC |
 
 ## Excel registry
