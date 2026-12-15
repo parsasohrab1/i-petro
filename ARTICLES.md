@@ -76,3 +76,10 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Excel: `exports/articles/latest.xlsx` overwritten in place. Script: `scripts/sync_registered_corrected14_dec14.py`.
 - Ready-to-submit Library count drops to **22** (NEW only). No portal clicks by agent.
 
+### Queue cleanup + Gmail audit (15 Dec 2026 Asia/Tehran)
+- Author: **محمد پارسا سهرابی** / Mohammad Parsa Sohrabi.
+- JOB1: All prepared packs (NEW-22, RAR-15 remnants, Q1-retargeted, journal-changed, 7 Persian papers) removed from ready-to-submit / awaiting-registration queue → `in registration (user, 2026-12-15)` (Library queue **0**; pack content kept).
+- JOB2: Gmail MCP audit (`oil.ms.sohrabi@gmail.com`) applied real statuses/MS#s; new rejects needing journal change flagged (OmicsGuard simultaneous-submission, Measurement UAVGuard, JOIM×2, NET spe-routing wrong host, CAGEO code desk-reject, BAE transfer).
+- Script: `scripts/sync_queue_cleanup_gmail_audit_dec15.py`. Report (Library): `docs/gmail-status-report-dec15.md`.
+- No portal Submit/Withdraw/Delete; no outbound email.
+

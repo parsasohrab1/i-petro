@@ -54,6 +54,7 @@ MANUSCRIPTS = ROOT / "articles"
 
 STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
 STATUS_AWAITING_REG = "در انتظار ثبت"
+STATUS_IN_REGISTRATION = "in registration (user, 2026-12-15)"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
 STATUS_TECH_REJECT = "رد فنی / نوآوری / اعتبارسنجی ناکافی"
 STATUS_RETURNED_AUTHOR = "بازگشت برای اصلاحات نویسنده (نه رد علمی)"
@@ -65,6 +66,7 @@ STATUS_TRANSFERRED = "انتقال انجام شد؛ ارسال جدید در ژ
 STATUS_VALUES = (
     STATUS_REGISTERED_REVIEW,
     STATUS_AWAITING_REG,
+    STATUS_IN_REGISTRATION,
     STATUS_CHANGE_JOURNAL,
     STATUS_TECH_REJECT,
     STATUS_RETURNED_AUTHOR,
@@ -104,6 +106,7 @@ HANDLED_NO = "انجام‌نشده"
 STATUS_FILLS = {
     STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),
     STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),
+    STATUS_IN_REGISTRATION: PatternFill("solid", fgColor="BDD7EE"),
     STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),
     STATUS_TECH_REJECT: PatternFill("solid", fgColor="F8CBAD"),
     STATUS_RETURNED_AUTHOR: PatternFill("solid", fgColor="FFF2CC"),
