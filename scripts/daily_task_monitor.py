@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Daily cross-tab task digest and GitHub assignee notifications.
+
+The repository is public: comments intentionally contain aggregate counts and task IDs only,
+never manuscript titles, email addresses, private notes, phone numbers, or application details.
+"""
+import json
+import os
+import sys
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
+ROOT = Path(__file__).resolve().parents[1]
+OWNER, REPO = os.getenv("GITHUB_REPOSITORY", "parsasohrab1/i-petro").split("/", 1)
+TOKEN = os.getenv("GITHUB_TOKEN", "")
+ISSUE_NUMBER = int(os.getenv("TASK_MONITOR_ISSUE", "147"))
+STATE_PATH = ROOT / "data" / "task_monitor_state.json"
+OWNER_LOGIN = "parsasohrab1"
+ASSIGNEE_MAP = {
+    "u_3czIynzDj3Ni9EAS_R637g": "parsasohrab1",
+    "u_narges_scholarship_01": "Parsel-Official",
+}
+NAME_MAP = {
+    "پارسا بابایی": "parsasohrab1",
+    "پارسا": "parsasohrab1",
+    "نرگس": "Parsel-Official",
+    "نرگس فراهانی": "Parsel-Official",
+}
+CLOSED_TASK_STATES = {"completed", "done", "closed", "cancelled", "canceled", "skipped", "withdrawn", "rejected", "not_proceeding"}
+TODAY = date.today()
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def dict_values(value):
+    if isinstance(value, dict):
+        return list(value.values())
+    if isinstance(value, list):
+        return value
+    return []
+
+
+def read_tasks():
+    payload = load_json(ROOT / "tasks_seed.json", {})
+    return payload.get("tasks", []) if isinstance(payload, dict) else []
+
+
+def task_category(task):
+    typ = str(task.get("related_record_type") or "").lower()
+    kind = str(task.get("kind") or "").lower()
+    if typ == "paper" or kind in {"submit", "resubmit", "revision", "decision", "followup", "review"}:
+        return "مقالات"
+    if typ == "scholarship" or kind == "human_scholar":
+        return "بورسیه"
+    if typ in {"tender", "grant", "project"} or kind in {"project", "tender", "grant"}:
+        return "پروژه‌ها"
+    if typ == "investor":
+        return "سرمایه‌گذاران"
+    if typ == "event":
+        return "رویدادها"
+    return "سایر وظایف"
+
+
+def assignee_login(task):
+    uid = str(task.get("assignee") or "").strip()
+    name = str(task.get("assignee_name") or "").strip()
+    if uid in ASSIGNEE_MAP:
+        return ASSIGNEE_MAP[uid]
+    if name in NAME_MAP:
+        return NAME_MAP[name]
+    return OWNER_LOGIN
+
+
+def due_date(task):
+    raw = str(task.get("due") or task.get("deadline") or "").strip()[:10]
+    try:
+        return date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def collect_report():
+    tasks = read_tasks()
+    open_tasks = [t for t in tasks if str(t.get("status", "pending")).lower() not in CLOSED_TASK_STATES]
+    by_owner = Counter()
+    by_tab = Counter()
+    due_by_owner = defaultdict(list)
+    overdue_by_owner = defaultdict(list)
+    for task in open_tasks:
+        login = assignee_login(task)
+        tab = task_category(task)
+        by_owner[login] += 1
+        by_tab[tab] += 1
+        due = due_date(task)
+        if due:
+            row = (due.isoformat(), str(task.get("id") or "task"))
+            if due < TODAY:
+                overdue_by_owner[login].append(row)
+            elif due <= TODAY + timedelta(days=7):
+                due_by_owner[login].append(row)
+
+    tenders = load_json(ROOT / "data" / "tenders.json", {}).get("tenders", {})
+    tender_rows = dict_values(tenders)
+    active_statuses = {"new", "analysed", "partner_search", "bid_prep", "mou_negotiation", "proposal_drafting", "submitted"}
+    domestic = [x for x in tender_rows if x.get("market") == "domestic" and x.get("status", "new") in active_statuses]
+    international = [x for x in tender_rows if x.get("market", "international") == "international" and x.get("status", "new") in active_statuses]
+
+    papers = load_json(ROOT / "papers_seed.json", [])
+    if isinstance(papers, dict):
+        papers = papers.get("papers", papers.get("submissions", []))
+    paper_status = Counter(str(x.get("status") or "unset") for x in papers)
+    scholarships = load_json(ROOT / "scholarships_seed.json", {}).get("scholarships", [])
+    scholarship_due = []
+    for item in scholarships:
+        d = due_date(item)
+        if d and TODAY <= d <= TODAY + timedelta(days=30):
+            scholarship_due.append((d.isoformat(), str(item.get("id") or "scholarship")))
+
+    events = load_json(ROOT / "data" / "events.json", {}).get("events", {})
+    event_rows = dict_values(events)
+    active_events = [x for x in event_rows if x.get("status", "new") not in CLOSED_TASK_STATES]
+    ai_comps = load_json(ROOT / "data" / "ai_competitions_seed.json", {}).get("competitions", [])
+    patent_payload = load_json(ROOT / "data" / "patent_competitions_seed.json", [])
+    patent_comps = patent_payload.get("competitions", []) if isinstance(patent_payload, dict) else patent_payload
+    open_comps = [x for x in ai_comps + patent_comps if x.get("status") in {"open", "upcoming", "rolling"}]
+
+    investors = load_json(ROOT / "data" / "investors.json", {}).get("investors", {})
+    investor_rows = dict_values(investors)
+    active_investors = [x for x in investor_rows if x.get("status", "new") not in CLOSED_TASK_STATES]
+    leads = load_json(ROOT / "data" / "leads.json", {}).get("leads", {})
+    lead_rows = dict_values(leads)
+    active_leads = [x for x in lead_rows if x.get("status", "new") not in CLOSED_TASK_STATES]
+
+    article_worklist = load_json(ROOT / "data" / "articles_worklist.json", [])
+    if isinstance(article_worklist, dict):
+        article_worklist = dict_values(article_worklist)
+    article_report = load_json(ROOT / "data" / "articles_daily_report.json", {})
+    article_open = len([x for x in article_worklist if str(x.get("status", "todo")).lower() not in CLOSED_TASK_STATES])
+
+    return {
+        "task_total": len(tasks), "task_open": len(open_tasks),
+        "by_owner": dict(by_owner), "by_tab": dict(by_tab),
+        "due_by_owner": dict(due_by_owner), "overdue_by_owner": dict(overdue_by_owner),
+        "domestic_projects": len(domestic), "international_projects": len(international),
+        "papers_total": len(papers), "papers_status": dict(paper_status),
+        "scholarships_total": len(scholarships), "scholarships_due_30d": len(scholarship_due),
+        "events_active": len(active_events), "competitions_active": len(open_comps),
+        "investors_active": len(active_investors), "web_leads_active": len(active_leads),
+        "articles_worklist_open": article_open,
+        "article_report_updated": article_report.get("updated", ""),
+    }
+
+
+def api(method, path, payload=None):
+    if not TOKEN:
+        raise RuntimeError("GITHUB_TOKEN is required for assignee notifications.")
+    url = f"https://api.github.com/repos/{OWNER}/{REPO}{path}"
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = Request(url, data=body, method=method, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "i-petro-daily-task-monitor",
+    })
+    try:
+        with urlopen(req, timeout=30) as response:
+            raw = response.read().decode("utf-8")
+            return json.loads(raw) if raw else {}
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:500]
+        raise RuntimeError(f"GitHub API {method} {path}: HTTP {exc.code}: {detail}") from exc
+    except URLError as exc:
+        raise RuntimeError(f"GitHub API connection failed: {exc}") from exc
+
+
+def render_comment(report):
+    mentions = []
+    if report["by_owner"].get("Parsel-Official", 0):
+        mentions.append("@Parsel-Official")
+    if report["by_owner"].get(OWNER_LOGIN, 0) or not mentions:
+        mentions.append("@parsasohrab1")
+    lines = [
+        f"## گزارش پایش روزانه i-Petro — {TODAY.isoformat()}",
+        "",
+        "**مسئولان پیگیری:** " + " · ".join(mentions),
+        "",
+        "### وضعیت وظایف ثبت‌شده",
+        f"- کل تسک‌ها: **{report['task_total']}**",
+        f"- تسک‌های باز: **{report['task_open']}**",
+    ]
+    for tab in ("مقالات", "بورسیه", "پروژه‌ها", "رویدادها", "سرمایه‌گذاران", "سایر وظایف"):
+        if report["by_tab"].get(tab):
+            lines.append(f"- {tab}: {report['by_tab'][tab]} تسک باز")
+    lines += [
+        "",
+        "### پایش همه تب‌ها",
+        f"- ثبت/ارسال مقاله: {report['papers_total']} رکورد مقاله؛ {report['articles_worklist_open']} مورد باز در worklist",
+        f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده",
+        f"- پروژه‌های ایرانی: {report['domestic_projects']} فرصت فعال",
+        f"- پروژه‌های بین‌المللی: {report['international_projects']} فرصت فعال",
+        f"- رویدادها: {report['events_active']} مورد فعال؛ مسابقات/هکاتون‌ها: {report['competitions_active']} فراخوان فعال/آتی",
+        f"- سرمایه‌گذاران/شتاب‌دهنده‌ها: {report['investors_active']} رکورد فعال",
+        f"- طراحی سایت و SEO: {report['web_leads_active']} سرنخ فعال",
+        "",
+        "### سررسید و تأخیر",
+    ]
+    found_due = False
+    for login in sorted(set(report["by_owner"]) | set(report["due_by_owner"]) | set(report["overdue_by_owner"])):
+        overdue = report["overdue_by_owner"].get(login, [])
+        due = report["due_by_owner"].get(login, [])
+        if overdue or due:
+            found_due = True
+            lines.append(f"- @{login}: {len(overdue)} معوق، {len(due)} سررسید طی ۷ روز آینده")
+            for when, task_id in sorted(overdue + due)[:8]:
+                lines.append(f"  - {task_id} — {when}")
+    if not found_due:
+        lines.append("- در تسک‌های دارای تاریخ، سررسید/تأخیر ثبت‌شده‌ای برای ۷ روز آینده پیدا نشد.")
+    lines += [
+        "",
+        "> این گزارش فقط پایش و اعلان است. ارسال مقاله/درخواست بورسیه، ثبت‌نام، پرداخت یا تعهد قراردادی بدون تأیید انسانی انجام نمی‌شود.",
+        "> در مخزن عمومی، عنوان و جزئیات خصوصی تسک‌ها عمداً در اعلان تکرار نمی‌شود.",
+    ]
+    return "\n".join(lines)
+
+
+def main():
+    report = collect_report()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    state = load_json(STATE_PATH, {})
+    today = TODAY.isoformat()
+    if state.get("last_notification_date") == today:
+        print("Notification already sent today; skipping duplicate GitHub comment.")
+        return
+    comment = render_comment(report)
+    api("POST", f"/issues/{ISSUE_NUMBER}/comments", {"body": comment})
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    state.update({
+        "last_notification_date": today,
+        "last_notification_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "last_report": {
+            "task_open": report["task_open"],
+            "by_owner": report["by_owner"],
+            "by_tab": report["by_tab"],
+        },
+    })
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Posted daily digest to issue #{ISSUE_NUMBER}.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"::error::{exc}", file=sys.stderr)
+        raise
