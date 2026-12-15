@@ -1950,7 +1950,7 @@ function pdStepper(rec, editable){
 function pdTaskRow(t){
   const late=t.due&&t.due<today()&&!["done","approved"].includes(t.status);
   return `<div class="row" style="gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)">
-    <span style="flex:1;min-width:160px"><b>${esc(t.title)}</b><br><span class="meta">${esc(PROD_DEV_STAGES[t.dev_stage]||t.dev_stage||"—")} · ${esc(memberName(t.assignee))} · ${esc(TASK_ST[t.status]||t.status)}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}${t.due?` · <span class="${late?"p-bad":""}">${faDate(t.due)}</span>`:""}</span>
+    <span style="flex:1;min-width:160px"><b>${esc(t.title)}</b><br><span class="meta">${esc(PROD_DEV_STAGES[t.dev_stage]||t.dev_stage||"—")} · ${esc(memberName(t.assignee))} · ${esc(TASK_ST[t.status]||t.status)}${t.priority==="high"?' · <span class="p-bad">فوری</span>':""}${t.due?` · <span class="${late?"p-bad":""}">${esc(faDate(t.due))}</span>`:""}</span>
     ${(t.comments||[]).length?`<br><span class="meta">${faNum((t.comments||[]).length)} نظر</span>`:""}</span>
     <button class="btn sm ghost" data-act="pd-task-edit" data-id="${esc(t.id)}">ویرایش</button>
     <button class="btn sm ghost" data-act="pd-task-comment" data-id="${esc(t.id)}">نظر</button>
@@ -2006,7 +2006,7 @@ function pdDetail(pid){
       <p class="meta">پیشرفت مرحله: ${faNum((r.progress||{}).tech||0)}٪</p></div>`,
     desirability: () => `<div class="card"><h3>۳. مطلوبیت کارفرما – بازخورد داشبورد</h3>
       <div class="toolbar">${ed?`<button class="btn" data-act="pd-fb-new" data-pid="${esc(pid)}">ثبت بازخورد</button>`:""}</div>
-      ${(r.client_feedback||[]).length?table(["متن","منبع","تاریخ","ثبت‌کننده"], (r.client_feedback||[]).map(x=>`<tr>${td("متن",esc(x.text),"t")}${td("منبع",esc(x.source||"—"))}${td("تاریخ",faDate((x.at||"").slice(0,10)))}${td("ثبت",esc(memberName(x.by)))}</tr>`)):'<p class="empty">بازخوردی ثبت نشده است.</p>'}</div>`,
+      ${(r.client_feedback||[]).length?table(["متن","منبع","تاریخ","ثبت‌کننده"], (r.client_feedback||[]).map(x=>`<tr>${td("متن",esc(x.text),"t")}${td("منبع",esc(x.source||"—"))}${td("تاریخ",esc(faDate((x.at||"").slice(0,10))))}${td("ثبت",esc(memberName(x.by)))}</tr>`)):'<p class="empty">بازخوردی ثبت نشده است.</p>'}</div>`,
     optimize: () => `<div class="card"><h3>۴. بهینه‌سازی و ردیاب پایلوت‌یاران</h3>
       <p class="note">«کارفرما» در این مرحله یعنی افراد و مراکزی که می‌توانند محصول را رایگان به‌صورت پایلوت اجرا کنند و پس از تأیید کارشناسی به TRL 6 کمک کنند. LinkedIn را دستی پر کنید؛ ایمیل فقط پیش‌نویس است.</p>
       <div class="toolbar">${ed?`<button class="btn" data-act="pd-partner-new" data-pid="${esc(pid)}">افزودن کاندید</button>
@@ -2166,6 +2166,7 @@ async function handleProdDevAct(act, b, id){
         const {id:_i,...rec}=t; return save(`tasks/${t.id}`,{...rec,comments,updated:nowIso()},"نظر ثبت شد"); }}); return true; }
   return false;
 }
+
 
 
 
