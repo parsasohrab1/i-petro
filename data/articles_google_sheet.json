@@ -6,5 +6,7 @@
   "sync_mode": "browser_overwrite_in_place",
   "source_xlsx": "exports/articles/latest.xlsx",
   "owner_email": "oil.ms.sohrabi@gmail.com",
-  "note": "URL/spreadsheet_id filled after first Drive upload as oil.ms.sohrabi@gmail.com. Daily Automation overwrites the same spreadsheet in place (no new versions). Never store Google passwords in git."
+  "last_sync_attempt": "2026-12-15",
+  "last_sync_result": "not_synced_no_drive_session",
+  "note": "URL/spreadsheet_id still empty on 2026-12-15: no Google Drive session on the agent desktop, and computer use could not start. Do not create a second spreadsheet. After the first upload as oil.ms.sohrabi@gmail.com, daily runs overwrite this same file in place. Never store Google passwords in git."
 }

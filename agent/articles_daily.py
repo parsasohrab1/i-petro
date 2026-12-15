@@ -779,6 +779,9 @@ def run(
         "audit_lock": audit_lock,
         "audit_branch": AUDIT_BRANCH_DEFAULT,
         "note": (
+            "OFF. Audit PRs have landed. Correction tasks may mirror onto the worklist. "
+            "articles_daily still does not rewrite email_status, registration, or ARTICLES.md."
+            if not audit_lock else
             "ON until audit PR lands. Tracker must not write email_status / registration / "
             "worklist / ARTICLES.md. Clear with --no-audit-lock after merge."
         ),
@@ -904,10 +907,22 @@ def run(
                 f"pending mutate: {m.get('article')} — {m.get('action')} ({m.get('reg')})"
             )
         if write:
+            # Excel reads email evidence by path. Pass the tracker overlay merged
+            # over the audit mirror so new Gmail decisions classify, without writing
+            # the audit-owned email_status file.
+            merged_for_excel = merge_email_evidence(
+                sources["email_status"], sources["gmail_overlay"]
+            )
+            merged_email_path = DATA_DIR / "articles_tracker_email_merged.json"
+            _save(merged_email_path, merged_for_excel)
+            log.append(
+                "excel uses tracker gmail overlay merged over email_status; audit file not written"
+            )
             excel_info = registry_xlsx.export_registry(
                 pending_notes=pending_notes,
                 sync_tasks=True,
                 audit_lock=audit_lock,
+                email_status_path=merged_email_path,
             )
             corr = excel_info.get("correction_tasks") or {}
             log.append(
