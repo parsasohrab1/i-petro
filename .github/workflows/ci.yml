@@ -28,7 +28,14 @@ jobs:
       - run: pip install -r requirements.txt pytest
 
       - name: Python syntax
-        run: python -m compileall -q agent
+        run: |
+          python -m compileall -q agent
+          python -m py_compile scripts/daily_task_monitor.py
+
+      - name: Cross-tab task monitor dry run
+        env:
+          TASK_MONITOR_DRY_RUN: "1"
+        run: python scripts/daily_task_monitor.py
 
       - uses: actions/setup-node@v4
         with:
