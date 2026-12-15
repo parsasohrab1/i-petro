@@ -54,11 +54,13 @@ MANUSCRIPTS = ROOT / "articles"
 
 STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
 STATUS_AWAITING_REG = "در انتظار ثبت"
+STATUS_IN_REGISTRATION = "in registration (user, 2026-12-15)"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
 STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
 STATUS_VALUES = (
     STATUS_REGISTERED_REVIEW,
     STATUS_AWAITING_REG,
+    STATUS_IN_REGISTRATION,
     STATUS_CHANGE_JOURNAL,
     STATUS_TECH_REJECT,
 )
@@ -91,6 +93,7 @@ HANDLED_NO = "انجام‌نشده"
 STATUS_FILLS = {
     STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),  # green
     STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),  # yellow
+    STATUS_IN_REGISTRATION: PatternFill("solid", fgColor="DDEBF7"),  # light blue
     STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),  # orange
     STATUS_TECH_REJECT: PatternFill("solid", fgColor="F8CBAD"),  # red/pink
 }
@@ -1301,20 +1304,24 @@ def write_xlsx(
         if fill:
             meta.cell(i, 1).fill = fill
             meta.cell(i, 2).fill = fill
-    meta.cell(7, 1, "جمع").font = Font(name="Tahoma", bold=True)
-    meta.cell(7, 2, len(rows)).font = Font(name="Tahoma", bold=True)
+    total_row = 3 + len(STATUS_VALUES)
+    meta.cell(total_row, 1, "جمع").font = Font(name="Tahoma", bold=True)
+    meta.cell(total_row, 2, len(rows)).font = Font(name="Tahoma", bold=True)
 
-    meta["A9"] = "شمارش بر اساس ژورنال"
-    meta["A9"].font = Font(name="Tahoma", bold=True, size=12)
-    meta["A10"] = "ژورنال"
-    meta["B10"] = "تعداد"
-    meta["A10"].font = Font(name="Tahoma", bold=True)
-    meta["B10"].font = Font(name="Tahoma", bold=True)
+    journal_header_row = total_row + 2
+    meta.cell(journal_header_row, 1, "شمارش بر اساس ژورنال").font = Font(
+        name="Tahoma", bold=True, size=12
+    )
+    meta.cell(journal_header_row + 1, 1, "ژورنال").font = Font(name="Tahoma", bold=True)
+    meta.cell(journal_header_row + 1, 2, "تعداد").font = Font(name="Tahoma", bold=True)
     journal_counts = Counter(_norm(r.get("journal")) or "—" for r in rows)
-    for i, (journal, n) in enumerate(sorted(journal_counts.items(), key=lambda x: (-x[1], x[0].lower())), 11):
-        meta.cell(i, 1, journal).font = body_font
-        meta.cell(i, 2, n).font = body_font
-    journal_end = 10 + len(journal_counts)
+    journal_start = journal_header_row + 2
+    for i, (journal, n) in enumerate(
+        sorted(journal_counts.items(), key=lambda x: (-x[1], x[0].lower()))
+    ):
+        meta.cell(journal_start + i, 1, journal).font = body_font
+        meta.cell(journal_start + i, 2, n).font = body_font
+    journal_end = journal_header_row + 1 + len(journal_counts)
 
     task_row = journal_end + 2
     meta.cell(task_row, 1, f"تسک‌های اصلاح (مسئول = {CORRECTION_EXECUTOR})").font = Font(
