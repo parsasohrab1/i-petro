@@ -102,16 +102,16 @@ def can_write(u, path: str, old=None, new=None) -> bool:
             return _mine(new, uid)
         # an existing task: your own one, or taking one nobody holds; never taking over a colleague's task
         return _mine(old, uid) or (not old.get("assignee") and _mine(new, uid))
-    if top == "product_dev":                                           # create: admin; update: listed editors; no editor escalation
+    if top == "product_dev":                                           # create/delete: admin; update: listed editors; ACL frozen
         if _admin(u):
             return True
-        if old is None:
+        if new is None or old is None:                                 # members may not create or delete pipelines
             return False
         eds_old = set(old.get("editors") or [])
         if uid not in eds_old:
             return False
-        eds_new = set((new or {}).get("editors") or [])
-        if not eds_new <= (eds_old | {uid}):
+        eds_new = set(new.get("editors") or [])
+        if eds_new != eds_old:                                         # cannot add, remove, or clear co-editors
             return False
         return True
     if top == "settings" and len(s) > 1 and s[1] in ACCESS_DOCS:

@@ -1931,7 +1931,9 @@ function ensureProdDevFromSeed(){
 }
 async function saveProdDev(pid, patch, msg="پایپ‌لاین ذخیره شد"){
   if(!canEditProdDev(pid)){ toast("برای ویرایش پایپ‌لاین این محصول باید owner اجازه‌ی کار بدهد یا محصول به شما واگذار شده باشد."); return false; }
-  const cur=pdRec(pid); const editors=pdEditors(pid);
+  const cur=pdRec(pid);
+  // only owner/admin may refresh the editors ACL; members keep the frozen list from the stored doc
+  const editors=(isAdmin()||S.me.isOwner)?pdEditors(pid):[...(cur.editors&&cur.editors.length?cur.editors:pdEditors(pid))];
   const next={...cur,...patch,product_id:pid,editors,updated:nowIso(),updated_by:S.me.id};
   S.prodDev[pid]=next;
   if(S.db){ const ok=await save(`product_dev/${pid}`, next, msg); render(); return ok; }
@@ -2164,6 +2166,7 @@ async function handleProdDevAct(act, b, id){
         const {id:_i,...rec}=t; return save(`tasks/${t.id}`,{...rec,comments,updated:nowIso()},"نظر ثبت شد"); }}); return true; }
   return false;
 }
+
 
 
 VIEWS["basket.list"] = () => {
