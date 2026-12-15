@@ -100,8 +100,8 @@ const PAGES = {
    tabs:[['all','همه'],['mine','بدون مسئول'],['overdue','سررسیدشده']]},
  investors:{note:'صندوق‌های خطرپذیر، سرمایه‌گذاران شرکتی و شتاب‌دهنده‌های جهان در حوزه‌های هوش مصنوعی شرکت – به‌روزرسانی هفتگی. ارقام از منبع ذکرشده‌اند و ممکن است قدیمی باشند؛ پیش از مذاکره با سایت رسمی تطبیق دهید.',
    tabs:[['all','همه'],['selected','منتخب (ایمیل معرفی)'],['vc','صندوق خطرپذیر'],['cvc','سرمایه‌گذار شرکتی'],['accelerator','شتاب‌دهنده']]},
- events:{note:'تقویم رویدادهای هوش مصنوعی ایران در سال ۱۴۰۵ (شامل رویدادهای برگزارشده و پیش‌رو) و رویدادهای بین‌المللی آینده؛ تاریخ‌های تأییدنشده با برچسب نیاز به تأیید مشخص شده‌اند. به‌روزرسانی روزانه.',
-   tabs:[['iran','ایران'],['world','جهان'],['all','همه']]}};
+ events:{note:'تقویم رویدادهای هوش مصنوعی ایران و جهان، به‌علاوه بانک مسابقات جهانی اختراعات و نوآوری. در زیرتب مسابقات، شرط پتنت، پذیرش نمونه اولیه، تاریخ/مهلت و تناسب محصولات پتروپالاتوس جداگانه نمایش داده می‌شود. موارد نامشخص نیازمند استعلام رسمی‌اند.',
+   tabs:[['iran','ایران'],['world','جهان'],['inventions','مسابقات جهانی اختراعات'],['all','همه']]}};
 let page='international', tab='list';
 try{const s=JSON.parse(localStorage.getItem('scb-view')||'{}');if(PAGES[s.page]){page=s.page;tab=s.tab}}catch(e){}
 document.getElementById('last').textContent=DATA.last_run||'—';
@@ -126,8 +126,7 @@ function tenders(){const s=sel.value,qq=q();return DATA.tenders.filter(t=>inPage
 function kpis(){let items;
  if(page==='tracking'){const a=DATA.tenders.filter(t=>ACTIVE.has(t.status)),today=new Date().toISOString().slice(0,10),c=k=>a.filter(t=>((t.tracking||{}).stage||'identified')===k).length;items=[['پروژه‌ی فعال',a.length],['بدون مسئول',a.filter(t=>!(t.tracking||{}).owner).length],['دریافت مدارک',c('documents')],['ایمیل به شریک',c('partner_email')],['پروپوزال',c('proposal')],['سررسیدشده',a.filter(t=>(t.tracking||{}).next_date&&t.tracking.next_date<=today).length]]}
  else if(page==='investors'){const v=DATA.investors,c=t=>v.filter(x=>x.type===t).length;items=[['کل',v.length],['صندوق خطرپذیر',c('vc')],['سرمایه‌گذار شرکتی',c('cvc')],['شتاب‌دهنده',c('accelerator')],['در حال مذاکره',v.filter(x=>['contacted','meeting','due_diligence','term_sheet'].includes(x.status)).length]]}
- else if(page==='events'){const e=DATA.events;items=[['کل رویدادهای نمایش‌داده‌شده',e.length],['ایران',e.filter(x=>x.region==='iran').length],['جهان',e.filter(x=>x.region==='world').length],
-   ['تاریخ اعلام نشده',e.filter(x=>x.date_status==='tba').length],['در حال بررسی',e.filter(x=>x.status==='considering').length],['ثبت‌نام شد',e.filter(x=>['registered','attending'].includes(x.status)).length]]}
+ else if(page==='events'){const e=DATA.events;items=[['کل رویدادها و مسابقات',e.length],['ایران',e.filter(x=>x.region==='iran').length],['جهان',e.filter(x=>x.region==='world').length],['مسابقات اختراعات',e.filter(x=>x.region==='inventions').length],['تاریخ اعلام نشده',e.filter(x=>x.date_status==='tba').length],['در حال بررسی',e.filter(x=>x.status==='considering').length],['ثبت‌نام شد',e.filter(x=>['registered','attending'].includes(x.status)).length]]}
  else{const t=DATA.tenders.filter(inPage),c=s=>t.filter(x=>x.status===s).length;
   items=[['فعال',t.filter(x=>ACTIVE.has(x.status)).length],['جدید',c('new')],['در جست‌وجوی شریک',c('partner_search')+c('mou_negotiation')],
   ['آماده‌سازی پیشنهاد',c('bid_prep')+c('proposal_drafting')],['ارسال شده',c('submitted')],['مهلت ≤ ۷ روز',t.filter(x=>ACTIVE.has(x.status)&&x.days_left!=null&&x.days_left<=7).length]];
@@ -211,7 +210,16 @@ function trackingView(){const s=sel.value,qq=q(),today=new Date().toISOString().
    <td data-l="مرحله"><b>${esc(DATA.stages[st])}</b><br>${bar}</td>
    <td data-l="اقدام بعدی">${esc(tr.next_action||'—')}${tr.next_date?`<br><span class="${over?'urgent':'meta'}">${esc(tr.next_date)}</span>`:''}</td>
    <td data-l="یادداشت">${last?esc((last.note||last.change)+' ('+last.at.slice(0,10)+')'):'—'}</td></tr>`}).join('')+'</tbody></table></div>'}
-function eventsView(){const s=sel.value,qq=q();
+function inventionCompetitionsView(){const s=sel.value,qq=q(),guide=DATA.invention_guide||{};
+  const list=DATA.events.filter(e=>e.region==='inventions'&&(!s||e.status===s)&&(!qq||[e.name,e.name_fa,e.city,e.country,e.patent_requirement_fa,e.prototype_fa,(e.products||[]).join(' ')].join(' ').toLowerCase().includes(qq)));
+  const rules=(guide.patent_rules||[]).map(x=>'<li><b>'+esc(x.label)+':</b> '+esc(x.meaning)+'</li>').join('');
+  const criteria=(guide.evaluation_criteria||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const mapping=(guide.product_mapping||[]).map(x=>'<tr><td class="t">'+esc(x.product)+'<br><span class="meta">'+esc(x.product_fa)+'</span></td><td>'+esc(x.fit)+'</td><td>'+esc(x.events)+'</td><td>'+esc(x.reason)+'</td></tr>').join('');
+  return '<div class="card"><div class="title">'+esc(guide.title||'راهنمای مسابقات اختراعات')+'</div><p>'+esc(guide.summary||'')+'</p><p><b>تفاوت مدال و پتنت:</b> '+esc(guide.medal_vs_patent||'')+'</p><p><b>هشدار افشای عمومی:</b> '+esc(guide.disclosure_warning||'')+'</p><details><summary>انواع شرط مالکیت فکری</summary><ul>'+rules+'</ul></details><details><summary>معیارهای رایج داوری</summary><ul>'+criteria+'</ul></details><details><summary>نقشه تناسب محصولات پتروپالاتوس</summary><div class="tablewrap"><table><thead><tr><th>محصول</th><th>تناسب</th><th>رویدادهای پیشنهادی</th><th>دلیل</th></tr></thead><tbody>'+mapping+'</tbody></table></div></details><details><summary>مراحل پیشنهادی آماده‌سازی</summary><ol>'+(guide.workflow||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details></div>'+
+  (list.length?'<div class="tablewrap"><table><thead><tr><th>مسابقه / نمایشگاه</th><th>کشور و تاریخ</th><th>مهلت</th><th>شرط پتنت و مالکیت فکری</th><th>نمونه اولیه</th><th>محصولات مرتبط</th><th>نحوه مشارکت و ملاحظات</th><th>پیگیری</th></tr></thead><tbody>'+
+  list.map(e=>'<tr><td class="t">'+link(e.url,e.name_fa||e.name)+'<br><span class="meta">'+esc(e.name)+'</span></td><td>'+esc(e.country)+'، '+esc(e.city)+'<br>'+esc(e.start?e.start+(e.end?' تا '+e.end:''):'تاریخ دقیق اعلام نشده')+(e.date_status==='tba'?'<br><span class="meta">در انتظار اعلام</span>':'')+'</td><td>'+esc(e.deadline_fa||'اعلام نشده')+'</td><td>'+esc(e.patent_requirement_fa||'نیازمند استعلام')+'</td><td>'+esc(e.prototype_fa||'نیازمند استعلام')+'</td><td>'+esc((e.products||[]).join('، ')||'—')+'</td><td>'+esc(e.why_fa)+'<br><span class="meta">'+esc(e.participation_fa)+'</span><br>'+link(e.source,'منبع شرایط/تاریخ')+'</td><td><span class="pill s-'+esc(e.status)+'">'+esc(DATA.event_statuses[e.status]||e.status)+'</span><br><code>'+esc(e.id)+'</code></td></tr>').join('')+'</tbody></table></div>':'<p class="empty">موردی یافت نشد.</p>')+
+  '<p class="note">وضعیت «نیازمند استعلام» به معنی پذیرش قطعی بدون پتنت نیست. تاریخ‌ها و قواعد باید پیش از پرداخت یا ارسال مستندات فنی با برگزارکننده تأیید شوند.</p>'}
+function eventsView(){if(tab==='inventions')return inventionCompetitionsView();const s=sel.value,qq=q();
   const list=DATA.events.filter(e=>(tab==='all'||e.region===tab)&&(!s||e.status===s)&&(!qq||[e.name,e.name_fa,e.city,e.country,e.type].join(' ').toLowerCase().includes(qq)));
   if(!list.length)return '<p class="empty">رویدادی یافت نشد.</p>';
   return `<div class="tablewrap"><table><thead><tr><th>رویداد</th><th>محل</th><th>تاریخ</th><th>حوزه</th><th>نوع</th><th>چرا مهم است</th><th>نحوه‌ی مشارکت</th><th>وضعیت</th></tr></thead><tbody>`+
@@ -261,10 +269,15 @@ def render(cfg, state, run_info=None):
             "draft_saved_to", "facts", "setad_number", "tracking")
     ev = sorted((e for e in events.load()["events"].values() if events.dashboard_visible(e)),
                 key=lambda e: (e.get("start") or "9999", e.get("name", "")))
+    invention_payload = json.loads((ROOT / "data" / "patent_competitions_seed.json").read_text(encoding="utf-8"))
+    invention_events = [{**e, "region": "inventions", "type": "مسابقه/نمایشگاه اختراعات", "categories": ["invention_competition"],
+                         "usual_period_fa": "", "date_fa": "", "status": e.get("status", "new")} for e in invention_payload["competitions"]]
+    ev.extend(invention_events)
+    ev.sort(key=lambda e: (e.get("start") or "9999", e.get("name", "")))
     pt = sorted(partners.load()["companies"].values(), key=lambda p: (p["country"], p["name"]))
     data = {"labels": cfg.get("domain_labels_fa", {}), "statuses": store.STATUSES, "stages": store.STAGES, "active": sorted(store.ACTIVE),
             "tenders": [{k: t.get(k) for k in keep} for t in tenders],
-            "events": ev, "event_statuses": events.STATUSES,
+            "events": ev, "event_statuses": events.STATUSES, "invention_guide": invention_payload["guide_fa"],
             "partners": pt, "partner_statuses": partners.STATUSES,
             "investors": sorted(investors.load()["investors"].values(), key=lambda v: (v["type"], v["name"])),
             "investor_statuses": investors.STATUSES, "investor_types": investors.TYPES,
