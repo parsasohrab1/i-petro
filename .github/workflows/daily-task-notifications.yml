@@ -1,0 +1,44 @@
+name: daily-task-notifications
+
+on:
+  schedule:
+    # Run after the tender and article trackers; avoid the top of the hour.
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-task-notifications
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run cross-tab task monitor and notify assignees
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TASK_MONITOR_ISSUE: "147"
+        run: python scripts/daily_task_monitor.py
+
+      - name: Commit notification watermark
+        run: |
+          git config user.name "i-petro-task-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/task_monitor_state.json
+          git diff --cached --quiet || git commit -m "Daily task monitor watermark $(date -u +%F)"
+          git pull --rebase origin main
+          git push
