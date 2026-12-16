@@ -55,7 +55,8 @@ All routes require an authenticated i-Petro session. Mutating routes also requir
 - `GET /api/integrations/google-calendar/connect`: start OAuth and redirect to Google.
 - `GET /api/integrations/google-calendar/callback`: validate state, exchange code, verify account, encrypt and persist tokens.
 - `POST /api/integrations/google-calendar/disconnect`: revoke where possible and delete stored credentials.
-- `POST /api/integrations/google-calendar/sync-task/{task_id}`: upsert the current task's calendar event for its assigned member.
+- `POST /api/integrations/google-calendar/sync-task/{task_id}`
+- `POST /api/integrations/google-calendar/sync-my-tasks`: upsert the current task's calendar event for its assigned member.
 - `DELETE /api/integrations/google-calendar/task-event/{task_id}`: remove the managed event and clear its mapping.
 
 The server must authorize task visibility and assignment changes using existing BPMS permissions. A caller must not be able to write to another member's calendar by supplying their email or member ID.
@@ -106,7 +107,7 @@ The backend router is implemented in `server/google_calendar.py` and mounted by 
 The database schema stores one encrypted OAuth credential per i-Petro member, short-lived
 session-bound OAuth states, and idempotent task-to-event mappings.
 
-For local development, open i-Petro at **http://localhost:8088/** (not the
+For local development, set `COOKIE_SECURE=0` for the HTTP-only local instance, then open i-Petro at **http://localhost:8088/** (not the
 `ipetro.local` alias) and configure the exact Google OAuth redirect URI:
 
 `http://localhost:8088/api/integrations/google-calendar/callback`
@@ -137,8 +138,6 @@ due date is not assigned an invented time. Completed/cancelled tasks remove the
 mapped event when synchronized. OAuth credentials are encrypted at rest; OAuth
 state is single-use, short-lived, and bound to the current i-Petro session.
 
-This phase provides the backend OAuth and task-event API plus a global dashboard chip for per-member connect/disconnect. The Training-specific date/time controls,
+This phase provides the backend OAuth and task-event API plus global dashboard controls for per-member connect/disconnect and syncing that member's assigned tasks. The Training-specific date/time controls,
 automatic lifecycle hooks for every task mutation, daily background synchronization,
-and production HTTPS rollout remain follow-up work. Until those are implemented,
-users must explicitly call the sync endpoint for a task; this is not yet a fully
-automatic calendar integration.
+and production HTTPS rollout remain follow-up work. Users can explicitly sync all of their assigned tasks from the dashboard. Automatic event updates on every task edit/reassignment and Training-specific calendar entries remain follow-up work; this is not yet a fully automatic integration.
