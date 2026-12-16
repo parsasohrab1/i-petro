@@ -681,7 +681,37 @@ def _dashboard():
             "text-decoration:none;font:14px Tahoma,sans-serif';"
             "document.body.appendChild(a);});</script>"
         )
-    html = switch + '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8")
+    calendar_ui = """<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var host = document.querySelector('.who');
+  if (!host || document.getElementById('googleCalendarChip')) return;
+  var chip = document.createElement('a');
+  chip.id = 'googleCalendarChip'; chip.className = 'chip';
+  chip.textContent = 'تقویم گوگل';
+  chip.href = '/api/integrations/google-calendar/connect';
+  chip.title = 'اتصال تقویم شخصی برای همگام‌سازی تسک‌های واگذارشده';
+  host.insertBefore(chip, host.firstChild);
+  fetch('/api/integrations/google-calendar/status', {credentials:'same-origin'})
+    .then(function(r){ if(!r.ok) throw new Error('status'); return r.json(); })
+    .then(function(s){
+      if (s.connected) {
+        chip.textContent = 'تقویم متصل: ' + (s.google_email || '');
+        chip.href = '#';
+        chip.addEventListener('click', function(ev){
+          ev.preventDefault();
+          if (!confirm('اتصال تقویم گوگل قطع شود؟')) return;
+          fetch('/api/integrations/google-calendar/disconnect', {
+            method:'POST', credentials:'same-origin', headers:{'X-Requested-With':'ppt'}
+          }).then(function(r){ if(r.ok) location.reload(); });
+        });
+        chip.title = 'برای قطع اتصال کلیک کنید';
+      } else if (!s.configured) {
+        chip.title = 'برای فعال‌سازی، تنظیمات OAuth گوگل در سرور لازم است';
+      }
+    }).catch(function(){ chip.title = 'وضعیت اتصال تقویم در دسترس نیست'; });
+});
+</script>""";
+    html = switch + '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8") + calendar_ui
     return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "SAMEORIGIN",
                                        "Referrer-Policy": "same-origin",
                                        "Permissions-Policy": "geolocation=(self)"})
