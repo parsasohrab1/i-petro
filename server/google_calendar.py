@@ -177,4 +177,28 @@ def router(current_user, csrf):
         except Exception as exc:
             raise HTTPException(502, "Google Calendar synchronization failed") from exc
 
+    @api.post("/api/integrations/google-calendar/sync-my-tasks")
+    def sync_my_tasks(request: Request, user=Depends(current_user)):
+        csrf(request)
+        with db.pool().connection() as c:
+            rows = c.execute(
+                "SELECT id FROM docs WHERE parent='tasks' AND data->>'assignee'=%s ORDER BY id",
+                (user["id"],),
+            ).fetchall()
+        results = {"created": 0, "updated": 0, "deleted": 0, "skipped": 0, "failed": 0}
+        for (task_id,) in rows:
+            try:
+                result = sync_task(str(task_id), request, user)
+                action = result.get("action", "skipped")
+                if action in results:
+                    results[action] += 1
+                else:
+                    results["skipped"] += 1
+            except HTTPException as exc:
+                if exc.status_code == 422:
+                    results["skipped"] += 1
+                else:
+                    results["failed"] += 1
+        return {"ok": results["failed"] == 0, "total": len(rows), "results": results}
+
     return api
