@@ -18,7 +18,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, Up
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from psycopg.types.json import Jsonb
 
-from . import agents, alerts, audit, db, rules, sample, security
+from . import agents, alerts, audit, db, rules, sample, security, google_calendar
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
@@ -635,6 +635,7 @@ SAFE_MIME = {"image/png", "image/jpeg", "image/gif", "image/webp", "application/
 
 
 # ------------------------------------------------------------------ external agents (bearer token, no cookies)
+app.include_router(google_calendar.router(current_user, csrf))
 app.include_router(agents.router(publish))
 
 
