@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from psycopg.types.json import Jsonb
 
 from . import agents, alerts, audit, db, rules, sample, security
@@ -48,13 +48,17 @@ app.add_middleware(security.SecurityHeaders)
 
 
 def publish(event: dict):
-    """Called from worker threads after a write; wakes every open SSE stream."""
-    if _loop is None:
+    """Persist a lightweight change notification for WSGI-friendly polling clients."""
+    try:
+        with db.pool().connection() as c:
+            c.execute(
+                "INSERT INTO change_events (path, parent) VALUES (%s, %s)",
+                (event.get("path", ""), event.get("parent", "")),
+            )
+            c.execute("DELETE FROM change_events WHERE created < now() - interval '3 days'")
+    except Exception:
+        # A notification failure must never turn a committed business write into an API error.
         return
-    msg = json.dumps(event)
-    for q in list(_subs):
-        _loop.call_soon_threadsafe(q.put_nowait, msg)
-
 
 # ------------------------------------------------------------------ auth
 _fails: dict = {}
@@ -524,28 +528,16 @@ async def claim_task(request: Request, user=Depends(current_user)):
     return {"ok":True,"id":task_id,"assignee":assignee}
 
 
-@app.get("/api/events")
-async def events(request: Request, user=Depends(current_user)):
-    """Server-sent events: only {path, parent} of changed documents; clients refetch what they watch (so rules still apply)."""
-    q: asyncio.Queue = asyncio.Queue()
-    _subs.add(q)
-
-    async def stream():
-        try:
-            yield "retry: 3000\n\n"
-            while True:
-                try:
-                    msg = await asyncio.wait_for(q.get(), timeout=20)
-                    yield f"data: {msg}\n\n"
-                except asyncio.TimeoutError:
-                    yield ": ping\n\n"
-                if await request.is_disconnected():
-                    break
-        finally:
-            _subs.discard(q)
-
-    return StreamingResponse(stream(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+@app.get("/api/changes")
+def changes(after: int = 0, user=Depends(current_user)):
+    """Return short-lived change notifications; clients refetch through permission-checked APIs."""
+    after = max(0, int(after))
+    with db.pool().connection() as c:
+        rows = c.execute(
+            "SELECT id, path, parent FROM change_events WHERE id > %s ORDER BY id LIMIT 200",
+            (after,),
+        ).fetchall()
+    return {"events": [{"id": row[0], "path": row[1], "parent": row[2]} for row in rows]}
 
 
 # ------------------------------------------------------------------ Claude scoring (optional)
