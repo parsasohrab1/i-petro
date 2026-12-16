@@ -12,7 +12,7 @@ from googleapiclient.errors import HttpError
 
 from . import audit, db, security
 
-SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
+SCOPES = ["openid", "https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/calendar.events"]
 DEFAULT_REDIRECT = "http://localhost:8088/api/integrations/google-calendar/callback"
 
 
