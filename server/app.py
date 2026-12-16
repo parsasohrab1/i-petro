@@ -697,6 +697,19 @@ document.addEventListener('DOMContentLoaded', function () {
       if (s.connected) {
         chip.textContent = 'تقویم متصل: ' + (s.google_email || '');
         chip.href = '#';
+        var sync = document.createElement('button');
+        sync.type = 'button'; sync.className = 'chip'; sync.textContent = 'همگام‌سازی تسک‌ها';
+        sync.title = 'افزودن یا به‌روزرسانی تسک‌های دارای مهلت در تقویم گوگل';
+        sync.addEventListener('click', function(){
+          sync.disabled = true; sync.textContent = 'در حال همگام‌سازی…';
+          fetch('/api/integrations/google-calendar/sync-my-tasks', {
+            method:'POST', credentials:'same-origin', headers:{'X-Requested-With':'ppt'}
+          }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail || 'sync failed'); return j; }); })
+            .then(function(j){ alert('همگام‌سازی انجام شد. ایجاد: '+j.results.created+'، به‌روزرسانی: '+j.results.updated+'، حذف: '+j.results.deleted+'، بدون تاریخ/ردشده: '+j.results.skipped+'، خطا: '+j.results.failed); })
+            .catch(function(e){ alert('همگام‌سازی ناموفق بود: '+e.message); })
+            .finally(function(){ sync.disabled = false; sync.textContent = 'همگام‌سازی تسک‌ها'; });
+        });
+        host.insertBefore(sync, chip.nextSibling);
         chip.addEventListener('click', function(ev){
           ev.preventDefault();
           if (!confirm('اتصال تقویم گوگل قطع شود؟')) return;
