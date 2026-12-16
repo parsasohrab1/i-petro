@@ -52,3 +52,24 @@ CREATE TABLE IF NOT EXISTS agent_tokens (
   expires     timestamptz NOT NULL,
   revoked     boolean NOT NULL DEFAULT false
 );
+
+-- Per-member Google Calendar OAuth credentials and idempotent iPetro event mapping.
+CREATE TABLE IF NOT EXISTS google_calendar_tokens (
+  user_id text PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  google_email text NOT NULL,
+  credentials_enc bytea NOT NULL,
+  connected_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS google_calendar_oauth_states (
+  state text PRIMARY KEY,
+  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  session_hash text NOT NULL,
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS google_calendar_oauth_states_expiry ON google_calendar_oauth_states(expires_at);
+CREATE TABLE IF NOT EXISTS google_calendar_events (
+  task_id text PRIMARY KEY,
+  owner_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  event_id text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
