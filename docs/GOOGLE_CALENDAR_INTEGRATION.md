@@ -137,7 +137,7 @@ due date is not assigned an invented time. Completed/cancelled tasks remove the
 mapped event when synchronized. OAuth credentials are encrypted at rest; OAuth
 state is single-use, short-lived, and bound to the current i-Petro session.
 
-This phase provides the backend OAuth and task-event API. The Training UI controls,
+This phase provides the backend OAuth and task-event API plus a global dashboard chip for per-member connect/disconnect. The Training-specific date/time controls,
 automatic lifecycle hooks for every task mutation, daily background synchronization,
 and production HTTPS rollout remain follow-up work. Until those are implemented,
 users must explicitly call the sync endpoint for a task; this is not yet a fully
