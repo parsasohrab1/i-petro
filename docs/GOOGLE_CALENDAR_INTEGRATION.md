@@ -98,3 +98,47 @@ For on-demand training without a fixed start time, create an all-day task/deadli
 4. Add member settings UI and Training/task action controls.
 5. Wire task lifecycle events and the daily digest.
 6. Run two-member end-to-end testing, then enable behind a feature flag.
+
+
+## Local development implementation
+
+The backend router is implemented in `server/google_calendar.py` and mounted by `server/app.py`.
+The database schema stores one encrypted OAuth credential per i-Petro member, short-lived
+session-bound OAuth states, and idempotent task-to-event mappings.
+
+For local development, open i-Petro at **http://localhost:8088/** (not the
+`ipetro.local` alias) and configure the exact Google OAuth redirect URI:
+
+`http://localhost:8088/api/integrations/google-calendar/callback`
+
+Environment variables:
+
+- `GOOGLE_CALENDAR_CLIENT_ID`
+- `GOOGLE_CALENDAR_CLIENT_SECRET`
+- `GOOGLE_CALENDAR_REDIRECT_URI=http://localhost:8088/api/integrations/google-calendar/callback`
+- `GOOGLE_CALENDAR_TOKEN_ENCRYPTION_KEY` — generate with
+  `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`
+
+The Google OAuth consent screen must include the Calendar Events scope and the
+test accounts must be added as test users while the app remains in Testing mode.
+Never commit these values. The redirect URI must match exactly in Google Cloud.
+
+Implemented authenticated endpoints:
+
+- `GET /api/integrations/google-calendar/status`
+- `GET /api/integrations/google-calendar/connect`
+- `GET /api/integrations/google-calendar/callback`
+- `POST /api/integrations/google-calendar/disconnect`
+- `POST /api/integrations/google-calendar/sync-task/{task_id}`
+
+Task synchronization is member-scoped: only the current assignee may create/update
+the event. A task with a due date becomes an all-day event; a task without a valid
+due date is not assigned an invented time. Completed/cancelled tasks remove the
+mapped event when synchronized. OAuth credentials are encrypted at rest; OAuth
+state is single-use, short-lived, and bound to the current i-Petro session.
+
+This phase provides the backend OAuth and task-event API. The Training UI controls,
+automatic lifecycle hooks for every task mutation, daily background synchronization,
+and production HTTPS rollout remain follow-up work. Until those are implemented,
+users must explicitly call the sync endpoint for a task; this is not yet a fully
+automatic calendar integration.
