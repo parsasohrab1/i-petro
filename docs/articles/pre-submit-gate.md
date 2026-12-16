@@ -84,6 +84,8 @@ Returning to a journal that already rejected this manuscript fails, unless the p
 
 `Statistics: not applicable: <reason>` is allowed when the reason is explicit.
 
+PSG-015 reads the manuscript, the title page, and the JOURNAL preamble. An aviation delay-operations paper (flight delay, on-time performance, carrier hold-out) or an NTSB language-model claim paper (NTSB together with a language model, an LLM, or field values) must not name Safety Science unless `Quote:` covers that class. A general safety sentence does not. PSG-016 reads the same study files. Journal of Integrative Medicine requires `Quote:` to contain "integrative medicine" and a manuscript that describes an integrative, traditional, complementary, herbal, or acupuncture study. Pharmacogenomics and imaging-quality manuscripts fail.
+
 ## CHECKLIST.md markers
 
 ```markdown
@@ -119,7 +121,7 @@ Also include a manuscript file whose name contains `manuscript` and not `cover`,
 ```json
 {
   "rule": {
-    "id": "PSG-015",
+    "id": "PSG-017",
     "severity": "block",
     "title": "Short English title",
     "title_fa": "عنوان کوتاه",
@@ -141,6 +143,8 @@ Also include a manuscript file whose name contains `manuscript` and not `cover`,
 ```
 
 `checks` must already exist in `agent/pre_submit_gate.py`. A new mechanical check is a code change in the same pull request, with a test. Registry notes that are not the letter use `recorded_reason` and `"kind": "registry"` instead of `quote`.
+
+A scope or suitability letter that rejects a class of paper at one journal is its own block rule. PSG-001 does not already cover that class on a first submission. The new check refuses that journal for that class unless `Quote:` covers the class. PSG-015 and PSG-016 are that kind of rule. Do not append them again.
 
 4. Run:
 
@@ -354,6 +358,45 @@ python -m agent pre-submit-gate lint
 **چگونه اصلاح شود / how to fix:** Check the portal first. An open item blocks registration. Clearing it is user-only.
 
 **بررسی ماشینی / checks:** open_portal_items
+
+### PSG-015 — Safety Science is not the venue for aviation delay-ops or NTSB language-model claims
+
+**عنوان:** Safety Science جای تأخیر پرواز و ادعای مدل زبانی روی NTSB نیست
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** SAFETY-D-26-05473, Georgios Boustras, Editor-in-Chief, 2026-12-16, title "Operational Flight-Delay Risk Classification on Full BTS On-Time Performance…": "your manuscript does not fit within the scope of the journal, and I must therefore reject it." SAFETY-D-26-05467, the same editor and date, title "What Share of Field Values Stated by a Language Model Match the NTSB Record?…": the same sentence. These are an aviation delay-operations paper and an NTSB language-model claim paper. The letters do not say Safety Science will refuse every future manuscript.
+
+**شاهد لازم / required evidence:** `Target journal:` and the aims `Quote:`. When the manuscript is aviation delay-ops or an NTSB language-model claim paper, Safety Science is allowed only if that quote covers the class.
+
+**منبع / sources:**
+
+- SAFETY-D-26-05473, decision letter 2026-12-16: "your manuscript does not fit within the scope of the journal, and I must therefore reject it."
+- SAFETY-D-26-05467, decision letter 2026-12-16: "your manuscript does not fit within the scope of the journal, and I must therefore reject it."
+
+**چگونه اصلاح شود / how to fix:** Do not target Safety Science for this class unless `Quote:` itself covers it. For delay-ops the quote must name flight delay, on-time performance, or airline or aviation operations. For an NTSB language-model claim paper the quote must name the NTSB record or occurrence narratives and language-model or claim matching. A general sentence about safety does not cover either class. Otherwise choose another no-APC journal.
+
+**بررسی ماشینی / checks:** safety_science_topic_class
+
+### PSG-016 — Journal of Integrative Medicine only for an integrative-medicine study
+
+**عنوان:** JOIM فقط برای مطالعهٔ پزشکی تلفیقی
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** JOIM-D-26-01530, titled pgx-jimh, and JOIM-D-26-01531, titled media-imagingqc, Qing-hui Zhou, Managing EIC, 2026-12-15: "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine." Both letters also say "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript." Those titles are a pharmacogenomics manuscript and an imaging-quality manuscript, not integrative-medicine studies. The letters do not forbid resubmission in those words.
+
+**شاهد لازم / required evidence:** When the target is Journal of Integrative Medicine, `Quote:` contains "integrative medicine" and the manuscript describes an integrative, traditional, complementary, herbal, or acupuncture study. A pharmacogenomics or imaging-quality manuscript does not pass.
+
+**منبع / sources:**
+
+- JOIM-D-26-01530, decision letter 2026-12-15: "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine."
+- JOIM-D-26-01530, decision letter 2026-12-15: "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
+- JOIM-D-26-01531, decision letter 2026-12-15: the same two sentences.
+
+**چگونه اصلاح شود / how to fix:** Send pharmacogenomics and imaging-quality manuscripts somewhere else. Target Journal of Integrative Medicine only for an integrative-medicine study, and paste an aims quote that says integrative medicine.
+
+**بررسی ماشینی / checks:** joim_integrative_medicine
 
 <!-- GATE-RULES:END -->
 

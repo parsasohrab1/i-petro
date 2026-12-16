@@ -569,6 +569,174 @@ def check_no_forbidden_maturity_token(ctx: PackContext) -> list[str]:
     return []
 
 
+_DELAY_OPS = (
+    "flight delay",
+    "flight-delay",
+    "on-time performance",
+    "carrier-held-out",
+    "carrier held-out",
+    "carrier held out",
+)
+_DELAY_COVER = (
+    "flight delay",
+    "flight-delay",
+    "airline delay",
+    "aviation delay",
+    "on-time performance",
+    "airline operations",
+    "aviation operations",
+    "air transport operations",
+)
+_NTSB_RECORD = ("ntsb", "national transportation safety board")
+_NTSB_COVER = ("ntsb", "national transportation safety board", "occurrence narrative")
+_LLM_COVER = ("language model", "language-model", "large language", "claim match", "stated field")
+_LLM_WORD = re.compile(r"\bllm\b", re.I)
+_NON_IM = (
+    "pharmacogenom",
+    "pharmacogenetic",
+    "imagingqc",
+    "imaging quality",
+    "media-imaging",
+    "media imaging",
+    "pgx-jimh",
+)
+_PGX_WORD = re.compile(r"\bpgx\b", re.I)
+_IM_PRACTICE = (
+    "acupuncture",
+    "herbal medicine",
+    "herbal formula",
+    "traditional chinese medicine",
+    "complementary medicine",
+    "moxibustion",
+    "ayurveda",
+    "tai chi",
+    "qigong",
+    "integrative therapy",
+    "integrative treatment",
+    "integrative medical",
+)
+SAFETY_SCOPE_QUOTE = (
+    "your manuscript does not fit within the scope of the journal, and I must therefore reject it"
+)
+JOIM_APPROPRIATENESS = (
+    "In light of the appropriateness of your manuscript for our journal, "
+    "your manuscript has been denied publication in the Journal of Integrative Medicine."
+)
+JOIM_SUITABLE = (
+    "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
+)
+
+
+def _topic_blob(ctx: PackContext) -> str:
+    parts = [ctx.journal.get("_preamble", "")]
+    for path in _files_named(ctx.root, "manuscript", ("cover",)):
+        parts.append(file_text(path))
+    for path in _title_pages(ctx.root):
+        parts.append(file_text(path))
+    return "\n".join(parts).casefold()
+
+
+def _aims_quote(ctx: PackContext) -> str:
+    body = ctx.section("Aims and scope") or ""
+    return field(body, "Quote") or ""
+
+
+def _is_delay_ops(blob: str) -> bool:
+    return any(term in blob for term in _DELAY_OPS)
+
+
+def _is_ntsb_llm(blob: str) -> bool:
+    has_record = any(term in blob for term in _NTSB_RECORD)
+    has_claim = (
+        "language model" in blob
+        or "language-model" in blob
+        or "field values" in blob
+        or bool(_LLM_WORD.search(blob))
+    )
+    return has_record and has_claim
+
+
+def _quote_covers_delay(quote: str) -> bool:
+    folded = quote.casefold()
+    return any(term in folded for term in _DELAY_COVER)
+
+
+def _quote_covers_ntsb_llm(quote: str) -> bool:
+    folded = quote.casefold()
+    record = any(term in folded for term in _NTSB_COVER)
+    claim = any(term in folded for term in _LLM_COVER) or bool(_LLM_WORD.search(folded))
+    return record and claim
+
+
+def _study_text(ctx: PackContext) -> str:
+    parts = []
+    for path in _files_named(ctx.root, "manuscript", ("cover",)):
+        parts.append(file_text(path))
+    for path in _title_pages(ctx.root):
+        parts.append(file_text(path))
+    return "\n".join(parts)
+
+
+def _has_non_im(text: str) -> bool:
+    folded = text.casefold()
+    return any(term in folded for term in _NON_IM) or bool(_PGX_WORD.search(text))
+
+
+def _has_im_practice(text: str) -> bool:
+    folded = re.sub(r"journal of integrative medicine", " ", text.casefold())
+    if any(term in folded for term in _IM_PRACTICE):
+        return True
+    return "integrative medicine" in folded
+
+
+def check_safety_science_topic_class(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "Safety Science"):
+        return []
+    blob = _topic_blob(ctx)
+    quote = _aims_quote(ctx)
+    errors = []
+    if _is_delay_ops(blob) and not _quote_covers_delay(quote):
+        errors.append(
+            "Safety Science rejected an aviation delay-operations paper (SAFETY-D-26-05473): "
+            f"\"{SAFETY_SCOPE_QUOTE}\". "
+            "Do not target Safety Science unless Quote: covers flight-delay or airline operations."
+        )
+    if _is_ntsb_llm(blob) and not _quote_covers_ntsb_llm(quote):
+        errors.append(
+            "Safety Science rejected an NTSB language-model claim paper (SAFETY-D-26-05467): "
+            f"\"{SAFETY_SCOPE_QUOTE}\". "
+            "Do not target Safety Science unless Quote: names both the NTSB record and language-model claim matching."
+        )
+    return errors
+
+
+def check_joim_integrative_medicine(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "Journal of Integrative Medicine"):
+        return []
+    errors = []
+    if "integrative medicine" not in _aims_quote(ctx).casefold():
+        errors.append(
+            "Journal of Integrative Medicine aims Quote must contain \"integrative medicine\". "
+            f"JOIM-D-26-01530 and JOIM-D-26-01531: \"{JOIM_SUITABLE}\""
+        )
+    study = _study_text(ctx)
+    if _has_non_im(study):
+        errors.append(
+            "Journal of Integrative Medicine rejected non-integrative-medicine manuscripts "
+            "(JOIM-D-26-01530 pgx-jimh; JOIM-D-26-01531 media-imagingqc): "
+            f"\"{JOIM_APPROPRIATENESS}\" \"{JOIM_SUITABLE}\""
+        )
+    elif not _has_im_practice(study):
+        errors.append(
+            "Journal of Integrative Medicine is not a suitable outlet unless the manuscript describes "
+            "an integrative, traditional, complementary, herbal, or acupuncture study. "
+            f"\"{JOIM_SUITABLE}\""
+        )
+    return errors
+
+
 CHECK_FNS = {
     "aims_and_scope": check_aims_and_scope,
     "why_this_paper_fits": check_why_this_paper_fits,
@@ -593,6 +761,8 @@ CHECK_FNS = {
     "limits_and_attribution": check_limits_and_attribution,
     "significance": check_significance,
     "no_forbidden_maturity_token": check_no_forbidden_maturity_token,
+    "safety_science_topic_class": check_safety_science_topic_class,
+    "joim_integrative_medicine": check_joim_integrative_medicine,
 }
 
 
