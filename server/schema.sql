@@ -52,3 +52,12 @@ CREATE TABLE IF NOT EXISTS agent_tokens (
   expires     timestamptz NOT NULL,
   revoked     boolean NOT NULL DEFAULT false
 );
+
+-- Durable, short-lived notifications for WSGI polling clients (replaces long-lived SSE connections).
+CREATE TABLE IF NOT EXISTS change_events (
+  id      bigserial PRIMARY KEY,
+  path    text NOT NULL,
+  parent  text NOT NULL,
+  created timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS change_events_created ON change_events (created);
