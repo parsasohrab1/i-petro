@@ -1,0 +1,365 @@
+# جلوگیری از بروز مشکلات مشابه در ثبت‌های آتی
+
+Pre-submit rejection-prevention gate. Living checklist for every future article pack.
+
+**Author on every title page and cover letter:** محمد پارسا سهرابی (Mohammad Parsa Sohrabi).
+
+**Canonical copy:** `docs/articles/pre-submit-gate.md` in `parsasohrab1/i-petro`, with machine-readable rules in `docs/articles/pre-submit-gate.json`. The Library file `docs/articles/pre-submit-gate.md` is the same text.
+
+A pack is not READY-TO-SUBMIT, and nobody starts portal registration, until this command exits 0:
+
+```bash
+python -m agent pre-submit-gate check --pack path/to/pack
+```
+
+That writes `<pack>/PRE-SUBMIT-GATE.json` and a `Pre-submit gate: PASS` block in `<pack>/CHECKLIST.md`. Exit 1 means do not register. `warn` rules do not block; every seeded rule is `block`.
+
+Say **maturity level 5**. Do not write a technology-readiness label; the checker rejects the label this pipeline forbids.
+
+## When agents run it
+
+1. After the manuscript and product are rewritten, and before any portal registration, including a registration that stops at a password.
+2. On the daily rejected-articles run, once per paper, in parallel with the other papers. See `docs/articles/daily-automation-prompt.md`.
+3. Again after a fix, until the command exits 0.
+4. When a new decision letter states a failure mode that is not already a rule below, append a rule the same day. Quote the letter. Do not invent journal policy.
+
+`python -m agent pre-submit-gate lint` must pass after any edit to the markdown or the JSON. Rule ids in `### PSG-NNN` headings and in the JSON are the same list.
+
+Stop at passwords, 2FA, ORCID OAuth, and payment. Record those as user-only. ORCID in the checklist stays `user-only`.
+
+## JOURNAL.md markers
+
+The checker reads these headings and lines. Other prose can sit around them.
+
+```markdown
+Target journal: Journal Name
+Revision of: none
+Affiliation: affiliation already used for this study
+
+## Aims and scope
+Quote: "paste a sentence from the journal's current aims page"
+Source: https://journal-aims-page
+
+## Why this paper fits
+One short paragraph that uses the journal's own domain words for this paper.
+
+## APC
+APC decision: subscription
+Open Choice: decline
+Payment before acceptance: no
+
+## Prior rejections
+- none
+
+## Novelty versus prior work
+Named prior work: Author et al., Year, what they already did; Author et al., Year, what they already did
+Delta: This manuscript adds one concrete difference those papers do not report.
+
+## Maturity
+Level: maturity level 5
+Public data: Dataset name | https://dataset.example | licence | accessed 2026-12-16
+Reproduce: `python run.py`
+Results file: results.json
+Baselines: named baseline
+Statistics: test name
+Limits: This study does not show field deployment or clinical use.
+
+## Design framing
+Framing: empirical
+
+## Significance
+Who acts: the person who would change a decision
+Measured comparison: the measured difference that supports that action
+
+## Claims
+Attributions: public dataset and the methods cited in the manuscript
+Simulation or synthetic labelled: yes
+```
+
+`APC decision` may be `subscription`, `no-apc`, or `waiver`. A waiver needs an `http` URL in the APC section.
+
+`Revision of:` is `none` or a manuscript id. A prior rejection line is `- MS-ID | Journal name | reason`, or `- none`.
+
+Returning to a journal that already rejected this manuscript fails, unless the prior section says `Revision invited: yes` for a journal that still accepts revisions. A scope rejection can instead record both `Scope change since rejection: yes` and a `Scope change note:` of at least a sentence. Computer Communications will not reconsider `COMCOM-D-26-05668` even then. A different future manuscript is not that ban: the same letter welcomes future work.
+
+`Statistics: not applicable: <reason>` is allowed when the reason is explicit.
+
+## CHECKLIST.md markers
+
+```markdown
+## Dual submission
+Live manuscripts: none
+Design-study twin: none
+
+## Open portal items
+Sent back / Incomplete / Waiting Approval: none
+
+## Upload identity
+Cover letter is not the manuscript: yes
+Portal URL matches JOURNAL.md: yes
+ORCID: user-only
+Affiliation stated: yes
+Manuscript numbers match results file: yes
+Manuscript format matches journal guide: yes
+Figures come from the results file: yes
+```
+
+`Live manuscripts` may be `different study: <id>` when the other file is not this study. `Design-study twin` may be `not live: <id>` or `different study: <id>`. Anything still live fails the gate. Withdrawing it is user-only.
+
+`Sent back / Incomplete / Waiting Approval` must be `none`. If a portal item is open, leave the id in that line so the gate fails and the morning report shows the user-only step.
+
+Also include a manuscript file whose name contains `manuscript` and not `cover`, a separate cover file, a declaration file, a title-page file with both author-name forms, and at least one figure (png, jpg, svg, tif, or a pdf with `fig` in the name). `Results file` is a pack-relative path to non-empty JSON.
+
+## Append a rule after a new rejection
+
+1. Read the decision letter. If an existing rule already covers that sentence, do not add a duplicate. You may add the manuscript id to that rule's `sources` in the JSON.
+2. If the letter says the journal will not consider resubmission of the rejected manuscript, add a `no_resubmission` object. Do not add one from a transfer offer or from a scope sentence alone.
+3. Save a small JSON file:
+
+```json
+{
+  "rule": {
+    "id": "PSG-015",
+    "severity": "block",
+    "title": "Short English title",
+    "title_fa": "عنوان کوتاه",
+    "fail_mode": "What the letter said, in one sentence.",
+    "how_to_fix": "What the next pack must contain.",
+    "required_evidence": ["JOURNAL.md or CHECKLIST.md line the checker already knows"],
+    "checks": ["aims_and_scope"],
+    "sources": [
+      {
+        "manuscript_id": "MS-ID",
+        "journal": "Journal name",
+        "date": "YYYY-MM-DD",
+        "kind": "decision_letter",
+        "quote": "short quote from the letter"
+      }
+    ]
+  }
+}
+```
+
+`checks` must already exist in `agent/pre_submit_gate.py`. A new mechanical check is a code change in the same pull request, with a test. Registry notes that are not the letter use `recorded_reason` and `"kind": "registry"` instead of `quote`.
+
+4. Run:
+
+```bash
+python -m agent pre-submit-gate append --rule path/to/new-rule.json
+python -m agent pre-submit-gate lint
+```
+
+5. Commit the markdown and the JSON together.
+
+## Rules
+
+### PSG-001 — Journal scope fit
+
+**عنوان:** تناسب دامنهٔ ژورنال
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** The topic sat outside the journal's aims, or a transfer offered a journal that does not publish this work.
+
+**شاهد لازم / required evidence:** Aims quote and URL, a fit paragraph, and no silent return to a journal that already rejected this manuscript for scope.
+
+**منبع / sources:**
+
+- GEOEN47720, decision letter 2026-12-03: "your manuscript's topic falls outside of this journal's scope." The same letter says the journal's scope changed in the rebrand from Journal of Petroleum Science and Engineering.
+- NETJOURNAL-D-26-02676 was an oil and gas field telecom design study sent to Nuclear Engineering and Technology. That letter states a quality-standard rejection; the venue mismatch is the pipeline diagnosis, not an "out of scope" sentence in the letter.
+- Registry reasons, not letter quotes: JBI-26-4453 outside scientific scope; pr-2026-011017 outside scope and the unsolicited review was not aligned; EPSR-D-26-12747 content does not match journal interests; EGY-D-26-28952 out of scope; ADVEI-D-26-13657, ADVEI-D-26-13653, and ADVEI-D-26-14021 out of Advanced Engineering Informatics scope.
+
+**چگونه اصلاح شود / how to fix:** Quote the current aims and match the paper to them. After a scope rejection, choose another journal unless the paper changed and the scope-change lines say how.
+
+**بررسی ماشینی / checks:** aims_and_scope, why_this_paper_fits, scope_journal_not_repeated
+
+### PSG-002 — Empirical study, not a design-only manuscript
+
+**عنوان:** مطالعهٔ تجربی، نه فقط طرح
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** NETJOURNAL-D-26-02676, Man Gyun Na, 2026-12-15: "your manuscript does not reach the required quality standard of this journal and we must therefore reject it." The title in that letter is "A Design Study." There were no reviewer reports. The product was README-only, with no measured results.
+
+**شاهد لازم / required evidence:** `Framing: empirical`, a reproduce command, and `results.json` from the run.
+
+**چگونه اصلاح شود / how to fix:** Rebuild the study as an empirical evaluation before registration. A design-study twin that is still live is PSG-010, not a second copy of this paper.
+
+**بررسی ماشینی / checks:** not_design_study_only, reproduce_command, results_json
+
+### PSG-003 — Maturity level 5 on real public data
+
+**عنوان:** سطح بلوغ ۵ روی دادهٔ عمومی واقعی
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** The same design-study pack had no real public run. Other packs had to keep synthetic or simulation limits visible (TeleCare AIIM-D-26-07903; GridGuard EPSR-D-26-12747, no open PMU/SCADA validation).
+
+**شاهد لازم / required evidence:** `Level: maturity level 5`, public dataset name, URL, licence, access date, and no forbidden maturity label in the pack.
+
+**چگونه اصلاح شود / how to fix:** Download a real public dataset, record the four data fields, and drop claims the run cannot support.
+
+**بررسی ماشینی / checks:** maturity_level_5, public_data, no_forbidden_maturity_token
+
+### PSG-004 — Baselines and a recorded comparison
+
+**عنوان:** خط مبنا و مقایسهٔ ثبت‌شده
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** NETJOURNAL-D-26-02676 had no baselines or statistical comparison. CR-METHODS-D-26-00833 was recorded as needing greater conceptual advance and quantitative benchmarking.
+
+**شاهد لازم / required evidence:** `Baselines:` and `Statistics:`.
+
+**چگونه اصلاح شود / how to fix:** Run at least one named baseline. Record the test, or why a test does not apply.
+
+**بررسی ماشینی / checks:** baselines, statistics
+
+### PSG-005 — Figures from the run
+
+**عنوان:** شکل‌های حاصل از اجرا
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** Packs were missing figure files, or leak-detection claims were not tied to measured figures (ENVSOFT-D-26-04512 remediation).
+
+**شاهد لازم / required evidence:** At least one figure file, the results JSON, and `Figures come from the results file: yes`.
+
+**چگونه اصلاح شود / how to fix:** Export figures from the run that produced `results.json`. Do not draw a figure the file does not contain.
+
+**بررسی ماشینی / checks:** figures, results_json, upload_identity
+
+### PSG-006 — Novelty against named prior work
+
+**عنوان:** نوآوری در برابر کارهای قبلیِ نام‌برده
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** COMCOM-D-26-05668, Carla Fabiana Chiasserini, 2026-12-15: "in light of prior work, the novel contribution of the paper appears to be limited." Registry records of the same pattern, not all of them letter quotes: NETJOURNAL-D-26-02604 insufficient novelty; ADVEI-D-26-14089 insufficient informatics novelty; ADVEI-D-26-14095 insufficient novelty; ESWA-D-26-47625 novelty; JMADE-D-26-08860 contribution too incremental; ANUCENE-D-26-01912 not admitted to peer review; NPP pack note of insufficient novelty versus prior NPPAD use.
+
+**شاهد لازم / required evidence:** Two named prior works and a `Delta:` sentence.
+
+**چگونه اصلاح شود / how to fix:** Make the delta explicit in the manuscript and the cover letter. If it is incremental, pick a journal whose contribution bar matches, and do not send that same manuscript back.
+
+**بررسی ماشینی / checks:** novelty_prior
+
+### PSG-007 — Do not resubmit where the journal forbids it
+
+**عنوان:** ارسال مجدد به ژورنالی که خودش منع کرده ممنوع است
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** COMCOM-D-26-05668: "Computer Communications won't consider re-submission of previously rejected manuscripts." The following sentence welcomes future work, so the ban is this manuscript, not every future paper.
+
+**شاهد لازم / required evidence:** `Revision of:` and prior-rejection lines. The target must not be a journal that already rejected this manuscript, unless `Revision invited: yes`.
+
+**چگونه اصلاح شود / how to fix:** Choose another journal for the rejected manuscript. Append a `no_resubmission` entry only from a letter that says so.
+
+**بررسی ماشینی / checks:** no_forbidden_resubmission
+
+### PSG-008 — Subscription or no-APC route
+
+**عنوان:** مسیر اشتراک یا بدون APC
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** Author preference, grounded in packs that were pointed at gold open access (JMADE-D-26-08860: do not pay the article processing charge). Elsevier's decision letters also say they will not request payment before acceptance.
+
+**شاهد لازم / required evidence:** `APC decision`, `Open Choice: decline`, `Payment before acceptance: no`.
+
+**چگونه اصلاح شود / how to fix:** Use the subscription or no-APC route. Decline Open Choice. A waiver needs its URL. Payment, if a portal still asks, is user-only and is not selected by the agent.
+
+**بررسی ماشینی / checks:** apc_decision
+
+### PSG-009 — Complete pack before ready-to-register
+
+**عنوان:** بستهٔ کامل پیش از آمادهٔ ثبت
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** Missing title page, declaration, separate cover letter, or affiliation. NETJOURNAL-D-26-02660 was the cover letter uploaded as the manuscript.
+
+**شاهد لازم / required evidence:** The four files, both author-name forms on the title page, `Affiliation:`, and the upload-identity lines.
+
+**چگونه اصلاح شود / how to fix:** Fill the pack template before anyone calls the pack ready. Copy the affiliation already used for that study.
+
+**بررسی ماشینی / checks:** pack_files, author_name, upload_identity
+
+### PSG-010 — No dual submission
+
+**عنوان:** ثبت دوگانه ممنوع
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** GEOEN47946 stayed live as the design-study twin of the routing paper. JGGC-D-26-01308 stayed live while a Journal of Process Control draft was prepared.
+
+**شاهد لازم / required evidence:** `Live manuscripts` and `Design-study twin` lines.
+
+**چگونه اصلاح شود / how to fix:** Do not register while a twin is live. Withdrawal is user-only.
+
+**بررسی ماشینی / checks:** dual_submission
+
+### PSG-011 — Manuscript file is the manuscript
+
+**عنوان:** فایل مقاله همان مقاله است
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** NETJOURNAL-D-26-02660 used the cover letter as the manuscript in the wrong portal. ADVEI-D-26-14005 was recorded as an abstract/body mismatch.
+
+**شاهد لازم / required evidence:** Separate files and `Cover letter is not the manuscript: yes`.
+
+**چگونه اصلاح شود / how to fix:** Match the portal URL to JOURNAL.md. Title, abstract, and highlights must describe the same study. Do not approve the wrong draft.
+
+**بررسی ماشینی / checks:** manuscript_not_cover
+
+### PSG-012 — Honest claims and attribution
+
+**عنوان:** ادعای صادقانه و انتساب
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** JMADE-D-26-08860 recorded originality and attribution problems. The leak-detection pack had overstated claims that the remediation had to label as simulation.
+
+**شاهد لازم / required evidence:** `Limits:`, `Attributions:`, and `Simulation or synthetic labelled:`.
+
+**چگونه اصلاح شود / how to fix:** Delete numbers the results file does not contain. Cite reused methods and datasets.
+
+**بررسی ماشینی / checks:** limits_and_attribution
+
+### PSG-013 — Scientific significance
+
+**عنوان:** اهمیت علمی
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** HYDROL90741, Okke Batelaan, 2026-12-11: "your manuscript does not have the scientific significance required by this journal and we must therefore reject it." The subject line says insufficient impact.
+
+**شاهد لازم / required evidence:** `Who acts:` and `Measured comparison:`.
+
+**چگونه اصلاح شود / how to fix:** State the decision the result would change, using a comparison that was actually measured. Changing the journal name is not that statement.
+
+**بررسی ماشینی / checks:** significance
+
+### PSG-014 — No open sent-back or incomplete item
+
+**عنوان:** مورد بازِ Sent Back یا Incomplete نماند
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** WRENG-8084 stayed Sent Back. JMGM-D-26-03651 stayed incomplete after a transfer. The process-control draft waited on withdrawal of JGGC-D-26-01308.
+
+**شاهد لازم / required evidence:** `Sent back / Incomplete / Waiting Approval: none`.
+
+**چگونه اصلاح شود / how to fix:** Check the portal first. An open item blocks registration. Clearing it is user-only.
+
+**بررسی ماشینی / checks:** open_portal_items
+
+<!-- GATE-RULES:END -->
+
+## Author preferences
+
+- Author string, both forms, on the title page.
+- Subscription or no-APC. Decline Open Choice.
+- Maturity wording is "maturity level N".
+- The agent stops at passwords, 2FA, ORCID OAuth, and payment.
