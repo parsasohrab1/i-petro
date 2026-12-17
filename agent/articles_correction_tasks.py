@@ -27,7 +27,13 @@ from .config import DATA_DIR, ROOT
 STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
 STATUS_AWAITING_REG = "در انتظار ثبت"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
-STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
+STATUS_TECH_REJECT = "رد فنی / نوآوری / اعتبارسنجی ناکافی"
+STATUS_RETURNED_AUTHOR = "بازگشت برای اصلاحات نویسنده (نه رد علمی)"
+STATUS_DESK_REJECTED = "رد اداری؛ امکان ارسال پس از رفع الزامات"
+STATUS_EDITORIAL_REJECT = "رد سردبیری / عدم تناسب یا اولویت ژورنال"
+STATUS_REJECTED_UNSPECIFIED = "رد شده؛ علت اختصاصی نیازمند بررسی"
+STATUS_TRANSFER_PENDING = "پیشنهاد انتقال؛ تصمیم نویسنده لازم است"
+STATUS_TRANSFERRED = "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد"
 DEFAULT_AUTHOR = "Mohammad Parsa Sohrabi"
 CORRECTION_EXECUTOR = "AI agent (Cursor)"
 RULE_AI_AGENT = "ai_agent_executes_corrections_original_performer_historical"
@@ -89,6 +95,9 @@ def _is_sent_back(row: dict) -> bool:
     portal = f"{_norm(row.get('_portal_status'))} {_norm(row.get('_portal_folder'))}".lower()
     email = _norm(row.get("_email_stage")).lower()
     blob = " ".join([wl, portal, email, _norm(row.get("_final_status")).lower()])
+    status = row.get("article_status") or ""
+    if status in {STATUS_RETURNED_AUTHOR, STATUS_DESK_REJECTED}:
+        return True
     return (
         "sent_back" in blob
         or "sent back" in blob
@@ -126,7 +135,13 @@ def needs_correction_task(row: dict) -> bool:
     status = row.get("article_status") or ""
     if status == STATUS_REGISTERED_REVIEW:
         return False
-    if status in {STATUS_TECH_REJECT, STATUS_CHANGE_JOURNAL}:
+    if status in {
+        STATUS_TECH_REJECT,
+        STATUS_CHANGE_JOURNAL,
+        STATUS_RETURNED_AUTHOR,
+        STATUS_DESK_REJECTED,
+        STATUS_EDITORIAL_REJECT,
+    }:
         return True
     if _is_sent_back(row):
         return True
@@ -179,8 +194,10 @@ def manuscript_reg_key(row: dict) -> str:
 
 def required_action_for(row: dict) -> str:
     status = row.get("article_status") or ""
-    if status == STATUS_CHANGE_JOURNAL:
+    if status in {STATUS_CHANGE_JOURNAL, STATUS_EDITORIAL_REJECT}:
         return ACTION_JOURNAL
+    if status in {STATUS_RETURNED_AUTHOR, STATUS_DESK_REJECTED}:
+        return ACTION_SENT_BACK
     if _is_sent_back(row):
         return ACTION_SENT_BACK
     if status == STATUS_TECH_REJECT:
@@ -285,8 +302,10 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
             opened_for = ACTION_PORTAL
         elif _is_sent_back(row):
             opened_for = ACTION_SENT_BACK
-        elif (row.get("article_status") or "") == STATUS_CHANGE_JOURNAL:
+        elif (row.get("article_status") or "") in {STATUS_CHANGE_JOURNAL, STATUS_EDITORIAL_REJECT}:
             opened_for = ACTION_JOURNAL
+        elif (row.get("article_status") or "") in {STATUS_RETURNED_AUTHOR, STATUS_DESK_REJECTED}:
+            opened_for = ACTION_SENT_BACK
         elif (row.get("article_status") or "") == STATUS_TECH_REJECT:
             opened_for = ACTION_TECH
         else:
