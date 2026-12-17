@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17 22:45 Europe/Berlin",
+  "updated": "2026-12-17 23:40 Europe/Berlin",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Reconciled selected new Editorial Manager decisions and transfer invitations from 2026-12-11 through 2026-12-17. This is an incremental update, not a full historical Gmail crawl; duplicates and transfer invitations are kept distinct.",
+  "note": "Expanded verified Editorial Manager decisions to 48 article records from 2026-11-29 through 2026-12-17. Still an incremental audit; matching search returned 201 threads and includes notices/confirmations, not all are decision letters.",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -909,6 +909,146 @@
       "from": "em@editorialmanager.com",
       "transfer_url": "",
       "gmail_thread_id": "1a282583f9771d22"
+    },
+    {
+      "reg": "JMGM-D-26-03651",
+      "subject": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-12",
+      "note": "Editor says the work does not meet the novelty and insight criteria required by the journal; returned without referees. Suggested alternative journals include Artificial Intelligence Chemistry, Chemical Physics, Chemical Physics Letters, Computational and Theoretical Chemistry, and In Silico Research in Biomedicine.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a26a2049f8382d8"
+    },
+    {
+      "reg": "JOCSCI-D-26-03942",
+      "subject": "Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows",
+      "bucket": "todo",
+      "stage": "rejected_priority",
+      "date": "2026-12-13",
+      "note": "Editorial office says the journal receives many submissions and the paper is outside the current priority list for urgency and relevance to its readership; not sent to reviewers.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a27076a57274038"
+    },
+    {
+      "reg": "AIIM-D-26-08565",
+      "subject": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
+      "bucket": "todo",
+      "stage": "rejected_unspecified",
+      "date": "2026-12-13",
+      "note": "Editor-in-Chief says the manuscript is not suitable for publication and rejects it; the retrieved decision contains no specific technical or reviewer diagnosis.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a26d4b70bcce97e"
+    },
+    {
+      "reg": "ADVEI-D-26-14006",
+      "subject": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "bucket": "todo",
+      "stage": "rejected_novelty_validation",
+      "date": "2026-12-04",
+      "note": "Detailed editorial assessment: applies established RF, split-conformal, Mahalanobis and energy-based methods to one public simulator; exploratory timing analysis/negative open-set result rather than a new engineering-informatics method or validated decision-support system. Evidence only 316 runs, 12 accident types and one simulated PWR; no plant measurements or operator evaluation; display not safety-classified.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a241bc62d92ddd7"
+    },
+    {
+      "reg": "ADVEI-D-26-14005",
+      "subject": "IPIND: An Intelligent Platform for Integrated Nanocarrier Design Using Generative AI and Multi-Objective Optimization",
+      "bucket": "todo",
+      "stage": "rejected_submission_integrity",
+      "date": "2026-12-04",
+      "note": "Editor reports substantial submission-package inconsistencies: metadata and abstract describe nanocarrier design, manuscript is about probability calibration on clinical datasets, and cover letter refers to a different manuscript submitted elsewhere. The intended work cannot be reliably identified; the claimed contribution also lacks clear engineering-informatics advance and the dataset/evaluation evidence is small and heterogeneous.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a241bc62d92ddd7"
+    },
+    {
+      "reg": "ADVEI-D-26-14021",
+      "subject": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types: A Leave-One-Type-Out Study on Pan-Cancer RNA-Seq",
+      "bucket": "todo",
+      "stage": "rejected_scope",
+      "date": "2026-12-04",
+      "note": "Editor-in-Chief says the manuscript does not fit the journal's scope. The submission concerns pan-cancer clinical genomics rather than an engineering-informatics application.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a241bc62d92ddd7"
+    },
+    {
+      "reg": "ADVEI-D-26-14033",
+      "subject": "Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries",
+      "bucket": "todo",
+      "stage": "rejected_novelty_scope",
+      "date": "2026-12-02",
+      "note": "Declined without external review: an audit of one database and application of established regression/conformal methods, local recalibration tested in only four countries, limited evidence of generalization to geological/reporting settings, and no references from Advanced Engineering Informatics. Editor says the expected engineering-informatics methodological advance is not established.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a235feb49ef5032"
+    },
+    {
+      "reg": "ADVEI-D-26-14101",
+      "subject": "Class-Conditional Reliability of Conformal Abstention for Power Grid Stability Screening Under Covariate Shift: A Controlled Study on Simulated Data",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-01",
+      "note": "Editor says the topic is broadly within scope, but the paper does not demonstrate sufficient novelty or innovation for the informatics readership; suggested a journal focused on applied studies.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a231a390b804f2c"
+    },
+    {
+      "reg": "ADVEI-D-26-14095",
+      "subject": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed? A Split-Protocol Audit of Drone Vibration Diagnosis",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-01",
+      "note": "Editor says the work is in the general scope but does not demonstrate sufficient novelty or innovation for the field of informatics.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a231a390b804f2c"
+    },
+    {
+      "reg": "ADVEI-D-26-14089",
+      "subject": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-01",
+      "note": "Editor says the work is generally in scope but lacks sufficient novelty or innovation for the informatics readership.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a231a390b804f2c"
+    },
+    {
+      "reg": "ADWR-D-26-02170",
+      "subject": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "bucket": "todo",
+      "stage": "rejected_scope_fundamental",
+      "date": "2026-12-01",
+      "note": "Editor explains that Advances in Water Resources expects a fundamental contribution of broad significance (theoretical advance, new models, novel experiments or improved mathematical/computational methods); the manuscript is regarded as too applied and not a fit for that basic-research scope.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a231e39d6579d1d"
+    },
+    {
+      "reg": "JPSE-D-26-00829",
+      "subject": "Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring",
+      "bucket": "todo",
+      "stage": "rejected_quality_priority",
+      "date": "2026-12-07",
+      "note": "Reviewers recommend rejection; editor says the paper does not meet the level of academic quality and broad interest selected from the journal's high submission volume. No specific technical reviewer defect was included in the retrieved email.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a24e56a8f289b34"
+    },
+    {
+      "reg": "CONENGPRAC-D-26-04646",
+      "subject": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "bucket": "todo",
+      "stage": "rejected_methodological_depth",
+      "date": "2026-11-29",
+      "note": "Editor-in-Chief says the paper lacks sufficient control technology and methodological depth and practical validation for an archival control journal; paper format also does not meet the journal's standards/requirements.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a22675a2984b360"
+    },
+    {
+      "reg": "ADVEI-D-26-13928",
+      "subject": "A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models",
+      "bucket": "todo",
+      "stage": "rejected_submission_integrity",
+      "date": "2026-11-29",
+      "note": "Revised submission declined without external review: abstract and cover letter claim an end-to-end clinical case study and measurable performance/explanation gains, while manuscript is only a literature synthesis/conceptual framework; results summarize published findings rather than an original evaluation; cover letter retains placeholders; reference list contains no Advanced Engineering Informatics articles despite claims.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a2265690055280f"
     }
   ]
 }
