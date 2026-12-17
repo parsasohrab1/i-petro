@@ -329,6 +329,10 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
             next_step = outcome if not portal_action else f"{outcome} · {portal_action}"
             if remaining_gaps and remaining_gaps not in next_step:
                 next_step = f"{next_step} · gaps: {remaining_gaps}"
+    if row.get("article_status") == STATUS_TRANSFERRED:
+        # A completed transfer supersedes stale technical/resubmission wording on
+        # the historical source task; the active follow-up ID is now authoritative.
+        next_step = next_step_for(row, action)
     task = {
         "id": tid,
         "article_id": article_id,
