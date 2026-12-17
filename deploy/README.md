@@ -2,6 +2,39 @@
 
 این پوشه داشبورد iPetro را بدون وابستگی به claude.ai اجرا می‌کند: صفحه‌ی `platform/index.html` همان است که هست؛ فایل `server/shim.js` رابط `window.claude` (پایگاه داده، کاربر، فایل، دانلود) را به API همین سرور وصل می‌کند.
 
+
+## استقرار روی cPanel (WSGI / Passenger)
+
+این مسیر برای هاستی است که Docker و اجرای مستقیم ASGI ندارد اما **Setup Python App / Application Manager مبتنی بر Passenger (WSGI)**، Python 3.12 و PostgreSQL را فعال کرده است. برنامه با `passenger_wsgi.py` به Passenger معرفی می‌شود؛ `a2wsgi` درخواست‌های FastAPI را از مرز WSGI عبور می‌دهد. اتصال زنده‌ی داشبورد نیز به polling کوتاه HTTP تبدیل شده است؛ بنابراین مرورگر اتصال SSE طولانی باز نمی‌کند.
+
+### پیش‌نیاز قطعی از شرکت هاستینگ
+
+- فعال بودن **Setup Python App** یا **Application Manager با پشتیبانی Python/Passenger** برای دامنه `ipetro.petropala.com`.
+- امکان نصب وابستگی‌ها در virtualenv برنامه با `pip`.
+- PostgreSQL database/user و اجازه‌ی اتصال محلی از همان اکانت cPanel.
+- امکان تنظیم متغیرهای محیطی برنامه در رابط Python App.
+
+وجود Python در Terminal یا MultiPHP Manager به‌تنهایی به معنی فعال بودن Passenger/Python Application نیست. اگر Setup Python App/Application Manager در cPanel وجود ندارد، شرکت هاستینگ باید آن را فعال کند؛ در غیر این صورت این پلن اشتراکی امکان اجرای Backend را ندارد.
+
+### نصب پیشنهادی
+
+1. در cPanel یک PostgreSQL database و user بسازید و دسترسی user را به database بدهید. رمز دیتابیس را فقط در Environment Variables قرار دهید.
+2. مخزن را در مسیر خصوصی خارج از `public_html`، مثلاً `/home/CPANEL_USER/ipetro`، کلون/آپلود کنید.
+3. در Setup Python App یک برنامه Python 3.12 بسازید؛ Application root را روی مسیر پروژه، دامنه را `ipetro.petropala.com` و Startup file را `passenger_wsgi.py` و callable را `application` قرار دهید.
+4. در virtualenv همان برنامه اجرا کنید: `pip install -r server/requirements.txt`.
+5. متغیرها را تنظیم کنید: `DATABASE_URL`، `COOKIE_SECURE=1`، `SESSION_DAYS=14`، `MAX_UPLOAD_MB=20` و `PLATFORM_HTML` با مسیر مطلق فایل `platform/index.html`. هرگز رمز دیتابیس یا کلید API را داخل Git commit نکنید.
+6. در cPanel برای دامنه AutoSSL را فعال کنید. مطمئن شوید دامنه به Document Root/Passenger application صحیح متصل است.
+7. برنامه را از رابط Python App راه‌اندازی/Restart کنید و `https://ipetro.petropala.com/healthz` را بررسی کنید.
+8. قبل از وارد کردن داده، از نسخه‌ی فعلی backup JSON بگیرید؛ سپس حساب owner را با `python -m server.manage create-user ...` از Terminal و در virtualenv برنامه بسازید.
+
+### تفاوت‌های این مسیر
+
+- Backend همچنان از منطق FastAPI و PostgreSQL استفاده می‌کند، اما Passenger آن را از طریق WSGI adapter اجرا می‌کند؛ WebSocket پشتیبانی نمی‌شود.
+- اعلان‌های زنده‌ی رابط کاربری با polling سه‌ثانیه‌ای انجام می‌شود. در نتیجه هر مرورگر فعال تعداد محدودی درخواست سبک دوره‌ای ایجاد می‌کند.
+- Passenger ممکن است چند process ایجاد کند؛ اعلان‌ها در PostgreSQL ذخیره می‌شوند و به حافظه‌ی یک process وابسته نیستند.
+- برای cPanel از `docker compose`، Nginx کانتینری یا `deploy/update.sh` استفاده نکنید. به‌روزرسانی با Git/آپلود فایل و Restart برنامه از پنل انجام می‌شود.
+- اجرای آزمایشی و تست بار روی پلن هاست ضروری است؛ محدودیت CPU/RAM، تعداد process و زمان اجرای درخواست‌ها تابع شرکت میزبان است.
+
 ## ساختار
 ```
 nginx (TLS، پورت 80/443)  ->  app (FastAPI، فقط داخل شبکه)  ->  db (PostgreSQL 16، فقط داخل شبکه)

@@ -16,16 +16,28 @@
     });
   }
 
-  // ---- live updates: every open snapshot refetches when the server says its document or collection changed
-  var watchers = new Set(), timer = null, es = null;
+  // ---- live updates: short polling works on conventional WSGI/Passenger hosting.
+  var watchers = new Set(), pollTimer = null, lastChangeId = 0, polling = false;
+  function pollChanges() {
+    if (polling || !watchers.size) return;
+    polling = true;
+    api("GET", "/api/changes?after=" + lastChangeId).then(function (r) {
+      (r.events || []).forEach(function (ev) {
+        lastChangeId = Math.max(lastChangeId, Number(ev.id) || 0);
+        watchers.forEach(function (w) {
+          if (w.path === ev.path || w.path === ev.parent) w.schedule();
+        });
+      });
+    }).catch(function () {}).then(function () { polling = false; });
+  }
   function connect() {
-    if (es) return;
-    es = new EventSource("/api/events");
-    es.onmessage = function (m) {
-      var ev; try { ev = JSON.parse(m.data); } catch (e) { return; }
-      watchers.forEach(function (w) { if (w.path === ev.path || w.path === ev.parent) w.schedule(); });
-    };
-    es.onopen = function () { watchers.forEach(function (w) { w.schedule(); }); };   // resync after a reconnect
+    if (pollTimer || !watchers.size) return;
+    pollChanges();
+    pollTimer = setInterval(pollChanges, 3000);
+    watchers.forEach(function (w) { w.schedule(); });
+  }
+  function disconnectIfIdle() {
+    if (!watchers.size && pollTimer) { clearInterval(pollTimer); pollTimer = null; }
   }
 
   function docSnap(id, r) { return { id: id, exists: !!r.exists, data: function () { return r.exists ? r.data : undefined; } }; }
@@ -37,7 +49,7 @@
     var w = { path: path, schedule: function () { clearTimeout(w.t); w.t = setTimeout(run, 120); } };
     function run() { fetcher().then(cb, function (e) { if (err) err(e); }); }
     watchers.add(w); connect(); run();
-    return function () { watchers.delete(w); clearTimeout(w.t); };
+    return function () { watchers.delete(w); clearTimeout(w.t); disconnectIfIdle(); };
   }
   var q = encodeURIComponent;
 

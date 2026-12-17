@@ -298,3 +298,25 @@ def test_task_pool_endpoints_require_csrf(env):
     assert ann.post("/api/tasks/pool", json={"title": "No CSRF"}).status_code == 403
     assert ann.post("/api/tasks/create", json={"title": "No CSRF"}).status_code == 403
     assert ann.post("/api/tasks/claim", json={"source": "pool", "id": "x"}).status_code == 403
+
+
+def test_wsgi_polling_change_feed_requires_login_and_returns_only_new_events(env):
+    from fastapi.testclient import TestClient
+    from server.app import app
+
+    anon = TestClient(app)
+    assert anon.get("/api/changes").status_code == 401
+
+    ann = client_as(env, "ann")
+    baseline = ann.get("/api/changes", params={"after": 0}).json()
+    cursor = max((event["id"] for event in baseline["events"]), default=0)
+
+    path = "market/data/cpanel-poll-test"
+    saved = ann.put("/api/doc", params={"path": path}, json={"title": "Polling test"}, headers=H)
+    assert saved.status_code == 200, saved.text
+
+    changed = ann.get("/api/changes", params={"after": cursor})
+    assert changed.status_code == 200
+    assert any(event["path"] == path for event in changed.json()["events"])
+    latest = max((event["id"] for event in changed.json()["events"]), default=cursor)
+    assert ann.get("/api/changes", params={"after": latest}).json()["events"] == []
