@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17 23:40 Europe/Berlin",
+  "updated": "2026-12-18T01:20 Europe/Berlin",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Expanded verified Editorial Manager decisions to 48 article records from 2026-11-29 through 2026-12-17. Still an incremental audit; matching search returned 201 threads and includes notices/confirmations, not all are decision letters.",
+  "note": "Expanded verified Editorial Manager decisions to 48 article records from 2026-11-29 through 2026-12-17. Still an incremental audit; matching search returned 201 threads and includes notices/confirmations, not all are decision letters. Added full-text decision and transfer lineage for GEOEN47559 (2026-11-24) and linked the active follow-on Energy Reports record EGYR-D-26-05440 (received 2026-12-07, returned for author corrections 2026-12-16; not rejected).",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -1049,6 +1049,19 @@
       "note": "Revised submission declined without external review: abstract and cover letter claim an end-to-end clinical case study and measurable performance/explanation gains, while manuscript is only a literature synthesis/conceptual framework; results summarize published findings rather than an original evaluation; cover letter retains placeholders; reference list contains no Advanced Engineering Informatics articles despite claims.",
       "from": "em@editorialmanager.com",
       "gmail_thread_id": "1a2265690055280f"
+    },
+    {
+      "reg": "GEOEN47559",
+      "subject": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "bucket": "done",
+      "stage": "rejected_scope_rebranding_transferred",
+      "date": "2026-11-24",
+      "note": "Editor explicitly declined the original submission because the journal's scope had changed following its rebranding from Journal of Petroleum Science and Engineering to Geoenergy Science and Engineering. No technical or scientific defect was stated in the retrieved decision letter.",
+      "from": "em@editorialmanager.com",
+      "gmail_thread_id": "1a20ba32fd3465cd",
+      "transfer_thread_id": "1a20ba2bb1c97cbf",
+      "followup_submission_id": "EGYR-D-26-05440",
+      "followup_status": "returned_for_author_corrections_not_rejected"
     }
   ]
 }
