@@ -184,7 +184,7 @@ const SUBS = {
   bpms:[["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["applied","اقدام‌شده و در دست بررسی"],["human","مسئول انسانی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
-  articles:[["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
+  articles:[["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["decisions","دلایل داوری، رد و انتقال ژورنال"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
   patent:[["home","پتنت‌ها"],["human","مسئول انسانی"],["ops","فرصت‌های ثبت اختراع"],["products","محصولات ریپو"],["access","دسترسی افراد"]]
 };
 const TEAMS = {finance:"مالی",admin:"اداری",ai:"هوش مصنوعی"};
@@ -217,7 +217,7 @@ const logoSrc = () => S.settings.logo_asset ? blobUrl(S.settings.logo_asset) : D
 const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, sample:null, downloads:null,
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
-  settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, ct:[], artF:{field:"",mode:"",type:"",past:false},
+  settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
   myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:""};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0]}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
@@ -302,6 +302,8 @@ async function loadRepoData(){
   if(emb.art_registry) S.artReg=emb.art_registry;
   await Promise.all(Object.values(REPO_BASE).filter(c=>!emb[c.name]).map(cfg => fetch(cfg.url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{REPO_DATA[cfg.url]=d;}).catch(()=>{})));
   if(!emb.art_registry) fetch("/data/articles_export/article_registry.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.artReg=d||{list:[]};render();}).catch(()=>{});
+  if(emb.art_decisions) S.artDecisionAudit=emb.art_decisions;
+  else fetch("/data/articles_gmail_decision_audit_2026-12-17.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.artDecisionAudit=d||{items:[]};render();}).catch(()=>{});
   for(const key of Object.keys(REPO_BASE)) mergeRepo(key);
   render();
 }
@@ -4520,6 +4522,42 @@ VIEWS["articles.mail"]=()=>{
   return `<p class="note">نتیجه‌ی ایمیل‌های پاسخ، با سه مرحله برای هر مقصد: ۱) ثبت اولیه‌ی خلاصه (ایمیل دریافت)، ۲) تاییدیه‌ی خلاصه (پذیرش یا رد)، ۳) ثبت مقاله‌ی کامل. منبع: Gmail مالک؛ هر روز صبح به‌روز می‌شود${S.artMailAt?` (آخرین به‌روزرسانی: ${faDate(S.artMailAt.slice(0,10))})`:""}. «ثبت مقاله» در ایمیل کنفرانس‌ها به‌معنای پذیرش نیست.</p>`+
    kpis([["مقصد پیگیری‌شده",faNum(all.length)],["خلاصه پذیرفته‌شده",faNum(cnt("accepted"))],["در انتظار نتیجه",faNum(cnt("pending"))],["ردشده",faNum(cnt("rejected")),cnt("rejected")>0]])+
    table(["مقصد","۱) ثبت اولیه‌ی خلاصه","۲) تاییدیه‌ی خلاصه","۳) ثبت مقاله‌ی کامل"],rows.map(a=>`<tr>${td("مقصد",esc(a.name),"t")}${td("ثبت اولیه",cell(m[a.id].reg))}${td("تاییدیه",cell(m[a.id].conf))}${td("مقاله کامل",cell(m[a.id].ms))}</tr>`),"هنوز داده‌ای از ایمیل ثبت نشده است."); };
+VIEWS["articles.decisions"]=()=>{
+  const data=S.artDecisionAudit||{}, items=(data.items||[]);
+  const reject = x => String(x.class||"").startsWith("rejected") || String(x.class||"").startsWith("desk_rejected");
+  const returned = x => String(x.class||"").startsWith("returned");
+  const transferOnly = x => x.class==="transfer_offer";
+  const label = c => {
+    c=String(c||"");
+    if(c==="transfer_offer") return "پیشنهاد انتقال ژورنال — تصمیم انسانی لازم";
+    if(c==="desk_rejected_mandatory_requirements") return "رد در غربال اداری — تکمیل الزامات و ارسال مجدد";
+    if(c.startsWith("returned")) return "بازگشت برای اصلاحات نویسنده — رد علمی نیست";
+    if(c.includes("duplicate")) return "ارسال تکراری / تعارض انحصار";
+    if(c.includes("integrity")||c.includes("originality")) return "اصالت، همپوشانی متن یا شکل";
+    if(c.includes("novelty")) return "نوآوری ناکافی";
+    if(c.includes("significance")||c.includes("competitiveness")||c.includes("quality")) return "اهمیت یا کیفیت علمی";
+    if(c.includes("scope")||c.includes("fit")) return "عدم تناسب با حوزه ژورنال";
+    return c;
+  };
+  const mail = id => id ? '<a target="_blank" rel="noopener" href="https://mail.google.com/mail/u/0/#all/'+esc(id)+'">مشاهده ایمیل</a>' : '<span class="meta">—</span>';
+  const rows=items.filter(x=>match(x.reg,x.title,x.journal,x.class,x.reason,x.action)).map(x=>{
+    const transferLink=x.gmail_transfer_thread_id ? mail(x.gmail_transfer_thread_id) : (x.transfer_invitation_url ? link(x.transfer_invitation_url,"لینک انتقال") : '<span class="meta">—</span>');
+    const cls=reject(x)?"p-bad":returned(x)?"p-warn":transferOnly(x)?"p-info":"p-mute";
+    return '<tr>'+td("شناسه",'<span class="mono">'+esc(x.reg||"—")+'</span>',"t")+
+      td("مقاله",'<span dir="ltr">'+esc(x.title||"—")+'</span>',"t")+
+      td("ژورنال",esc(x.journal||"—"))+
+      td("تاریخ",esc(x.date||"—"))+
+      td("طبقه‌بندی",'<span class="pill '+cls+'">'+esc(label(x.class))+'</span>')+
+      td("دلیل",esc(x.reason||"علت در ایمیل اصلی بازیابی نشده است"),"t")+
+      td("اقدام بعدی",esc(x.action||"نیازمند بررسی انسانی"),"t")+
+      td("نامه تصمیم",mail(x.gmail_decision_thread_id))+
+      td("پیشنهاد انتقال",transferLink)+'</tr>';
+  });
+  return '<p class="note">ممیزی افزوده‌شده از ایمیل‌های Editorial Manager و Elsevier، بازه ۱۱ تا ۱۷ دسامبر ۲۰۲۶. این گزارش در این نسخه شامل '+faNum(items.length)+' رکورد بررسی‌شده است و هنوز جایگزین ممیزی کامل تاریخچه همه ایمیل‌ها نیست. «پیشنهاد انتقال» به‌معنی انتقال پذیرفته‌شده نیست؛ موارد بازگشتی برای اصلاحات نویسنده نیز رد علمی محسوب نمی‌شوند.</p>'+
+    kpis([["رد یا رد اداری",faNum(items.filter(reject).length),true],["بازگشت برای اصلاح",faNum(items.filter(returned).length)],["پیشنهاد انتقال مستقل",faNum(items.filter(transferOnly).length)],["کل رکوردهای این ممیزی",faNum(items.length)]])+
+    table(["شناسه","عنوان مقاله","ژورنال","تاریخ","نوع تصمیم","دلیل ثبت‌شده","اقدام بعدی","ایمیل تصمیم","ایمیل انتقال"],rows,"رکوردی با این جست‌وجو پیدا نشد.");
+};
+
 VIEWS["articles.fees"]=()=>{
   const L=(S.fees&&S.fees.list)||[], t=((S.secF||{}).fee)||"", r=((S.secF||{}).feeR)||"";
   const RK={ok:["مناسب","p-ok"],check:["نیاز به تصمیم","p-warn"],avoid:["ادامه داده نمی‌شود","p-bad"],unknown:["بررسی نشده","p-mute"]};
