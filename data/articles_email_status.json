@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 17:54 Asia/Tehran",
+  "updated": "2026-12-15 10:18 Asia/Tehran",
   "email": "oil.ms.sohrabi@gmail.com",
   "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
   "evidence": [
@@ -280,8 +280,8 @@
       "bucket": "doing",
       "stage": "submitted",
       "from": "editorialmanager.com",
-      "date": "2026-12-07",
-      "note": "Submission receipt only. Title: A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020. Do not submit again."
+      "date": "2026-12-14",
+      "note": "Submission receipt only. Title: A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020. Do not submit again. | gmail audit 2026-12-15: Gmail desk reject: missing Computer Code Availability / README"
     },
     {
       "reg": "ENB-D-26-10852",
@@ -425,8 +425,9 @@
       "subject": "Portal: With Editor UAVGuard",
       "bucket": "done",
       "stage": "with_editor",
-      "date": "2026-12-12",
-      "from": "editorialmanager.com"
+      "date": "2026-12-14",
+      "from": "editorialmanager.com",
+      "note": " | gmail audit 2026-12-15: Gmail: Measurement reject + transfer recommendation | gmail audit 2026-12-15: Gmail reject + transfer"
     },
     {
       "reg": "EPSR-D-26-12747",
@@ -476,8 +477,8 @@
       "bucket": "doing",
       "stage": "sent_back",
       "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean."
+      "date": "2026-12-14",
+      "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean. | gmail audit 2026-12-15: Prior Sent Back; new LeakGraph path WRENG-8096"
     },
     {
       "reg": "ANUCENE-D-26-01912",
@@ -494,7 +495,8 @@
       "bucket": "todo",
       "stage": "rejected_revive",
       "from": "editorialmanager.com",
-      "date": "2026-11-19"
+      "date": "2026-12-14",
+      "note": " | gmail audit 2026-12-15: Prior AIIM reject; new host CIBM-D-26-08576"
     },
     {
       "reg": "JBI-26-4453",
@@ -594,9 +596,359 @@
       "subject": "Gmail decision = rejected (GEOEN47559)",
       "bucket": "todo",
       "stage": "rejected",
-      "date": "2026-12-12",
-      "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12",
+      "date": "2026-12-15",
+      "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12 | gmail audit 2026-12-15: Gmail transfer reminder still open; Fuel PDF approval pending for redesign",
       "from": "gmail-reconcile-dec12"
+    },
+    {
+      "reg": "MSSP26-9853",
+      "subject": "Gmail: MSSP26-9853 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor MSSP; no resubmit",
+      "product_row_id": "bearingrul"
+    },
+    {
+      "reg": "JRESS-D-26-10569",
+      "subject": "Gmail: JRESS-D-26-10569 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor RESS; no resubmit",
+      "product_row_id": "twindrift"
+    },
+    {
+      "reg": "JRESS-D-26-10570",
+      "subject": "Gmail: JRESS-D-26-10570 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor RESS; no resubmit",
+      "product_row_id": "pumpprognosis"
+    },
+    {
+      "reg": "APEN-D-26-32360",
+      "subject": "Gmail: APEN-D-26-32360 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor APEN; no resubmit",
+      "product_row_id": "pumpsave"
+    },
+    {
+      "reg": "PSEP-D-26-11513",
+      "subject": "Gmail: PSEP-D-26-11513 manuscript number",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor PSEP; no resubmit",
+      "product_row_id": "piperisk"
+    },
+    {
+      "reg": "EGY-D-26-30588",
+      "subject": "Gmail: EGY-D-26-30588 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor Energy; do not dual-submit ENB",
+      "product_row_id": "loadforecast"
+    },
+    {
+      "reg": "HYDROL91221",
+      "subject": "Gmail: HYDROL91221 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor JoH; avoid dual with HydroGate HYDROL90703",
+      "product_row_id": "floodnow"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04645",
+      "subject": "Gmail: ENVSOFT-D-26-04645 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor EMS; keep distinct from LeakGraph/ReuseTwin",
+      "product_row_id": "sensorqc"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04644",
+      "subject": "Gmail: ENVSOFT-D-26-04644 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor EMS; keep distinct from SensorQC",
+      "product_row_id": "reusetwin"
+    },
+    {
+      "reg": "GEOEN47951",
+      "subject": "Gmail: GEOEN47951 acknowledgement of receipt",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor GEOEN; avoid dual with iLift/global-EOR",
+      "product_row_id": "declinecal-offshore"
+    },
+    {
+      "reg": "SAFETY-D-26-05473",
+      "subject": "Gmail: SAFETY-D-26-05473 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor Safety Science; keep distinct from AvGuard",
+      "product_row_id": "flightdelay"
+    },
+    {
+      "reg": "COMPHY-D-26-01713",
+      "subject": "Gmail: COMPHY-D-26-01713 confirming submission (CPC, not Quantum)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor CPC; pack target was Quantum — host mismatch noted",
+      "product_row_id": "quantumbench"
+    },
+    {
+      "reg": "JCLEPRO-D-26-42794",
+      "subject": "Gmail: JCLEPRO-D-26-42794 Editor handles (15 Dec)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "Monitor JCP; MUTEX with applied-energy-petro if still open | gmail audit 2026-12-15: Gmail: JCLEPRO-D-26-42794 (same study family as ccus pack) | gmail audit 2026-12-15: Gmail: JCLEPRO-D-26-42794",
+      "product_row_id": "ccus"
+    },
+    {
+      "reg": "در انتظار شماره از سامانه",
+      "subject": "Gmail: CHERD submission confirmation (MS# pending editor assignment)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor CHERD; pack target was CEJ — host is CHERD",
+      "product_row_id": "eign-methanol"
+    },
+    {
+      "reg": "eign_2027_gas",
+      "subject": "Conference abstract path; full paper at CHERD",
+      "bucket": "done",
+      "stage": "in_registration",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "Confirm EIGN-2027 abstract vs CHERD full-paper dual-publication policy",
+      "product_row_id": "eign_2027_gas"
+    },
+    {
+      "reg": "GEOEN47946",
+      "subject": "Gmail: GEOEN47946 acknowledgement; also NETJOURNAL-D-26-02676 rejected 15 Dec",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "CRITICAL: dual path NET+GEOEN — withdraw NET leftover if any; keep GEOEN only",
+      "product_row_id": "spe-routing"
+    },
+    {
+      "reg": "p_spe",
+      "subject": "SPE OE 2027 abstract row; full paper at GEOEN47946",
+      "bucket": "done",
+      "stage": "in_registration",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "Confirm SPE OE abstract vs GEOEN dual-publication policy",
+      "product_row_id": "p_spe"
+    },
+    {
+      "reg": "GEOEN47947",
+      "subject": "Gmail: GEOEN47947 acknowledgement of receipt",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor GEOEN; prior CAGEO-D-26-02428 desk-rejected (code availability)",
+      "product_row_id": "stratguard-reliability"
+    },
+    {
+      "reg": "HYDROL91215",
+      "subject": "Gmail: HYDROL91215 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "MUTEX with adwr-streamflow/WRENG-8097 — user registered both",
+      "product_row_id": "adwr-jhe"
+    },
+    {
+      "reg": "WRENG-8097",
+      "subject": "Gmail: WRENG-8097 sent to Editor",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "MUTEX with adwr-jhe/HYDROL91215 — user registered both",
+      "product_row_id": "adwr-streamflow"
+    },
+    {
+      "reg": "IJMEDI-D-26-07763",
+      "subject": "Gmail: IJMEDI-D-26-07763 confirming handling editor",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor IJMI | gmail audit 2026-12-15: Stale GEOEN host → IJMI (Gmail IJMEDI-D-26-07763)",
+      "product_row_id": "p_healthinfo"
+    },
+    {
+      "reg": "CMPB-D-26-10975",
+      "subject": "Gmail: CMPB-D-26-10975 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor CMPB | gmail audit 2026-12-15: Stale GEOEN host → CMPB",
+      "product_row_id": "p_ioch"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04641",
+      "subject": "Gmail: ENVSOFT-D-26-04641 confirming handling editor",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor EMS; decline ASOC transfer if still open",
+      "product_row_id": "AquiferGuard"
+    },
+    {
+      "reg": "CIBM-D-26-08576",
+      "subject": "Gmail: CIBM-D-26-08576 confirming submission (host=CBM, not JMS pack)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor CBM; pack target was JMS — host mismatch",
+      "product_row_id": "telecare-aiim"
+    },
+    {
+      "reg": "CIBM-D-26-08575",
+      "subject": "Gmail: CIBM-D-26-08575 desk reject — simultaneous submission ethics",
+      "bucket": "todo",
+      "stage": "rejected_change_journal",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "USER ACTION: resolve dual-submission; withdraw other live copy; retarget new host | gmail audit 2026-12-15: Linked OmicsGuard CBM reject (simultaneous submission)",
+      "product_row_id": "omicsguard"
+    },
+    {
+      "reg": "WRENG-8096",
+      "subject": "Gmail: WRENG-8096 sent to Editor (LeakGraph)",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor ASCE JWRPM; WRENG-8084 Sent Back still needs user decision",
+      "product_row_id": "ENVSOFT-D-26-04512"
+    },
+    {
+      "reg": "JPROCONT-D-26-01403",
+      "subject": "Gmail: JPROCONT-D-26-01403 confirming handling editor",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor JPC; confirm JGGC-D-26-01308 withdrawal remains closed",
+      "product_row_id": "controltune"
+    },
+    {
+      "reg": "ANUCENE-D-26-02277",
+      "subject": "Gmail: ANUCENE-D-26-02277 confirming submission",
+      "bucket": "done",
+      "stage": "review",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "Monitor Annals; unrelated ANUCENE-D-26-02091 is review-invite cancelled | gmail audit 2026-12-15: Gmail: ANUCENE-D-26-02277",
+      "product_row_id": "npp-anucene-prior"
+    },
+    {
+      "reg": "BAE-D-26-11187",
+      "subject": "Gmail: Building and Environment transfer offer → Energy & Buildings",
+      "bucket": "todo",
+      "stage": "rejected_change_journal",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "USER ACTION: Agree/Decline transfer to ENB by Apr 2027 (do not auto-click)",
+      "product_row_id": "BAE-D-26-11187"
+    },
+    {
+      "reg": "JOIM-D-26-01530",
+      "subject": "Gmail: JOIM reject pgx-jimh (editorial board initial review)",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "USER ACTION: retarget pgx-jimh to new journal",
+      "product_row_id": "JOIM-D-26-01530"
+    },
+    {
+      "reg": "JOIM-D-26-01531",
+      "subject": "Gmail: JOIM reject media-imagingqc",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "USER ACTION: retarget media-imagingqc to new journal",
+      "product_row_id": "JOIM-D-26-01531"
+    },
+    {
+      "reg": "IMU-D-26-01040",
+      "subject": "Gmail: IMU desk reject (insufficient competitiveness)",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "DamOps ASCE path is primary; do not return to IMU",
+      "product_row_id": "IMU-D-26-01040"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02676",
+      "subject": "Gmail: NET reject spe-routing (quality bar) — wrong host for telecom paper",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-15",
+      "note": "Do not resubmit NET; GEOEN47946 is the intended path",
+      "product_row_id": "NETJOURNAL-D-26-02676"
+    },
+    {
+      "reg": "e784eac6-90ae-484a-97af-f62d34057dcb",
+      "subject": "Gmail: BMC Health Services Research — amendment required",
+      "bucket": "todo",
+      "stage": "author_corrections",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-14",
+      "note": "USER ACTION: complete BMC amendment for ward-census",
+      "product_row_id": "e784eac6-90ae-484a-97af-f62d34057dcb"
+    },
+    {
+      "reg": "AIIM-D-26-08565",
+      "subject": "Gmail: AIIM reject ExplainGuard",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "gmail-audit-dec15",
+      "date": "2026-12-13",
+      "note": "Continue correction task / new host",
+      "product_row_id": "AIIM-D-26-08565"
     }
   ]
 }
