@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12 17:54 Asia/Tehran",
+  "updated": "2026-12-17 22:45 Europe/Berlin",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Reconciled with live Editorial Manager author menus on 2026-12-12 (Asia/Tehran) via Elsevier SSO. Portal snapshot: data/articles_portal_snapshot.json. JRNWRENG still needs separate ASCE password.",
+  "note": "Reconciled selected new Editorial Manager decisions and transfer invitations from 2026-12-11 through 2026-12-17. This is an incremental update, not a full historical Gmail crawl; duplicates and transfer invitations are kept distinct.",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -597,6 +597,336 @@
       "date": "2026-12-12",
       "note": "Synced from registered-articles-list Gmail reconcile | Gmail decision = rejected; registry sync dec12",
       "from": "gmail-reconcile-dec12"
+    },
+    {
+      "reg": "BAE-D-26-11187",
+      "subject": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study",
+      "bucket": "todo",
+      "stage": "transfer_offer",
+      "date": "2026-12-14",
+      "note": "Editor recommended alternative journal(s); Elsevier transfer offer names Energy & Buildings. No explicit technical rejection reason in the letter.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a275ef73ea027b5",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a275ef73ea027b5"
+    },
+    {
+      "reg": "ADVEI-D-26-14751",
+      "subject": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "bucket": "todo",
+      "stage": "rejected_integrity",
+      "date": "2026-12-12",
+      "note": "Editor reports substantial textual overlap plus reused figures/content from previously submitted papers; similarity check and duplicate-submission detection confirmed overlap.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a26a90ecfbf6a20",
+      "transfer_url": ""
+    },
+    {
+      "reg": "HYDROL90741",
+      "subject": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
+      "bucket": "todo",
+      "stage": "rejected_significance",
+      "date": "2026-12-11",
+      "note": "Executive Editor says scientific significance required by the journal was not demonstrated; no more specific reviewer comments were included.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2674fc69bf49ea",
+      "transfer_url": ""
+    },
+    {
+      "reg": "IMU-D-26-01040",
+      "subject": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
+      "bucket": "todo",
+      "stage": "rejected_competitiveness",
+      "date": "2026-12-14",
+      "note": "Preliminary screen says the paper fits scope but is unlikely to be competitive; cites scientific merit, timeliness, readership relevance and meaningful advance.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2745d8ebaaa8c2",
+      "transfer_url": ""
+    },
+    {
+      "reg": "CAGEO-D-26-02428",
+      "subject": "A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020",
+      "bucket": "doing",
+      "stage": "returned_for_requirements",
+      "date": "2026-12-14",
+      "note": "Desk-rejected for mandatory submission non-compliance: missing detailed Computer Code Availability section and functional repository with proper README. Resubmission allowed only after all checklist items are satisfied: highlights, cover letter, authorship statement, length, single-column/line numbers/reference style and code availability.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2760e90b0798ab",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a285818545d69fe"
+    },
+    {
+      "reg": "JBI-26-4826",
+      "subject": "ClaimsGuard: Explainable Anomaly Detection in Health Insurance Claim Documents Using Three Statistical Signals on Synthetic Data",
+      "bucket": "todo",
+      "stage": "rejected_scope_method",
+      "date": "2026-12-14",
+      "note": "Editor says outside journal's ML acceptance threshold: substantial novelty beyond state of the art, sound evaluation, generalizability and potential clinical-practice application not demonstrated.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2742deb8098bfc",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a283a083439a6da"
+    },
+    {
+      "reg": "EGYR-D-26-05442",
+      "subject": "Previous-Year Hourly Electricity Forecasts the Next Year: Building-Wise Conformal Intervals on One Site of Building Data Genome Project 2",
+      "bucket": "doing",
+      "stage": "returned_for_author_corrections",
+      "date": "2026-12-16",
+      "note": "Returned to author, not rejected: requires valid institutional email per author in Editorial Manager metadata and manuscript matching affiliation; if unaffiliated use Independent Researcher; also single-column, line numbers, tables/figures embedded; coauthors must confirm authorship.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a28014b401c7e8b",
+      "transfer_url": ""
+    },
+    {
+      "reg": "EGYR-D-26-05441",
+      "subject": "Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring",
+      "bucket": "doing",
+      "stage": "returned_for_author_corrections",
+      "date": "2026-12-16",
+      "note": "Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a28012f6977d28a",
+      "transfer_url": ""
+    },
+    {
+      "reg": "EGYR-D-26-05440",
+      "subject": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "bucket": "doing",
+      "stage": "returned_for_author_corrections",
+      "date": "2026-12-16",
+      "note": "Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a28011fa5e617b8",
+      "transfer_url": ""
+    },
+    {
+      "reg": "POTE-D-26-01482",
+      "subject": "Soft Sensing of Melt Index in Multi-Grade Polyethylene Production: Benchmarking against the Last-Laboratory-Value Baseline",
+      "bucket": "todo",
+      "stage": "transfer_offer",
+      "date": "2026-12-16",
+      "note": "Editor says the manuscript is not the right fit for Polymer Testing and points to alternative journal transfer. No detailed scientific rejection reason provided.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27fcc7eb94f781",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27fcc7eb94f781"
+    },
+    {
+      "reg": "COMPTC-D-26-03411",
+      "subject": "StretchWatch: Loss of the Hartree–Fock Reference along Bond-Stretching Curves, with Relevance to Quantum Energy Materials",
+      "bucket": "todo",
+      "stage": "rejected_significance",
+      "date": "2026-12-15",
+      "note": "Editor says significance and impact are insufficient for external review; notes state-of-the-art computational methods and substantial new insight as key criteria.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27c1618f795d26",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27c15de546920f"
+    },
+    {
+      "reg": "IMU-D-26-01039",
+      "subject": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "bucket": "todo",
+      "stage": "rejected_duplicate",
+      "date": "2026-12-14",
+      "note": "Editor-in-Chief explicitly states the submission was a duplicate submission.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2745d8ebaaa8c2",
+      "transfer_url": ""
+    },
+    {
+      "reg": "ENVSOFT-D-26-04644",
+      "subject": "Digital-Twin Software for Membrane Fouling Forecasts and Multi-Objective Setpoints with Cross-Dataset Validation on Public UF Field and Lab Membrane Records",
+      "bucket": "todo",
+      "stage": "transfer_offer",
+      "date": "2026-12-17",
+      "note": "Editorial screen declined to send the manuscript for external review; the letter gives no specific technical defect and cites high submission volume. Elsevier separately offered transfer.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2847a0629a19be",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a28479fd7bcf452"
+    },
+    {
+      "reg": "MSSP26-9853",
+      "subject": "Conformal Lower-Bound Remaining Useful Life Alerts for Rolling Bearings: Leave-One-Run-Out and External Validation on NASA IMS, XJTU-SY and FEMTO Features",
+      "bucket": "todo",
+      "stage": "rejected_quality",
+      "date": "2026-12-17",
+      "note": "Editor says the problem may interest readers but the manuscript does not meet the journal's required quality standards; no specific reviewer defect was included. Separate Elsevier transfer invitation exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2840fc69c56b95",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a2840f868f23726"
+    },
+    {
+      "reg": "CEJ-D-26-67548",
+      "subject": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-17",
+      "note": "Editor explicitly says lack of sufficient novelty; the submission is within scope but does not meet required standards/priority. Separate transfer invitation exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a282b6a25b33f52",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a282b614ad629cc"
+    },
+    {
+      "reg": "JCLEPRO-D-26-42982",
+      "subject": "An Intelligent Energy and Carbon Management Platform for Petrochemical Plants",
+      "bucket": "todo",
+      "stage": "rejected_duplicate_quality",
+      "date": "2026-12-17",
+      "note": "Decision cites prohibited duplicate submission JCLEPRO-D-26-42794 and failure to meet required quality standards.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2817ab38362d6d",
+      "transfer_url": ""
+    },
+    {
+      "reg": "EGY-D-26-30588",
+      "subject": "Conformal Short-Term Load Forecasting on Open Power System Data: Germany Temporal Replay with Austria and Netherlands External Zero-Shot Checks",
+      "bucket": "todo",
+      "stage": "rejected_unspecified",
+      "date": "2026-12-16",
+      "note": "Rejected as not suitable for publication after editorial evaluation; decision email does not provide a specific reviewer reason.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27f83349175c3a",
+      "transfer_url": ""
+    },
+    {
+      "reg": "ANUCENE-D-26-02277",
+      "subject": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "bucket": "todo",
+      "stage": "rejected_unspecified",
+      "date": "2026-12-16",
+      "note": "Rejected as not suitable for publication; no specific editorial/reviewer reason appears in the decision. Elsevier transfer reminder is separate.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27f6c4c51d16ee",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a272d5f650cf38d"
+    },
+    {
+      "reg": "SAFETY-D-26-05467",
+      "subject": "What Share of Field Values Stated by a Language Model Match the NTSB Record? A Sample of Public Occurrence Narratives",
+      "bucket": "todo",
+      "stage": "rejected_scope",
+      "date": "2026-12-16",
+      "note": "Editor-in-Chief says the manuscript does not fit the journal's scope.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27db9eb81add8b",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27db9ec55710e9"
+    },
+    {
+      "reg": "SAFETY-D-26-05473",
+      "subject": "Operational Flight-Delay Risk Classification on Full BTS On-Time Performance: Temporal, Carrier-Held-Out, and Cross-Season Validation with Daily Replay",
+      "bucket": "todo",
+      "stage": "rejected_scope",
+      "date": "2026-12-16",
+      "note": "Editor-in-Chief says the manuscript does not fit the journal's scope.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27db9eb81add8b",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27de19e8d601ee"
+    },
+    {
+      "reg": "COMCOM-D-26-05668",
+      "subject": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "bucket": "todo",
+      "stage": "rejected_novelty",
+      "date": "2026-12-15",
+      "note": "Associate Editor says, in light of prior work, the novel contribution appears limited; journal explicitly will not consider resubmission of previously rejected manuscripts. Separate transfer invite exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27a52d8b4a3c4b",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27a52c7a2a61cc"
+    },
+    {
+      "reg": "PSEP-D-26-11513",
+      "subject": "Pipeline Incident Significance Screening on PHMSA Records without Outcome Leakage: Temporal, Leave-One-System-Out and Cross-System External Validation",
+      "bucket": "todo",
+      "stage": "rejected_significance",
+      "date": "2026-12-15",
+      "note": "Editor-in-Chief says the work does not carry the scientific significance and contribution to knowledge required by this journal; no specific reviewer issue given. Transfer invite exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27a2c418c9ed3a",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a27a2b9e35d74ab"
+    },
+    {
+      "reg": "CIBM-D-26-08575",
+      "subject": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification",
+      "bucket": "todo",
+      "stage": "rejected_duplicate",
+      "date": "2026-12-14",
+      "note": "Rejected at editorial stage because the manuscript appeared to be under simultaneous consideration at another journal, contrary to journal policy. Transfer reminder exists but does not resolve exclusivity.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a27573ed0af1e59",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a284e6f880eacef"
+    },
+    {
+      "reg": "JMADE-D-26-08860",
+      "subject": "IPIND: Intelligent Platform for Integrated Nanocarrier Design — Public Transfection Benchmark, Component-Holdout Conformal Applicability Domain, and Honest Molecular-Dynamics Status",
+      "bucket": "todo",
+      "stage": "rejected_novelty_integrity",
+      "date": "2026-12-11",
+      "note": "Editor raised originality/attribution concerns and says the work lacks a substantive materials-design rationale linking deliberate structure/processing choices to improved properties/performance; contribution considered incremental.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a263c043f1424b9",
+      "transfer_url": ""
+    },
+    {
+      "reg": "JOIM-D-26-01530",
+      "subject": "pgx-jimh",
+      "bucket": "todo",
+      "stage": "rejected_journal_fit",
+      "date": "2026-12-15",
+      "note": "Editorial board says this is not the most suitable outlet; screening based on originality, importance and academic credence. Transfer recommendation exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2771bb3a066577",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a2771b7ae42afa5"
+    },
+    {
+      "reg": "JOIM-D-26-01531",
+      "subject": "media-imagingqc",
+      "bucket": "todo",
+      "stage": "rejected_journal_fit",
+      "date": "2026-12-15",
+      "note": "Editorial board says this is not the most suitable outlet; screening based on originality, importance and academic credence. Transfer recommendation exists.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2771bb3a066577",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a2771cd670b45c6"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04645",
+      "subject": "Multivariate Water-Quality Sensor QC and Drift Alarms on USGS NWIS Continuous Records: Software Prototype and Operational Replay",
+      "bucket": "todo",
+      "stage": "transfer_offer",
+      "date": "2026-12-16",
+      "note": "Elsevier transfer invitation exists for this manuscript following rejection by Environmental Modelling & Software; primary decision/reason was not retrieved in this pass.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2807b5d4d9cc83",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a2807b5d4d9cc83"
+    },
+    {
+      "reg": "JGSE-D-26-02603",
+      "subject": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones",
+      "bucket": "todo",
+      "stage": "transfer_offer",
+      "date": "2026-12-17",
+      "note": "Elsevier transfer invitation following rejection by Gas Science and Engineering; invitation explicitly says transfer is optional and will not complete without author action. The decision reason is not yet confirmed from the editor letter.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a2851b0fbf9eb4b",
+      "transfer_url": "https://mail.google.com/mail/u/0/#all/1a2851a93d3996a3"
+    },
+    {
+      "reg": "RESS-returned-2026-12-17-1",
+      "subject": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation",
+      "bucket": "doing",
+      "stage": "returned_for_author_corrections",
+      "date": "2026-12-17",
+      "note": "Returned before review: abstract must be 100–200 words, manuscript must include complete reference list, pages numbered sequentially.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a282583f9771d22",
+      "transfer_url": ""
+    },
+    {
+      "reg": "RESS-returned-2026-12-17-2",
+      "subject": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels",
+      "bucket": "doing",
+      "stage": "returned_for_author_corrections",
+      "date": "2026-12-17",
+      "note": "Returned before review: abstract must be 100–200 words, manuscript must include complete reference list, pages numbered sequentially.",
+      "from": "em@editorialmanager.com",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/1a282583f9771d22",
+      "transfer_url": ""
     }
   ]
 }
