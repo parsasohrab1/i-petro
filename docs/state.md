@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-15 ~09:10 Asia/Tehran (daily tracker)
 
 ## Merged PRs (status + Excel)
 
@@ -19,9 +19,10 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
-| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
+| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL still pending (no Drive session on 15 Dec; do not create a second copy) |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
 | `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
+| 15 Dec run | Gmail +42 messages. Excel `exports/articles/latest.xlsx` regenerated. Portal scrape did not start (computer-use quota); snapshot stays 12 Dec. No portal mutate clicked. |
 
 ## Cursor Automation
 
@@ -49,7 +50,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Field | Value |
 |---|---|
 | Title | `iPetro Articles Registry (daily)` |
-| URL | _(pending — Google Drive password on agent desktop)_ |
+| URL | _(pending — no Drive session on 15 Dec; do not create a second spreadsheet)_ |
 | Spreadsheet ID | _(pending)_ |
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
@@ -62,16 +63,19 @@ Board: store `internal/portal-mutate-status-dec12.md`
 |---|---|
 | done | 2 NED remove, 3 NED delete Incomplete, 5–6 transfer declines, 7–9 Incomplete deletes, 10 IJEPES abandon |
 | done_via_email | 4 NETJOURNAL-02660 withdraw emailed (portal still Submitted) |
-| held | **1C JPC Incomplete draft ready — no final Submit until JGGC-01308 withdrawn** |
+| receipt in | **1C** JPROCONT-D-26-01403 confirming mail 14 Dec (handling editor). Do not submit ControlTune again. |
 | blocked | 1A JGGC-01308 withdraw (emailed only), 12 WRENG (ASCE password) |
 | pending | 11 JMGM HQCA Incomplete |
 | skipped | 13 EGYR (not approved) |
 
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
+- **JPROCONT-D-26-01403** receipt is in (14 Dec, handling editor). Do not submit ControlTune again. No Gmail newer than the 12 Dec support reply on **JGGC-D-26-01308** (ticket 261212-007342).
+- ASCE / JRNWRENG username+password once on desktop (WRENG-8084). WRENG-8096 and WRENG-8097 are separate new receipts.
+- Google Drive sign-in on the agent desktop to create `iPetro Articles Registry (daily)` once — never paste the password in chat
+- BAE-D-26-11187 transfer offer to Energy & Buildings is open; do not click Agree or Decline without approval
+- Fuel EOR PDF built 14 Dec, no manuscript number yet; do not approve from the tracker
+- BMC amendments (HSR `e784eac6…`, MIDM `6bbdd1e0…`) requested 14 Dec, about two days; BIB-26-3308 unsubmitted for a main file
 - JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
 
 ## Safety
