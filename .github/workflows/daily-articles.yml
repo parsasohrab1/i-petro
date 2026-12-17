@@ -40,7 +40,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Restore article tracker state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           # Tracker-owned paths only — never overlay audit status JSON from a stale cache.
           path: |
@@ -88,7 +88,7 @@ jobs:
 
       - name: Save article tracker state
         if: success()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             data/articles_daily_report.json
