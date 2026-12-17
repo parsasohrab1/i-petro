@@ -18,7 +18,7 @@ from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, Up
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from psycopg.types.json import Jsonb
 
-from . import agents, alerts, audit, db, rules, sample, security
+from . import agents, alerts, audit, db, rules, sample, security, google_calendar
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
@@ -635,6 +635,7 @@ SAFE_MIME = {"image/png", "image/jpeg", "image/gif", "image/webp", "application/
 
 
 # ------------------------------------------------------------------ external agents (bearer token, no cookies)
+app.include_router(google_calendar.router(current_user, csrf))
 app.include_router(agents.router(publish))
 
 
@@ -680,7 +681,50 @@ def _dashboard():
             "text-decoration:none;font:14px Tahoma,sans-serif';"
             "document.body.appendChild(a);});</script>"
         )
-    html = switch + '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8")
+    calendar_ui = """<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var host = document.querySelector('.who');
+  if (!host || document.getElementById('googleCalendarChip')) return;
+  var chip = document.createElement('a');
+  chip.id = 'googleCalendarChip'; chip.className = 'chip';
+  chip.textContent = 'تقویم گوگل';
+  chip.href = '/api/integrations/google-calendar/connect';
+  chip.title = 'اتصال تقویم شخصی برای همگام‌سازی تسک‌های واگذارشده';
+  host.insertBefore(chip, host.firstChild);
+  fetch('/api/integrations/google-calendar/status', {credentials:'same-origin'})
+    .then(function(r){ if(!r.ok) throw new Error('status'); return r.json(); })
+    .then(function(s){
+      if (s.connected) {
+        chip.textContent = 'تقویم متصل: ' + (s.google_email || '');
+        chip.href = '#';
+        var sync = document.createElement('button');
+        sync.type = 'button'; sync.className = 'chip'; sync.textContent = 'همگام‌سازی تسک‌ها';
+        sync.title = 'افزودن یا به‌روزرسانی تسک‌های دارای مهلت در تقویم گوگل';
+        sync.addEventListener('click', function(){
+          sync.disabled = true; sync.textContent = 'در حال همگام‌سازی…';
+          fetch('/api/integrations/google-calendar/sync-my-tasks', {
+            method:'POST', credentials:'same-origin', headers:{'X-Requested-With':'ppt'}
+          }).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.detail || 'sync failed'); return j; }); })
+            .then(function(j){ alert('همگام‌سازی انجام شد. ایجاد: '+j.results.created+'، به‌روزرسانی: '+j.results.updated+'، حذف: '+j.results.deleted+'، بدون تاریخ/ردشده: '+j.results.skipped+'، خطا: '+j.results.failed); })
+            .catch(function(e){ alert('همگام‌سازی ناموفق بود: '+e.message); })
+            .finally(function(){ sync.disabled = false; sync.textContent = 'همگام‌سازی تسک‌ها'; });
+        });
+        host.insertBefore(sync, chip.nextSibling);
+        chip.addEventListener('click', function(ev){
+          ev.preventDefault();
+          if (!confirm('اتصال تقویم گوگل قطع شود؟')) return;
+          fetch('/api/integrations/google-calendar/disconnect', {
+            method:'POST', credentials:'same-origin', headers:{'X-Requested-With':'ppt'}
+          }).then(function(r){ if(r.ok) location.reload(); });
+        });
+        chip.title = 'برای قطع اتصال کلیک کنید';
+      } else if (!s.configured) {
+        chip.title = 'برای فعال‌سازی، تنظیمات OAuth گوگل در سرور لازم است';
+      }
+    }).catch(function(){ chip.title = 'وضعیت اتصال تقویم در دسترس نیست'; });
+});
+</script>""";
+    html = switch + '<script src="/shim.js"></script>' + PAGE.read_text(encoding="utf-8") + calendar_ui
     return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Frame-Options": "SAMEORIGIN",
                                        "Referrer-Policy": "same-origin",
                                        "Permissions-Policy": "geolocation=(self)"})
