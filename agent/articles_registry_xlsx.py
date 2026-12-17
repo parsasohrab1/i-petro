@@ -55,12 +55,24 @@ MANUSCRIPTS = ROOT / "articles"
 STATUS_REGISTERED_REVIEW = "ثبت شده و در انتظار داوری"
 STATUS_AWAITING_REG = "در انتظار ثبت"
 STATUS_CHANGE_JOURNAL = "ثبت شده و باید ژورنال میزبان عوض شود"
-STATUS_TECH_REJECT = "به دلیل فقدان بعد فنی رد شده است"
+STATUS_TECH_REJECT = "رد فنی / نوآوری / اعتبارسنجی ناکافی"
+STATUS_RETURNED_AUTHOR = "بازگشت برای اصلاحات نویسنده (نه رد علمی)"
+STATUS_DESK_REJECTED = "رد اداری؛ امکان ارسال پس از رفع الزامات"
+STATUS_EDITORIAL_REJECT = "رد سردبیری / عدم تناسب یا اولویت ژورنال"
+STATUS_REJECTED_UNSPECIFIED = "رد شده؛ علت اختصاصی نیازمند بررسی"
+STATUS_TRANSFER_PENDING = "پیشنهاد انتقال؛ تصمیم نویسنده لازم است"
+STATUS_TRANSFERRED = "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد"
 STATUS_VALUES = (
     STATUS_REGISTERED_REVIEW,
     STATUS_AWAITING_REG,
     STATUS_CHANGE_JOURNAL,
     STATUS_TECH_REJECT,
+    STATUS_RETURNED_AUTHOR,
+    STATUS_DESK_REJECTED,
+    STATUS_EDITORIAL_REJECT,
+    STATUS_REJECTED_UNSPECIFIED,
+    STATUS_TRANSFER_PENDING,
+    STATUS_TRANSFERRED,
 )
 
 HEADERS = [
@@ -89,10 +101,16 @@ HANDLED_YES = "انجام‌شده"
 HANDLED_NO = "انجام‌نشده"
 
 STATUS_FILLS = {
-    STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),  # green
-    STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),  # yellow
-    STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),  # orange
-    STATUS_TECH_REJECT: PatternFill("solid", fgColor="F8CBAD"),  # red/pink
+    STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),
+    STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),
+    STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),
+    STATUS_TECH_REJECT: PatternFill("solid", fgColor="F8CBAD"),
+    STATUS_RETURNED_AUTHOR: PatternFill("solid", fgColor="FFF2CC"),
+    STATUS_DESK_REJECTED: PatternFill("solid", fgColor="FCE4D6"),
+    STATUS_EDITORIAL_REJECT: PatternFill("solid", fgColor="F8CBAD"),
+    STATUS_REJECTED_UNSPECIFIED: PatternFill("solid", fgColor="E4DFEC"),
+    STATUS_TRANSFER_PENDING: PatternFill("solid", fgColor="DDEBF7"),
+    STATUS_TRANSFERRED: PatternFill("solid", fgColor="D9EAD3"),
 }
 
 DATA_SYNTHETIC = "سنتتیک"
@@ -1170,24 +1188,49 @@ def build_rows(
         if "gmail_decision_audit_2026-12-17" not in row["sources"]:
             row["sources"].append("gmail_decision_audit_2026-12-17")
 
-        if decision_class.startswith("rejected_") or decision_class.startswith("rejected"):
+        row["transfer_recommendation_accepted"] = bool(item.get("transfer_recommendation_accepted"))
+        row["followup_submission_id"] = item.get("followup_submission_id") or ""
+        row["followup_status"] = item.get("followup_status") or ""
+        row["followup_date"] = item.get("followup_date") or ""
+        if item.get("transfer_recommendation_accepted"):
+            row["article_status"] = STATUS_TRANSFERRED
+            row["linked_current_reg"] = item.get("followup_submission_id") or ""
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / follow-up submission active"
+        elif decision_class.startswith("returned"):
+            row["article_status"] = STATUS_RETURNED_AUTHOR
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / author corrections"
+        elif decision_class == "desk_rejected_mandatory_requirements":
+            row["article_status"] = STATUS_DESK_REJECTED
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / mandatory submission requirements"
+        elif decision_class == "transfer_offer":
+            row["article_status"] = STATUS_TRANSFER_PENDING
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / transfer decision pending"
+        elif decision_class.startswith(("rejected_scope", "rejected_journal_fit", "rejected_priority", "rejected_competitiveness")):
+            row["article_status"] = STATUS_EDITORIAL_REJECT
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / journal fit and editorial remediation"
+            row["correction_owner"] = CORRECTION_EXECUTOR
+        elif decision_class == "rejected_unspecified":
+            row["article_status"] = STATUS_REJECTED_UNSPECIFIED
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / retrieve full editorial rationale"
+        elif decision_class.startswith("rejected_") or decision_class.startswith("rejected"):
             row["article_status"] = STATUS_TECH_REJECT
             row["next_action"] = next_action
             row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / technical and editorial remediation"
             row["correction_owner"] = CORRECTION_EXECUTOR
-        elif decision_class.startswith("returned") or decision_class == "desk_rejected_mandatory_requirements":
-            row["article_status"] = STATUS_AWAITING_REG
-            row["next_action"] = next_action
-            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / author corrections before new submission"
-        elif decision_class == "transfer_offer":
-            # A transfer invitation is optional, not an accepted transfer.
-            row["article_status"] = STATUS_AWAITING_REG
-            row["next_action"] = next_action
-            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / transfer decision pending"
         if item.get("title"):
             row["title"] = item.get("title")
         if item.get("journal"):
             row["journal"] = item.get("journal")
+        if item.get("followup_submission_id"):
+            row["linked_current_reg"] = item.get("followup_submission_id")
+        if item.get("transfer_recommendation_accepted"):
+            row["handled"] = HANDLED_YES
 
     final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
     return final_rows
@@ -1307,20 +1350,21 @@ def write_xlsx(
         if fill:
             meta.cell(i, 1).fill = fill
             meta.cell(i, 2).fill = fill
-    meta.cell(7, 1, "جمع").font = Font(name="Tahoma", bold=True)
-    meta.cell(7, 2, len(rows)).font = Font(name="Tahoma", bold=True)
+    total_row = 3 + len(STATUS_VALUES)
+    meta.cell(total_row, 1, "جمع").font = Font(name="Tahoma", bold=True)
+    meta.cell(total_row, 2, len(rows)).font = Font(name="Tahoma", bold=True)
 
-    meta["A9"] = "شمارش بر اساس ژورنال"
-    meta["A9"].font = Font(name="Tahoma", bold=True, size=12)
-    meta["A10"] = "ژورنال"
-    meta["B10"] = "تعداد"
-    meta["A10"].font = Font(name="Tahoma", bold=True)
-    meta["B10"].font = Font(name="Tahoma", bold=True)
+    journal_title_row = total_row + 2
+    journal_header_row = journal_title_row + 1
+    meta.cell(journal_title_row, 1, "شمارش بر اساس ژورنال").font = Font(name="Tahoma", bold=True, size=12)
+    meta.cell(journal_header_row, 1, "ژورنال").font = Font(name="Tahoma", bold=True)
+    meta.cell(journal_header_row, 2, "تعداد").font = Font(name="Tahoma", bold=True)
     journal_counts = Counter(_norm(r.get("journal")) or "—" for r in rows)
-    for i, (journal, n) in enumerate(sorted(journal_counts.items(), key=lambda x: (-x[1], x[0].lower())), 11):
+    first_journal_row = journal_header_row + 1
+    for i, (journal, n) in enumerate(sorted(journal_counts.items(), key=lambda x: (-x[1], x[0].lower())), first_journal_row):
         meta.cell(i, 1, journal).font = body_font
         meta.cell(i, 2, n).font = body_font
-    journal_end = 10 + len(journal_counts)
+    journal_end = journal_header_row + len(journal_counts)
 
     task_row = journal_end + 2
     meta.cell(task_row, 1, f"تسک‌های اصلاح (مسئول = {CORRECTION_EXECUTOR})").font = Font(
