@@ -12,7 +12,7 @@ The Automation UI has no write API from this repo. Option A below is what gets p
 Paste this as the Automation prompt so later doc edits apply without another paste:
 
 ```text
-Always git pull origin main in parsasohrab1/i-petro, then execute EXACTLY the fenced PROMPT block in docs/articles/daily-automation-prompt.md on that checkout. Do the full morning run WITHOUT waiting for the user's reply. Before every portal registration, run python -m agent pre-submit-gate check and do not register a pack that is not PASS. After any new rejection whose failure mode is not already a rule, append a gate rule from the decision text (python -m agent pre-submit-gate append) and lint the gate. Never start product remediation for NETJOURNAL-D-26-02676.
+Always git pull origin main in parsasohrab1/i-petro, then execute EXACTLY the fenced PROMPT block in docs/articles/daily-automation-prompt.md on that checkout. Do the full morning run WITHOUT waiting for the user's reply. Before every portal registration, run python -m agent pre-submit-gate check and do not register a pack that is not PASS. After any new rejection whose failure mode is not already a rule, append a gate rule from the decision text (python -m agent pre-submit-gate append) and lint the gate. When a letter rejects a paper class for scope or suitability, append a block rule that refuses that journal for the class unless the aims Quote covers it. Do not only add a source on an existing rule. PSG-015 and PSG-016 already cover Safety Science aviation delay-ops and NTSB language-model claims, and Journal of Integrative Medicine non-integrative-medicine manuscripts. Never start product remediation for NETJOURNAL-D-26-02676.
 ```
 
 ### Option B — full UI prompt
@@ -69,6 +69,10 @@ Morning sequence (always)
       python -m agent pre-submit-gate append --rule <new-rule.json>
       python -m agent pre-submit-gate lint
       Use kind decision_letter and a short quote. Do not invent journal policy. If the letter says the journal will not consider resubmission of that manuscript, include a no_resubmission object. A transfer offer is not that ban.
+      A scope or suitability rejection that identifies a paper class is its own block rule, not a source line on PSG-001. The check must refuse that journal for that class unless the aims Quote explicitly covers the class. If that check does not exist yet, add it in agent/pre_submit_gate.py with a test in the same change, then lint.
+      Already appended, do not add again:
+      - PSG-015 — Safety Science, Georgios Boustras, 2026-12-16, SAFETY-D-26-05473 (aviation delay-ops / BTS on-time performance) and SAFETY-D-26-05467 (NTSB language-model field-value claims): "your manuscript does not fit within the scope of the journal, and I must therefore reject it."
+      - PSG-016 — Journal of Integrative Medicine, Qing-hui Zhou, 2026-12-15, JOIM-D-26-01530 (pgx-jimh) and JOIM-D-26-01531 (media-imagingqc), non-integrative-medicine manuscripts: "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine." and "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
    h) Start registration only when the gate passed AND no password, 2FA, ORCID OAuth, or payment is required.
       Otherwise STOP at that step and add a clear user-only action to the morning report.
    i) Do not wait for the user between papers; keep other workers running.
