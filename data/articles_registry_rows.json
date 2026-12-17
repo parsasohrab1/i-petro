@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:01+00:00",
+  "updated": "2026-12-17T23:55:00+01:00",
   "count": 171,
   "status_counts": {
     "ثبت شده و در انتظار داوری": 56,
@@ -1311,11 +1311,11 @@
       "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
       "journal": "Journal of Hydrology `HYDROL90703`",
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "",
-      "data_evidence": "insufficient local evidence",
+      "trl": "TRL 4",
+      "trl_confidence": "documented real-data evaluation; operational pilot absent",
+      "trl_evidence": "TRL 4 retained: working software prototype and public-real-data validation are demonstrated, but repeated rolling-origin validation, robust hydrological baselines, hydrologist review and an operational relevant-environment pilot are not documented. No TRL 5 claim.",
+      "data_status": "واقعی — USGS روزانه",
+      "data_evidence": "Product-code repository contains a committed real USGS daily mean discharge snapshot (parameter 00060, statistic 00003): 7 gauges, 38,353 station-days, 2010–2024. The newer chronological 70/30 protocol found log1p-global median RMSE 6,940.780 ft³/s (NSE 0.215), but state-gated variants did not show consistent aggregate benefit. This is separate from the earlier five-gauge 2000–2014 / 2015–2024 protocol; do not pool metrics.",
       "article_status": "ثبت شده و در انتظار داوری",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -1323,9 +1323,9 @@
       "correction_outcome": "already registered / do not resubmit",
       "portal_action_exact": "",
       "remaining_gaps": "Same as ADWR row",
-      "next_action": "already registered / do not resubmit",
-      "action_owner_stage": "AI agent (Cursor) / rejected",
-      "last_status_change": "",
+      "next_action": "تکرار ارزیابی به روش rolling-origin و multi-year؛ افزودن baselineهای هیدرولوژیک/فصلی و سنجش flood/low-flow؛ اخذ بازبینی هیدرولوژیست؛ حفظ TRL 4 تا اجرای پایلوت در محیط مرتبط. دو پروتکل USGS پنج و هفت ایستگاهی جداگانه گزارش شوند.",
+      "action_owner_stage": "AI agent / model validation; human hydrologist review required before TRL5",
+      "last_status_change": "2026-12-17",
       "evidence_id": "hydrogate-streamflow-gating",
       "handled": "انجام‌شده",
       "correction_owner": "AI agent (Cursor)",
@@ -1334,7 +1334,8 @@
       "sources": [
         "reject_audit"
       ],
-      "pending": []
+      "pending": [],
+      "product_code_commit": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/7ee5c81eed9a08b13933c1e19bc63102387ed951"
     },
     {
       "id": "AIIM-D-26-08565",
@@ -3246,12 +3247,12 @@
       "reg": "HYDROL90703",
       "title": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",
       "journal": "Journal of Hydrology",
-      "repo_url": "",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "title/product open-data marker (estimate)",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "trl": "TRL 4",
+      "trl_confidence": "documented real-data evaluation; operational pilot absent",
+      "trl_evidence": "TRL 4 retained: working software prototype and public-real-data validation are demonstrated, but repeated rolling-origin validation, robust hydrological baselines, hydrologist review and an operational relevant-environment pilot are not documented. No TRL 5 claim.",
+      "data_status": "واقعی — USGS روزانه",
+      "data_evidence": "Product-code repository contains a committed real USGS daily mean discharge snapshot (parameter 00060, statistic 00003): 7 gauges, 38,353 station-days, 2010–2024. The newer chronological 70/30 protocol found log1p-global median RMSE 6,940.780 ft³/s (NSE 0.215), but state-gated variants did not show consistent aggregate benefit. This is separate from the earlier five-gauge 2000–2014 / 2015–2024 protocol; do not pool metrics.",
       "article_status": "ثبت شده و در انتظار داوری",
       "journal_url": "https://www.editorialmanager.com/hydrol/",
       "performer": "Mohammad Parsa Sohrabi",
@@ -3259,9 +3260,9 @@
       "correction_outcome": null,
       "portal_action_exact": null,
       "remaining_gaps": null,
-      "next_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / Editor Assigned",
-      "last_status_change": "2026-12-12",
+      "next_action": "تکرار ارزیابی به روش rolling-origin و multi-year؛ افزودن baselineهای هیدرولوژیک/فصلی و سنجش flood/low-flow؛ اخذ بازبینی هیدرولوژیست؛ حفظ TRL 4 تا اجرای پایلوت در محیط مرتبط. دو پروتکل USGS پنج و هفت ایستگاهی جداگانه گزارش شوند.",
+      "action_owner_stage": "AI agent / model validation; human hydrologist review required before TRL5",
+      "last_status_change": "2026-12-17",
       "evidence_id": "HYDROL90703",
       "handled": "انجام‌شده",
       "correction_owner": "",
@@ -3273,7 +3274,8 @@
         "portal",
         "active_ok"
       ],
-      "pending": []
+      "pending": [],
+      "product_code_commit": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/7ee5c81eed9a08b13933c1e19bc63102387ed951"
     },
     {
       "id": "GEOEN47919",
@@ -4529,11 +4531,11 @@
       "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts? A Negative-Result Benchmark on Five USGS Rivers",
       "journal": "Hydrology (MDPI) – ویژه‌شماره‌ی AI و ML در هیدرولوژی و مدیریت یکپارچه‌ی منابع آب",
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "trl": "",
-      "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
-      "data_status": "واقعی",
-      "data_evidence": "title/product open-data marker (estimate)",
+      "trl": "TRL 4",
+      "trl_confidence": "documented real-data evaluation; operational pilot absent",
+      "trl_evidence": "TRL 4 retained: working software prototype and public-real-data validation are demonstrated, but repeated rolling-origin validation, robust hydrological baselines, hydrologist review and an operational relevant-environment pilot are not documented. No TRL 5 claim.",
+      "data_status": "واقعی — USGS روزانه",
+      "data_evidence": "Product-code repository contains a committed real USGS daily mean discharge snapshot (parameter 00060, statistic 00003): 7 gauges, 38,353 station-days, 2010–2024. The newer chronological 70/30 protocol found log1p-global median RMSE 6,940.780 ft³/s (NSE 0.215), but state-gated variants did not show consistent aggregate benefit. This is separate from the earlier five-gauge 2000–2014 / 2015–2024 protocol; do not pool metrics.",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://www.mdpi.com/journal/hydrology/special_issues/Q08X1J1YZ1",
       "performer": "Mohammad Parsa Sohrabi",
@@ -4541,9 +4543,9 @@
       "correction_outcome": null,
       "portal_action_exact": null,
       "remaining_gaps": null,
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / —",
-      "last_status_change": "",
+      "next_action": "تکرار ارزیابی به روش rolling-origin و multi-year؛ افزودن baselineهای هیدرولوژیک/فصلی و سنجش flood/low-flow؛ اخذ بازبینی هیدرولوژیست؛ حفظ TRL 4 تا اجرای پایلوت در محیط مرتبط. دو پروتکل USGS پنج و هفت ایستگاهی جداگانه گزارش شوند.",
+      "action_owner_stage": "AI agent / model validation; human hydrologist review required before TRL5",
+      "last_status_change": "2026-12-17",
       "evidence_id": "s_hydro",
       "handled": "انجام‌نشده",
       "correction_owner": "",
@@ -4552,7 +4554,8 @@
       "sources": [
         "article_registry"
       ],
-      "pending": []
+      "pending": [],
+      "product_code_commit": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/7ee5c81eed9a08b13933c1e19bc63102387ed951"
     },
     {
       "id": "RESS-returned-2026-12-17-2",
