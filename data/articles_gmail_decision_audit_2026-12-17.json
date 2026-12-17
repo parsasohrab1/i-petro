@@ -584,5 +584,6 @@
     "TRL values are not raised by this email reconciliation."
   ],
   "builder_status_schema": "editorial_statuses_v2",
-  "registry_note": "49 verified records; preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission."
+  "registry_note": "49 verified records; preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission. Historical transferred submissions must carry a closed task whose next step points to the active follow-up ID; follow-up submissions returned for corrections retain an open author-correction task.",
+  "tasks_schema_version": "transfer_completed_followup_v1"
 }
