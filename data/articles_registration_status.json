@@ -11,7 +11,7 @@
     "asoc_rejected": "ASOC-D-26-22354",
     "note": " | [2026-12-12 23:07 Asia/Tehran] ASOC rejected; JSTARS pack refreshed under articles-manuscripts/journal-change/aquiferguard-jstars. No Gmail ScholarOne confirmation found in this pass — user must verify portal before second submit."
   },
-  "updated": "2026-12-12T20:27+00:00",
+  "updated": "2026-12-13T05:30+00:00",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -71,11 +71,11 @@
       "portal": "https://www.editorialmanager.com/asoc/",
       "status": "rejected_scope_journal_change",
       "submitted_local": "2026-12-06T15:29",
-      "email_utc": "2026-12-06T11:59:36Z",
+      "email_utc": "2026-12-12T16:53:34Z",
       "intended_pack_title": "Scaffold-disjoint conformal intervals for binding affinity on 15,126 ligands of COX-2 and EGFR",
       "title_in_confirmation_email": "Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring",
       "affiliation_intended_pack": "Parsa International Group, Istanbul, Turkey",
-      "note": "Email of 6 Dec 2026 confirms the AquiferGuard title, not the scaffold-disjoint title. Receipt only.",
+      "note": "Rejected 2026-12-12 16:53 UTC (scope/novelty/impact). Transfer offer not accepted. Title in the decision is the AquiferGuard InSAR manuscript.",
       "decision_utc": "2026-12-12T16:53:34Z",
       "decision_note": "ASOC rejected (mission/scope & soft-computing methodology fit). Elsevier transfer offer. Retarget IEEE JSTARS pack at journal-change/aquiferguard-jstars. Decline ASOC transfers. Check dual vs any live JSTARS claim for same title.",
       "new_host": "IEEE JSTARS",
@@ -180,11 +180,12 @@
     {
       "id": "JGGC-D-26-01308",
       "journal": "International Journal of Greenhouse Gas Control",
-      "status": "wrong_journal_with_editor_withdraw_emailed",
+      "status": "withdrawn_email_confirmed_wrong_journal_2026-12-12",
       "submitted_local": "2026-12-09",
       "pack": "controltune-upload/برای-ثبت",
-      "note": "ControlTune. Withdraw emailed 11+12 Dec (support auto-ack only). JPC Incomplete draft held — do not Submit until withdrawn.",
-      "em_status": "With Editor"
+      "note": "Elsevier Researcher Support ticket 261212-007342 confirmed withdrawal processed 2026-12-12 13:36 UTC. JPC final Submit not clicked this run.",
+      "em_status": "Withdrawn per Elsevier support email; portal not re-scraped 2026-12-13",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records"
     },
     {
       "id": "EAAI-26-40341",
@@ -492,9 +493,10 @@
       "journal": "Artificial Intelligence In Medicine",
       "pack": "explainguard-upload/برای-ثبت",
       "title": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
-      "status": "with_editor",
+      "status": "rejected_gmail_2026-12-13",
       "submitted_local": "2026-12-12T16:51",
-      "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+      "gmail_reconcile": "2026-12-13 05:30 UTC",
+      "note": "Desk reject by Zhengxing Huang; comments empty."
     },
     {
       "id": "AIIM-D-26-08566",
@@ -645,9 +647,10 @@
       "journal": "Journal of Molecular Graphics and Modelling",
       "pack": "hqca-jmgm-upload/برای-ثبت",
       "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits",
-      "status": "with_editor",
+      "status": "desk_reject_gmail_2026-12-12",
       "submitted_local": "2026-12-12T13:29",
-      "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+      "gmail_reconcile": "2026-12-13 05:30 UTC",
+      "note": "Not accepted for review (novelty/premature). Transfer offer not accepted."
     },
     {
       "id": "e784eac6-90ae-484a-97af-f62d34057dcb",

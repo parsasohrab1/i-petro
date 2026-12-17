@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-13 ~09:10 Asia/Tehran (daily tracker)
 
 ## Merged PRs (status + Excel)
 
@@ -19,9 +19,10 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
-| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
+| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL still pending (no Drive session on 13 Dec) |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
-| `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
+| `audit_lock` | **OFF** (still off on 13 Dec; this run did not re-lock) |
+| Last run | 2026-12-13 05:39 UTC. Gmail ingest done. Portal scrape skipped (desktop browser worker could not start). |
 
 ## Cursor Automation
 
@@ -49,7 +50,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Field | Value |
 |---|---|
 | Title | `iPetro Articles Registry (daily)` |
-| URL | _(pending — Google Drive password on agent desktop)_ |
+| URL | _(still pending — no Google Drive session on 13 Dec; do not create a second spreadsheet)_ |
 | Spreadsheet ID | _(pending)_ |
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
@@ -63,16 +64,26 @@ Board: store `internal/portal-mutate-status-dec12.md`
 | done | 2 NED remove, 3 NED delete Incomplete, 5–6 transfer declines, 7–9 Incomplete deletes, 10 IJEPES abandon |
 | done_via_email | 4 NETJOURNAL-02660 withdraw emailed (portal still Submitted) |
 | held | **1C JPC Incomplete draft ready — no final Submit until JGGC-01308 withdrawn** |
-| blocked | 1A JGGC-01308 withdraw (emailed only), 12 WRENG (ASCE password) |
+| blocked | 12 WRENG (ASCE password) |
+| email_confirmed | **1A JGGC-01308** — Elsevier support ticket 261212-007342 (12 Dec 13:36 UTC) says the withdrawal was processed. Portal not re-opened on 13 Dec. **JPC final Submit was not clicked.** |
 | pending | 11 JMGM HQCA Incomplete |
 | skipped | 13 EGYR (not approved) |
 
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
-- JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
+- JGGC-D-26-01308 withdrawal is confirmed by Elsevier support email. JPC draft is still held: do not final-Submit until someone is logged into the portal and checks the manuscript is gone. This run did not click Submit.
+- ASCE / JRNWRENG username+password once on desktop (item 12). Marked pending-credential. No password stored.
+- Google Drive login on the agent desktop to create `iPetro Articles Registry (daily)` once — never paste the password in chat. No second spreadsheet.
+- JMGM-D-26-03651 was desk-rejected on 12 Dec (novelty / premature). The transfer offer was not accepted.
+- AIIM-D-26-08565 desk-rejected 13 Dec (not suitable; comments empty). ASOC-D-26-22354 rejected 12 Dec (scope / novelty). Correction tasks opened for Mohammad Parsa Sohrabi.
+
+## 13 Dec Gmail (no portal scrape)
+
+- Account checked: `oil.ms.sohrabi@gmail.com`.
+- New rejects recorded: AIIM-D-26-08565, ASOC-D-26-22354, JMGM-D-26-03651. ADVEI-D-26-14751 rejection reason is similarity / duplicate submission.
+- AIIM-D-26-08566 still with the handling editor.
+- BMC Medical Informatics submission `rs-12084984` is under consideration (Research Square notice). Login link was not stored.
+- Excel: `exports/articles/latest.xlsx`. Google Sheet URL still unset.
 
 ## Safety
 

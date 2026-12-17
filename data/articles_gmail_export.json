@@ -1,0 +1,290 @@
+{
+  "email": "oil.ms.sohrabi@gmail.com",
+  "updated": "2026-12-13T05:30+00:00",
+  "policy": "full_history_per_reg_no_newer_than; this file is the first-run ingest of messages whose subject or snippet contains the REG. Action URLs omitted.",
+  "searched_regs_note": "Per-REG query subject:\"REG\" OR \"REG\" with no newer_than. Envelope API returned at most 5 hits per query; newest messages kept. Internal slugs were not ingested when they did not appear in subject/snippet.",
+  "messages": [
+    {
+      "id": "1a26d4b70bcce97e",
+      "reg": "AIIM-D-26-08565",
+      "from": "Artificial Intelligence In Medicine <em@editorialmanager.com>",
+      "subject": "Decision on submission to Artificial Intelligence In Medicine",
+      "date": "2026-12-13T02:46:29Z",
+      "snippet": "Manuscript Number: AIIM-D-26-08565 ExplainGuard rejected: not suitable for publication.",
+      "body": "I regret to inform you that your manuscript is not suitable for publication, and I must therefore reject it. Comments section empty.",
+      "stage": "rejected",
+      "reject_reason": "Not suitable for publication; editor comments empty."
+    },
+    {
+      "id": "1a26a6a744840a64",
+      "reg": "AIIM-D-26-08565",
+      "from": "Artificial Intelligence In Medicine <em@editorialmanager.com>",
+      "subject": "Submission to Artificial Intelligence In Medicine - manuscript number",
+      "date": "2026-12-12T13:21:30Z",
+      "snippet": "Manuscript Number: AIIM-D-26-08565",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a6c4583a6298",
+      "reg": "AIIM-D-26-08566",
+      "from": "Artificial Intelligence In Medicine <em@editorialmanager.com>",
+      "subject": "Confirming handling editor for submission to Artificial Intelligence In Medicine",
+      "date": "2026-12-12T13:23:29Z",
+      "snippet": "Manuscript Number: AIIM-D-26-08566 A Conservative Lower Bound on Remaining Useful Life",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a26a90ecfbf6a20",
+      "reg": "ADVEI-D-26-14751",
+      "from": "Advanced Engineering Informatics <em@editorialmanager.com>",
+      "subject": "Decision on submission to Advanced Engineering Informatics",
+      "date": "2026-12-12T14:03:32Z",
+      "snippet": "ADVEI-D-26-14751 rejected due to similarity with previously submitted work.",
+      "body": "your manuscript cannot be considered for publication and is therefore rejected due to similarity with previously submitted work.",
+      "stage": "rejected",
+      "reject_reason": "Similarity / duplicate submission."
+    },
+    {
+      "id": "1a26b2c9b61af767",
+      "reg": "ASOC-D-26-22354",
+      "from": "Applied Soft Computing <em@editorialmanager.com>",
+      "subject": "Your Submission",
+      "date": "2026-12-12T16:53:34Z",
+      "snippet": "Ms. Ref. No.: ASOC-D-26-22354 reviewers advised against publication and I must therefore reject it.",
+      "body": "the reviewers of your manuscript have advised against publication, and I must therefore reject it. Criteria: scope, novelty and impact, likelihood of acceptance.",
+      "stage": "rejected",
+      "reject_reason": "Scope, novelty/impact, review bar."
+    },
+    {
+      "id": "1a26a2049f8382d8",
+      "reg": "JMGM-D-26-03651",
+      "from": "Journal of Molecular Graphics and Modelling <em@editorialmanager.com>",
+      "subject": "Your manuscript has not been accepted for review (Journal of Molecular Graphics and Modelling; JMGM-D-26-03651)",
+      "date": "2026-12-12T12:00:29Z",
+      "snippet": "JMGM-D-26-03651 does not meet the criteria for novelty and insight.",
+      "body": "the work does not meet the criteria for novelty and insight. The research results reported are too premature for publication.",
+      "stage": "desk_reject",
+      "reject_reason": "Desk reject: novelty/insight; results premature."
+    },
+    {
+      "id": "1a26a77ce0eaecb3",
+      "reg": "JGGC-D-26-01308",
+      "from": "Researcher Support <support@elsevier.com>",
+      "subject": "Re: Follow-up withdrawal request for JGGC-D-26-01308 [261212-007342]",
+      "date": "2026-12-12T13:36:06Z",
+      "snippet": "The withdrawal request for manuscript JGGC-D-26-01308 has been successfully processed in the journal system.",
+      "body": "I would like to confirm that the withdrawal request for manuscript JGGC-D-26-01308 has been successfully processed in the journal system.",
+      "stage": "withdrawn"
+    },
+    {
+      "id": "1a2674fc69bf49ea",
+      "reg": "HYDROL90741",
+      "from": "Journal of Hydrology <em@editorialmanager.com>",
+      "subject": "HYDROL90741- Editor's decision- Rejected- Insufficient Impact",
+      "date": "2026-12-11T22:53:30Z",
+      "snippet": "manuscript does not have the scientific significance required and we must therefore reject it.",
+      "stage": "rejected",
+      "reject_reason": "Insufficient scientific significance / impact."
+    },
+    {
+      "id": "1a263c043f1424b9",
+      "reg": "JMADE-D-26-08860",
+      "from": "Materials & Design <em@editorialmanager.com>",
+      "subject": "Decision on submission to Materials & Design",
+      "date": "2026-12-11T06:17:54Z",
+      "snippet": "JMADE-D-26-08860 will not be sent for external peer review; contribution too incremental.",
+      "stage": "rejected",
+      "reject_reason": "Too incremental for Materials & Design; no external review. Originality questions also raised."
+    },
+    {
+      "id": "1a263bf1bca046f2",
+      "reg": "WRENG-8084",
+      "from": "J. of Water Resources Planning and Management <em@editorialmanager.com>",
+      "subject": "WRENG-8084: Sent Back to Author Reminder",
+      "date": "2026-12-11T06:16:37Z",
+      "snippet": "Reminder about submission WRENG-8084 sent back to author.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a2609d08181ad68",
+      "reg": "WRENG-8084",
+      "from": "J. of Water Resources Planning and Management <em@editorialmanager.com>",
+      "subject": "Manuscript Requires Correction",
+      "date": "2026-12-10T15:40:33Z",
+      "snippet": "WRENG-8084 manuscript requires correction.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a25a93b5f67abf4",
+      "reg": "JGGC-D-26-01307",
+      "from": "International Journal of Greenhouse Gas Control <em@editorialmanager.com>",
+      "subject": "Confirming handling editor for submission to International Journal of Greenhouse Gas Control",
+      "date": "2026-12-09T11:32:39Z",
+      "snippet": "Manuscript Number: JGGC-D-26-01307",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a25fee22478a91b",
+      "reg": "JGSE-D-26-02603",
+      "from": "Gas Science and Engineering <em@editorialmanager.com>",
+      "subject": "Editor handles JGSE-D-26-02603",
+      "date": "2026-12-10T12:29:31Z",
+      "snippet": "Ms. Ref. No.: JGSE-D-26-02603",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a2691f02ff48021",
+      "reg": "MEAS-D-26-26938",
+      "from": "Measurement <em@editorialmanager.com>",
+      "subject": "Confirming handling editor for submission to Measurement",
+      "date": "2026-12-12T07:19:29Z",
+      "snippet": "Manuscript Number: MEAS-D-26-26938",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a2584d4fc25e30c",
+      "reg": "MEAS-D-26-26460",
+      "from": "Measurement <em@editorialmanager.com>",
+      "subject": "Confirming handling editor for submission to Measurement",
+      "date": "2026-12-09T00:56:30Z",
+      "snippet": "Manuscript Number: MEAS-D-26-26460",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a246120087586a3",
+      "reg": "JFUE-D-26-16198",
+      "from": "Fuel <em@editorialmanager.com>",
+      "subject": "Editor handles JFUE-D-26-16198",
+      "date": "2026-12-05T11:58:34Z",
+      "snippet": "Fuel Ref: JFUE-D-26-16198",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a250e913281bbf9",
+      "reg": "ENB-D-26-10856",
+      "from": "Energy & Buildings <em@editorialmanager.com>",
+      "subject": "ENB-D-26-10856 - Confirming your submission to Energy & Buildings",
+      "date": "2026-12-07T14:29:41Z",
+      "snippet": "Confirming your submission ENB-D-26-10856",
+      "stage": "review"
+    },
+    {
+      "id": "1a26600b67ce664c",
+      "reg": "EPSR-D-26-12747",
+      "from": "Lukasz Staszewski <em@editorialmanager.com>",
+      "subject": "EPSR-D-26-12747 - Confirming your submission to Electric Power Systems Research",
+      "date": "2026-12-11T16:47:32Z",
+      "snippet": "Confirming your submission EPSR-D-26-12747",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a1cad5030c55",
+      "reg": "EPSR-D-26-12783",
+      "from": "Fei Teng <em@editorialmanager.com>",
+      "subject": "EPSR-D-26-12783 - Confirming your submission to Electric Power Systems Research",
+      "date": "2026-12-12T11:56:33Z",
+      "snippet": "Confirming your submission EPSR-D-26-12783",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a40598642bf2",
+      "reg": "EPSR-D-26-12785",
+      "from": "Fabio Mottola <em@editorialmanager.com>",
+      "subject": "EPSR-D-26-12785 - Confirming your submission to Electric Power Systems Research",
+      "date": "2026-12-12T12:35:31Z",
+      "snippet": "Confirming your submission EPSR-D-26-12785",
+      "stage": "review"
+    },
+    {
+      "id": "1a23d85076b3b3bc",
+      "reg": "EAAI-26-40341",
+      "from": "Engineering Applications of Artificial Intelligence <em@editorialmanager.com>",
+      "subject": "Submission Confirmation",
+      "date": "2026-12-03T20:07:36Z",
+      "snippet": "Submission confirmation for the layered XAI clinical decision support paper.",
+      "stage": "review"
+    },
+    {
+      "id": "1a246890fd295c34",
+      "reg": "HYDROL90703",
+      "from": "Journal of Hydrology <em@editorialmanager.com>",
+      "subject": "HYDROL90703 - Confirming your submission to Journal of Hydrology",
+      "date": "2026-12-05T14:08:36Z",
+      "snippet": "Confirming your submission HYDROL90703",
+      "stage": "review"
+    },
+    {
+      "id": "1a2691e38d484d22",
+      "reg": "NETJOURNAL-D-26-02660",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Nuclear Engineering and Technology - manuscript number",
+      "date": "2026-12-12T07:18:37Z",
+      "snippet": "Manuscript Number: NETJOURNAL-D-26-02660 Cover letter",
+      "stage": "review"
+    },
+    {
+      "id": "1a268d347e1e9de4",
+      "reg": "NETJOURNAL-D-26-02604",
+      "from": "Nuclear Engineering and Design <em@editorialmanager.com>",
+      "subject": "PDF for submission to Nuclear Engineering and Design requires approval",
+      "date": "2026-12-12T05:56:46Z",
+      "snippet": "PDF requires approval for the title-page submission related to NETJOURNAL-D-26-02604. Not approved.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a26a8432c2ff4ea",
+      "reg": "GEOEN47922",
+      "from": "J. Petrol.Science and Engineering <em@editorialmanager.com>",
+      "subject": "GEOEN47922  - Acknowledgement of receipt of your submitted article",
+      "date": "2026-12-12T13:49:38Z",
+      "snippet": "Acknowledgement of receipt GEOEN47922",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a824255071ac",
+      "reg": "GEOEN47921",
+      "from": "J. Petrol.Science and Engineering <em@editorialmanager.com>",
+      "subject": "GEOEN47921  - Acknowledgement of receipt of your submitted article",
+      "date": "2026-12-12T13:47:30Z",
+      "snippet": "Acknowledgement of receipt GEOEN47921",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a7be6ff96ca3",
+      "reg": "GEOEN47920",
+      "from": "J. Petrol.Science and Engineering <em@editorialmanager.com>",
+      "subject": "GEOEN47920  - Acknowledgement of receipt of your submitted article",
+      "date": "2026-12-12T13:40:34Z",
+      "snippet": "Acknowledgement of receipt GEOEN47920",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a7a05f828496",
+      "reg": "GEOEN47919",
+      "from": "J. Petrol.Science and Engineering <em@editorialmanager.com>",
+      "subject": "GEOEN47919  - Acknowledgement of receipt of your submitted article",
+      "date": "2026-12-12T13:38:31Z",
+      "snippet": "Acknowledgement of receipt GEOEN47919",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a74995aa1e06",
+      "reg": "GEOEN47918",
+      "from": "J. Petrol.Science and Engineering <em@editorialmanager.com>",
+      "subject": "GEOEN47918  - Acknowledgement of receipt of your submitted article",
+      "date": "2026-12-12T13:32:35Z",
+      "snippet": "Acknowledgement of receipt GEOEN47918",
+      "stage": "review"
+    },
+    {
+      "id": "1a26a5409baad2ae",
+      "reg": "rs-12084984",
+      "from": "info@researchsquare.com",
+      "subject": "Track the status of your submission to BMC Medical Informatics and Decision Making",
+      "date": "2026-12-12T12:57:01Z",
+      "snippet": "Manuscript under consideration at BMC Medical Informatics and Decision Making. RSID rs-12084984.",
+      "body": "Manuscript under consideration. Preprint was not posted. No login link stored.",
+      "stage": "review"
+    }
+  ]
+}

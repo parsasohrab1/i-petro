@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:41+00:00",
+  "updated": "2026-12-13T05:30+00:00",
   "source": "Portal mutate pass 2026-12-12 (approved items 1–11; hold JPC Submit) + prior Gmail/portal audit",
   "portal_login_blocker": {
     "account": "oil.ms.sohrabi@gmail.com",
@@ -24,10 +24,10 @@
       "article": "ControlTune",
       "reg": "JGGC-D-26-01308",
       "portal": "jggc",
-      "action": "Withdraw (wrong journal; still With Editor)",
+      "action": "Withdrawal confirmed by Elsevier support email; portal not re-scraped. Do not Submit JPC until a logged-in check.",
       "then": "Submit held JPC Incomplete draft after withdraw confirmed",
-      "status": "blocked",
-      "result": "No Withdraw/Send-Email in author UI. Emails to Krevor 11+12 Dec; Researcher Support ticket 261212-007342 auto-ack only. Still With Editor as of 13:15 Asia/Tehran."
+      "status": "withdraw_confirmed_email",
+      "result": "Elsevier support ticket 261212-007342 confirmed 2026-12-12 13:36 UTC that withdrawal was processed. Portal not re-scraped 13 Dec. JPC final Submit was not clicked."
     },
     {
       "n": "1C",
@@ -36,8 +36,8 @@
       "portal": "submit.editorialmanager.com/JPROCONT",
       "action": "Prepare JPC submit — DO NOT final Submit/Approve until JGGC-01308 withdrawn",
       "status": "pending",
-      "result": "Research Paper; files uploaded; all wizard steps Done; parked on /steps/review. Incomplete on new submission service. Dual-submit risk if Submit now.",
-      "hold": "no_final_submit_until_jggc_01308_withdrawn"
+      "result": "Hold condition (JGGC-01308 withdrawn) is met by the support email, but final Submit was not clicked: portal computer-use was unavailable and the recorded action is still do-not-final-submit until a logged-in check.",
+      "hold": "email_says_withdrawn_portal_not_reverified_no_submit_this_run"
     },
     {
       "n": 2,
