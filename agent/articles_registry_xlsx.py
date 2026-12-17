@@ -1136,6 +1136,59 @@ def build_rows(
             kept_orphans.append(row)
 
     final_rows = list(by_reg.values()) + kept_orphans
+
+    # Apply the dated, source-linked Gmail decision audit after normal registry
+    # synthesis so a later Excel rebuild cannot silently roll verified decisions
+    # back to an older portal/worklist status.
+    manual_audit = _load(DATA_DIR / "articles_gmail_decision_audit_2026-12-17.json", {})
+    audit_by_reg = {
+        _clean_reg(item.get("reg")).upper(): item
+        for item in (manual_audit.get("items") or [])
+        if _clean_reg(item.get("reg"))
+    }
+    for row in final_rows:
+        key = _clean_reg(row.get("reg") or row.get("id")).upper()
+        item = audit_by_reg.get(key)
+        if not item:
+            continue
+        decision_class = _norm(item.get("class"))
+        reason = _norm(item.get("reason"))
+        next_action = _norm(item.get("action"))
+        row["decision_date"] = item.get("date")
+        row["decision_class"] = decision_class
+        row["decision_reason"] = reason
+        row["gmail_decision_thread_id"] = item.get("gmail_decision_thread_id")
+        row["gmail_transfer_thread_id"] = item.get("gmail_transfer_thread_id")
+        row["transfer_recommended"] = bool(item.get("transfer"))
+        row["transfer_invitation_url"] = item.get("transfer_invitation_url") or ""
+        row["correction_outcome"] = f"{decision_class}: {reason}"
+        row["remaining_gaps"] = reason
+        row["last_status_change"] = item.get("date") or row.get("last_status_change")
+        row["evidence_id"] = item.get("gmail_decision_thread_id") or item.get("reg") or row.get("evidence_id")
+        row["handled"] = HANDLED_NO
+        row.setdefault("sources", [])
+        if "gmail_decision_audit_2026-12-17" not in row["sources"]:
+            row["sources"].append("gmail_decision_audit_2026-12-17")
+
+        if decision_class.startswith("rejected_") or decision_class.startswith("rejected"):
+            row["article_status"] = STATUS_TECH_REJECT
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / technical and editorial remediation"
+            row["correction_owner"] = CORRECTION_EXECUTOR
+        elif decision_class.startswith("returned") or decision_class == "desk_rejected_mandatory_requirements":
+            row["article_status"] = STATUS_AWAITING_REG
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / author corrections before new submission"
+        elif decision_class == "transfer_offer":
+            # A transfer invitation is optional, not an accepted transfer.
+            row["article_status"] = STATUS_AWAITING_REG
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{_norm(row.get('performer')) or DEFAULT_AUTHOR} / transfer decision pending"
+        if item.get("title"):
+            row["title"] = item.get("title")
+        if item.get("journal"):
+            row["journal"] = item.get("journal")
+
     final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
     return final_rows
 
