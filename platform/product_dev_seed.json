@@ -1,0 +1,2007 @@
+{
+ "_note": "Product-development maturity pipelines. Seeded for every ERP catalogue product. Partner/VC rows are examples from published docs; never auto-scrape or auto-send email.",
+ "stages": [
+  {
+   "id": "select",
+   "label_fa": "انتخاب محصول"
+  },
+  {
+   "id": "tech",
+   "label_fa": "بلوغ و تکنولوژی روز"
+  },
+  {
+   "id": "desirability",
+   "label_fa": "مطلوبیت کارفرما"
+  },
+  {
+   "id": "optimize",
+   "label_fa": "بهینه‌سازی و پایلوت‌یاران"
+  },
+  {
+   "id": "pilot",
+   "label_fa": "پایلوت / دریافت داده"
+  },
+  {
+   "id": "sales",
+   "label_fa": "مذاکره فروش"
+  },
+  {
+   "id": "funding",
+   "label_fa": "جذب سرمایه"
+  }
+ ],
+ "email_status": {
+  "none": "پیش‌نویس نشده",
+  "draft": "پیش‌نویس آماده",
+  "sent": "ارسال شد (دستی)",
+  "replied": "پاسخ دریافت شد"
+ },
+ "coop_status": {
+  "identified": "شناسایی شد",
+  "contacted": "تماس گرفته شد",
+  "pilot_interest": "علاقه به پایلوت",
+  "expert_ok": "تأیید کارشناسی",
+  "active": "همکاری فعال",
+  "paused": "متوقف"
+ },
+ "deck_status": {
+  "none": "شروع نشده",
+  "draft": "پیش‌نویس پیچ‌دک",
+  "sent": "ارسال شد",
+  "meeting": "جلسه/ارائه"
+ },
+ "pilot_status": {
+  "none": "شروع نشده",
+  "planned": "برنامه‌ریزی",
+  "running": "در حال اجرا",
+  "data": "داده دریافت شد",
+  "done": "پایان‌یافته"
+ },
+ "sales_status": {
+  "none": "شروع نشده",
+  "talks": "مذاکره",
+  "proposal": "پیشنهاد",
+  "contract": "قرارداد"
+ },
+ "pipelines": {
+  "idrill": {
+   "product_id": "idrill",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «i-Drill – حفاری هوشمند» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for i-Drill – حفاری هوشمند at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"i-Drill – حفاری هوشمند\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [
+    {
+     "id": "ir-golrang-ventures",
+     "name": "گلرنگ ونچرز (صندوق سرمایه‌گذاری خطرپذیر شرکتی گلرنگ)",
+     "focus": "انرژی، هوش مصنوعی، تجارت الکترونیک، فین‌تک، حمل‌ونقل هوشمند، دارو، کشاورزی فناورانه، آرایشی و بهداشتی",
+     "website": "https://golrangventures.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mapna-cvc",
+     "name": "صندوق سرمایه‌گذاری خطرپذیر شرکتی مپنا (CVC)",
+     "focus": "فناوری‌های صنعت انرژی و شرکت‌های دانش‌بنیان؛ تفاهم‌نامه‌ی فناوری آب (تصفیه و شیرین‌سازی)",
+     "website": "https://mapnagroup.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-harekat-aval",
+     "name": "حرکت اول",
+     "focus": "تجارت الکترونیک، مالی و بیمه، گردشگری، حمل‌ونقل، سلامت، آموزش، رسانه",
+     "website": "https://harkataval.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mokarrar",
+     "name": "مکرر ونچرز",
+     "focus": "استارتاپ‌ها، شرکت‌های دانش‌بنیان و پروژه‌های فناورانه (بدون محدودیت صنعت)",
+     "website": "",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    }
+   ],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "sogf_dof": {
+   "product_id": "sogf_dof",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «SOGF / DOF – میدان نفتی دیجیتال» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for SOGF / DOF – میدان نفتی دیجیتال at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"SOGF / DOF – میدان نفتی دیجیتال\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [
+    {
+     "id": "ir-golrang-ventures",
+     "name": "گلرنگ ونچرز (صندوق سرمایه‌گذاری خطرپذیر شرکتی گلرنگ)",
+     "focus": "انرژی، هوش مصنوعی، تجارت الکترونیک، فین‌تک، حمل‌ونقل هوشمند، دارو، کشاورزی فناورانه، آرایشی و بهداشتی",
+     "website": "https://golrangventures.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mapna-cvc",
+     "name": "صندوق سرمایه‌گذاری خطرپذیر شرکتی مپنا (CVC)",
+     "focus": "فناوری‌های صنعت انرژی و شرکت‌های دانش‌بنیان؛ تفاهم‌نامه‌ی فناوری آب (تصفیه و شیرین‌سازی)",
+     "website": "https://mapnagroup.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-harekat-aval",
+     "name": "حرکت اول",
+     "focus": "تجارت الکترونیک، مالی و بیمه، گردشگری، حمل‌ونقل، سلامت، آموزش، رسانه",
+     "website": "https://harkataval.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mokarrar",
+     "name": "مکرر ونچرز",
+     "focus": "استارتاپ‌ها، شرکت‌های دانش‌بنیان و پروژه‌های فناورانه (بدون محدودیت صنعت)",
+     "website": "",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    }
+   ],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "ogim": {
+   "product_id": "ogim",
+   "stage": "tech",
+   "progress": {
+    "select": 60,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "OGIM–NISOC monitoring platform documentation",
+    "doi": "",
+    "url": "https://github.com/parsasohrab1/OGIM---NISOC",
+    "title": "",
+    "status": "registered"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «OGIM – پایش هوشمند میادین نفت و گاز» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for OGIM – پایش هوشمند میادین نفت و گاز at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"OGIM – پایش هوشمند میادین نفت و گاز\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [
+    {
+     "id": "ir-golrang-ventures",
+     "name": "گلرنگ ونچرز (صندوق سرمایه‌گذاری خطرپذیر شرکتی گلرنگ)",
+     "focus": "انرژی، هوش مصنوعی، تجارت الکترونیک، فین‌تک، حمل‌ونقل هوشمند، دارو، کشاورزی فناورانه، آرایشی و بهداشتی",
+     "website": "https://golrangventures.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mapna-cvc",
+     "name": "صندوق سرمایه‌گذاری خطرپذیر شرکتی مپنا (CVC)",
+     "focus": "فناوری‌های صنعت انرژی و شرکت‌های دانش‌بنیان؛ تفاهم‌نامه‌ی فناوری آب (تصفیه و شیرین‌سازی)",
+     "website": "https://mapnagroup.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-harekat-aval",
+     "name": "حرکت اول",
+     "focus": "تجارت الکترونیک، مالی و بیمه، گردشگری، حمل‌ونقل، سلامت، آموزش، رسانه",
+     "website": "https://harkataval.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mokarrar",
+     "name": "مکرر ونچرز",
+     "focus": "استارتاپ‌ها، شرکت‌های دانش‌بنیان و پروژه‌های فناورانه (بدون محدودیت صنعت)",
+     "website": "",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    }
+   ],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "fidps": {
+   "product_id": "fidps",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «FIDPS / FCDD – پیشگیری از آسیب سازند» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for FIDPS / FCDD – پیشگیری از آسیب سازند at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"FIDPS / FCDD – پیشگیری از آسیب سازند\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "ilift": {
+   "product_id": "ilift",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «IntelliLift – مدیریت هوشمند فرازآوری مصنوعی» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for IntelliLift – مدیریت هوشمند فرازآوری مصنوعی at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"IntelliLift – مدیریت هوشمند فرازآوری مصنوعی\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "apexasset": {
+   "product_id": "apexasset",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "process_twin": {
+   "product_id": "process_twin",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "cbm_dash": {
+   "product_id": "cbm_dash",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "gas_turbine": {
+   "product_id": "gas_turbine",
+   "stage": "tech",
+   "progress": {
+    "select": 60,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "Gas turbine digital twin manuscript (registry s_mimar)",
+    "doi": "",
+    "url": "https://github.com/parsasohrab1/digital-twine-gas-turbine",
+    "title": "",
+    "status": "registered"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [
+    {
+     "id": "ir-golrang-ventures",
+     "name": "گلرنگ ونچرز (صندوق سرمایه‌گذاری خطرپذیر شرکتی گلرنگ)",
+     "focus": "انرژی، هوش مصنوعی، تجارت الکترونیک، فین‌تک، حمل‌ونقل هوشمند، دارو، کشاورزی فناورانه، آرایشی و بهداشتی",
+     "website": "https://golrangventures.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mapna-cvc",
+     "name": "صندوق سرمایه‌گذاری خطرپذیر شرکتی مپنا (CVC)",
+     "focus": "فناوری‌های صنعت انرژی و شرکت‌های دانش‌بنیان؛ تفاهم‌نامه‌ی فناوری آب (تصفیه و شیرین‌سازی)",
+     "website": "https://mapnagroup.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-harekat-aval",
+     "name": "حرکت اول",
+     "focus": "تجارت الکترونیک، مالی و بیمه، گردشگری، حمل‌ونقل، سلامت، آموزش، رسانه",
+     "website": "https://harkataval.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mokarrar",
+     "name": "مکرر ونچرز",
+     "focus": "استارتاپ‌ها، شرکت‌های دانش‌بنیان و پروژه‌های فناورانه (بدون محدودیت صنعت)",
+     "website": "",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    }
+   ],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "terminals": {
+   "product_id": "terminals",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «مدیریت هوشمند ترمینال‌ها و مخازن» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for مدیریت هوشمند ترمینال‌ها و مخازن at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"مدیریت هوشمند ترمینال‌ها و مخازن\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "iems": {
+   "product_id": "iems",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «iEMS – مدیریت انرژی، کربن و پایداری» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for iEMS – مدیریت انرژی، کربن و پایداری at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"iEMS – مدیریت انرژی، کربن و پایداری\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "hvac": {
+   "product_id": "hvac",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «بهینه‌سازی مصرف انرژی HVAC» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for بهینه‌سازی مصرف انرژی HVAC at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"بهینه‌سازی مصرف انرژی HVAC\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "nuclear": {
+   "product_id": "nuclear",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "neuropredict": {
+   "product_id": "neuropredict",
+   "stage": "tech",
+   "progress": {
+    "select": 60,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "NeuroPredict-AI / NPA research package (research-use only)",
+    "doi": "",
+    "url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai",
+    "title": "",
+    "status": "registered"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [
+    {
+     "id": "npa-noroozian",
+     "name": "Maryam Noroozian, MD",
+     "role": "Professor of Neurology; Director, CNNRC / Memory Clinic",
+     "org": "TUMS — Roozbeh Hospital / CNNRC",
+     "linkedin": "https://linkedin.com/in/maryam-noroozian-51283a53",
+     "contact_route": "Published: mnoroozi@sina.tums.ac.ir; https://drmaryamnoroozian.com/en",
+     "email_status": "none",
+     "channels": {
+      "email": "mnoroozi@sina.tums.ac.ir",
+      "phone": ""
+     },
+     "coop_status": "identified",
+     "notes": "P0 from medical partner-map; research-use outreach only. Do not auto-email."
+    },
+    {
+     "id": "npa-saligheh",
+     "name": "Hamidreza Saligheh Rad, PhD",
+     "role": "Founder/Director QMISG; quantitative MRI & AD AI",
+     "org": "TUMS — QMISG",
+     "linkedin": "https://linkedin.com/in/hamidreza-saligheh-rad-7127021a",
+     "contact_route": "Published: h-salighehrad@tums.ac.ir / h.salighehrad@qmisg.com",
+     "email_status": "none",
+     "channels": {
+      "email": "h-salighehrad@tums.ac.ir",
+      "phone": ""
+     },
+     "coop_status": "identified",
+     "notes": "P0 from medical partner-map; research-use outreach only."
+    },
+    {
+     "id": "npa-rohani",
+     "name": "Mohammad Rohani, MD",
+     "role": "Associate Professor; Movement Disorders / Parkinson & DBS",
+     "org": "IUMS — Rasoul Akram Hospital Neurology",
+     "linkedin": "",
+     "contact_route": "IUMS CV lists rohani.m@iums.ac.ir pattern; tel +98 21 64352496; hospital https://hrmc.iums.ac.ir",
+     "email_status": "none",
+     "channels": {
+      "email": "rohani.m@iums.ac.ir",
+      "phone": "+98 21 64352496"
+     },
+     "coop_status": "identified",
+     "notes": "P0 from medical partner-map."
+    }
+   ],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [
+    {
+     "id": "ir-golrang-ventures",
+     "name": "گلرنگ ونچرز (صندوق سرمایه‌گذاری خطرپذیر شرکتی گلرنگ)",
+     "focus": "انرژی، هوش مصنوعی، تجارت الکترونیک، فین‌تک، حمل‌ونقل هوشمند، دارو، کشاورزی فناورانه، آرایشی و بهداشتی",
+     "website": "https://golrangventures.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mapna-cvc",
+     "name": "صندوق سرمایه‌گذاری خطرپذیر شرکتی مپنا (CVC)",
+     "focus": "فناوری‌های صنعت انرژی و شرکت‌های دانش‌بنیان؛ تفاهم‌نامه‌ی فناوری آب (تصفیه و شیرین‌سازی)",
+     "website": "https://mapnagroup.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-harekat-aval",
+     "name": "حرکت اول",
+     "focus": "تجارت الکترونیک، مالی و بیمه، گردشگری، حمل‌ونقل، سلامت، آموزش، رسانه",
+     "website": "https://harkataval.com/",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    },
+    {
+     "id": "ir-mokarrar",
+     "name": "مکرر ونچرز",
+     "focus": "استارتاپ‌ها، شرکت‌های دانش‌بنیان و پروژه‌های فناورانه (بدون محدودیت صنعت)",
+     "website": "",
+     "deck_status": "none",
+     "notes": "از فهرست سرمایه‌گذاران ایران؛ تماس دستی."
+    }
+   ],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "inescape": {
+   "product_id": "inescape",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "diagkits": {
+   "product_id": "diagkits",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA)» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA) at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA)\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "healthdata": {
+   "product_id": "healthdata",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «تحلیل کلان‌داده‌ی سلامت» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for تحلیل کلان‌داده‌ی سلامت at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"تحلیل کلان‌داده‌ی سلامت\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "pgx": {
+   "product_id": "pgx",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «پلتفرم ژنومیک و فارماکوژنومیک» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for پلتفرم ژنومیک و فارماکوژنومیک at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"پلتفرم ژنومیک و فارماکوژنومیک\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "ipind": {
+   "product_id": "ipind",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «IPIND – طراحی هوشمند نانوحامل دارو» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for IPIND – طراحی هوشمند نانوحامل دارو at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"IPIND – طراحی هوشمند نانوحامل دارو\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "lnp": {
+   "product_id": "lnp",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «طراحی ناقل ژن (LNP)» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for طراحی ناقل ژن (LNP) at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"طراحی ناقل ژن (LNP)\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "cart": {
+   "product_id": "cart",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «طراحی CAR-T و پیش‌بینی ایمنی» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for طراحی CAR-T و پیش‌بینی ایمنی at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"طراحی CAR-T و پیش‌بینی ایمنی\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "hqca": {
+   "product_id": "hqca",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "gas_grid": {
+   "product_id": "gas_grid",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «بهینه‌سازی عرضه و تقاضای گاز» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for بهینه‌سازی عرضه و تقاضای گاز at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"بهینه‌سازی عرضه و تقاضای گاز\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  },
+  "dss": {
+   "product_id": "dss",
+   "stage": "select",
+   "progress": {
+    "select": 0,
+    "tech": 0,
+    "desirability": 0,
+    "optimize": 0,
+    "pilot": 0,
+    "sales": 0,
+    "funding": 0
+   },
+   "paper": {
+    "ref": "",
+    "doi": "",
+    "url": "",
+    "title": "",
+    "status": "none"
+   },
+   "trl_checklist": [
+    {
+     "id": "trl3",
+     "label": "اجزای پژوهشی / آزمایشگاهی اثبات شده (TRL 3)",
+     "done": false
+    },
+    {
+     "id": "trl4",
+     "label": "اعتبارسنجی جزء در محیط آزمایشگاهی (TRL 4)",
+     "done": false
+    },
+    {
+     "id": "trl5",
+     "label": "اعتبارسنجی در محیط مرتبط / سایه‌ای (TRL 5)",
+     "done": false
+    },
+    {
+     "id": "trl6",
+     "label": "نمایش در محیط مرتبط پس از پایلوت (TRL 6)",
+     "done": false
+    },
+    {
+     "id": "tech_update",
+     "label": "بررسی به‌روزرسانی فناوری و پشته‌ی نرم‌افزار نسبت به رقبا",
+     "done": false
+    },
+    {
+     "id": "data_real",
+     "label": "جایگزینی داده‌ی مصنوعی با داده‌ی واقعی عمومی یا توافق‌شده",
+     "done": false
+    }
+   ],
+   "client_feedback": [],
+   "partners": [],
+   "email_templates": {
+    "fa": "موضوع: پیشنهاد پایلوت رایگان محصول هوشمند در بیمارستان/کلینیک شما\n\nبا سلام و احترام؛\nشرکت پترو پالا توس / پارسا اینترنشنال گروپ محصول پژوهشی «سامانه‌های پشتیبان تصمیم و تحول دیجیتال» را توسعه داده است. وضعیت فعلی پیش‌بالینی / پژوهشی است و برای تشخیص بالینی جایگزین پزشک نیست.\n\nپیشنهاد ما اجرای یک پایلوت محدود و رایگان در محیط شماست تا پس از تأیید کارشناسی، بلوغ فناوری به سطح نمایش در محیط مرتبط (TRL 6) نزدیک شود.\n\nدر صورت تمایل، لطفاً مسیر ارتباطی مناسب (ایمیل سازمانی یا دفتر پژوهش) را اعلام فرمایید.\nبا سپاس",
+    "en": "Subject: Free pilot proposal for سامانه‌های پشتیبان تصمیم و تحول دیجیتال at your hospital/clinic\n\nDear Colleague,\nPetro Pala Toos / Parsa International Group has developed the research product \"سامانه‌های پشتیبان تصمیم و تحول دیجیتال\". It is research-use only and not a substitute for clinical judgment.\n\nWe propose a limited, free pilot in your setting so that, after expert confirmation, maturity can advance toward a relevant-environment demonstration (TRL 6).\n\nIf interested, please share an institutional contact route (research office or published email).\nThank you"
+   },
+   "pilot": {
+    "status": "none",
+    "site": "",
+    "data_received": false,
+    "notes": ""
+   },
+   "sales": {
+    "status": "none",
+    "notes": "",
+    "next": ""
+   },
+   "vcs": [],
+   "customization": [],
+   "updated": "2026-12-15"
+  }
+ }
+}

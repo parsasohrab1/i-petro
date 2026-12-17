@@ -82,6 +82,28 @@ def test_member_cannot_take_over_a_colleagues_task():
     assert rules.can_write(_u("admin", "a"), "tasks/t", bobs, mine)
 
 
+def test_product_dev_is_editor_gated():
+    p = "product_dev/neuropredict"
+    doc = {"product_id": "neuropredict", "editors": ["u1", "u3"], "partners": []}
+    assert rules.can_read(_u("admin", "a"), p, doc)
+    assert rules.can_read(_u("member", "u1"), p, doc)
+    assert not rules.can_read(_u("member", "u2"), p, doc)
+    assert rules.can_write(_u("admin", "a"), p, None, doc)
+    assert not rules.can_write(_u("member", "u1"), p, None, doc)  # only admin creates
+    assert rules.can_write(_u("member", "u1"), p, doc, {**doc, "stage": "tech"})
+    assert not rules.can_write(_u("member", "u2"), p, doc, {**doc, "stage": "tech"})
+    # editor may not add, remove, or clear co-editors, and may not delete
+    assert not rules.can_write(
+        _u("member", "u1"), p, doc, {**doc, "editors": ["u1", "u2"]}
+    )
+    assert not rules.can_write(
+        _u("member", "u1"), p, doc, {**doc, "editors": ["u1"]}
+    )
+    assert not rules.can_write(_u("member", "u1"), p, doc, {**doc, "editors": []})
+    assert not rules.can_write(_u("member", "u1"), p, doc, None)
+    assert rules.can_write(_u("admin", "a"), p, doc, None)
+
+
 def test_member_cannot_raise_own_access():
     m, p = _u("member", "u1"), "members/u1"
     assert rules.can_write(m, p, None, {"full_name": "A", "role": "member", "team": "ai"})

@@ -70,6 +70,8 @@ def can_read(u, path: str, data=None) -> bool:
         return _admin(u) or (len(s) > 1 and s[1] == uid)
     if top == "tasks":
         return _admin(u) or (len(s) > 1 and _mine(data, uid))
+    if top == "product_dev":                                           # maturity pipelines hold partner contact PII
+        return len(s) < 2 or _admin(u) or uid in ((data or {}).get("editors") or [])
     if top == "mailreq":                                               # partner-email drafts: the author and admins
         return len(s) < 2 or _admin(u) or (data or {}).get("by") == uid
     return True
@@ -100,6 +102,18 @@ def can_write(u, path: str, old=None, new=None) -> bool:
             return _mine(new, uid)
         # an existing task: your own one, or taking one nobody holds; never taking over a colleague's task
         return _mine(old, uid) or (not old.get("assignee") and _mine(new, uid))
+    if top == "product_dev":                                           # create/delete: admin; update: listed editors; ACL frozen
+        if _admin(u):
+            return True
+        if new is None or old is None:                                 # members may not create or delete pipelines
+            return False
+        eds_old = set(old.get("editors") or [])
+        if uid not in eds_old:
+            return False
+        eds_new = set(new.get("editors") or [])
+        if eds_new != eds_old:                                         # cannot add, remove, or clear co-editors
+            return False
+        return True
     if top == "settings" and len(s) > 1 and s[1] in ACCESS_DOCS:
         return u["role"] == "owner"
     if top == "mailreq":                                               # a member saves their own draft; only an admin approves or sends

@@ -53,6 +53,7 @@ def build():
         "calls": _load("data/papers.json", "calls", {}),
         "products": seed.get("products", []),
         "patents": seed.get("patents_from_repos", []),
+        "product_dev": _load("platform/product_dev_seed.json", default={}) or {},
         "art_registry": _load("data/articles_export/article_registry.json", default={"list": []}),
         "art_drafts": _load("data/article_drafts.json", default={"drafts": {}}),
     }
