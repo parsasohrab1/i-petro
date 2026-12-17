@@ -1177,7 +1177,7 @@ def build_rows(
         row["decision_reason"] = reason
         row["gmail_decision_thread_id"] = item.get("gmail_decision_thread_id")
         row["gmail_transfer_thread_id"] = item.get("gmail_transfer_thread_id")
-        row["transfer_recommended"] = bool(item.get("transfer"))
+        row["transfer_recommended"] = bool(item.get("transfer") or item.get("transfer_recommendation_accepted"))
         row["transfer_invitation_url"] = item.get("transfer_invitation_url") or ""
         row["correction_outcome"] = f"{decision_class}: {reason}"
         row["remaining_gaps"] = reason
