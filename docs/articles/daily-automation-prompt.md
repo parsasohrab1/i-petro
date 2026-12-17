@@ -12,7 +12,7 @@ The Automation UI has no write API from this repo. Option A below is what gets p
 Paste this as the Automation prompt so later doc edits apply without another paste:
 
 ```text
-Always git pull origin main in parsasohrab1/i-petro, then execute EXACTLY the fenced PROMPT block in docs/articles/daily-automation-prompt.md on that checkout. Do the full morning run WITHOUT waiting for the user's reply. Before every portal registration, run python -m agent pre-submit-gate check and do not register a pack that is not PASS. After any new rejection whose failure mode is not already a rule, append a gate rule from the decision text (python -m agent pre-submit-gate append) and lint the gate. When a letter rejects a paper class for scope or suitability, append a block rule that refuses that journal for the class unless the aims Quote covers it. Do not only add a source on an existing rule. PSG-015 and PSG-016 already cover Safety Science aviation delay-ops and NTSB language-model claims, and Journal of Integrative Medicine non-integrative-medicine manuscripts. Never start product remediation for NETJOURNAL-D-26-02676.
+Always git pull origin main in parsasohrab1/i-petro, then execute EXACTLY the fenced PROMPT block in docs/articles/daily-automation-prompt.md on that checkout. Do the full morning run WITHOUT waiting for the user's reply. Before every portal registration, run python -m agent pre-submit-gate check and do not register a pack that is not PASS. After any new rejection whose failure mode is not already a rule, append a gate rule from the decision text (python -m agent pre-submit-gate append) and lint the gate. When a letter rejects a paper class for scope or suitability, append a block rule that refuses that journal for the class unless the aims Quote covers it. Do not only add a source on an existing rule. PSG-015 through PSG-022 already cover the 15–17 Dec 2026 Safety Science, JOIM, CEJ methanol novelty desk-reject, JCLEPRO duplicate, IJMEDI sibling overlap and imaging scope plus author-guide, Polymer Testing blind transfer, and ECN computational protocol packs — do not append them again. Never start product remediation for NETJOURNAL-D-26-02676.
 ```
 
 ### Option B — full UI prompt
@@ -73,6 +73,12 @@ Morning sequence (always)
       Already appended, do not add again:
       - PSG-015 — Safety Science, Georgios Boustras, 2026-12-16, SAFETY-D-26-05473 (aviation delay-ops / BTS on-time performance) and SAFETY-D-26-05467 (NTSB language-model field-value claims): "your manuscript does not fit within the scope of the journal, and I must therefore reject it."
       - PSG-016 — Journal of Integrative Medicine, Qing-hui Zhou, 2026-12-15, JOIM-D-26-01530 (pgx-jimh) and JOIM-D-26-01531 (media-imagingqc), non-integrative-medicine manuscripts: "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine." and "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
+      - PSG-017 — CEJ, 2026-12-17, CEJ-D-26-67548 (eign-methanol design-only / low-maturity novelty desk-reject): insufficient priority / novelty quotes in the letter.
+      - PSG-018 — JCLEPRO, 2026-12-17, JCLEPRO-D-26-42982 duplicate of JCLEPRO-D-26-42794: "The duplicate submission (JCLEPRO-D-26-42794) is not allowed."
+      - PSG-019 — IJMEDI, 2026-12-16, IJMEDI-D-26-07827/07809 sibling >50% similarity quotes in the letters.
+      - PSG-020 — IJMEDI, 2026-12-16, Image out of scope (07827) and author-guide violations (07809).
+      - PSG-021 — Polymer Testing, 2026-12-16, POTE-D-26-01482: "it is not the right fit for our journal" / no blind Agree to Transfer.
+      - PSG-022 — ECN, 2026-12-17, Linda Qu scope refusal for six computational cytokine protocol manuscripts.
    h) Start registration only when the gate passed AND no password, 2FA, ORCID OAuth, or payment is required.
       Otherwise STOP at that step and add a clear user-only action to the morning report.
    i) Do not wait for the user between papers; keep other workers running.

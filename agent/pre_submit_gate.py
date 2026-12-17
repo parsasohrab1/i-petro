@@ -737,6 +737,225 @@ def check_joim_integrative_medicine(ctx: PackContext) -> list[str]:
     return errors
 
 
+CEJ_PRIORITY_QUOTE = (
+    "your submission has not reached the required standards and sufficient priority for publication "
+    "in Chemical Engineering Journal"
+)
+CEJ_NOVELTY_QUOTE = (
+    "it is being declined due to lack of sufficient novelty"
+)
+JCLEPRO_DUPLICATE_QUOTE = "The duplicate submission (JCLEPRO-D-26-42794) is not allowed."
+IJMEDI_IMAGE_SCOPE_QUOTE = "Note that Image is out of scope."
+IJMEDI_SIMILARITY_QUOTE = "The article has over 50% of similarity with article #7809"
+IJMEDI_SIBLING_SIMILARITY_QUOTE = (
+    "the article has over 50% of similarity with 2 articles submitted by the same author"
+)
+IJMEDI_GUIDELINES_QUOTE = (
+    "IJMEDI does not accept articles that are not in accordance with the submission guidelines"
+)
+POTE_NOT_FIT_QUOTE = "it is not the right fit for our journal"
+ECN_SCOPE_QUOTE = (
+    "the manuscripts do not appear to align sufficiently with the journal's scope and "
+    "current editorial priorities"
+)
+ECN_ENCOURAGE_QUOTE = "we are unable to encourage their submission to ECN at this time"
+
+_MS_ID_RE = re.compile(r"[A-Z]{2,8}-D-\d{2}-\d{5}|\bIJMEDI-D-\d{2}-\d{5}\b", re.I)
+_DESIGN_ONLY_MARKERS = (
+    "design study",
+    "generic methods",
+    "digital twin system",
+    "maturity level 3",
+    "maturity level 4",
+    "technology readiness",
+)
+_IMAGING_TOPIC = (
+    "mri-derived",
+    "brain volumetric",
+    "volumetrics",
+    "radiology image",
+    "medical image",
+    "neuroimaging",
+    "dementia screening",
+)
+_IMAGING_COVER = ("medical imaging", "clinical informatics", "health informatics", "image processing")
+_ECN_PROTOCOL_MARKERS = (
+    "pre-registering",
+    "pre-registration",
+    "prospective locking",
+    "computational framework",
+    "protocol for pre-registration",
+    "before single-cell measurement",
+    "before measurement",
+    "locking of pharmacological",
+)
+_ECN_QUOTE_COVER = ("cytokine", "experimental", "assay", "trial", "measurement")
+
+
+def check_cej_novelty_priority_class(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "Chemical Engineering Journal"):
+        return []
+    errors: list[str] = []
+    maturity, maturity_errors = _need(ctx, "Maturity")
+    design, design_errors = _need(ctx, "Design framing")
+    errors.extend(maturity_errors)
+    errors.extend(design_errors)
+    level = (field(maturity or "", "Level") or "").casefold() if maturity is not None else ""
+    framing = (field(design or "", "Framing") or "").casefold() if design is not None else ""
+    if level != "maturity level 5" or framing != "empirical":
+        errors.append(
+            "CEJ-D-26-67548, eign-methanol desk-reject: "
+            f"\"{CEJ_PRIORITY_QUOTE}\". "
+            f"Editor comment: \"{CEJ_NOVELTY_QUOTE}\". "
+            "Do not target Chemical Engineering Journal until the pack is empirical at maturity level 5."
+        )
+    blob = _study_text(ctx).casefold()
+    if any(marker in blob for marker in _DESIGN_ONLY_MARKERS):
+        errors.append(
+            "CEJ-D-26-67548 rejected a design-only / low-maturity methanol digital-twin manuscript: "
+            f"\"{CEJ_NOVELTY_QUOTE}\". "
+            "Rebuild on real public measured data before Chemical Engineering Journal."
+        )
+    return errors
+
+
+def check_same_journal_duplicate_submission(ctx: PackContext) -> list[str]:
+    checklist_body, errors = _need(ctx, "Same-journal siblings", "checklist")
+    dual_body, dual_errors = _need(ctx, "Dual submission", "checklist")
+    errors.extend(dual_errors)
+    if checklist_body is None or dual_body is None:
+        return errors
+    siblings = (field(checklist_body, "Other live manuscripts at this journal for this study") or "").casefold()
+    live = (field(dual_body, "Live manuscripts") or "").casefold()
+    if siblings != "none":
+        errors.append(
+            "JCLEPRO-D-26-42982 duplicate of JCLEPRO-D-26-42794: "
+            f"\"{JCLEPRO_DUPLICATE_QUOTE}\". "
+            "Withdraw or record `different study:` only when the other manuscript is not this study. "
+            "Set `Other live manuscripts at this journal for this study: none` only when true."
+        )
+    if live != "none" and not live.startswith("different study:"):
+        if _MS_ID_RE.search(live):
+            errors.append(
+                "JCLEPRO-D-26-42982 duplicate submission: "
+                f"\"{JCLEPRO_DUPLICATE_QUOTE}\". "
+                "Live manuscripts must be `none` before a second registration at the same journal."
+            )
+    return errors
+
+
+def check_ijmedi_sibling_similarity(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "International Journal of Medical Informatics"):
+        return []
+    body, errors = _need(ctx, "Sibling manuscripts", "checklist")
+    if errors:
+        return errors
+    attestation = (field(body, "Textual overlap attestation") or "").casefold()
+    reviewed = field(body, "Sibling manuscript ids reviewed") or ""
+    note = field(body, "Sibling distinctness note") or ""
+    if attestation != "under 50%":
+        errors.append(
+            "IJMEDI-D-26-07827 and IJMEDI-D-26-07809: "
+            f"\"{IJMEDI_SIMILARITY_QUOTE}\" and "
+            f"\"{IJMEDI_SIBLING_SIMILARITY_QUOTE}\". "
+            "Set `Textual overlap attestation: under 50%` only after rewriting away from sibling manuscripts."
+        )
+    if len(reviewed) < 8 or "n/a" in reviewed.casefold():
+        errors.append(
+            "List every sibling id reviewed in `Sibling manuscript ids reviewed:` "
+            "(for example IJMEDI-D-26-07809; IJMEDI-D-26-07827)."
+        )
+    if len(note) < 40:
+        errors.append(
+            "Sibling distinctness note: must name what text was rewritten so overlap stays under 50%."
+        )
+    return errors
+
+
+def check_ijmedi_imaging_and_guidelines(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "International Journal of Medical Informatics"):
+        return []
+    errors: list[str] = []
+    study = _study_text(ctx).casefold()
+    quote = _aims_quote(ctx).casefold()
+    if any(term in study for term in _IMAGING_TOPIC):
+        if not any(term in quote for term in _IMAGING_COVER) and "image" not in quote:
+            errors.append(
+                "IJMEDI-D-26-07827 MRI volumetrics rejection: "
+                f"\"{IJMEDI_IMAGE_SCOPE_QUOTE}\". "
+                "Do not send image/volumetrics work to IJMEDI unless the aims Quote covers medical imaging."
+            )
+    checklist_body, checklist_errors = _need(ctx, "IJMEDI author guide", "checklist")
+    errors.extend(checklist_errors)
+    if checklist_body is None:
+        return errors
+    for line in (
+        "IJMEDI abstract within word limit: yes",
+        "IJMEDI summary table per guide: yes",
+        "IJMEDI one-column manuscript: yes",
+    ):
+        if line not in checklist_body:
+            errors.append(
+                f"IJMEDI-D-26-07809 author-guide rejection: \"{IJMEDI_GUIDELINES_QUOTE}\". "
+                f"CHECKLIST.md IJMEDI author guide must contain `{line}`."
+            )
+    return errors
+
+
+def check_elsevier_transfer_scope_fit(ctx: PackContext) -> list[str]:
+    body, errors = _need(ctx, "Elsevier transfer", "checklist")
+    if errors:
+        return errors
+    offer = (field(body, "Elsevier transfer offer") or "").casefold()
+    if offer in {"none", "declined", "not applicable"}:
+        return []
+    if offer in {"accepted", "agreed", "agree to transfer"}:
+        preamble = ctx.journal.get("_preamble", "")
+        transfer_target = field(preamble, "Transfer target journal") or field(body, "Transfer target journal") or ""
+        why, _ = _need(ctx, "Why this paper fits")
+        quote = _aims_quote(ctx)
+        if not transfer_target or len(why or "") < 40:
+            errors.append(
+                "POTE-D-26-01482 transfer offer: "
+                f"\"{POTE_NOT_FIT_QUOTE}\". "
+                "Do not click Agree to Transfer until JOURNAL.md names the transfer target and a fit paragraph "
+                "shows the named scope."
+            )
+        if len(quote) < 20:
+            errors.append(
+                "A transfer acceptance needs a pasted aims Quote for the transfer-target journal, not blind transfer."
+            )
+        return errors
+    errors.append(
+        "Elsevier transfer offer must be `none`, `declined`, or `not applicable` unless scope fit is documented "
+        f"(POTE-D-26-01482: \"{POTE_NOT_FIT_QUOTE}\")."
+    )
+    return errors
+
+
+def check_ecn_computational_protocol_class(ctx: PackContext) -> list[str]:
+    target = field(ctx.journal.get("_preamble", ""), "Target journal") or ""
+    if not same_journal(target, "European Cytokine Network"):
+        return []
+    blob = _study_text(ctx).casefold()
+    if not any(marker in blob for marker in _ECN_PROTOCOL_MARKERS):
+        return []
+    quote = _aims_quote(ctx).casefold()
+    if "cytokine" in quote and (
+        "network" in quote or any(term in quote for term in _ECN_QUOTE_COVER)
+    ):
+        return []
+    return [
+        "ECN editorial office, Linda Qu, 2026-12-17, six planned computational protocol manuscripts: "
+        f"\"{ECN_SCOPE_QUOTE}. {ECN_ENCOURAGE_QUOTE}.\" "
+        "Do not target European Cytokine Network with a computational pre-registration / protocol pack unless "
+        "the aims Quote names cytokine-network experimental work the journal would publish."
+    ]
+
+
 CHECK_FNS = {
     "aims_and_scope": check_aims_and_scope,
     "why_this_paper_fits": check_why_this_paper_fits,
@@ -763,6 +982,12 @@ CHECK_FNS = {
     "no_forbidden_maturity_token": check_no_forbidden_maturity_token,
     "safety_science_topic_class": check_safety_science_topic_class,
     "joim_integrative_medicine": check_joim_integrative_medicine,
+    "cej_novelty_priority_class": check_cej_novelty_priority_class,
+    "same_journal_duplicate_submission": check_same_journal_duplicate_submission,
+    "ijmedi_sibling_similarity": check_ijmedi_sibling_similarity,
+    "ijmedi_imaging_and_guidelines": check_ijmedi_imaging_and_guidelines,
+    "elsevier_transfer_scope_fit": check_elsevier_transfer_scope_fit,
+    "ecn_computational_protocol_class": check_ecn_computational_protocol_class,
 }
 
 
