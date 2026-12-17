@@ -582,5 +582,7 @@
     "A transfer recommendation is not an accepted transfer and does not guarantee publication.",
     "Generic rejection language is recorded as generic; no technical defect is inferred.",
     "TRL values are not raised by this email reconciliation."
-  ]
+  ],
+  "builder_status_schema": "editorial_statuses_v2",
+  "registry_note": "49 verified records; preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission."
 }
