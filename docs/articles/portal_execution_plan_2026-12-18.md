@@ -18,7 +18,13 @@ Sources: Gmail threads `1a28014b401c7e8b`, `1a28012f6977d28a`, `1a28011fa5e617b8
 - EGYR-D-26-05441 — Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring
 - EGYR-D-26-05440 — Field-grouped sets for historical enhanced-oil-recovery families
 - Editorial requirements: for every author, provide a valid official institutional email in EM metadata and manuscript matching the affiliation; if genuinely unaffiliated/independent, use “Independent Researcher” and a valid non-institutional email; if a student without institutional email, disclose student status in cover letter and set Academic Degree(s) to “Student”. A personal login email may remain the EM login and may be included as an additional contact. All coauthors must complete authorship confirmation. Format single-column, add line numbers, and embed tables/figures in main text.
+- Author-provided organizational details for the user's energy-related papers: PetroPalaToos, Iran; organizational contact email: `info@petropala.com`. This is the user's declared organization/contact detail, not independent verification of legal entity naming, active mailbox status, employment/appointment, or coauthor affiliations. Before entering it as the submitting/corresponding author's institutional email and affiliation, match the exact official English legal name and confirm the mailbox is active and that the author is entitled to use this affiliation. Do not apply it to coauthors automatically.
 - Do not invent institutional email addresses, affiliations, student status, or coauthor confirmations. Verify every author's actual status and active email before changing metadata.
+
+## Author-provided organizational details by research domain
+- Energy / oil and gas papers: PetroPalaToos, Iran; `info@petropala.com`.
+- Medical papers: Parsa International Group, Türkiye; `info@parsaint.group`.
+- These are details supplied by the author on 2026-12-18. They should be applied only to the corresponding author's relevant manuscripts after confirming the precise official affiliation wording and that the address is active. Do not overwrite coauthor affiliations or use a group/company affiliation for an article where the author did not conduct the work under that affiliation.
 
 ## Important operational limits
 - A correction request is not a scientific rejection. Preserve the existing manuscript IDs; do not create duplicate submissions.
