@@ -47,5 +47,7 @@ jobs:
             exit 0
           fi
           git commit -m "Rebuild Articles registry workbook from audited decisions"
-          git pull --rebase origin main
+          # Checkout is already pinned to the triggering main commit. Stage only
+          # workbook/registry outputs, keep unrelated generated files out, and
+          # push directly (no local pull/rebase against uncommitted outputs).
           git push origin main
