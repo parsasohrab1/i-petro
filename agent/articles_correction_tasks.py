@@ -61,6 +61,7 @@ ACTION_JOURNAL = "تغییر ژورنال میزبان و ثبت مجدد"
 ACTION_SENT_BACK = "تکمیل Sent Back / اصلاح و ارسال مجدد"
 ACTION_RESUBMIT = "تکمیل ثبت / ارسال مجدد"
 ACTION_PORTAL = "اقدام پورتال (withdraw/delete/decline) سپس اصلاح و ثبت مجدد"
+ACTION_TRANSFERRED = "انتقال انجام شد؛ پیگیری فقط در شناسه ارسال جدید"
 
 
 def _now() -> str:
@@ -157,6 +158,8 @@ def is_registered_clean(row: dict) -> bool:
     Slice do-not-resubmit wins over inherited portal_mutate noise on the same product family.
     """
     outcome = _norm(row.get("correction_outcome")).lower()
+    if row.get("article_status") == STATUS_TRANSFERRED:
+        return True
     if outcome == OUTCOME_REGISTERED or "do not resubmit" in outcome:
         return True
     if portal_mutates_for(row):
@@ -194,6 +197,8 @@ def manuscript_reg_key(row: dict) -> str:
 
 def required_action_for(row: dict) -> str:
     status = row.get("article_status") or ""
+    if status == STATUS_TRANSFERRED:
+        return ACTION_TRANSFERRED
     if status in {STATUS_CHANGE_JOURNAL, STATUS_EDITORIAL_REJECT}:
         return ACTION_JOURNAL
     if status in {STATUS_RETURNED_AUTHOR, STATUS_DESK_REJECTED}:
@@ -213,6 +218,13 @@ def required_action_for(row: dict) -> str:
 
 
 def next_step_for(row: dict, action: str) -> str:
+    if row.get("article_status") == STATUS_TRANSFERRED:
+        followup = _norm(row.get("linked_current_reg") or row.get("followup_submission_id"))
+        followup_status = _norm(row.get("followup_status"))
+        if followup:
+            suffix = f"؛ وضعیت پرونده مقصد: {followup_status}" if followup_status else ""
+            return f"انتقال تکمیل شد؛ پرونده قبلی را مجدداً ارسال نکنید؛ پیگیری فقط در {followup}{suffix}"
+        return "انتقال تکمیل شد؛ پرونده قبلی را مجدداً ارسال نکنید؛ شناسه پرونده مقصد را بررسی کنید"
     parts = [action]
     host = _norm(row.get("journal"))
     if host:
@@ -313,7 +325,7 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     next_step = _norm((existing or {}).get("next_step")) if outcome else ""
     if not next_step:
         next_step = next_step_for(row, action)
-        if outcome:
+        if outcome and (row.get("article_status") != STATUS_TRANSFERRED):
             next_step = outcome if not portal_action else f"{outcome} · {portal_action}"
             if remaining_gaps and remaining_gaps not in next_step:
                 next_step = f"{next_step} · gaps: {remaining_gaps}"
@@ -351,10 +363,15 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
     }
     if status == TASK_DONE and existing and existing.get("status") != TASK_DONE:
         task["closed_at"] = now
-        task["closed_reason"] = "article_registered"
+        task["closed_reason"] = (
+            "transfer_completed" if row.get("article_status") == STATUS_TRANSFERRED else "article_registered"
+        )
     elif existing and existing.get("closed_at") and status == TASK_DONE:
         task["closed_at"] = existing.get("closed_at")
-        task["closed_reason"] = existing.get("closed_reason") or "article_registered"
+        task["closed_reason"] = (
+            "transfer_completed" if row.get("article_status") == STATUS_TRANSFERRED
+            else (existing.get("closed_reason") or "article_registered")
+        )
     return task
 
 
