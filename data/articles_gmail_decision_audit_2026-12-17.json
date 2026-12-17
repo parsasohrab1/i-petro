@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17T23:40:00+01:00",
-  "scope": "Incremental verified editorial decision audit. Additional full-text decisions reviewed for 2026-11-29 to 2026-12-17. Not a complete review of every one of the 201 matching Gmail threads; submissions and administrative notices are not all decisions.",
+  "updated": "2026-12-18T01:20:00+03:30",
+  "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
     "editorial_manager_search_result_estimate": 201,
@@ -559,6 +559,23 @@
       "action": "Do not resubmit this assembled package. Rewrite around a real original clinical/technical evaluation, remove unsupported claims/placeholders, align abstract/cover letter/manuscript, and verify references. If no original evaluation exists, change article type and claims honestly.",
       "transfer": true,
       "gmail_decision_thread_id": "1a2265690055280f"
+    },
+    {
+      "reg": "GEOEN47559",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-11-24",
+      "class": "rejected_scope_rebranding_transferred",
+      "reason": "Editor explicitly declined the original submission because the journal's scope had changed following its rebranding from Journal of Petroleum Science and Engineering to Geoenergy Science and Engineering. No technical or scientific defect was stated in the retrieved decision letter.",
+      "action": "Do not resubmit to the old Geoenergy Science and Engineering track. A follow-on submission with the same title was received by Energy Reports on 2026-12-07 as EGYR-D-26-05440; that active submission was returned on 2026-12-16 for author metadata/authorship and formatting corrections. Complete those corrections in the active Energy Reports record.",
+      "gmail_decision_thread_id": "1a20ba32fd3465cd",
+      "gmail_transfer_thread_id": "1a20ba2bb1c97cbf",
+      "transfer_recommendation_accepted": true,
+      "followup_submission_id": "EGYR-D-26-05440",
+      "followup_submission_date": "2026-12-07",
+      "followup_status": "returned_for_author_corrections_not_rejected",
+      "followup_date": "2026-12-16",
+      "followup_email_thread_id": "1a28011fa5e617b8"
     }
   ],
   "caution": [
