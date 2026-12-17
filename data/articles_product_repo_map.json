@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "rule": "Map rejected/remediated article product folders to github.com/parsasohrab1 product repos. Prefer article_registry.repo_url; never invent private credentials.",
   "owner": "parsasohrab1",
   "manuscripts_repo": "https://github.com/parsasohrab1/articles-manuscripts",
@@ -221,14 +221,17 @@
       "product_key": "iEOR",
       "repo_url": "https://github.com/parsasohrab1/iEOR",
       "title": "Field-grouped sets for historical enhanced-oil-recovery families",
-      "journal": "Geoenergy Science and Engineering",
-      "host": null,
+      "journal": "Energy Reports (follow-on EGYR-D-26-05440)",
+      "host": "Active follow-on: Energy Reports EGYR-D-26-05440; returned to author for corrections 2026-12-16.",
       "reg": "GEOEN47559",
       "remediation_themes": [
         "transfer_offer"
       ],
       "guessed": false,
-      "note": "Mapped from article_registry / manuscripts INDEX."
+      "note": "Original GEOEN47559 was declined 2026-11-24 because the post-rebranding journal scope changed; transfer invitation accepted and same-title follow-on received by Energy Reports 2026-12-07. Current EGYR record is in author corrections, not rejected.",
+      "followup_reg": "EGYR-D-26-05440",
+      "followup_status": "returned_for_author_corrections_not_rejected",
+      "product_repo_alignment": "Related generic iEOR prototype only; manuscript-specific field-grouped conformal method not yet traced to code."
     },
     "cityenergy-previous-year": {
       "product_folder": "cityenergy-previous-year",
