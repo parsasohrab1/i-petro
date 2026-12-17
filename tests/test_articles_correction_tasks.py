@@ -440,3 +440,54 @@ def test_reg_match_does_not_use_article_id_fallback(tmp_path, monkeypatch):
     # covered by a row; preserved tasks keep historical assignee until touched.
     assert by_aid["other-paper"]["assignee_name"] in {corr.CORRECTION_EXECUTOR, "امیر طاها"}
     assert info["created_this_run"] == 1
+
+
+def test_accepted_transfer_closes_legacy_task_with_followup():
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        tasks_path = root / "tasks.json"
+        wl_path = root / "worklist.json"
+        tasks_path.write_text(
+            json.dumps({
+                "tasks": [{
+                    "id": "art_corr_GEOEN47559",
+                    "article_id": "GEOEN47559",
+                    "reg": "GEOEN47559",
+                    "status": corr.TASK_OPEN,
+                    "required_action": corr.ACTION_TECH,
+                    "next_step": "ارتقای فنی تا TRL5 و ثبت مجدد",
+                    "assignee_name": corr.CORRECTION_EXECUTOR,
+                }]
+            }, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        row = {
+            "id": "GEOEN47559",
+            "reg": "GEOEN47559",
+            "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+            "journal": "Geoenergy Science and Engineering",
+            "performer": "Mohammad Parsa Sohrabi",
+            "article_status": reg.STATUS_TRANSFERRED,
+            "correction_outcome": "rejected_scope_rebranding_transferred",
+            "transfer_recommendation_accepted": True,
+            "linked_current_reg": "EGYR-D-26-05440",
+            "followup_status": "returned_for_author_corrections_not_rejected",
+            "pending": [],
+        }
+
+        corr.sync_correction_tasks(
+            [row],
+            path=tasks_path,
+            worklist_path=wl_path,
+            audit_lock=True,
+            write_platform_export=False,
+        )
+
+        task = json.loads(tasks_path.read_text(encoding="utf-8"))["tasks"][0]
+        assert task["status"] == corr.TASK_DONE
+        assert task["required_action"] == corr.ACTION_TRANSFERRED
+        assert task["closed_reason"] == "transfer_completed"
+        assert "EGYR-D-26-05440" in task["next_step"]
+        assert "ارتقای فنی تا TRL5" not in task["next_step"]
