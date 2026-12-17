@@ -1,0 +1,51 @@
+name: Rebuild Articles Registry Excel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/articles_gmail_decision_audit_2026-12-17.json"
+      - "data/articles_registry_rows.json"
+      - "agent/articles_registry_xlsx.py"
+      - ".github/workflows/rebuild-articles-registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-articles-registry
+  cancel-in-progress: false
+
+jobs:
+  export:
+    # Avoid a recursive run when this workflow commits its generated workbook.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Rebuild Persian article workbook and registry JSON
+        run: python -m agent.articles_registry_xlsx --no-audit-lock
+
+      - name: Commit generated registry files to main
+        run: |
+          git config user.name "articles-registry-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add exports/articles/latest.xlsx data/articles_registry_rows.json data/articles_correction_tasks.json
+          if git diff --cached --quiet; then
+            echo "No generated registry changes."
+            exit 0
+          fi
+          git commit -m "Rebuild Articles registry workbook from audited decisions"
+          git pull --rebase origin main
+          git push origin main
