@@ -217,6 +217,49 @@ def _norm(text: Any) -> str:
     return re.sub(r"\s+", " ", str(text or "")).strip()
 
 
+def _evidence_date_key(value: Any) -> str:
+    """Sort key for email dates. ISO timestamps compare lexicographically."""
+    text = _norm(value)
+    if len(text) >= 10 and text[4:5] == "-" and text[7:8] == "-":
+        return text[:19]
+    return text
+
+
+def _merge_tracker_gmail_overlay(email: dict) -> dict:
+    """Fold the tracker Gmail overlay into email evidence without writing the audit file.
+
+    A newer overlay row replaces the audit row for that manuscript id. An older
+    overlay row does not downgrade a newer audit mirror.
+    """
+    overlay = _load(DATA_DIR / "articles_tracker_gmail_overlay.json", {})
+    evidence = [dict(row) for row in (email.get("evidence") or [])]
+    by_reg: dict[str, int] = {}
+    for i, row in enumerate(evidence):
+        reg = _clean_reg(row.get("reg"))
+        if reg and reg not in by_reg:
+            by_reg[reg] = i
+    for row in overlay.get("evidence") or []:
+        reg = _clean_reg(row.get("reg"))
+        if not reg:
+            continue
+        incoming = dict(row)
+        incoming["reg"] = reg
+        if reg not in by_reg:
+            evidence.append(incoming)
+            by_reg[reg] = len(evidence) - 1
+            continue
+        prev = evidence[by_reg[reg]]
+        if _evidence_date_key(incoming.get("date")) < _evidence_date_key(prev.get("date")):
+            continue
+        merged = {**prev, **incoming, "reg": reg}
+        if not merged.get("reject_reason"):
+            merged["reject_reason"] = prev.get("reject_reason") or ""
+        evidence[by_reg[reg]] = merged
+    out = dict(email)
+    out["evidence"] = evidence
+    return out
+
+
 def _clean_reg(reg: Any) -> str:
     """Return a usable manuscript id, or '' for placeholders like '—' / 'N/A'."""
     value = _norm(reg)
@@ -655,6 +698,10 @@ def classify_status(
         and not sent_back
     )
 
+    # Confirmed withdrawal is no longer a live submission and is not a technical reject.
+    if email in {"withdrawn", "withdrawal_confirmed"} or "withdrawn" in portal_blob:
+        return STATUS_AWAITING_REG
+
     # Still live at the wrong host journal (e.g. ControlTune at IJGGC).
     if "wrong_journal" in current_blob or (path == "change_journal" and active and not current_rejected):
         return STATUS_CHANGE_JOURNAL
@@ -720,7 +767,7 @@ def build_rows(
     manuscripts_root: Path = MANUSCRIPTS,
 ) -> list[dict]:
     worklist = _load(WORKLIST, {"queue": []})
-    email = _load(email_status_path or EMAIL_STATUS, {"evidence": []})
+    email = _merge_tracker_gmail_overlay(_load(email_status_path or EMAIL_STATUS, {"evidence": []}))
     registration = _load(registration_path or REG_STATUS, {"registered": []})
     revive = _load(revive_queue_path or REVIVE_QUEUE, {})
     reject_audit = _load(REJECT_AUDIT, {"ready": []})

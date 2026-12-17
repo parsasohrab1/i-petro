@@ -64,6 +64,17 @@ def test_classify_status_buckets():
         )
         == reg.STATUS_AWAITING_REG
     )
+    # A confirmed withdrawal is no longer live at the wrong journal.
+    assert (
+        reg.classify_status(
+            email_stage="withdrawn",
+            portal_status="With Editor",
+            final_status="wrong_journal_active",
+            revive_path="change_journal",
+            active_ok=True,
+        )
+        == reg.STATUS_AWAITING_REG
+    )
 
 
 def test_journal_portal_lookup():
