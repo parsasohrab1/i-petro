@@ -22,9 +22,10 @@ Sources: Gmail threads `1a28014b401c7e8b`, `1a28012f6977d28a`, `1a28011fa5e617b8
 - Do not invent institutional email addresses, affiliations, student status, or coauthor confirmations. Verify every author's actual status and active email before changing metadata.
 
 ## Author-provided organizational details by research domain
-- Energy / oil and gas papers: PetroPalaToos, Iran; `info@petropala.com`.
-- Medical papers: Parsa International Group, Türkiye; `info@parsaint.group`.
-- These are details supplied by the author on 2026-12-18. They should be applied only to the corresponding author's relevant manuscripts after confirming the precise official affiliation wording and that the address is active. Do not overwrite coauthor affiliations or use a group/company affiliation for an article where the author did not conduct the work under that affiliation.
+- Energy / oil and gas papers: PetroPalaToos, Iran; author's stated role: **Chairman of the Board**; organizational email: `info@petropala.com`.
+- Medical papers: Parsa International Group, Türkiye; author's stated role: **Founder**; organizational email: `info@parsaint.group`.
+- The author supplied these roles and organizational details on 2026-12-18. Use the role-appropriate affiliation wording in the corresponding author's metadata/manuscript (for example, “Chairman of the Board, PetroPalaToos” for the energy portfolio and “Founder, Parsa International Group” for the medical portfolio), but verify the exact registered/legal English organization name and active email address before final portal submission. A leadership/founder title does not by itself establish that every paper was conducted under that organization's auspices; apply only where the affiliation is truthful and relevant to the work.
+- Do not overwrite coauthor affiliations or apply the user's organization/contact email to coauthors. Preserve each coauthor's own verified institution and email.
 
 ## Important operational limits
 - A correction request is not a scientific rejection. Preserve the existing manuscript IDs; do not create duplicate submissions.
