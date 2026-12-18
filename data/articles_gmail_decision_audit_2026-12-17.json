@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:20:00+03:30",
+  "updated": "2026-12-18T11:30:00+03:30",
   "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
@@ -16,6 +16,26 @@
     "transfer_offer": "Journal transfer invitation only; not accepted unless separately confirmed"
   },
   "items": [
+    {
+      "reg": "IJMEDI-D-26-07763",
+      "title": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-18",
+      "class": "rejected_quality",
+      "reason": "Editor declined before external peer review. The submission was primarily a brief software-architecture description built from established technologies. Evaluation was limited to two passing unit tests and did not demonstrate end-to-end interoperability, data integrity, system performance, usability, or implementation in a healthcare setting. The editor also found no sufficiently novel technical or methodological contribution and insufficient original research findings.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "action": "Do not accept the transfer invitation or submit elsewhere yet. The same exact title was acknowledged by Journal of Petroleum Science and Engineering as GEOEN47915 on 2026-12-12, before this IJMI submission was received on 2026-12-14. Reconcile whether these are genuinely distinct manuscripts and confirm the active record / exclusivity before any further submission.",
+      "gmail_decision_thread_id": "1a286fe6bc6a898a",
+      "gmail_transfer_thread_id": "1a286fdad536ad0c",
+      "related_record": {
+        "manuscript_id": "GEOEN47915",
+        "journal": "Journal of Petroleum Science and Engineering",
+        "acknowledgement_date": "2026-12-12",
+        "same_title": true,
+        "status_at_last_verified_registry": "registered_and_awaiting_review"
+      }
+    },
     {
       "reg": "ENVSOFT-D-26-04644",
       "title": "Digital-Twin Software for Membrane Fouling Forecasts and Multi-Objective Setpoints with Cross-Dataset Validation on Public UF Field and Lab Membrane Records",
@@ -584,6 +604,41 @@
     "TRL values are not raised by this email reconciliation."
   ],
   "builder_status_schema": "editorial_statuses_v2",
-  "registry_note": "49 verified records; preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission. Historical transferred submissions must carry a closed task whose next step points to the active follow-up ID; follow-up submissions returned for corrections retain an open author-correction task.",
-  "tasks_schema_version": "transfer_completed_followup_v1"
+  "registry_note": "50 verified records in the incremental email decision audit; the audit remains incomplete across all matching Gmail threads. Preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission. Operational reminders are tracked separately and do not inflate decision counts.",
+  "tasks_schema_version": "transfer_completed_followup_v1",
+  "operational_alerts": [
+    {
+      "id": "WRENG-8084",
+      "type": "final_sent_back_reminder",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "date": "2026-12-18",
+      "deadline": "2026-12-25",
+      "portal": "https://www.editorialmanager.com/JRNWRENG/",
+      "thread_id": "1a287c9cfea0fb02",
+      "required_action": "Edit and complete the existing Sent Back record; obtain exact correction checklist from portal Correspondence; submit under same manuscript ID. Do not create a new submission.",
+      "status": "open"
+    },
+    {
+      "id": "HEENG-7366",
+      "type": "sent_back_reminder",
+      "journal": "Journal of Hydrologic Engineering (ASCE)",
+      "date": "2026-12-18",
+      "deadline": "2027-01-01",
+      "portal": "https://www.editorialmanager.com/JRNHEENG/",
+      "thread_id": "1a287c8fa29147be",
+      "required_action": "Edit and complete the existing Sent Back record; retrieve exact correction checklist from portal Correspondence; resubmit under same manuscript ID.",
+      "status": "open"
+    },
+    {
+      "id": "CHERD-reformer-monitoring",
+      "type": "institutional_email_admin_correction",
+      "journal": "Chemical Engineering Research and Design",
+      "date": "2026-12-17",
+      "deadline": "2026-12-24",
+      "portal": "https://www.editorialmanager.com/cherd/",
+      "thread_id": "1a2847adf061c034",
+      "required_action": "Update corresponding-author account and manuscript/cover-letter email to the declared PetroPalaToos institutional address; then rebuild/review and resubmit in same submission. Manuscript ID not yet assigned in acknowledgement.",
+      "status": "open"
+    }
+  ]
 }
