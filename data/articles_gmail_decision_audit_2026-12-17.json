@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:05:00+03:30",
+  "updated": "2026-12-18T13:15:00+03:30",
   "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
@@ -35,6 +35,25 @@
         "same_title": true,
         "status_at_last_verified_registry": "registered_and_awaiting_review"
       }
+    },
+    {
+      "reg": "HEENG-7366",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Hydrologic Engineering (ASCE)",
+      "date": "2026-12-18",
+      "class": "returned_for_author_corrections",
+      "reason": "Sent Back to Author confirmed by reminder dated 2026-12-18; the reminder itself does not include itemized correction requirements. Two-week deadline implies 2027-01-01. Exact checklist must be retrieved from the existing portal Correspondence record.",
+      "transfer": false,
+      "action": "Complete only the existing HEENG-7366 record after retrieving the portal correction checklist. Hold file upload/resubmission until the exact-title overlap with WRENG-8097, HEENG-7369 and HYDROL91215 is reconciled and one exclusive journal host is selected. Do not create another submission.",
+      "gmail_reminder_thread_id": "1a287c8fa29147be",
+      "reminder_date": "2026-12-18",
+      "deadline": "2027-01-01",
+      "related_records": [
+        "WRENG-8097",
+        "HEENG-7369",
+        "HYDROL91215"
+      ],
+      "decision_is_rejection": false
     },
     {
       "reg": "ENVSOFT-D-26-04644",
@@ -454,6 +473,21 @@
       "gmail_decision_thread_id": "1a263c043f1424b9"
     },
     {
+      "reg": "WRENG-8084",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "date": "2026-12-10",
+      "class": "returned_for_author_corrections",
+      "reason": "Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
+      "transfer": false,
+      "action": "Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record.",
+      "gmail_decision_thread_id": "1a2609d08181ad68",
+      "gmail_reminder_thread_id": "1a287c9cfea0fb02",
+      "reminder_date": "2026-12-18",
+      "deadline": "2026-12-25",
+      "decision_is_rejection": false
+    },
+    {
       "reg": "ENVSOFT-D-26-04512",
       "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
       "journal": "Environmental Modelling & Software",
@@ -641,7 +675,7 @@
     "TRL values are not raised by this email reconciliation."
   ],
   "builder_status_schema": "editorial_statuses_v2",
-  "registry_note": "53 verified decision/correction records in the incremental audit. WRENG-8096 reminder/deadline is attached to its returned-author-correction record; operational alerts are separate. The audit remains incomplete across all matching Gmail threads.",
+  "registry_note": "54 verified decision/correction records in the incremental audit. WRENG-8084 and HEENG-7366 are included as returned-for-author-correction cases (not rejections); reminders and deadlines are attached. The audit remains incomplete across all matching Gmail threads. The 55 awaiting-peer-review records remain unchanged.",
   "tasks_schema_version": "transfer_completed_followup_v1",
   "operational_alerts": [
     {
