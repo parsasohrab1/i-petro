@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T08:04+00:00",
+  "updated": "2026-12-18T13:05+03:30",
   "source": "articles_daily_correction_sync",
   "rule": "ai_agent_executes_corrections_original_performer_historical",
   "correction_executor": "AI agent (Cursor)",
@@ -1574,16 +1574,16 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "رفع ایرادهای فنی/اداری در همان پرونده؛ توقف تا رفع تعارض ثبت هم‌زمان",
       "opened_for": "ASCE Sent Back corrections before editor assignment",
-      "next_step": "WRENG-8096 is returned and must stay on the same record. Exact fixes: continuous line numbers; double-spaced single column; separate Data Availability Statement matching the portal form; align EM author names/order exactly with manuscript byline; reduce main-manuscript figures to ≤12; embed all called-out figures. However the same title exists as CMPB-D-26-10842 (registry says awaiting review) and IMU-D-26-01039 (rejected). Hold portal resubmission until these records are reconciled and one exclusive host is selected.",
-      "correction_outcome": "returned_for_author_corrections: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "next_step": "WRENG-8096 was Sent Back on 2026-12-15; reminder on 2026-12-16 allows two weeks before withdrawal → deadline 2026-12-30. Apply exact requirements: continuous line numbers; double-spaced single column; Data Availability Statement matching portal response; match EM author list/order exactly to manuscript byline; max 12 main manuscript figures; insert all called-out figures. HOLD resubmission until same-title CMPB-D-26-10842 and IMU-D-26-01039 are reconciled and one exclusive journal is selected.",
+      "correction_outcome": "returned_for_author_corrections: reminder dated 2026-12-16 sets a two-week deadline (2026-12-30). This is an administrative return, not a scientific rejection.",
       "portal_action_exact": "https://www.editorialmanager.com/JRNWRENG/ → existing WRENG-8096 → Edit Submission → Manuscript Data (exact author/byline match) → upload corrected single-column double-spaced manuscript with line numbers, ≤12 main figures and all called-out figures present, add Data Availability Statement consistent with form → rebuild/inspect PDF. Do not resubmit until CMPB conflict resolved.",
-      "remaining_gaps": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "remaining_gaps": "Need compare actual manuscripts and portal status for CMPB-D-26-10842 (which the user explicitly excluded as currently awaiting peer review) and IMU-D-26-01039; establish whether WRENG version is materially distinct. No upload or resubmission until duplicate conflict is resolved.",
       "target_journal": "Journal of Water Resources Planning and Management (ASCE)",
       "pack_path": "articles-manuscripts/leakgraph-battledim-alarms (locate exact file tree)",
       "evidence_id": "WRENG-8096",
       "stage": "author_corrections",
       "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
-      "due": "2026-12-25",
+      "due": "2026-12-30",
       "status": "باز",
       "status_en": "open",
       "kind": "submit",
@@ -1592,7 +1592,8 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-18T12:15+03:30",
-      "updated": "2026-12-18T08:04+00:00"
+      "updated": "2026-12-18T13:05+03:30",
+      "gmail_reminder_thread_id": "1a27d78aa726c319"
     },
     {
       "id": "art_corr_IMU-D-26-01039",
