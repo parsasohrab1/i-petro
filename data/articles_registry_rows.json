@@ -7602,5 +7602,7 @@
       ],
       "pending": []
     }
-  ]
+  ],
+  "rebuild_requested_at": "2026-12-18T12:50+03:30",
+  "rebuild_reason": "Rebuild after source-of-truth updates to articles_email_status.json, articles_worklist.json, Gmail decision audit, and correction task sync."
 }
