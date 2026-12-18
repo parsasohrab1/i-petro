@@ -421,6 +421,7 @@ def sync_correction_tasks(
         row["original_performer"] = task.get("original_performer") or row.get("performer") or DEFAULT_AUTHOR
         row["correction_task_id"] = task["id"]
         row["correction_task_status"] = task["status"]
+        row["correction_due"] = task.get("due") or ""
         row["correction_outcome"] = task.get("correction_outcome") or row.get("correction_outcome") or ""
         row["portal_action_exact"] = task.get("portal_action_exact") or row.get("portal_action_exact") or ""
         row["remaining_gaps"] = task.get("remaining_gaps") or row.get("remaining_gaps") or ""
@@ -617,6 +618,7 @@ def sync_correction_tasks(
         row["original_performer"] = t.get("original_performer") or row.get("performer")
         row["correction_task_id"] = t.get("id")
         row["correction_task_status"] = t.get("status")
+        row["correction_due"] = t.get("due") or ""
         row["correction_outcome"] = t.get("correction_outcome") or row.get("correction_outcome") or ""
         row["portal_action_exact"] = t.get("portal_action_exact") or row.get("portal_action_exact") or ""
         if not row.get("next_action"):
@@ -774,6 +776,7 @@ def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> li
         row["original_performer"] = t.get("original_performer") or row.get("performer") or DEFAULT_AUTHOR
         row["correction_task_id"] = t.get("id")
         row["correction_task_status"] = t.get("status")
+        row["correction_due"] = t.get("due") or ""
         row["correction_outcome"] = t.get("correction_outcome") or row.get("correction_outcome") or ""
         row["portal_action_exact"] = t.get("portal_action_exact") or row.get("portal_action_exact") or ""
         row["next_action"] = t.get("next_step") or t.get("required_action") or row.get("next_action")
