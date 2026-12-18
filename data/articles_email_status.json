@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T02:00 Europe/Berlin",
+  "updated": "2026-12-18T12:35+03:30",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Incremental verified editorial decision audit: 49 records, 2026-11-24 to 2026-12-17. This is not a full historical scan of every matching Gmail thread. Transfer invitations, accepted transfers and follow-up author corrections are separated; GEOEN47559 is linked to active EGYR-D-26-05440.",
+  "note": "Incremental verified editorial decision/author-correction audit. Excludes the 55 awaiting-peer-review records from changes. Added WRENG-8096/8097 and updated WRENG-8084 and HEENG-7366 author-correction evidence; exact-title duplicate holds recorded separately.",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -472,12 +472,15 @@
     },
     {
       "reg": "WRENG-8084",
-      "subject": "Sent Back to Author Reminder",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
+      "subject": "WRENG-8084 Sent Back to Author Final Reminder",
       "bucket": "doing",
-      "stage": "sent_back",
+      "stage": "author_corrections",
       "from": "editorialmanager.com",
-      "date": "2026-12-11",
-      "note": "Pressure-Residual Alarms ASCE WRPM; cc ahmadpooramirtaha. Complete or clean."
+      "date": "2026-12-18",
+      "note": "Final reminder. Exact corrections from 2026-12-10: continuous line numbering; double-spaced single-column layout; add separate Data Availability Statement matching portal question; add author+affiliation byline to page 1. Final reminder on 2026-12-18 gives one week; deadline 2026-12-25. The 2026-12-09 assignment email lists both 'Mohammad Sohrabi' and 'Mohammad Parsa Sohrabi' as separate author/contributor entries; verify whether this is duplicate self-identity before approval.",
+      "gmail_thread_id": "1a287c9cfea0fb02",
+      "correction_thread_id": "1a2609d08181ad68"
     },
     {
       "reg": "ANUCENE-D-26-01912",
@@ -1062,6 +1065,40 @@
       "transfer_thread_id": "1a20ba2bb1c97cbf",
       "followup_submission_id": "EGYR-D-26-05440",
       "followup_status": "returned_for_author_corrections_not_rejected"
+    },
+    {
+      "reg": "WRENG-8096",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "subject": "WRENG-8096 Manuscript Requires Correction",
+      "bucket": "doing",
+      "stage": "author_corrections",
+      "from": "editorialmanager.com",
+      "date": "2026-12-15",
+      "note": "Returned before editor assignment. Continuous line numbering; double-spaced single-column layout; separate Data Availability Statement matching portal response; exact author names/order match between EM and manuscript byline; no more than 12 main manuscript figures; all called-out figures must be inserted. Same title also has CMPB-D-26-10842 in the current registered-review list and IMU-D-26-01039 previously rejected; hold until record conflict is reconciled.",
+      "gmail_thread_id": "1a278c927afe11c3"
+    },
+    {
+      "reg": "WRENG-8097",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "subject": "WRENG-8097 Manuscript Requires Correction / Sent Back Reminder",
+      "bucket": "doing",
+      "stage": "author_corrections",
+      "from": "editorialmanager.com",
+      "date": "2026-12-16",
+      "note": "Returned before editor assignment on 2026-12-15. Requirements: continuous line numbering; double-spaced single-column layout; separate Data Availability Statement matching portal response; answer Yes to prior ASCE submission and enter previous manuscript ID; embed all called-out figures. Sent Back reminder 2026-12-16 gives two weeks before withdrawal; deadline 2026-12-30. Same title also registered as HEENG-7366, HEENG-7369 and HYDROL91215; do not resubmit until a single exclusive host is selected.",
+      "gmail_thread_id": "1a278c927afe11c3",
+      "reminder_thread_id": "1a27d78abff2e019"
+    },
+    {
+      "reg": "HEENG-7366",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "subject": "HEENG-7366 Sent Back to Author Reminder",
+      "bucket": "doing",
+      "stage": "author_corrections",
+      "from": "editorialmanager.com",
+      "date": "2026-12-18",
+      "note": "Reminder confirms existing submission Sent Back to Author; deadline two weeks from 2026-12-18 = 2027-01-01. Exact itemized correction checklist must be retrieved in portal Correspondence. Same exact title also appears as HEENG-7369, WRENG-8097 and HYDROL91215; hold upload/resubmission until records and versions are reconciled.",
+      "gmail_thread_id": "1a287c8fa29147be"
     }
   ]
 }
