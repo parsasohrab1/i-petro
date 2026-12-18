@@ -111,3 +111,9 @@ The 2026-12-18 reminder (1a287c8fa29147be) explicitly confirms Sent Back to Auth
 - The 55 awaiting-review records remain untouched; some names in duplicate-conflict notes may refer to those records, but they were not edited.
 - Current correction-task file: 110 total, 79 open, 31 closed. Worklist queue: 19; correction-task mirror: 110.
 - Generated workbook: exports/articles/latest.xlsx, blob SHA eeae4c03d87f524b2a31495860416b44ebb4b296. Generated registry JSON SHA 32217cbeda432187614354d97c8128d928dd080c; correction task mirror SHA c912d97ab8eec3498fcba1136c81d1857cfaaa0a.
+### Excel deadline-column enhancement — verified 2026-12-18
+- The Excel builder now attaches each correction task's due date to its article row and writes an additional column: «مهلت اقدام».
+- The corrected builder changes are in agent/articles_correction_tasks.py and agent/articles_registry_xlsx.py.
+- GitHub Actions run 50254173555 completed successfully (https://github.com/parsasohrab1/i-petro/actions/runs/50254173555).
+- Verified latest workbook exports/articles/latest.xlsx (blob SHA 67fb945ffbb444f1c76e98ec7f378872e2676d72) and registry JSON (SHA c0c7220f53f5ffb31be426241187d7fe5903e0aa); 174 rows, updated 2026-12-18 08:09 UTC.
+- The «مهلت اقدام» column shows WRENG-8084 = 2026-12-25; WRENG-8096 = 2026-12-30; WRENG-8097 = 2026-12-30; HEENG-7366 = 2027-01-01.
