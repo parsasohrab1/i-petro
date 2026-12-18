@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-18T07:50+00:00",
-  "count": 172,
+  "updated": "2026-12-18T11:50+03:30",
+  "count": 174,
   "status_counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
-    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 5,
+    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 8,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
     "ثبت شده و در انتظار داوری": 55,
-    "در انتظار ثبت": 44,
+    "در انتظار ثبت": 42,
     "رد اداری؛ امکان ارسال پس از رفع الزامات": 1,
     "رد سردبیری / عدم تناسب یا اولویت ژورنال": 13,
     "رد شده؛ علت اختصاصی نیازمند بررسی": 3,
-    "رد فنی / نوآوری / اعتبارسنجی ناکافی": 44,
+    "رد فنی / نوآوری / اعتبارسنجی ناکافی": 45,
     "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 4
   },
   "journal_counts": {
@@ -34,7 +34,7 @@
     "Electric Power Systems Research": 2,
     "Biomedical Signal Processing and Control": 1,
     "Fuel (active)": 1,
-    "International Journal of Medical Informatics": 2,
+    "International Journal of Medical Informatics": 3,
     "—": 18,
     "Energy & Buildings": 1,
     "IEEE ISIE 2027 – 36th Symposium on Industrial Electronics": 1,
@@ -66,7 +66,7 @@
     "Journal of Water Resources Planning and Management (complete Sent Back)": 1,
     "QUANTICS 2027 – Quantum Information, Computing, Communications and Simulation": 1,
     "Energy & Buildings (ENB-D-26-10856)": 3,
-    "applied hydrology journal": 1,
+    "Journal of Hydrologic Engineering (ASCE)": 1,
     "Computers and Geosciences": 1,
     "Advanced Engineering Informatics": 11,
     "Journal of Biomedical Informatics": 2,
@@ -115,7 +115,8 @@
     "Computational and Theoretical Chemistry": 1,
     "Journal of Medical Systems OR BMC Medical Informatics and Decision Making": 1,
     "Gas Science and Engineering": 1,
-    "Polymer Testing": 1
+    "Polymer Testing": 1,
+    "Chemical Engineering Research and Design": 1
   },
   "headers": [
     "نام مقاله",
@@ -3589,16 +3590,16 @@
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
       "data_status": "",
       "data_evidence": "insufficient local evidence",
-      "article_status": "در انتظار ثبت",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
       "journal_url": "https://www.editorialmanager.com/JRNWRENG/",
       "performer": "Mohammad Parsa Sohrabi",
       "original_performer": "Mohammad Parsa Sohrabi",
-      "correction_outcome": "blocked on portal action",
-      "portal_action_exact": "User/ASCE login to Edit Sent Back; simulation-only (not field)",
-      "remaining_gaps": "User/ASCE login to Edit Sent Back; simulation-only (not field)",
-      "next_action": "blocked on portal action: User/ASCE login to Edit Sent Back; simulation-only (not field)",
-      "action_owner_stage": "AI agent (Cursor) / sent_back",
-      "last_status_change": "2026-12-11",
+      "correction_outcome": "returned_for_author_corrections: Final reminder dated 2026-12-18; complete in same WRENG-8084 record by 2026-12-25. Detailed correction checklist must be retrieved from portal Correspondence.",
+      "portal_action_exact": "Open existing WRENG-8084 in Submissions Sent Back to Author; retrieve exact requirements from Correspondence; edit and submit same record.",
+      "remaining_gaps": "ASCE portal login/session; exact itemized corrections; final revised files and rebuilt PDF.",
+      "next_action": "FINAL REMINDER: complete same WRENG-8084 Sent Back record by 2026-12-25; retrieve correction checklist in Correspondence. Do not create a duplicate submission.",
+      "action_owner_stage": "AI agent (Cursor) / final_sent_back_reminder",
+      "last_status_change": "2026-12-18",
       "evidence_id": "WRENG-8084",
       "handled": "انجام‌نشده",
       "correction_owner": "AI agent (Cursor)",
@@ -3617,11 +3618,14 @@
       "linked_current_reg": null,
       "sources": [
         "revive_queue",
-        "email"
+        "email",
+        "gmail_reminder_2026-12-18"
       ],
       "pending": [
-        "WRENG-8084: Sent Back corrections → resubmit (WRENG-8084)"
-      ]
+        "WRENG-8084: Final reminder → complete Sent Back corrections in same record by 2026-12-25"
+      ],
+      "correction_deadline": "2026-12-25",
+      "gmail_operational_thread_id": "1a287c9cfea0fb02"
     },
     {
       "id": "s_quantics",
@@ -3839,30 +3843,30 @@
     },
     {
       "id": "adwr-streamflow",
-      "reg": "",
+      "reg": "HEENG-7366",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
-      "journal": "applied hydrology journal",
+      "journal": "Journal of Hydrologic Engineering (ASCE)",
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
       "trl": "",
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
       "data_status": "واقعی",
       "data_evidence": "title/product open-data marker (estimate)",
-      "article_status": "در انتظار ثبت",
-      "journal_url": "https://ascelibrary.org/journal/jhyeff",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/JRNHEENG/",
       "performer": "Mohammad Parsa Sohrabi",
       "original_performer": "Mohammad Parsa Sohrabi",
-      "correction_outcome": null,
-      "portal_action_exact": null,
-      "remaining_gaps": null,
-      "next_action": "تکمیل ثبت / ارسال مجدد",
-      "action_owner_stage": "Mohammad Parsa Sohrabi / reject_remediated_ready_for_portal",
-      "last_status_change": "",
-      "evidence_id": "adwr-streamflow",
+      "correction_outcome": "returned_for_author_corrections: 2026-12-18 reminder confirms HEENG-7366 has been sent back; itemized checklist was not included in reminder; deadline 2027-01-01.",
+      "portal_action_exact": "Open existing HEENG-7366 in Submissions Sent Back to Author; retrieve requirements from Correspondence; edit and resubmit same record.",
+      "remaining_gaps": "ASCE portal login/session; exact correction checklist; current eligible HEENG package must be verified; legacy adwr-jhe-upload pack is superseded and must not be uploaded.",
+      "next_action": "HEENG-7366 Sent Back: retrieve exact correction checklist, correct the same record and submit by 2027-01-01. Do not create a duplicate.",
+      "action_owner_stage": "AI agent (Cursor) / sent_back_reminder",
+      "last_status_change": "2026-12-18",
+      "evidence_id": "HEENG-7366",
       "handled": "انجام‌نشده",
-      "correction_owner": "",
-      "correction_task_id": null,
-      "correction_task_status": null,
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_adwr-streamflow",
+      "correction_task_status": "باز",
       "decision_date": null,
       "decision_class": null,
       "decision_reason": null,
@@ -3876,9 +3880,16 @@
       "linked_current_reg": null,
       "sources": [
         "worklist",
-        "article_registry"
+        "article_registry",
+        "gmail_reminder_2026-12-18",
+        "followup_submission_confirmation_2026-12-12"
       ],
-      "pending": []
+      "pending": [
+        "HEENG-7366: Sent Back corrections → resubmit same record by 2027-01-01"
+      ],
+      "correction_deadline": "2027-01-01",
+      "previous_submission_id": "ADWR-D-26-02170",
+      "gmail_operational_thread_id": "1a287c8fa29147be"
     },
     {
       "id": "CAGEO-D-26-02428",
@@ -7601,6 +7612,103 @@
         "gmail_decision_audit_2026-12-17"
       ],
       "pending": []
+    },
+    {
+      "id": "cherd-reformer-monitoring",
+      "reg": "",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "journal": "Chemical Engineering Research and Design",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/cherd/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "returned_for_author_corrections: Editorial office requires institution email in corresponding-author account, manuscript, and cover letter before processing; one-week deadline from 2026-12-17.",
+      "portal_action_exact": "CHERD Author account → Update my information → add info@petropala.com (personal email may remain as a secondary address); align manuscript and cover-letter corresponding email; rebuild/review and resubmit same submission.",
+      "remaining_gaps": "No manuscript number in the 2026-12-14 confirmation; actual portal update and document revision not performed; confirm exact legal affiliation wording and active address; ensure the prior CEJ rejection is not still active.",
+      "next_action": "Update corresponding-author institutional email and manuscript/cover letter by 2026-12-24, then rebuild and resubmit the existing CHERD record.",
+      "action_owner_stage": "AI agent (Cursor) / pre_review_institutional_email_correction",
+      "last_status_change": "2026-12-18",
+      "evidence_id": "cherd-reformer-monitoring",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_cherd-reformer-monitoring",
+      "correction_task_status": "باز",
+      "decision_date": null,
+      "decision_class": null,
+      "decision_reason": null,
+      "gmail_decision_thread_id": null,
+      "gmail_transfer_thread_id": null,
+      "transfer_recommended": false,
+      "transfer_recommendation_accepted": false,
+      "followup_submission_id": "",
+      "followup_status": "",
+      "followup_date": "",
+      "linked_current_reg": null,
+      "sources": [
+        "email",
+        "gmail_admin_correction_2026-12-17"
+      ],
+      "pending": [
+        "CHERD: update institutional email and manuscript/cover-letter metadata by 2026-12-24"
+      ],
+      "correction_deadline": "2026-12-24",
+      "gmail_operational_thread_id": "1a2847adf061c034"
+    },
+    {
+      "id": "IJMEDI-D-26-07763",
+      "reg": "IJMEDI-D-26-07763",
+      "title": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
+      "journal": "International Journal of Medical Informatics",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
+      "journal_url": "https://www.editorialmanager.com/ijmedi/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "rejected_quality: Editor declined before review; only two passing unit tests, no end-to-end interoperability, data integrity, system performance, usability or real healthcare setting validation; no sufficiently novel technical/methodological contribution.",
+      "portal_action_exact": "Do not accept Elsevier transfer until reconciling same-title GEOEN47915 submission acknowledged 2026-12-12 and confirming both manuscript contents and active status.",
+      "remaining_gaps": "Compare actual IJMI and GEOEN manuscript contents, reconcile possible simultaneous submission/journal mismatch, and establish sufficient end-to-end technical evaluation before any new submission.",
+      "next_action": "HOLD: do not accept transfer or create a new submission until the same-title GEOEN47915 record and manuscript identity are reconciled.",
+      "action_owner_stage": "AI agent (Cursor) / rejected_quality_transfer_hold",
+      "last_status_change": "2026-12-18",
+      "evidence_id": "IJMEDI-D-26-07763",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_IJMEDI-D-26-07763",
+      "correction_task_status": "باز",
+      "decision_date": "2026-12-18",
+      "decision_class": "rejected_quality",
+      "decision_reason": "Editor identified only two passing unit tests and no end-to-end interoperability/data integrity/performance/usability/healthcare deployment validation; novelty and original findings insufficient.",
+      "gmail_decision_thread_id": "1a286fe6bc6a898a",
+      "gmail_transfer_thread_id": "1a286fdad536ad0c",
+      "transfer_recommended": true,
+      "transfer_recommendation_accepted": false,
+      "followup_submission_id": "",
+      "followup_status": "",
+      "followup_date": "",
+      "linked_current_reg": null,
+      "sources": [
+        "email",
+        "gmail_decision_audit_2026-12-18",
+        "transfer_invitation"
+      ],
+      "pending": [
+        "Resolve same-title IJMI / GEOEN47915 overlap and confirm active record before considering transfer"
+      ],
+      "related_same_title_submission_id": "GEOEN47915",
+      "potential_duplicate_conflict": true,
+      "related_record_note": "Same exact title was acknowledged by Journal of Petroleum Science and Engineering as GEOEN47915 on 2026-12-12; IJMI acknowledged receipt 2026-12-14. Distinct content/record status not yet verified."
     }
-  ]
+  ],
+  "registry_update_note": "Updated from verified Gmail events dated 2026-12-17/18. WRENG-8084 and HEENG-7366 corrected from awaiting registration to same-record author corrections; CHERD institutional-email correction added; IJMEDI-D-26-07763 technical rejection recorded with a transfer hold and same-title GEOEN47915 conflict flag. The 55 awaiting-review records remain untouched."
 }
