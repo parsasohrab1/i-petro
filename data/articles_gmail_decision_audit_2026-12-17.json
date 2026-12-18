@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T11:30:00+03:30",
+  "updated": "2026-12-18T12:15:00+03:30",
   "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
@@ -280,6 +280,40 @@
       "action": "Review the suggested destination; transfer invitation has not been accepted.",
       "gmail_decision_thread_id": "1a2771bb3a066577",
       "gmail_transfer_thread_id": "1a2771cd670b45c6"
+    },
+    {
+      "reg": "WRENG-8096",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "date": "2026-12-15",
+      "class": "returned_for_author_corrections",
+      "reason": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "transfer": false,
+      "action": "Do not proceed until the same-title record CMPB-D-26-10842 (currently recorded as awaiting review) and prior rejection IMU-D-26-01039 are reconciled. Preserve existing WRENG-8096 record; only then apply exact author/figure/data-statement corrections if this is the selected exclusive submission.",
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "related_records": [
+        "CMPB-D-26-10842",
+        "IMU-D-26-01039"
+      ],
+      "decision_is_rejection": false
+    },
+    {
+      "reg": "WRENG-8097",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "date": "2026-12-15",
+      "class": "returned_for_author_corrections",
+      "reason": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
+      "transfer": false,
+      "action": "Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission.",
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "gmail_reminder_thread_id": "1a27d78abff2e019",
+      "related_records": [
+        "HEENG-7366",
+        "HEENG-7369",
+        "HYDROL91215"
+      ],
+      "decision_is_rejection": false
     },
     {
       "reg": "BAE-D-26-11187",
@@ -604,7 +638,7 @@
     "TRL values are not raised by this email reconciliation."
   ],
   "builder_status_schema": "editorial_statuses_v2",
-  "registry_note": "50 verified records in the incremental email decision audit; the audit remains incomplete across all matching Gmail threads. Preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission. Operational reminders are tracked separately and do not inflate decision counts.",
+  "registry_note": "52 verified decision/correction records in the incremental audit. This audit remains incomplete across all matching Gmail threads. Operational reminders are separately tracked. Preserve separate statuses for technical/editorial rejection, returned for author corrections, mandatory administrative desk rejection, transfer pending, and transfer completed with follow-up submission.",
   "tasks_schema_version": "transfer_completed_followup_v1",
   "operational_alerts": [
     {
