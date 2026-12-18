@@ -81,3 +81,26 @@ Their repository META records now contain the corresponding-author details suppl
 
 ## Portal access limitation
 No interactive Work/Cloud Browser is attached to the tools available in this conversation. Consequently no Editorial Manager login, account/profile edit, manuscript upload, PDF build/approval, resubmission, transfer acceptance, withdrawal, or final submission has been performed. All portal steps above remain pending until an authorized browser session is connected and the portal confirms the action.
+
+## ASCE WRENG corrections added after full email-thread review — 2026-12-18
+
+### WRENG-8084 — final deadline 2026-12-25
+The 2026-12-10 correction notice (1a2609d08181ad68) requires continuous line numbering, double-spaced single-column layout, a separate Data Availability Statement matching the answer selected in the portal, and an author/affiliation byline on page 1. The 2026-12-18 final reminder (1a287c9cfea0fb02) gives one final week before withdrawal.
+The 2026-12-09 assignment email (1a25ad4af03cbaf0) lists two separate author entries: “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi”, with highly overlapping contribution roles. This may be a duplicated identity entry, but it is not safe to silently merge or delete an author. Verify whether these refer to one person or two distinct contributors before changing the author list/byline or approving the rebuilt PDF.
+
+### WRENG-8096 — deadline 2026-12-30
+A reminder dated 2026-12-16 (1a27d78aa726c319) gives two weeks before withdrawal. The corrections are continuous line numbering, double-spaced single column, Data Availability Statement matching the portal response, exact EM/byline author order, no more than 12 main manuscript figures, and all figures cited in the text must be present. The same title is recorded as CMPB-D-26-10842 (awaiting peer review) and IMU-D-26-01039 (rejected). Because the user excluded the 55 awaiting-peer-review cohort, do not modify CMPB-D-26-10842; compare the WRENG/IMU files, and do not resubmit WRENG until the overlap and journal exclusivity are reconciled.
+
+### WRENG-8097 — deadline 2026-12-30
+The 2026-12-15 correction notice and 2026-12-16 reminder (1a278c927afe11c3, 1a27d78abff2e019) require line numbers, double-spaced single column, a Data Availability Statement consistent with the portal, disclosure of the previous ASCE submission with exact prior manuscript ID, and all figures cited in text. Same exact title is also recorded as HEENG-7366, HEENG-7369 and HYDROL91215. HEENG-7366 was itself Sent Back on 2026-12-18. Compare actual file/version contents and portal status, select a single exclusive host, and do not modify the other current peer-review records (55-item excluded cohort).
+
+### HEENG-7366 — deadline 2027-01-01
+The 2026-12-18 reminder (1a287c8fa29147be) explicitly confirms Sent Back to Author and allows two weeks. It does not disclose itemized corrections; retrieve those from the existing portal Correspondence. The same exact title also appears as HEENG-7369, WRENG-8097 and HYDROL91215. Hold uploads and resubmission until records/files are compared and one exclusive host is selected. The superseded adwr-jhe-upload package must not be used; the newer retargeted-q1/adwr-jhe package targets a different journal.
+
+## Latest source reconciliation and Excel regeneration
+- data/articles_email_status.json updated to include detailed WRENG-8084 / HEENG-7366 Sent Back evidence, plus WRENG-8096 / WRENG-8097 correction evidence.
+- data/articles_worklist.json queue = 19; correction-task mirror = 110.
+- data/articles_correction_tasks.json = 110 tasks; 79 open and 31 closed. Deadlines: WRENG-8084 2026-12-25; WRENG-8096 2026-12-30; WRENG-8097 2026-12-30; HEENG-7366 2027-01-01; CHERD 2026-12-24.
+- Gmail decision/correction audit now contains 54 records. This remains an incremental audit, not a full scan of all matching Gmail threads.
+- Registry rebuild Actions run 50253798450 has completed dependency install and workbook/JSON generation successfully; the commit step was still running at last check. Do not mark the latest Excel/registry commit as complete until that workflow run finishes and the generated files are fetched from main.
+- The 55 awaiting-peer-review records remain excluded and unchanged.
