@@ -93,6 +93,7 @@ HEADERS = [
     "مسئول اصلاح",
     "شناسه تسک",
     "وضعیت تسک",
+    "مهلت اقدام",
 ]
 
 CORRECTION_EXECUTOR = "AI agent (Cursor)"
@@ -1275,6 +1276,7 @@ def row_to_excel_values(row: dict) -> list[str]:
         corr_owner,
         _norm(row.get("correction_task_id")),
         _norm(row.get("correction_task_status")),
+        _norm(row.get("correction_due")),
     ]
 
 
@@ -1327,7 +1329,7 @@ def write_xlsx(
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:{last_col}{max(1, len(rows) + 1)}"
 
-    widths = [42, 26, 36, 26, 12, 34, 32, 24, 36, 34, 28, 16, 22, 12, 22, 22, 12]
+    widths = [42, 26, 36, 26, 12, 34, 32, 24, 36, 34, 28, 16, 22, 12, 22, 22, 12, 16]
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.row_dimensions[1].height = 32
@@ -1447,6 +1449,7 @@ def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
                 "correction_owner": r.get("correction_owner"),
                 "correction_task_id": r.get("correction_task_id"),
                 "correction_task_status": r.get("correction_task_status"),
+                "correction_due": r.get("correction_due"),
                 "decision_date": r.get("decision_date"),
                 "decision_class": r.get("decision_class"),
                 "decision_reason": r.get("decision_reason"),
