@@ -102,5 +102,12 @@ The 2026-12-18 reminder (1a287c8fa29147be) explicitly confirms Sent Back to Auth
 - data/articles_worklist.json queue = 19; correction-task mirror = 110.
 - data/articles_correction_tasks.json = 110 tasks; 79 open and 31 closed. Deadlines: WRENG-8084 2026-12-25; WRENG-8096 2026-12-30; WRENG-8097 2026-12-30; HEENG-7366 2027-01-01; CHERD 2026-12-24.
 - Gmail decision/correction audit now contains 54 records. This remains an incremental audit, not a full scan of all matching Gmail threads.
-- Registry rebuild Actions run 50253798450 has completed dependency install and workbook/JSON generation successfully; the commit step was still running at last check. Do not mark the latest Excel/registry commit as complete until that workflow run finishes and the generated files are fetched from main.
+- Registry rebuild Actions run 50253798450 completed successfully (run URL: https://github.com/parsasohrab1/i-petro/actions/runs/50253798450). It regenerated and committed exports/articles/latest.xlsx, data/articles_registry_rows.json and data/articles_correction_tasks.json. Verified output: 174 rows, updated 2026-12-18 08:07 UTC; workbook exists on main.
 - The 55 awaiting-peer-review records remain excluded and unchanged.
+
+### Verified generated registry snapshot — 2026-12-18 08:07 UTC
+- Total rows: 174.
+- Status counts: 55 awaiting peer review (unchanged); 42 awaiting registration; 9 returned for author corrections; 44 technical/novelty/validation rejections; 13 editorial/scope/priority rejections; 3 unspecified rejections; 1 administrative rejection; 4 transfer offers pending author decision; 1 completed transfer; 2 registered records requiring host change.
+- The 55 awaiting-review records remain untouched; some names in duplicate-conflict notes may refer to those records, but they were not edited.
+- Current correction-task file: 110 total, 79 open, 31 closed. Worklist queue: 19; correction-task mirror: 110.
+- Generated workbook: exports/articles/latest.xlsx, blob SHA eeae4c03d87f524b2a31495860416b44ebb4b296. Generated registry JSON SHA 32217cbeda432187614354d97c8128d928dd080c; correction task mirror SHA c912d97ab8eec3498fcba1136c81d1857cfaaa0a.
