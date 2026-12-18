@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-18T08:00+00:00",
-  "count": 172,
+  "updated": "2026-12-18T12:30+03:30",
+  "count": 174,
   "status_counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
-    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 5,
+    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 7,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
     "ثبت شده و در انتظار داوری": 55,
     "در انتظار ثبت": 44,
@@ -3854,10 +3854,10 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "correction_outcome": "returned_for_author_corrections: Reminder 2026-12-18 confirms the active HEENG-7366 record was sent back; no itemized correction list was included in the reminder. Deadline 2027-01-01.",
       "portal_action_exact": "ASCE Author Main Menu → Submissions Sent Back to Author → existing HEENG-7366 → Correspondence for exact instructions → Edit and submit the same manuscript record.",
-      "remaining_gaps": "Portal login/session required; exact correction checklist not retrieved; superseded ADWR-JHE pack must not be uploaded; use the current Journal of Hydrology Q1 pack only if its status and eligibility are confirmed for HEENG.",
-      "next_action": "Reminder received 2026-12-18; deadline 2027-01-01. Open existing HEENG-7366 Sent Back record, retrieve the exact correction checklist from Correspondence, amend and submit in the same record.",
+      "remaining_gaps": "Portal login/session required; exact correction checklist not retrieved; superseded ADWR-JHE pack must not be uploaded; use the current Journal of Hydrology Q1 pack only if its status and eligibility are confirmed for HEENG. Potential simultaneous exact-title records: HEENG-7369 (confirmed 2026-12-14), WRENG-8097 (Sent Back; 2026-12-14), HYDROL91215 (confirmed 2026-12-14). Exact file identity/current portal statuses not checked.",
+      "next_action": "HOLD: HEENG-7366 is Sent Back (deadline 2027-01-01), but exact-title records HEENG-7369, WRENG-8097 and HYDROL91215 also exist. Compare the submitted files and portal statuses, identify one exclusive host, and only then continue the selected existing record.",
       "action_owner_stage": "AI agent (Cursor) / registered_sent_back_author_corrections",
-      "last_status_change": "",
+      "last_status_change": "2026-12-18",
       "evidence_id": "HEENG-7366",
       "handled": "انجام‌نشده",
       "correction_owner": "AI agent (Cursor)",
@@ -3878,7 +3878,15 @@
         "worklist",
         "article_registry"
       ],
-      "pending": []
+      "pending": [
+        "HEENG-7366: returned for corrections; deadline 2027-01-01; HOLD pending exact-title duplicate reconciliation with HEENG-7369/WRENG-8097/HYDROL91215"
+      ],
+      "potential_duplicate_conflict": true,
+      "related_record_ids": [
+        "HEENG-7369",
+        "WRENG-8097",
+        "HYDROL91215"
+      ]
     },
     {
       "id": "CAGEO-D-26-02428",
@@ -7601,6 +7609,111 @@
         "gmail_decision_audit_2026-12-17"
       ],
       "pending": []
+    },
+    {
+      "id": "wreng-8096",
+      "reg": "WRENG-8096",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "journal": "Journal of Water Resources Planning and Management (ASCE) — Sent Back",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/JRNWRENG/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "Returned before editor assignment (2026-12-15): continuous line numbering; double-spaced single column; Data Availability Statement matching portal form; exact byline/author-list/order match; ≤12 main-manuscript figures; missing called-out figures must be inserted.",
+      "portal_action_exact": "Same WRENG-8096 only, after resolving CMPB-D-26-10842 (awaiting review) and IMU-D-26-01039 (rejected) same-title records.",
+      "remaining_gaps": "Need compare manuscripts; exact author list; figures; metadata; Data Availability Statement; portal status. Do not resubmit until duplicate conflict resolved.",
+      "next_action": "HOLD: WRENG-8096 Sent Back; reconcile duplicate title with CMPB-D-26-10842 and IMU-D-26-01039, then apply exact corrections only if this is selected exclusive journal.",
+      "action_owner_stage": "AI agent (Cursor) / sent_back_pre_editor_corrections_duplicate_hold",
+      "last_status_change": "2026-12-18",
+      "evidence_id": "WRENG-8096",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_WRENG-8096",
+      "correction_task_status": "باز",
+      "decision_date": null,
+      "decision_class": null,
+      "decision_reason": null,
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "gmail_transfer_thread_id": null,
+      "transfer_recommended": null,
+      "transfer_recommendation_accepted": null,
+      "followup_submission_id": null,
+      "followup_status": null,
+      "followup_date": null,
+      "linked_current_reg": null,
+      "sources": [
+        "email",
+        "gmail_correction_notice_2026-12-15"
+      ],
+      "pending": [
+        "WRENG-8096: Sent Back corrections, but hold until CMPB and IMU duplicate records reconciled"
+      ],
+      "potential_duplicate_conflict": true,
+      "related_record_ids": [
+        "CMPB-D-26-10842",
+        "IMU-D-26-01039"
+      ]
+    },
+    {
+      "id": "wreng-8097",
+      "reg": "WRENG-8097",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Water Resources Planning and Management (ASCE) — Sent Back",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/JRNWRENG/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "Returned before editor assignment (2026-12-15): continuous line numbering; double-spaced single column; Data Availability Statement matching portal form; answer Yes to prior ASCE submission and enter exact prior manuscript ID; insert missing figures called out in manuscript. Reminder on 2026-12-16 allows two weeks before withdrawal (deadline 2026-12-30).",
+      "portal_action_exact": "Same WRENG-8097 only after resolving same-title records HEENG-7366, HEENG-7369 and HYDROL91215; if retained, disclose the actual previous ASCE manuscript ID in portal form.",
+      "remaining_gaps": "Actual file comparison and portal statuses across four exact-title records; identify the prior ASCE record requested by WRENG; decide one exclusive host. No upload or resubmission.",
+      "next_action": "HOLD: WRENG-8097 correction deadline 2026-12-30. Resolve exact-title records HEENG-7366, HEENG-7369 and HYDROL91215 and choose one exclusive host before any further upload/approval.",
+      "action_owner_stage": "AI agent (Cursor) / sent_back_duplicate_conflict_hold",
+      "last_status_change": "2026-12-18",
+      "evidence_id": "WRENG-8097",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_WRENG-8097",
+      "correction_task_status": "باز",
+      "decision_date": null,
+      "decision_class": null,
+      "decision_reason": null,
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "gmail_transfer_thread_id": null,
+      "transfer_recommended": null,
+      "transfer_recommendation_accepted": null,
+      "followup_submission_id": null,
+      "followup_status": null,
+      "followup_date": null,
+      "linked_current_reg": null,
+      "sources": [
+        "email",
+        "gmail_correction_notice_2026-12-15",
+        "gmail_reminder_2026-12-16"
+      ],
+      "pending": [
+        "WRENG-8097: Sent Back with deadline 2026-12-30; duplicate-title hold"
+      ],
+      "correction_deadline": "2026-12-30",
+      "gmail_operational_thread_id": "1a27d78abff2e019",
+      "potential_duplicate_conflict": true,
+      "related_record_ids": [
+        "HEENG-7366",
+        "HEENG-7369",
+        "HYDROL91215"
+      ]
     }
-  ]
+  ],
+  "registry_update_note": "Added returned-for-author-correction records WRENG-8096 and WRENG-8097 with exact ASCE notices. Marked the existing HEENG-7366 record with an exact-title four-record conflict hold (HEENG-7366, HEENG-7369, WRENG-8097, HYDROL91215). Existing under-review rows HEENG-7369/HYDROL91215 were not modified; the 55 awaiting-review cohort remains untouched."
 }
