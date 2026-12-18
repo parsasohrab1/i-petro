@@ -1,18 +1,16 @@
 {
-  "updated": "2026-12-18T11:45+03:30",
+  "updated": "2026-12-18T08:00+00:00",
   "source": "articles_daily_correction_sync",
   "rule": "ai_agent_executes_corrections_original_performer_historical",
   "correction_executor": "AI agent (Cursor)",
   "count": 107,
   "open": 76,
   "closed": 31,
-  "created_this_run": 3,
-  "updated_this_run": 1,
+  "created_this_run": 0,
+  "updated_this_run": 79,
   "closed_this_run": 0,
   "reopened_this_run": 0,
-  "created_by_performer": {
-    "AI agent (Cursor)": 3
-  },
+  "created_by_performer": {},
   "tasks": [
     {
       "id": "art_corr_ward-census-advei",
@@ -43,7 +41,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13928",
@@ -74,7 +72,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:00+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CAGEO-D-26-02428",
@@ -105,7 +103,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:50+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02660",
@@ -136,7 +134,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_enb-nox-10855",
@@ -167,7 +165,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_COMCOM-D-26-05668",
@@ -198,7 +196,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_IJMEDI-D-26-07763",
@@ -261,7 +259,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_s_icmhi",
@@ -292,7 +290,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T09:36+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14033",
@@ -323,7 +321,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_MEDIA-D-26-04616",
@@ -354,7 +352,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CR-METHODS-D-26-00833",
@@ -385,7 +383,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JBI-26-4826",
@@ -416,7 +414,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14021",
@@ -447,7 +445,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T11:41+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14101",
@@ -478,7 +476,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:00+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_USER-REG-GRIDGUARD-2026-12-12",
@@ -509,7 +507,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T11:41+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_EPSR-D-26-12783",
@@ -540,7 +538,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T14:24+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CISESI-2026-12-0189",
@@ -571,7 +569,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ASOC-D-26-22354",
@@ -602,7 +600,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_EGYR-D-26-05441",
@@ -633,7 +631,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_jpse-inventory",
@@ -664,7 +662,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_MSSP26-9853",
@@ -695,7 +693,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13719",
@@ -726,7 +724,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13657",
@@ -757,7 +755,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T11:41+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_AIIM-D-26-07903",
@@ -788,7 +786,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JBI-26-4453",
@@ -819,7 +817,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T11:41+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_97692",
@@ -850,7 +848,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_RESS-returned-2026-12-17-1",
@@ -881,7 +879,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ENVSOFT-D-26-04644",
@@ -912,7 +910,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T22:07+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_s_iqim",
@@ -943,7 +941,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:40+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_RESS-returned-2026-12-17-2",
@@ -974,7 +972,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_EGYR-D-26-05440",
@@ -1005,7 +1003,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_hvac-enb",
@@ -1036,7 +1034,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CONENGPRAC-D-26-04646",
@@ -1067,7 +1065,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:00+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14095",
@@ -1098,7 +1096,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_controltune",
@@ -1129,7 +1127,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14751",
@@ -1160,7 +1158,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T14:24+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14089",
@@ -1191,7 +1189,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14006",
@@ -1222,7 +1220,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:34+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_npp-anucene-prior",
@@ -1253,7 +1251,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_hqca-cibm",
@@ -1284,7 +1282,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CIBM-D-26-07889",
@@ -1315,7 +1313,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JMGM-D-26-03651",
@@ -1346,7 +1344,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T14:24+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_hqca-jmgm",
@@ -1377,7 +1375,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JMADE-Incomplete-IPIND",
@@ -1408,7 +1406,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-14005",
@@ -1439,7 +1437,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:34+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JMADE-D-26-08860",
@@ -1470,7 +1468,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ipind",
@@ -1501,7 +1499,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_jimh-batch",
@@ -1532,7 +1530,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ESWA-D-26-47625",
@@ -1563,7 +1561,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_IMU-D-26-01039",
@@ -1594,7 +1592,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JOIM-D-26-01531",
@@ -1625,7 +1623,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CIBM-D-26-08575",
@@ -1656,7 +1654,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_omicsguard",
@@ -1687,7 +1685,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_SAFETY-D-26-05473",
@@ -1718,7 +1716,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_pr-2026-011017",
@@ -1749,7 +1747,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JOIM-D-26-01530",
@@ -1780,7 +1778,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_PSEP-D-26-11513",
@@ -1811,7 +1809,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_CEJ-D-26-67548",
@@ -1842,7 +1840,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_cherd-reformer-monitoring",
@@ -1905,13 +1903,13 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_wreng-8084",
       "article_id": "wreng-8084",
       "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
-      "journal": "Journal of Water Resources Planning and Management (complete Sent Back)",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
       "reg": "WRENG-8084",
       "assignee_name": "AI agent (Cursor)",
       "assignee": "",
@@ -1925,8 +1923,8 @@
       "target_journal": "Journal of Water Resources Planning and Management (ASCE)",
       "pack_path": "`/workspace/leakgraph-upload/برای-ثبت`",
       "evidence_id": "WRENG-8084",
-      "stage": "final_sent_back_reminder",
-      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "stage": "sent_back",
+      "article_status": "در انتظار ثبت",
       "due": "2026-12-25",
       "status": "باز",
       "status_en": "open",
@@ -1936,8 +1934,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T11:45+03:30",
-      "gmail_thread_id": "1a287c9cfea0fb02"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_EGYR-D-26-05442",
@@ -1968,7 +1965,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_NETJOURNAL-D-26-02604",
@@ -1999,7 +1996,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ENB-D-26-10731",
@@ -2030,7 +2027,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JMGM-HQCA",
@@ -2061,7 +2058,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JOCSCI-D-26-03942",
@@ -2092,7 +2089,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:00+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_COMPTC-D-26-03411",
@@ -2123,7 +2120,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_telecare-aiim",
@@ -2154,7 +2151,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_SAFETY-D-26-05467",
@@ -2185,7 +2182,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_GEOEN47720",
@@ -2216,7 +2213,38 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T11:41+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
+    },
+    {
+      "id": "art_corr_adwr-streamflow",
+      "article_id": "adwr-streamflow",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Hydrologic Engineering (ASCE)",
+      "reg": "HEENG-7366",
+      "assignee_name": "AI agent (Cursor)",
+      "assignee": "",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "required_action": "تکمیل اصلاحات و ارسال مجدد در همان پرونده Sent Back",
+      "opened_for": "تکمیل اصلاحات و ارسال مجدد در همان پرونده Sent Back",
+      "next_step": "Reminder received 2026-12-18; deadline 2027-01-01. Open existing HEENG-7366 Sent Back record, retrieve the exact correction checklist from Correspondence, amend and submit in the same record.",
+      "correction_outcome": "returned_for_author_corrections: Reminder 2026-12-18 confirms the active HEENG-7366 record was sent back; no itemized correction list was included in the reminder. Deadline 2027-01-01.",
+      "portal_action_exact": "ASCE Author Main Menu → Submissions Sent Back to Author → existing HEENG-7366 → Correspondence for exact instructions → Edit and submit the same manuscript record.",
+      "remaining_gaps": "Portal login/session required; exact correction checklist not retrieved; superseded ADWR-JHE pack must not be uploaded; use the current Journal of Hydrology Q1 pack only if its status and eligibility are confirmed for HEENG.",
+      "target_journal": "Journal of Hydrologic Engineering (ASCE)",
+      "pack_path": "retargeted-q1/adwr-jhe/برای-ثبت (verify current contents before use)",
+      "evidence_id": "HEENG-7366",
+      "stage": "registered_sent_back_author_corrections",
+      "article_status": "در انتظار ثبت",
+      "due": "2027-01-01",
+      "status": "باز",
+      "status_en": "open",
+      "kind": "submit",
+      "related_record_type": "article",
+      "related_record_id": "adwr-streamflow",
+      "source": "articles_daily_correction_sync",
+      "executed_by": "AI agent (Cursor)",
+      "created": "2026-12-18T11:45+03:30",
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_ADWR-D-26-02170",
@@ -2247,39 +2275,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
-    },
-    {
-      "id": "art_corr_adwr-streamflow",
-      "article_id": "adwr-streamflow",
-      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
-      "journal": "Journal of Hydrologic Engineering (ASCE)",
-      "reg": "HEENG-7366",
-      "assignee_name": "AI agent (Cursor)",
-      "assignee": "",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "required_action": "تکمیل اصلاحات و ارسال مجدد در همان پرونده Sent Back",
-      "opened_for": "تکمیل اصلاحات و ارسال مجدد در همان پرونده Sent Back",
-      "next_step": "Reminder received 2026-12-18; deadline 2027-01-01. Open existing HEENG-7366 Sent Back record, retrieve the exact correction checklist from Correspondence, amend and submit in the same record.",
-      "correction_outcome": "returned_for_author_corrections: Reminder 2026-12-18 confirms the active HEENG-7366 record was sent back; no itemized correction list was included in the reminder. Deadline 2027-01-01.",
-      "portal_action_exact": "ASCE Author Main Menu → Submissions Sent Back to Author → existing HEENG-7366 → Correspondence for exact instructions → Edit and submit the same manuscript record.",
-      "remaining_gaps": "Portal login/session required; exact correction checklist not retrieved; superseded ADWR-JHE pack must not be uploaded; use the current Journal of Hydrology Q1 pack only if its status and eligibility are confirmed for HEENG.",
-      "target_journal": "Journal of Hydrologic Engineering (ASCE)",
-      "pack_path": "retargeted-q1/adwr-jhe/برای-ثبت (verify current contents before use)",
-      "evidence_id": "HEENG-7366",
-      "stage": "sent_back_reminder",
-      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
-      "due": "2027-01-01",
-      "status": "باز",
-      "status_en": "open",
-      "kind": "submit",
-      "related_record_type": "article",
-      "related_record_id": "adwr-streamflow",
-      "source": "manual_gmail_reconciliation_2026-12-18",
-      "executed_by": "AI agent (Cursor)",
-      "created": "2026-12-18T11:45+03:30",
-      "updated": "2026-12-18T11:45+03:30",
-      "gmail_thread_id": "1a287c8fa29147be"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_JGGC-D-26-01308",
@@ -2310,7 +2306,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_IMU-D-26-01040",
@@ -2341,7 +2337,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T14:24+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_damops",
@@ -2372,7 +2368,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00"
+      "updated": "2026-12-18T08:00+00:00"
     },
     {
       "id": "art_corr_hydrology-4687792",
@@ -2403,7 +2399,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2436,7 +2432,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2469,7 +2465,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2536,7 +2532,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2569,7 +2565,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2602,7 +2598,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2635,7 +2631,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-17T21:47+00:00",
       "closed_reason": "no_longer_needs_correction"
     },
@@ -2668,7 +2664,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:36+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2701,7 +2697,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:40+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T08:41+00:00",
       "closed_reason": "article_registered"
     },
@@ -2734,7 +2730,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2767,7 +2763,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2800,7 +2796,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2833,7 +2829,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2866,7 +2862,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -2899,7 +2895,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2932,7 +2928,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -2965,7 +2961,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T21:00+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-17T21:47+00:00",
       "closed_reason": "no_longer_needs_correction"
     },
@@ -2998,7 +2994,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-17T21:47+00:00",
       "closed_reason": "transfer_completed"
     },
@@ -3031,7 +3027,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3064,7 +3060,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T14:24+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-17T21:47+00:00",
       "closed_reason": "no_longer_needs_correction"
     },
@@ -3097,7 +3093,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-17T21:47+00:00",
       "closed_reason": "no_longer_needs_correction"
     },
@@ -3130,7 +3126,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3163,7 +3159,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3196,7 +3192,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -3229,7 +3225,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:36+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3262,7 +3258,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:40+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:36+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3295,7 +3291,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T11:41+00:00",
       "closed_reason": "ثبت توسط کاربر 2026-12-12"
     },
@@ -3328,7 +3324,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -3361,7 +3357,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T08:34+00:00",
       "closed_reason": "article_registered"
     },
@@ -3394,10 +3390,9 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-18T07:50+00:00",
+      "updated": "2026-12-18T08:00+00:00",
       "closed_at": "2026-12-12T09:35+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     }
-  ],
-  "reconciliation_note": "Manual Gmail reconciliation on 2026-12-18: WRENG-8084 final reminder; HEENG-7366 Sent Back reminder; CHERD institutional-email correction request; IJMI-D-26-07763 rejection/transfer hold. These are operationally verified email states, not portal-completed actions."
+  ]
 }
