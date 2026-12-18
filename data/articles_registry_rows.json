@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-18T08:01+00:00",
-  "count": 172,
+  "updated": "2026-12-18T08:04+00:00",
+  "count": 174,
   "status_counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
-    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 5,
+    "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 7,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
     "ثبت شده و در انتظار داوری": 55,
     "در انتظار ثبت": 44,
@@ -17,6 +17,7 @@
     "Geoenergy Science and Engineering": 2,
     "Energy Reports": 3,
     "Reliability Engineering & System Safety": 2,
+    "Journal of Water Resources Planning and Management (ASCE)": 2,
     "Journal of Process Control": 2,
     "International Journal of Greenhouse Gas Control": 2,
     "BMC Health Services Research": 3,
@@ -363,6 +364,50 @@
       "pending": []
     },
     {
+      "id": "wreng-8096",
+      "reg": "WRENG-8096",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "repo_url": "",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/jrnwreng/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "returned_for_author_corrections: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "portal_action_exact": "https://www.editorialmanager.com/JRNWRENG/ → existing WRENG-8096 → Edit Submission → Manuscript Data (exact author/byline match) → upload corrected single-column double-spaced manuscript with line numbers, ≤12 main figures and all called-out figures present, add Data Availability Statement consistent with form → rebuild/inspect PDF. Do not resubmit until CMPB conflict resolved.",
+      "remaining_gaps": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "next_action": "WRENG-8096 is returned and must stay on the same record. Exact fixes: continuous line numbers; double-spaced single column; separate Data Availability Statement matching the portal form; align EM author names/order exactly with manuscript byline; reduce main-manuscript figures to ≤12; embed all called-out figures. However the same title exists as CMPB-D-26-10842 (registry says awaiting review) and IMU-D-26-01039 (rejected). Hold portal resubmission until these records are reconciled and one exclusive host is selected.",
+      "action_owner_stage": "AI agent (Cursor) / author_corrections",
+      "last_status_change": "2026-12-15",
+      "evidence_id": "WRENG-8096",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_WRENG-8096",
+      "correction_task_status": "باز",
+      "decision_date": "2026-12-15",
+      "decision_class": "returned_for_author_corrections",
+      "decision_reason": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching the portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text.",
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "gmail_transfer_thread_id": null,
+      "transfer_recommended": false,
+      "transfer_recommendation_accepted": false,
+      "followup_submission_id": "",
+      "followup_status": "",
+      "followup_date": "",
+      "linked_current_reg": null,
+      "sources": [
+        "worklist",
+        "email",
+        "gmail_decision_audit_2026-12-17"
+      ],
+      "pending": []
+    },
+    {
       "id": "EGYR-D-26-05442",
       "reg": "EGYR-D-26-05442",
       "title": "Previous-Year Hourly Electricity Forecasts the Next Year: Building-Wise Conformal Intervals on One Site of Building Data Genome Project 2",
@@ -404,6 +449,50 @@
         "email",
         "active_ok",
         "worklist",
+        "gmail_decision_audit_2026-12-17"
+      ],
+      "pending": []
+    },
+    {
+      "id": "wreng-8097",
+      "reg": "WRENG-8097",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Water Resources Planning and Management (ASCE)",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "trl": "",
+      "trl_confidence": "unverified",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "واقعی",
+      "data_evidence": "title/product open-data marker (estimate)",
+      "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
+      "journal_url": "https://www.editorialmanager.com/jrnwreng/",
+      "performer": "Mohammad Parsa Sohrabi",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_outcome": "returned_for_author_corrections: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
+      "portal_action_exact": "https://www.editorialmanager.com/JRNWRENG/ → existing WRENG-8097 → Correspondence → Edit submission; select Yes for previous ASCE submission and specify the true previous ASCE manuscript number; add line numbers and Data Availability Statement, double-spaced single-column, provide all figures; then rebuild/inspect same record only after duplicate reconciliation.",
+      "remaining_gaps": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
+      "next_action": "WRENG-8097 reminder dated 2026-12-16 allows two weeks → 2026-12-30. Required: continuous line numbers; double-spaced single column; separate standardized Data Availability Statement matching portal response; answer Yes to prior ASCE submission and enter previous manuscript ID; ensure every called-out figure is present. Same title is also registered as HEENG-7366, HEENG-7369 and HYDROL91215. Do not approve/resubmit until the author identifies one exclusive host and duplicate records are reconciled.",
+      "action_owner_stage": "AI agent (Cursor) / author_corrections",
+      "last_status_change": "2026-12-15",
+      "evidence_id": "WRENG-8097",
+      "handled": "انجام‌نشده",
+      "correction_owner": "AI agent (Cursor)",
+      "correction_task_id": "art_corr_WRENG-8097",
+      "correction_task_status": "باز",
+      "decision_date": "2026-12-15",
+      "decision_class": "returned_for_author_corrections",
+      "decision_reason": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
+      "gmail_decision_thread_id": "1a278c927afe11c3",
+      "gmail_transfer_thread_id": null,
+      "transfer_recommended": false,
+      "transfer_recommendation_accepted": false,
+      "followup_submission_id": "",
+      "followup_status": "",
+      "followup_date": "",
+      "linked_current_reg": null,
+      "sources": [
+        "worklist",
+        "email",
         "gmail_decision_audit_2026-12-17"
       ],
       "pending": []
@@ -3597,8 +3686,8 @@
       "portal_action_exact": "https://www.editorialmanager.com/JRNWRENG/ → Submissions Sent Back to Author → WRENG-8084 → Correspondence → Edit submission; upload corrected DOCX, Build PDF, inspect and approve in same record.",
       "remaining_gaps": "Actual source file and portal session; verify Data Availability answer selection against real data/code sharing; add exact byline/affiliation; reconcile author list contains both 'Mohammad Sohrabi' and 'Mohammad Parsa Sohrabi' in assignment email (possible duplicate identity) before approval.",
       "next_action": "Before the final reminder deadline 2026-12-25, in existing WRENG-8084: add continuous line numbering; use double-spaced single-column format; add a separate Data Availability Statement matching the selected portal response; add a byline (author name and affiliation) on page 1. Then rebuild and inspect the same record's PDF. Do not create a duplicate.",
-      "action_owner_stage": "AI agent (Cursor) / sent_back",
-      "last_status_change": "2026-12-11",
+      "action_owner_stage": "AI agent (Cursor) / author_corrections",
+      "last_status_change": "2026-12-18",
       "evidence_id": "WRENG-8084",
       "handled": "انجام‌نشده",
       "correction_owner": "AI agent (Cursor)",
@@ -3617,6 +3706,7 @@
       "linked_current_reg": null,
       "sources": [
         "revive_queue",
+        "worklist",
         "email"
       ],
       "pending": [
@@ -3856,8 +3946,8 @@
       "portal_action_exact": "ASCE Author Main Menu → Submissions Sent Back to Author → existing HEENG-7366 → Correspondence for exact instructions → Edit and submit the same manuscript record.",
       "remaining_gaps": "Portal login/session required; exact correction checklist not retrieved; superseded ADWR-JHE pack must not be uploaded; use the current Journal of Hydrology Q1 pack only if its status and eligibility are confirmed for HEENG.",
       "next_action": "Reminder received 2026-12-18; deadline 2027-01-01. Open existing HEENG-7366 Sent Back record, retrieve the exact correction checklist from Correspondence, amend and submit in the same record.",
-      "action_owner_stage": "AI agent (Cursor) / registered_sent_back_author_corrections",
-      "last_status_change": "",
+      "action_owner_stage": "AI agent (Cursor) / author_corrections",
+      "last_status_change": "2026-12-18",
       "evidence_id": "HEENG-7366",
       "handled": "انجام‌نشده",
       "correction_owner": "AI agent (Cursor)",
@@ -3876,7 +3966,8 @@
       "linked_current_reg": null,
       "sources": [
         "worklist",
-        "article_registry"
+        "article_registry",
+        "email"
       ],
       "pending": []
     },
@@ -7602,7 +7693,5 @@
       ],
       "pending": []
     }
-  ],
-  "rebuild_requested_at": "2026-12-18T12:50+03:30",
-  "rebuild_reason": "Rebuild after source-of-truth updates to articles_email_status.json, articles_worklist.json, Gmail decision audit, and correction task sync."
+  ]
 }
