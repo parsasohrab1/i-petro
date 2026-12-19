@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-19 ~09:10 Asia/Tehran
 
 ## Merged PRs (status + Excel)
 
@@ -19,7 +19,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
-| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
+| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL `https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit` (overwrite in place; 19 Dec sync blocked) |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
 | `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
 
@@ -49,8 +49,8 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Field | Value |
 |---|---|
 | Title | `iPetro Articles Registry (daily)` |
-| URL | _(pending — Google Drive password on agent desktop)_ |
-| Spreadsheet ID | _(pending)_ |
+| URL | https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit?gid=917629631#gid=917629631 |
+| Spreadsheet ID | `1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE` |
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
 
@@ -67,12 +67,23 @@ Board: store `internal/portal-mutate-status-dec12.md`
 | pending | 11 JMGM HQCA Incomplete |
 | skipped | 13 EGYR (not approved) |
 
+## Daily run 2026-12-19
+
+- Gmail: 61 verified messages ingested; no journal mail on 19 Dec before 05:31 UTC. Watermarks written.
+- New 18 Dec rejects: GEOEN47914–47922; IJMEDI-D-26-07707 desk reject; JGSE-D-26-02603 novelty reject confirmed.
+- 18 Dec transfers confirmed and left Sent Back / not submitted: NED, RINENG, EAAI, IBMED, CMPB Update, MEEGID, PMEDR, JLP, Computer Networks, ACAGS. **Not approved.**
+- Portal scrape: computer use did not start (model usage limit). Snapshot remains 12 Dec.
+- Excel overwritten: `exports/articles/latest.xlsx` (174 rows).
+- Google Sheet not overwritten this run. Same spreadsheet ID; no second copy.
+- Correction tasks: open 74, closed 37; created `art_corr_GEOEN47915`; closed 8 transferred rows; reopened JGSE and GEOEN47914.
+
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
-- JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
+- Do not complete/approve 18 Dec destination transfers without explicit confirmation
+- ASCE / JRNWRENG username+password once on desktop (WRENG-8084 / 8096 / 8097, HEENG-7366)
+- Google Drive / desktop browser so the existing Sheet can be overwritten in place — never paste passwords in chat
+- JMGM HQCA Authors/Ringgold complete (item 11)
+- JGGC-D-26-01308: no mail after 12 Dec support reply; do not Submit ControlTune again (`JPROCONT-D-26-01403` already exists)
 
 ## Safety
 
