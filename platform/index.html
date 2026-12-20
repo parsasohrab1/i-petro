@@ -496,11 +496,12 @@ async function loadMind(){ // owner: re-read every member's MindScope and IQ res
   mergeTests("allMind", mind); mergeTests("allIq", iq); watchMemberTests(); render();
 }
 async function artFormDownload(vid,kind){ try{
-  const d=await S.db.doc(`settings/${kind==="ms"?"artms":"artform"}_${vid}`).get(); if(!d.exists) throw new Error("missing");
+  const d=await S.db.doc(`settings/${kind==="ms"?"artms":"artform"}_${vid}`).get();
+  if(!d.exists) throw new Error("فایل در پایگاه داده ثبت نشده است؛ مدیر باید نسخه Word را بارگذاری کند.");
   const {b64,filename}=d.data(), bin=atob(b64), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const blob=new Blob([u8],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
-  if(S.downloads) await S.downloads.save({filename,data:blob}); else { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); }
-}catch(e){ if(!e||e.code!=="declined") toast("دریافت فرم انجام نشد."); } }
+  await saveBlobFile(filename||("article-form-"+vid+".docx"),blob);
+}catch(e){ if(!e||e.code!=="declined") toast("دریافت فرم انجام نشد: "+(e.message||"")); } }
 async function save(path, data, okMsg="ذخیره شد"){
   if(!S.db){ toast("اتصال به پایگاه داده برقرار نیست."); return false; }
   try{ await S.db.doc(path).set(data); try{ actPush("act", String(path).split("/")[0]); }catch(_a){} toast(okMsg); return true; }
@@ -5157,32 +5158,37 @@ const msBtn = a => {
   
   return S.downloads ? `<button class="btn sm sig" data-act="art-ms" data-id="${esc(a.id)}" title="متن کامل مقاله (Word)">منو اسکریپت (Word)</button>${statusText}` : "";
 };
+async function saveBlobFile(filename,blob){
+  try{
+    if(S.downloads){await S.downloads.save({filename,data:blob});return true;}
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),12000);return true;
+  }catch(e){if(!e||e.code!=="declined")toast("دریافت فایل انجام نشد: "+(e.message||""));return false;}
+}
 async function downloadMs(id){
-  if(!S.downloads){ toast("دریافت فایل فقط داخل claude.ai فعال است."); return; }
   const m=msOf(id); if(!m) return;
-  try{ await S.downloads.save({filename:`${id.replace(/^s_/,"")}-manuscript.docx`,data:new Blob([await buildPropDocx(m)],{type:ABS_DOCX})}); }
-  catch(err){ if(!err||err.code!=="declined"){ toast("ساخت یا دریافت فایل Word منو اسکریپت انجام نشد."); console.error(err); } }
+  await saveBlobFile(`${id.replace(/^s_/,"")}-manuscript.docx`,new Blob([await buildPropDocx(m)],{type:ABS_DOCX}));
 }
 const absFile = id => `${id.replace(/^s_/,"")}-abstract.docx`;
 async function downloadAbstract(id){
-  if(!S.downloads){ toast("دریافت فایل فقط داخل claude.ai فعال است."); return; }
   const v=artAll().find(x=>x.id===id), a=absOf(id); if(!v||!a) return;
-  try{ await S.downloads.save({filename:absFile(id),data:new Blob([await buildAbstractDocx(v,a)],{type:ABS_DOCX})}); }
-  catch(err){ if(!err||err.code!=="declined"){ toast("ساخت یا دریافت فایل Word انجام نشد."); console.error(err); } }
+  await saveBlobFile(absFile(id),new Blob([await buildAbstractDocx(v,a)],{type:ABS_DOCX}));
 }
 async function downloadMyAbstracts(){
-  if(!S.downloads){ toast("دریافت فایل فقط داخل claude.ai فعال است."); return; }
-  try{ const ids=[...new Set(areaTasks("articles").map(t=>t.venue).filter(v=>v&&absOf(v)))], files=[];
+  try{
+    const ids=[...new Set(areaTasks("articles").map(t=>t.venue).filter(v=>v&&absOf(v)))], files=[];
     for(const v of artAll().filter(x=>ids.includes(x.id))) files.push({name:absFile(v.id),data:await buildAbstractDocx(v,absOf(v.id))});
-    if(!files.length){ toast("برای تسک‌های شما چکیده‌ای آماده نیست."); return; }
-    await S.downloads.save({filename:`ppt-my-abstracts-${today()}.zip`,data:new Blob([await zipStore(files)],{type:"application/zip"})}); }
-  catch(err){ if(!err||err.code!=="declined"){ toast("ساخت فایل ZIP انجام نشد."); console.error(err); } }
+    if(!files.length){toast("برای تسک‌های شما چکیده‌ای آماده نیست.");return;}
+    await saveBlobFile(`ppt-my-abstracts-${today()}.zip`,new Blob([await zipStore(files)],{type:"application/zip"}));
+  }catch(err){toast("ساخت فایل ZIP انجام نشد: "+(err.message||""));console.error(err);}
 }
 async function downloadAllAbstracts(){
-  if(!S.downloads){ toast("دریافت فایل فقط داخل claude.ai فعال است."); return; }
-  try{ const files=[]; for(const v of artAll().filter(x=>absOf(x.id))) files.push({name:absFile(v.id),data:await buildAbstractDocx(v,absOf(v.id))});
-    await S.downloads.save({filename:`ppt-abstracts-${today()}.zip`,data:new Blob([await zipStore(files)],{type:"application/zip"})}); }
-  catch(err){ if(!err||err.code!=="declined"){ toast("ساخت فایل ZIP انجام نشد."); console.error(err); } }
+  try{
+    const files=[]; for(const v of artAll().filter(x=>absOf(x.id))) files.push({name:absFile(v.id),data:await buildAbstractDocx(v,absOf(v.id))});
+    if(!files.length){toast("چکیده‌ای برای بسته‌بندی وجود ندارد.");return;}
+    await saveBlobFile(`ppt-abstracts-${today()}.zip`,new Blob([await zipStore(files)],{type:"application/zip"}));
+  }catch(err){toast("ساخت فایل ZIP انجام نشد: "+(err.message||""));console.error(err);}
 }
 function artCredForm(a){
   const c=(S.portal||{})[a.id]||{};
