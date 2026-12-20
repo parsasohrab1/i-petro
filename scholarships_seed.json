@@ -2062,6 +2062,53 @@
       "note": "[Update Dec 16–19, 2026]: Application confirmation email Dec 16, 10:45 UTC (msg 1a27e74d92c2c512) for PhD in Information Systems and Artificial Intelligence at ERIM. Portal: https://www.rsm.nl/applicant-portal. Monitor progress / contact details there.",
       "status0": "applied",
       "contact_date": "2026-12-16"
+    },
+    {
+      "id": "sch_young_myoung_ko",
+      "name": "PhD inquiry - Young Myoung Ko (POSTECH)",
+      "country": "کره‌ی جنوبی",
+      "region": "other",
+      "uni": "POSTECH",
+      "levels": [
+        "phd"
+      ],
+      "field": "Calibrated uncertainty for industrial machine learning / drilling engineering",
+      "support": "To be determined",
+      "deadline": "",
+      "deadline_note": "",
+      "url": "",
+      "source": "Gmail extract",
+      "ai_relevant": true,
+      "note": "[Update Dec 19–20, 2026]: Lab declined Dec 20, 02:16 UTC (msg 1a2913c30f305dc8). 2027 cohort already confirmed; no additional funding for more students. Portal application not indicated.",
+      "origin": "gmail_2026_12",
+      "contact_date": "2026-12-20",
+      "professor_email": "youngko@postech.ac.kr",
+      "gmail_link": "https://mail.google.com/mail/u/0/#all/1a2913c30f305dc8",
+      "visible": true,
+      "status0": "skipped"
+    },
+    {
+      "id": "ucl_dtep",
+      "name": "UCL-led Doctoral Training Entities and Partnerships (DTEP)",
+      "country": "بریتانیا",
+      "region": "uk",
+      "uni": "University College London",
+      "levels": [
+        "phd"
+      ],
+      "field": "Doctoral Training Entities and Partnerships (UCL-led)",
+      "support": "Per individual DTE/DTP studentship",
+      "deadline": "",
+      "deadline_note": "Portal registration completed; programme deadlines vary by DTE/DTP",
+      "url": "https://ucl.smapply.io/",
+      "source": "Gmail extract",
+      "ai_relevant": true,
+      "note": "[Update Dec 19–20, 2026]: SurveyMonkey Apply registration completed Dec 19 (~09:27–09:28 UTC; msgs 1a28da1082067164 / 1a28da1945a61fd0). Applicant portal: https://ucl.smapply.io/. Complete programme application(s) in portal; distinct from ucl_dla seed row.",
+      "origin": "gmail_2026_12",
+      "contact_date": "2026-12-19",
+      "gmail_link": "https://mail.google.com/mail/u/0/#all/1a28da1945a61fd0",
+      "visible": true,
+      "status0": "applied"
     }
   ],
   "_us_exclusion_note": "US scholarships remain excluded from this dashboard. Iran remains under full US entry restriction (Presidential Proclamation 10998, 'Suspension of Entry of Immigrants and Nonimmigrants from Certain Countries'). This restriction affects F-1 student visas and J-1 exchange visas for Iranian nationals. Verified as of November 8, 2026 (Tehran time). US-based scholarships/PhD positions are flagged as visible=false when present in the data. Papers and article submissions to US journals and conferences remain completely unaffected by this policy."
