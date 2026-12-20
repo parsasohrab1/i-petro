@@ -2314,7 +2314,13 @@ function taskCard(t){
 }
 VIEWS["bpms.board"] = () => {
   const sp=activeSprint();
-  if(!sp) return `<div class="banner">اسپرینت فعالی وجود ندارد. تخته‌ی اسکرام کار اسپرینت جاری را نشان می‌دهد.</div><p class="note">ابتدا از «بک‌لاگ و برنامه‌ریزی» آیتم‌ها را برآورد کنید، سپس در «اسپرینت‌ها» یک اسپرینت بسازید و شروع کنید.</p>`+(canSprint()?`<button class="btn sig" data-act="sprint-new">ساخت اسپرینت</button> `:"")+`<button class="btn ghost" data-act="goto" data-mod="bpms" data-sub="backlog">رفتن به بک‌لاگ</button>`;
+  if(!sp){
+    const backlog=S.tasks.filter(t=>!t.sprint&&!isDone(t)).sort((a,b)=>(PRI_RANK[a.priority]??1)-(PRI_RANK[b.priority]??1)).slice(0,8);
+    return '<h2>تخته اسکرام · آماده‌سازی اسپرینت</h2><div class="banner">در حال حاضر اسپرینت فعالی وجود ندارد؛ '+faNum(S.tasks.filter(t=>!t.sprint&&!isDone(t)).length)+' تسک باز در بک‌لاگ قابل برنامه‌ریزی است.</div>'+
+      '<div class="toolbar">'+(canSprint()?'<button class="btn sig" data-act="sprint-new">۱. ساخت اسپرینت</button>':"")+'<button class="btn ghost" data-act="goto" data-mod="bpms" data-sub="backlog">۲. بازکردن بک‌لاگ و تخصیص تسک‌ها</button><button class="btn ghost" data-act="goto" data-mod="bpms" data-sub="sprints">مدیریت اسپرینت‌ها</button></div>'+
+      '<h3>نمونه تسک‌های آماده برنامه‌ریزی</h3>'+(backlog.length?taskTable(backlog):'<p class="empty">بک‌لاگ خالی است؛ ابتدا از «تعریف تسک» کارهای قابل تحویل را ثبت کنید.</p>')+
+      '<p class="note">پس از ساخت اسپرینت، تسک‌ها را از بک‌لاگ به آن منتقل کنید و سپس اسپرینت را شروع کنید. هیچ تسکی بدون انتخاب مدیر به اسپرینت منتقل نمی‌شود.</p>';
+  }
   const all=sprintTasks(sp.id), list=all.filter(t=>(!S.boardMine||t.assignee===S.me.id)&&match(t.title,memberName(t.assignee)));
   const total=sumPts(all), done=sumPts(all.filter(isDone)), left=Math.max(0,daysBetween(today(),sp.end));
   const doing={}; all.filter(t=>t.status==="doing").forEach(t=>doing[t.assignee]=(doing[t.assignee]||0)+1);
@@ -2376,10 +2382,10 @@ function retroForm(id){
    onSave:v=>{ const {id:_i,...rec}=sp; return save(`sprints/${id}`,{...rec,retro:{...v,by:S.me.id,at:nowIso()}},"بازنگری ثبت شد"); }});
 }
 VIEWS["bpms.sprints"] = () => {
-  const list=[...S.sprints].sort((a,b)=>(b.start||"").localeCompare(a.start||"")), closed=closedSprints(), vel=avgVelocity();
+  const list=[...S.sprints].sort((a,b)=>(b.start||"").localeCompare(a.start||"")), closed=closedSprints(), vel=avgVelocity(), backlog=S.tasks.filter(t=>!t.sprint&&!isDone(t));
   const max=Math.max(1,...closed.map(x=>Number(x.completed)||0));
   return `<p class="note">اسپرینت یک بازه‌ی زمانی ثابت (معمولاً دو هفته) با هدف مشخص است. چرخه: برنامه‌ریزی ← اجرا با Daily Scrum ← بستن ← بازنگری.</p>`+
-  `<div class="toolbar">${canSprint()?'<button class="btn sig" data-act="sprint-new">ساخت اسپرینت</button>':'<span class="meta">ساخت و شروع اسپرینت با مدیر تیم یا مدیر سامانه است.</span>'}</div>`+
+  `<div class="toolbar">${canSprint()?'<button class="btn sig" data-act="sprint-new">ساخت اسپرینت</button>':'<span class="meta">ساخت و شروع اسپرینت با مدیر تیم یا مدیر سامانه است.</span>'}<button class="btn ghost" data-act="goto" data-mod="bpms" data-sub="backlog">مشاهده بک‌لاگ (${faNum(backlog.length)})</button></div>`+
   kpis([["اسپرینت‌ها",faNum(list.length)],["بسته‌شده",faNum(closed.length)],["میانگین سرعت (Velocity)",vel==null?"—":faNum(vel)],["اسپرینت فعال",activeSprint()?activeSprint().name:"—"]])+
   (closed.length?`<h3>سرعت تیم (امتیاز انجام‌شده در هر اسپرینت)</h3><div class="card">${closed.map(x=>`<div class="row"><span style="width:110px">${esc(x.name)}</span><span style="height:12px;background:var(--brand);border-radius:2px;width:${Math.round(100*(Number(x.completed)||0)/max)}%;max-width:60%"></span><b class="mono">${faNum(Number(x.completed)||0)}</b><span class="meta">از ${faNum(Number(x.final_total)||0)}</span></div>`).join("")}</div>`:"")+
   table(["اسپرینت","بازه","هدف","وضعیت","متعهد / انجام‌شده","بازنگری",""], list.map(x=>{const ts=sprintTasks(x.id), c=x.status==="closed"?`${faNum(x.final_total||0)} / ${faNum(x.completed||0)}`:`${faNum(x.committed!=null?x.committed:sumPts(ts))} / ${faNum(sumPts(ts.filter(isDone)))}`;
