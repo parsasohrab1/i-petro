@@ -5814,12 +5814,24 @@ const contentBrandKey = value => {
 const contentCalendarItems = data => {
   if(Array.isArray(data)) return data;
   if(!data||typeof data!=="object") return [];
-  for(const key of ["items","rows","entries","calendar","content","records"]) if(Array.isArray(data[key])) return data[key];
-  if(Array.isArray(data.values)&&data.values.length>1){
+  let rows=null;
+  for(const key of ["items","rows","entries","calendar","content","records"]) if(Array.isArray(data[key])){rows=data[key];break;}
+  if(!rows&&Array.isArray(data.values)&&data.values.length>1){
     const headers=data.values[0].map(x=>String(x||"").trim().toLowerCase());
-    return data.values.slice(1).filter(row=>row.some(Boolean)).map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]??""])));
+    rows=data.values.slice(1).filter(row=>row.some(Boolean)).map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]??""])));
   }
-  return [];
+  if(!rows) return [];
+  const aliases={id:["شناسه","کد"],brand:["برند","نام برند"],title:["عنوان","عنوان محتوا","موضوع","نام محتوا"],desc:["شرح","توضیحات","توضیح"],date:["تاریخ","تاریخ انتشار","تاریخ برنامه"],format:["قالب","فرمت","نوع محتوا"],cat:["دسته","دسته‌بندی","موضوع"],day:["روز"],resp:["مسئول","مسئول پیشنهادی"],rec:["مسئول ضبط"]};
+  return rows.map(row=>{
+    const out={...row};
+    for(const [key,names] of Object.entries(aliases)){
+      if(out[key]!=null&&out[key]!=="") continue;
+      const found=Object.keys(row).find(k=>names.includes(String(k).trim()));
+      if(found) out[key]=row[found];
+    }
+    out.brand=contentBrandKey(out.brand);
+    return out;
+  });
 };
 const CONTENT_FORMATS = {video:"ویدیو",reel:"ریلز / کوتاه",post:"پست",story:"استوری",article:"مقاله / بلاگ",other:"سایر"};
 const ccItem = t => (S.cc||[]).find(i=>"cc_"+i.id===t.asg_key);
