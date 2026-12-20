@@ -9,14 +9,14 @@
   "sync_mode": "browser_overwrite_in_place",
   "source_xlsx": "exports/articles/latest.xlsx",
   "owner_email": "oil.ms.sohrabi@gmail.com",
-  "note": "Daily tracker 2026-12-19 regenerated exports/articles/latest.xlsx in place. External Google Sheet was not overwritten: Drive connector disabled and computer-use browser unavailable. Do not create a second spreadsheet.",
+  "note": "Daily tracker 2026-12-20 regenerated exports/articles/latest.xlsx in place. External Google Sheet was not overwritten: desktop Google session signed out. Do not create a second spreadsheet.",
   "target_gid": 917629631,
   "last_audit_date": "2026-12-19",
   "last_audit_record_count": 68,
   "latest_import_file": "exports/articles/gmail_decision_audit_2026-12-17.csv",
   "internal_workbook": "exports/articles/latest.xlsx",
-  "live_sync_status": "blocked_drive_connector_and_computer_use_unavailable_2026-12-19",
-  "external_live_sync_status": "blocked_drive_connector_and_computer_use_unavailable_2026-12-19",
+  "live_sync_status": "blocked_google_signin_required_2026-12-20",
+  "external_live_sync_status": "blocked_google_signin_required_2026-12-20",
   "csv_fields": [
     "reg",
     "title",
@@ -34,5 +34,6 @@
     "followup_status",
     "followup_date",
     "followup_email_thread_id"
-  ]
+  ],
+  "last_internal_rebuild": "2026-12-20"
 }

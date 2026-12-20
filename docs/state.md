@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-20 ~06:15 UTC (daily tracker)
 
 ## Merged PRs (status + Excel)
 
@@ -19,7 +19,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
-| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
+| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
 | `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
 
@@ -49,8 +49,8 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Field | Value |
 |---|---|
 | Title | `iPetro Articles Registry (daily)` |
-| URL | _(pending — Google Drive password on agent desktop)_ |
-| Spreadsheet ID | _(pending)_ |
+| URL | https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit |
+| Spreadsheet ID | `1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE` |
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
 
@@ -69,16 +69,17 @@ Board: store `internal/portal-mutate-status-dec12.md`
 
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
+- Portal 20 Dec: **JGGC-D-26-01308** is Completed - Withdrawn (status date 12 Dec). **JPROCONT-D-26-01403** is With Editor. Do not submit another JPC copy.
+- ASCE / JRNWRENG username+password once on desktop (item 12); WRENG-8084 approval reminder 19 Dec
+- Google Sheet overwrite needs a signed-in Google session on the desktop — never paste the password in chat
 - JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
+- 20 Dec Gmail rejects needing user path choice: HYDROL90703, JFUE-D-26-16198, EPSR-D-26-12785, APEN-D-26-32360, COMPHY-D-26-01713, NETJOURNAL-D-26-02677
 
 ## Safety
 
 - Never store portal/Google passwords in git
 - Daily run is read-only on portals unless a mutate is pre-approved for that article
-- **Never dual-submit ControlTune to JPC while JGGC-01308 is still live**
+- **Never dual-submit ControlTune.** JGGC-01308 is withdrawn; JPC-01403 is already With Editor.
 
 ## Articles registry — 2026-12-12 15:11 Asia/Tehran
 

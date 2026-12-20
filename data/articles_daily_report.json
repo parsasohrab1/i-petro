@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-19T05:38+00:00",
+  "updated": "2026-12-20T05:50+00:00",
   "gmail_account": "oil.ms.sohrabi@gmail.com",
   "audit_lock": false,
   "audit_branch": "cursor/articles-status-audit-dec12-3507",
   "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window",
-  "gmail_new_messages": 61,
+  "gmail_new_messages": 44,
   "gmail_queries_sample": [
     {
       "reg": "97649",
@@ -32,7 +32,7 @@
       "window": "full_history"
     }
   ],
-  "known_regs": 152,
+  "known_regs": 168,
   "worklist_annotations": 0,
   "reconciled_count": 19,
   "needs_remediation": 1,
@@ -232,11 +232,11 @@
     "gmail_history_policy=full_mailbox_per_reg_no_fixed_window",
     "audit_owned_paths_readonly=True",
     "audit_revive_queue_items=28",
-    "gmail overlay new messages: 61",
+    "gmail overlay new messages: 0",
     "reconciled articles: 19",
-    "known_regs_for_full_history_queries: 152",
+    "known_regs_for_full_history_queries: 168",
     "remediation/revival jobs queued: 39",
-    "excel_registry rows=174 path=exports/articles/latest.xlsx",
+    "excel_registry rows=175 path=exports/articles/latest.xlsx",
     "correction_tasks open=74 created=1 by_performer={'AI agent (Cursor)': 1}"
   ],
   "articles_needing_attention": [
@@ -410,7 +410,7 @@
       "product": "leakgraph-upload",
       "host": "Journal of Water Resources Planning and Management (ASCE)",
       "portal": "https://www.editorialmanager.com/JRNWRENG/",
-      "email_stage": "author_corrections",
+      "email_stage": "pdf_approval_needed",
       "email_bucket": "doing",
       "reject_reason": "",
       "registration_status": null,
@@ -419,7 +419,7 @@
       "revival_path": {
         "kind": "scientific_upgrade_trl5",
         "label_fa": "افزایش دانش فنی تا TRL5 و ثبت جدید",
-        "reject_reason": "Final reminder. Exact corrections from 2026-12-10: continuous line numbering; double-spaced single-column layout; add separate Data Availability Statement matching portal question; add author+affiliation byline to page 1. Final reminder on 2026-12-18 gives one week; deadline 2026-12-25. The 2026-12-09 assignment email lists both 'Mohammad Sohrabi' and 'Mohammad Parsa Sohrabi' as separate author/contributor entries; verify whether this is duplicate self-identity before approval.",
+        "reject_reason": "PDF approval needed — human only.",
         "suggested_journal": "Journal of Water Resources Planning and Management (ASCE)",
         "also_trl5": true,
         "audit_revive_path": null,
@@ -473,7 +473,7 @@
       "revival_path": {
         "kind": "journal_change",
         "label_fa": "تغییر ژورنال",
-        "reject_reason": "Returned before editor assignment on 2026-12-15. Requirements: continuous line numbering; double-spaced single-column layout; separate Data Availability Statement matching portal response; answer Yes to prior ASCE submission and enter previous manuscript ID; embed all called-out figures. Sent Back reminder 2026-12-16 gives two weeks before withdrawal; deadline 2026-12-30. Same title also registered as HEENG-7366, HEENG-7369 and HYDROL91215; do not resubmit until a single exclusive host is select",
+        "reject_reason": "Author corrections reminder; not a rejection.",
         "suggested_journal": "Journal of Water Resources Planning and Management (ASCE)",
         "also_trl5": false,
         "audit_revive_path": null,
@@ -529,19 +529,19 @@
     "enb-nox-10855"
   ],
   "excel_registry": {
-    "updated": "2026-12-19T05:38+00:00",
-    "count": 174,
+    "updated": "2026-12-20T05:50+00:00",
+    "count": 175,
     "status_counts": {
-      "ثبت شده و در انتظار داوری": 43,
+      "ثبت شده و در انتظار داوری": 42,
       "در انتظار ثبت": 42,
       "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-      "رد فنی / نوآوری / اعتبارسنجی ناکافی": 41,
+      "رد فنی / نوآوری / اعتبارسنجی ناکافی": 40,
       "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 9,
       "رد اداری؛ امکان ارسال پس از رفع الزامات": 0,
-      "رد سردبیری / عدم تناسب یا اولویت ژورنال": 12,
+      "رد سردبیری / عدم تناسب یا اولویت ژورنال": 13,
       "رد شده؛ علت اختصاصی نیازمند بررسی": 10,
-      "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 3,
-      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 12
+      "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 2,
+      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 15
     },
     "journal_counts": {
       "Computers and Geosciences": 1,
@@ -552,8 +552,11 @@
       "Nuclear Engineering and Technology": 2,
       "Building and Environment": 2,
       "Journal of Integrative Medicine": 2,
+      "Safety Science": 2,
       "Process Safety and Environmental Protection": 1,
       "International Journal of Medical Informatics": 2,
+      "Polymer Testing": 1,
+      "Computational and Theoretical Chemistry": 1,
       "Energy Reports": 3,
       "Reliability Engineering & System Safety": 2,
       "Journal of Water Resources Planning and Management (ASCE)": 3,
@@ -563,15 +566,14 @@
       "BMC Health Services Research": 3,
       "Engineering Applications of Artificial Intelligence": 1,
       "BMC Genomics": 2,
-      "Fuel": 1,
+      "IEEE Access": 3,
+      "Electric Power Systems Research": 2,
+      "Fuel": 2,
       "International Journal of Infectious Diseases": 4,
-      "Journal of Hydrology": 2,
       "Computer Methods and Programs in Biomedicine": 3,
       "IEEE JSTARS": 1,
-      "Electric Power Systems Research": 2,
       "Biomedical Signal Processing and Control": 1,
-      "Fuel (active)": 1,
-      "—": 18,
+      "—": 19,
       "IEEE ISIE 2027 – 36th Symposium on Industrial Electronics": 1,
       "Artificial Intelligence In Medicine": 1,
       "SPE Offshore Europe Conference & Exhibition 2027": 1,
@@ -603,7 +605,6 @@
       "Advanced Engineering Informatics": 11,
       "Journal of Biomedical Informatics": 2,
       "Environmental Modelling & Software": 3,
-      "Safety Science": 2,
       "Journal of Computational Science": 1,
       "Advances in Water Resources": 1,
       "Informatics in Medicine Unlocked": 2,
@@ -616,7 +617,6 @@
       "Medical Image Analysis": 1,
       "Cell Reports Methods": 1,
       "Briefings in Bioinformatics": 1,
-      "IEEE Access": 3,
       "Computing in Science and Engineering (IEEE)": 1,
       "Applied Soft Computing": 1,
       "Journal of Pipeline Science and Engineering": 1,
@@ -632,6 +632,7 @@
       "Control Engineering Practice": 1,
       "Annals of Nuclear Energy OR Progress in Nuclear Energy OR Nuclear Engineering and Design (only after proper MS — not current NED title-page draft)": 1,
       "Computers in Biology and Medicine": 2,
+      "Journal of Hydrology": 2,
       "Materials & Design": 1,
       "International Journal of Pharmaceutics (Subscription track) — avoid Gold-OA APC unless intended": 1,
       "health informatics / medical AI hosts per worklist": 1,
@@ -641,27 +642,25 @@
       "Journal of Proteome Research": 1,
       "Journal of Controlled Release": 1,
       "Chemical Engineering Journal": 1,
-      "Computational and Theoretical Chemistry": 1,
-      "Journal of Medical Systems OR BMC Medical Informatics and Decision Making": 1,
-      "Polymer Testing": 1
+      "Journal of Medical Systems OR BMC Medical Informatics and Decision Making": 1
     },
     "latest_xlsx": "exports/articles/latest.xlsx",
     "rows_json": "data/articles_registry_rows.json",
     "export_dir": "exports/articles",
     "correction_tasks": {
       "path": "data/articles_correction_tasks.json",
-      "count": 111,
+      "count": 114,
       "open": 74,
-      "closed": 37,
+      "closed": 40,
       "created_this_run": 1,
       "updated_this_run": 74,
-      "closed_this_run": 8,
-      "reopened_this_run": 2,
+      "closed_this_run": 2,
+      "reopened_this_run": 0,
       "created_by_performer": {
         "AI agent (Cursor)": 1
       },
       "worklist_synced": true,
-      "platform_exports": 74
+      "platform_exports": 1
     }
   },
   "google_sheet": {
@@ -672,29 +671,29 @@
     "note": "Daily Automation must overwrite this spreadsheet in place from exports/articles/latest.xlsx (same sheets/columns). No new Sheet versions."
   },
   "full_daily_summary": {
-    "updated": "2026-12-19T05:38+00:00",
+    "updated": "2026-12-20T05:50+00:00",
     "status_counts": {
-      "ثبت شده و در انتظار داوری": 43,
+      "ثبت شده و در انتظار داوری": 42,
       "در انتظار ثبت": 42,
       "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-      "رد فنی / نوآوری / اعتبارسنجی ناکافی": 41,
+      "رد فنی / نوآوری / اعتبارسنجی ناکافی": 40,
       "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 9,
       "رد اداری؛ امکان ارسال پس از رفع الزامات": 0,
-      "رد سردبیری / عدم تناسب یا اولویت ژورنال": 12,
+      "رد سردبیری / عدم تناسب یا اولویت ژورنال": 13,
       "رد شده؛ علت اختصاصی نیازمند بررسی": 10,
-      "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 3,
-      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 12
+      "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 2,
+      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 15
     },
     "status_count_deltas_vs_previous": {
-      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 11,
+      "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 3,
       "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 0,
       "ثبت شده و باید ژورنال میزبان عوض شود": 0,
-      "ثبت شده و در انتظار داوری": -12,
+      "ثبت شده و در انتظار داوری": -1,
       "در انتظار ثبت": 0,
-      "رد اداری؛ امکان ارسال پس از رفع الزامات": -1,
-      "رد سردبیری / عدم تناسب یا اولویت ژورنال": -1,
-      "رد شده؛ علت اختصاصی نیازمند بررسی": 7,
-      "رد فنی / نوآوری / اعتبارسنجی ناکافی": -3,
+      "رد اداری؛ امکان ارسال پس از رفع الزامات": 0,
+      "رد سردبیری / عدم تناسب یا اولویت ژورنال": 1,
+      "رد شده؛ علت اختصاصی نیازمند بررسی": 0,
+      "رد فنی / نوآوری / اعتبارسنجی ناکافی": -1,
       "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": -1
     },
     "excel_path": "exports/articles/latest.xlsx",
@@ -706,32 +705,29 @@
     },
     "correction_tasks": {
       "open": 74,
-      "closed": 37,
+      "closed": 40,
       "created_this_run": 1,
-      "closed_this_run": 8,
+      "closed_this_run": 2,
       "created_by_performer": {
-        "AI agent (Cursor)": 1
+        "Mohammad Parsa Sohrabi": 3
       },
       "closed_by_performer": {
-        "Mohammad Parsa Sohrabi": 8
+        "Mohammad Parsa Sohrabi": 4
       },
-      "previous_open": 79,
+      "previous_open": 74,
       "created_ids": [
-        "art_corr_GEOEN47915"
+        "art_corr_npp-hmi",
+        "art_corr_HYDROL90703",
+        "art_corr_EPSR-D-26-12785"
       ],
       "closed_ids": [
-        "art_corr_CAGEO-D-26-02428",
-        "art_corr_enb-nox-10855",
-        "art_corr_COMCOM-D-26-05668",
-        "art_corr_NETJOURNAL-D-26-02604",
-        "art_corr_JOIM-D-26-01531",
-        "art_corr_JOIM-D-26-01530",
-        "art_corr_PSEP-D-26-11513",
-        "art_corr_GEOEN47720"
+        "art_corr_USER-REG-GRIDGUARD-2026-12-12",
+        "art_corr_EPSR-D-26-12783",
+        "art_corr_SAFETY-D-26-05473",
+        "art_corr_COMPTC-D-26-03411"
       ],
       "reopened_ids": [
-        "art_corr_gas-offtake",
-        "art_corr_ilift-3w-geoen"
+        "art_corr_JFUE-D-26-16198"
       ]
     },
     "needs_user_input": [
@@ -752,16 +748,16 @@
       "mutate_confirm: Energy Reports — Not user-approved (EGYR Incomplete)",
       "credential_requests_open=6",
       "ASCE/JRNWRENG password still pending (never store in git)",
-      "portal_scrape: computer use did not start (model usage limit); snapshot remains 12 Dec",
-      "google_sheet: overwrite not performed; Drive connector disabled and desktop browser unavailable",
-      "destination_transfers_2026-12-18: do not Build PDF / Approve / Remove without explicit confirmation",
-      "GEOEN47914-47922 rejected 18 Dec; transfer invitations not accepted by this run",
-      "IJMEDI-D-26-07707 desk rejected 18 Dec then transferred to Intelligence-Based Medicine; destination not submitted",
-      "JGSE-D-26-02603 reject letter confirms lack of novelty; transfer still unaccepted",
-      "ASCE WRENG-8084 / HEENG-7366 / WRENG-8096 / WRENG-8097 still need desktop password; no new ASCE mail since 18 Dec",
-      "JGGC-D-26-01308: no mail newer than 12 Dec support reply; do not Submit ControlTune again (JPROCONT-D-26-01403 already exists)"
+      "JGGC-D-26-01308 portal status is Completed - Withdrawn (12 Dec). JPROCONT-D-26-01403 is With Editor. Do not submit another JPC copy.",
+      "ASCE/JRNWRENG password still pending on desktop; WRENG-8084 PDF approval reminder 19 Dec, withdraw risk after two weeks / deadline 25 Dec.",
+      "New Gmail rejects 19 Dec: HYDROL90703, JFUE-D-26-16198, EPSR-D-26-12785, APEN-D-26-32360, COMPHY-D-26-01713, NETJOURNAL-D-26-02677. Transfer invitations not accepted by this run.",
+      "SAFETY-D-26-05473 transferred to RINENG-D-26-29968 (With Editor). MEAS-D-26-26938 -> RINENG-D-26-29973; ENB-D-26-10855 -> RINENG-D-26-29975.",
+      "COMPTC-D-26-03411 and POTE-D-26-01482 transfers confirmed; destination complete-submission still needs user confirmation. Tracker did not Approve.",
+      "GEOEN48038 receipt 19 Dec Editor Assigned; same EOR title also exists as EGYR-D-26-05440 Sent Back. Confirm exclusivity.",
+      "Google Sheet overwrite not performed: desktop Google session is signed out. Existing sheet URL unchanged.",
+      "New manuscript IDs not yet rows in the 174-row registry: APEN-D-26-32360, COMPHY-D-26-01713, NETJOURNAL-D-26-02677, GEOEN48038, RINENG-D-26-29968/29973/29975, JPROCONT-D-26-01403."
     ],
-    "gmail_new_messages": 61,
+    "gmail_new_messages": 44,
     "portal_action_ids": [
       "hqca-jmgm",
       "loadrecal-ijepes",
@@ -770,18 +766,27 @@
       "egyr-incomplete"
     ],
     "audit_lock": false,
-    "status_count_deltas_baseline": "2026-12-18 registry rows on main before this run",
-    "portal_gap": "computer_use_model_usage_limit",
-    "google_sheet_sync": "not_overwritten_this_run"
+    "status_count_deltas_baseline": "2026-12-19 daily tracker PR #156",
+    "portal_scrape": "ok_read_only",
+    "google_sheet_sync": "not_overwritten_google_signin_required"
   },
-  "portal_scrape": {
-    "ran": false,
-    "reason": "computer-use model usage limit",
-    "snapshot": "data/articles_portal_snapshot.json remains 2026-12-12"
+  "portal": {
+    "ran": true,
+    "login": "Elsevier one-time link via Gmail; read-only author menus",
+    "asce": "pending-credential",
+    "mutate_clicks": 0,
+    "jggc_01308": "Completed - Withdrawn (status date 12 Dec 2026)",
+    "jprocont_01403": "With Editor",
+    "snapshot": "data/articles_portal_snapshot.json"
   },
-  "google_sheet_sync": {
-    "attempted": false,
-    "reason": "Drive connector disabled; computer use unavailable",
-    "url": "https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit?gid=917629631#gid=917629631"
-  }
+  "needs_user_input_this_run": [
+    "JGGC-D-26-01308 portal status is Completed - Withdrawn (12 Dec). JPROCONT-D-26-01403 is With Editor. Do not submit another JPC copy.",
+    "ASCE/JRNWRENG password still pending on desktop; WRENG-8084 PDF approval reminder 19 Dec, withdraw risk after two weeks / deadline 25 Dec.",
+    "New Gmail rejects 19 Dec: HYDROL90703, JFUE-D-26-16198, EPSR-D-26-12785, APEN-D-26-32360, COMPHY-D-26-01713, NETJOURNAL-D-26-02677. Transfer invitations not accepted by this run.",
+    "SAFETY-D-26-05473 transferred to RINENG-D-26-29968 (With Editor). MEAS-D-26-26938 -> RINENG-D-26-29973; ENB-D-26-10855 -> RINENG-D-26-29975.",
+    "COMPTC-D-26-03411 and POTE-D-26-01482 transfers confirmed; destination complete-submission still needs user confirmation. Tracker did not Approve.",
+    "GEOEN48038 receipt 19 Dec Editor Assigned; same EOR title also exists as EGYR-D-26-05440 Sent Back. Confirm exclusivity.",
+    "Google Sheet overwrite not performed: desktop Google session is signed out. Existing sheet URL unchanged.",
+    "New manuscript IDs not yet rows in the 174-row registry: APEN-D-26-32360, COMPHY-D-26-01713, NETJOURNAL-D-26-02677, GEOEN48038, RINENG-D-26-29968/29973/29975, JPROCONT-D-26-01403."
+  ]
 }
