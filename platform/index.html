@@ -4911,17 +4911,22 @@ const BACKUP_SETS = () => ({settings:[S.settings],members:S.members,tasks:S.task
 const csvCell = v => { const t=v==null?"":typeof v==="object"?JSON.stringify(v):String(v); return /[",\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t; };
 VIEWS["erp.backup"] = () => {
   if(!isAdmin()) return `<p class="empty">پشتیبان‌گیری فقط برای مدیران است.</p>`;
-  const sets=BACKUP_SETS(), last=S.settings.last_backup;
-  return `<div class="banner">${last?`آخرین پشتیبان: <b>${faDate(last.slice(0,10))}</b>`:"هنوز پشتیبان‌گیری نشده است."} پیشنهاد: هفته‌ای یک بار فایل JSON کامل را دریافت و در جای امن (مثلاً Google Drive شرکت) نگه دارید. داده‌ها فقط در پایگاه همین سامانه نگه‌داری می‌شوند.</div>
+  const sets=BACKUP_SETS(), last=S.settings.last_backup, age=last?Math.max(0,Math.floor((Date.now()-new Date(last).getTime())/86400000)):null;
+  return `<div class="banner">${last?`آخرین خروجی پشتیبانِ ثبت‌شده: <b>${faDate(last.slice(0,10))}</b> · <span class="mono">${esc(new Date(last).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}))}</span> · ${faNum(age)} روز قبل`:"هنوز زمان پشتیبان‌گیری در سامانه ثبت نشده است."} <b>این زمان فقط پس از دریافت موفق فایل JSON به‌روزرسانی می‌شود؛ اجرای خودکار پشتیبان در این صفحه ادعا نمی‌شود.</b> پیشنهاد: فایل را به‌صورت منظم دریافت و در فضای امن شرکت نگه دارید.</div>
    <div class="toolbar">${S.downloads?'<button class="btn sig" data-act="backup-json">دریافت پشتیبان کامل (JSON)</button>':'<span class="meta">دریافت فایل فقط داخل claude.ai فعال است.</span>'}</div>
    ${table(["مجموعه","تعداد رکورد",""],Object.entries(sets).map(([k,v])=>`<tr>${td("مجموعه",`<code>${esc(k)}</code>`,"t")}${td("تعداد",faNum(v.length))}${td("",S.downloads&&v.length?`<button class="btn sm ghost" data-act="backup-csv" data-k="${esc(k)}">CSV</button>`:"")}</tr>`))}
    <p class="note">گزارش‌ها و حضور و غیاب پس از بارگذاری مدیر (چند ثانیه پس از ورود) در فایل می‌آیند: ${S.allLoaded?"بارگذاری شده":"در حال بارگذاری…"}</p>`;
 };
 async function backupSave(name,blob){ try{ await S.downloads.save({filename:name,data:blob}); return true; }catch(err){ if(!err||err.code!=="declined") toast("دریافت فایل انجام نشد."); return false; } }
 async function backupJson(){
-  if(!S.downloads) return; await loadAllReports();
+  await loadAllReports();
   const data={exported:new Date().toISOString(),by:S.me.id,app:"petro-pala-toos-hub",collections:BACKUP_SETS()};
-  if(await backupSave(`ppt-backup-${today()}.json`,new Blob([JSON.stringify(data)],{type:"application/json"}))) await save("settings/company",{...S.settings,last_backup:new Date().toISOString()},"پشتیبان دریافت شد");
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}), name=`ppt-backup-${today()}.json`;
+  let ok=false;
+  try{ if(S.downloads){ await S.downloads.save({filename:name,data:blob}); ok=true; }
+    else { const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);ok=true; } }
+  catch(err){ if(!err||err.code!=="declined") toast("دریافت فایل پشتیبان انجام نشد."); }
+  if(ok) await save("settings/company",{...S.settings,last_backup:new Date().toISOString(),last_backup_by:S.me.id},"پشتیبان دریافت شد");
 }
 async function backupCsv(k){
   const rows=BACKUP_SETS()[k]||[]; if(!rows.length) return;
@@ -6821,12 +6826,11 @@ boot();
 
 <!--claude-mermaid-runtime-begin:3477-->
 <style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
-<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.16.1/dist/mermaid.min.js" crossorigin="anonymous" onerror="this.onerror=null;this.src='https://unpkg.com/mermaid@11.16.1/dist/mermaid.min.js'"></script>
 <script>(function(){
 var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
 if(typeof mermaid==='undefined')return;
 var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
-if(!pres.length)return;
 var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 var root=document.documentElement;
 var items=pres.map(function(pre){
@@ -6892,7 +6896,19 @@ it.pre.style.display='';
 }
 render();
 if(mq&&mq.addEventListener)mq.addEventListener('change',render);
-if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+if(typeof MutationObserver!=='undefined'){
+  new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  var view=document.getElementById('view');
+  if(view) new MutationObserver(function(){
+    var fresh=Array.prototype.slice.call(view.querySelectorAll('pre.mermaid')).filter(function(p){
+      if(p.hasAttribute('data-claude-mermaid-claimed')) return false;
+      p.setAttribute('data-claude-mermaid-claimed','1'); return true;
+    });
+    if(!fresh.length) return;
+    fresh.forEach(function(pre){var mount=document.createElement('div');mount.className='mermaid-diagram';items.push({pre:pre,mount:mount,src:pre.textContent||''});});
+    lastKey=''; render();
+  }).observe(view,{childList:true,subtree:true});
+}
 })();</script>
 <!--claude-mermaid-runtime-end-->
 </body>
