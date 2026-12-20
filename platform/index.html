@@ -5745,8 +5745,8 @@ async function fgSet(id,k){
 
 function upBlock(t){ const ups=t.uploads||[];
   return `<div class="card" style="margin-bottom:12px"><h4 style="margin:0 0 4px">بارگذاری فایل (پیوست تسک)</h4>
-  <p class="meta" style="margin:0 0 6px">فایل‌ها با انتخاب بلافاصله بارگذاری و در همین تسک ثبت می‌شوند (تا ۲۰ مگابایت برای هر فایل). برای دیدن فهرست به‌روز، فرم را ببندید و دوباره باز کنید.</p>
-  ${ups.length?`<ul style="margin:0 0 6px">${ups.map(u=>`<li>${u.store==="db"?esc(u.name):`<a href="${esc(u.url||("/_blob/"+u.id))}" target="_blank" rel="noopener">${esc(u.name)}</a>`} <span class="meta">${esc(fmtMB(u.size||0))}</span></li>`).join("")}</ul>`:`<p class="meta" style="margin:0 0 6px">هنوز فایلی بارگذاری نشده است.</p>`}
+  <p class="meta" style="margin:0 0 6px">فایل‌ها با انتخاب بلافاصله بارگذاری و در همین تسک ثبت می‌شوند (تا ۲۰ مگابایت برای هر فایل). فایل‌های ذخیره‌شده در پایگاه داده نیز از همین‌جا قابل دریافت‌اند.</p>
+  ${ups.length?`<ul style="margin:0 0 6px">${ups.map(u=>`<li>${u.store==="db"?`<button class="btn sm ghost" data-act="up-db-download" data-id="${esc(t.id)}" data-key="${esc(u.key)}" data-name="${esc(u.name)}" data-chunks="${esc(u.chunks||"")}" type="button">${esc(u.name)} · دریافت</button>`:`<a href="${esc(u.url||("/_blob/"+u.id))}" target="_blank" rel="noopener">${esc(u.name)}</a>`} <span class="meta">${esc(fmtMB(u.size||0))}</span></li>`).join("")}</ul>`:`<p class="meta" style="margin:0 0 6px">هنوز فایلی بارگذاری نشده است.</p>`}
   <label class="btn sm sig" style="cursor:pointer">انتخاب و آپلود فایل<input type="file" multiple data-up="${esc(t.id)}" hidden></label></div>`; }
 // Data upload: tasks of kind data_download (made by the data-request agent) get files uploaded to the asset store; Claude reads them from there.
 const UP_MAX = 20*1024*1024;
@@ -5874,6 +5874,24 @@ async function dbUploadFile(taskId, f, sha){   // fallback for viewers who do no
     if(n>1) toast(`«${f.name}»: بخش ${faNum(i+1)} از ${faNum(n)}`);
   }
   return {key,chunks:n};
+}
+async function dbDownloadFile(taskId,key,name,chunks){
+  if(!S.db||!taskId||!key){toast("شناسه فایل برای دریافت معتبر نیست.");return;}
+  try{
+    const first=await S.db.doc(`taskfiles/${taskId}__${key}__000`).get();
+    if(!first.exists) throw new Error("فایل در پایگاه داده پیدا نشد");
+    const meta=first.data(), count=Number(chunks||meta.n||1), parts=[meta];
+    for(let i=1;i<count;i++){
+      const d=await S.db.doc(`taskfiles/${taskId}__${key}__${String(i).padStart(3,"0")}`).get();
+      if(!d.exists) throw new Error(`بخش ${i+1} فایل موجود نیست`);
+      parts.push(d.data());
+    }
+    const b64=parts.sort((a,b)=>a.i-b.i).map(x=>x.b64||"").join(""), bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const blob=new Blob([bytes],{type:meta.type||"application/octet-stream"}), url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download=name||meta.name||"attachment"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),10000);
+    toast("فایل دریافت شد.");
+  }catch(e){console.error("task file download",e);toast("دریافت فایل انجام نشد: "+(e.message||"خطای پایگاه داده"));}
 }
 async function upFiles(taskId, files, stub){
   const t=(S.tasks||[]).find(x=>x.id===taskId)||stub; if(!t||!files.length) return;
@@ -6491,6 +6509,7 @@ document.addEventListener("click", async e => {
     case "cdoc-dl": await cdocDownload(id); break;
     case "cdoc-view": await cdocView(id); break;
     case "cdoc-del": { if(!isAdmin()) break; const k=b.dataset.c, d=id, extra=(S.cdocs[k]||[]).filter(x=>x.id!==d); const removed=CDOC_SEED[k].some(x=>x.id===d)?[...(S.cdocs[k+"_removed"]||[]),d]:(S.cdocs[k+"_removed"]||[]); await save("settings/company_docs",{...S.cdocs,[k]:extra,[k+"_removed"]:removed},"از فهرست حذف شد"); break; }
+    case "up-db-download": await dbDownloadFile(id,b.dataset.key,b.dataset.name,b.dataset.chunks); break;
     case "task-for": taskForm({assignee:b.dataset.m}); break;
     case "ip-open": ipOpen(id); break;
     case "ip-tab": ipOpen(id,b.dataset.t); break;
