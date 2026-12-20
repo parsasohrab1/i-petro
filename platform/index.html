@@ -383,7 +383,15 @@ function subscribe(){
   S.db.doc("settings/basket_ideas").onSnapshot(d => { S.bi = d.exists ? d.data() : {list:[]}; render(); }, ()=>{});
   S.db.doc("settings/world_products").onSnapshot(d => { S.wp = d.exists ? d.data() : {items:[],proposals:[]}; render(); }, ()=>{});   // world products, patents and papers compared with ours, plus new-product proposals
   S.db.doc("settings/company_docs").onSnapshot(d => { S.cdocs = d.exists ? d.data() : {}; render(); }, ()=>{});
-  S.ccD = {}; for(const dn of ["content_calendar","content_calendar_2","content_calendar_3"]) S.db.doc("settings/"+dn).onSnapshot(d => { S.ccD[dn] = d.exists ? (d.data().items||[]) : []; S.cc = Object.values(S.ccD).flat(); render(); }, ()=>{});   // content calendar items {id,brand,title,desc,format,date}; each can be taken or handed over via assign/cc_<id>
+  S.ccD = {}; for(const dn of ["content_calendar","content_calendar_2","content_calendar_3"]) S.db.doc("settings/"+dn).onSnapshot(d => {
+    S.ccD[dn]=d.exists?contentCalendarItems(d.data()):[];
+    S.ccLoadedDocs.add(dn); S.ccLoadError="";
+    const seen=new Set();
+    S.cc=Object.values(S.ccD).flat().map(i=>({...i,brand:contentBrandKey(i.brand)})).filter(i=>{
+      const key=i.id||[i.brand,i.date,i.title].join("|"); if(seen.has(key)) return false; seen.add(key); return true;
+    });
+    render();
+  },e=>{ S.ccLoadedDocs.add(dn); S.ccLoadError=e&&e.message?e.message:"خطا در دریافت تقویم محتوا"; console.error("content calendar",dn,e); render(); }); // content calendar items {id,brand,title,desc,format,date}
   S.db.doc("settings/task_assigners").onSnapshot(d => { S.taskAsg = d.exists ? d.data() : {}; syncRoster(); render(); }, ()=>{});
   S.db.doc("settings/claude_tasks").onSnapshot(d => { S.ct = d.exists ? (d.data().list||[]) : []; render(); }, ()=>{});
   S.db.doc("settings/outlook").onSnapshot(d => { S.outlook = d.exists ? d.data() : {}; render(); }, ()=>{});   // Outlook / webmail connection status: {connected, imap_host, user, last_check, note_fa}
@@ -5723,6 +5731,24 @@ function dataHubArticles(){
 // ---------- Content production: one tab, four brands. Calendar items (settings/content_calendar) are taken or handed over like any other item (assign/cc_<id> -> BPMS task);
 // a content task can also be defined directly for anyone. Calendar rows are loaded from the content-calendar sheet.
 const CONTENT_BRANDS = {hamraz:"همراز",ppt:"پترو پالاتوس",ithub:"آیتی هاب",pig:"پارسا اینترنشنال گروپ"};
+const contentBrandKey = value => {
+  const x=String(value||"").toLowerCase().replace(/[\s_\-‌]+/g,"");
+  if(x.includes("hamraz")||x.includes("همراز")) return "hamraz";
+  if(x==="ppt"||x.includes("petropala")||x.includes("پتروپالا")) return "ppt";
+  if(x.includes("ithub")||x.includes("itihub")||x.includes("آیتیهاب")||x.includes("آی تی هاب")) return "ithub";
+  if(x==="pig"||x.includes("parsa")||x.includes("internationalgroup")||x.includes("پارسااینترنشنال")) return "pig";
+  return CONTENT_BRANDS[value]?value:String(value||"");
+};
+const contentCalendarItems = data => {
+  if(Array.isArray(data)) return data;
+  if(!data||typeof data!=="object") return [];
+  for(const key of ["items","rows","entries","calendar","content","records"]) if(Array.isArray(data[key])) return data[key];
+  if(Array.isArray(data.values)&&data.values.length>1){
+    const headers=data.values[0].map(x=>String(x||"").trim().toLowerCase());
+    return data.values.slice(1).filter(row=>row.some(Boolean)).map(row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]??""])));
+  }
+  return [];
+};
 const CONTENT_FORMATS = {video:"ویدیو",reel:"ریلز / کوتاه",post:"پست",story:"استوری",article:"مقاله / بلاگ",other:"سایر"};
 const ccItem = t => (S.cc||[]).find(i=>"cc_"+i.id===t.asg_key);
 const isContentTask = t => t.kind==="content"||t.asg_mod==="content";
@@ -5746,10 +5772,13 @@ function ccItemForm(brand){
    fields:[{k:"brand",label:"برند",type:"select",options:CONTENT_BRANDS},{k:"title",label:"عنوان محتوا"},{k:"desc",label:"شرح (قلاب، نکات کلیدی، CTA)",type:"textarea"},
     {k:"cat",label:"دسته (اختیاری)"},{k:"format",label:"قالب",type:"select",options:CONTENT_FORMATS},{k:"date",label:"تاریخ انتشار",type:"date"}],
    onSave:v=>{ if(!v.title){ toast("عنوان محتوا را بنویسید."); return false; }
-    return save("settings/content_calendar",{items:[...((S.ccD||{}).content_calendar||[]),{id:newId(),brand:v.brand,title:v.title,desc:v.desc,format:v.format,date:v.date,cat:v.cat||""}]},"به تقویم محتوایی اضافه شد"); }});
+    const target=Object.entries(S.ccD||{}).find(([_,items])=>(items||[]).some(i=>contentBrandKey(i.brand)===v.brand));
+    const dn=target?target[0]:"content_calendar";
+    const current=(S.ccD||{})[dn]||[];
+    return save("settings/"+dn,{items:[...current,{id:newId(),brand:v.brand,title:v.title,desc:v.desc,format:v.format,date:v.date,cat:v.cat||""}]},"به تقویم محتوایی اضافه شد"); }});
 }
 function contentView(brand){
-  const all=brand==="all", inB=b=>all||b===brand;
+  const all=brand==="all", inB=b=>all||contentBrandKey(b)===brand;
   const inBrand=(S.cc||[]).filter(i=>inB(i.brand)), cats=[...new Set(inBrand.map(i=>i.cat).filter(Boolean))], catNow=cats.includes(S.ccCat)?S.ccCat:"";
   const items=inBrand.filter(i=>(!catNow||i.cat===catNow)&&match(i.title,i.desc,i.cat,CONTENT_BRANDS[i.brand])).sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")||cats.indexOf(a.cat)-cats.indexOf(b.cat)||(a.day||0)-(b.day||0));
   const tasks=S.tasks.filter(t=>isContentTask(t)&&inB(ccBrand(t))&&match(t.title,memberName(t.assignee))).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"));
@@ -5762,7 +5791,7 @@ function contentView(brand){
   <div class="kpis">${kp("آیتم تقویم",items.length)}${kp("برداشته/واگذارشده",taken)}${kp("تسک‌های محتوا",tasks.length)}${kp("باز، مال من",mineOpen)}</div>
   <div class="toolbar"><button class="btn sig" data-act="cc-task" data-id="${esc(brand)}">+ تعریف تسک محتوا</button>${isAdmin()?`<button class="btn ghost" data-act="cc-add" data-id="${esc(brand)}">+ افزودن آیتم به تقویم</button>`:""}</div>
   <h3>تقویم محتوایی</h3>${catStrip}
-  ${table(["تاریخ","محتوا",...(all?["برند"]:[]),"دسته","قالب","انجام‌دهنده / واگذاری",""],rows,"تقویم محتوایی این برند هنوز بارگذاری نشده است؛ پس از دریافت شیت تقویم، آیتم‌ها اضافه می‌شوند. تا آن زمان می‌توانید «تعریف تسک محتوا» را بزنید.")}
+  ${table(["تاریخ","محتوا",...(all?["برند"]:[]),"دسته","قالب","انجام‌دهنده / واگذاری",""],rows, S.ccLoadError?("بارگذاری تقویم با خطا روبه‌رو شد: "+S.ccLoadError):S.ccLoadedDocs.size<3?"در حال دریافت تقویم‌های محتوایی از پایگاه داده…":"برای این برند هنوز آیتمی ثبت نشده است. از «افزودن آیتم به تقویم» برنامه را ثبت کنید؛ تسک‌های اجرایی را جداگانه تعریف کنید.")}
   <h3>تسک‌های محتوا</h3>
   ${taskTable(tasks)}`;
 }
