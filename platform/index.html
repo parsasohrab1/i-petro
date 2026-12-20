@@ -2,6 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d1b1b%22/%3E%3Cpath d=%22M34 7 15 36h13l-2 21 23-32H35z%22 fill=%22%23d12a1f%22 stroke=%22white%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <style>
 /* Layout: control-room console in the PTQ brand: charcoal and white with one flame-red signal for actions and alerts;
    persistent top rail with six modules, a sub-rail per module, dense tables that stack to cards on phones. */
@@ -138,6 +139,7 @@ th.rownum,td.rownum{width:44px;min-width:44px;text-align:center;color:var(--mute
 .tour h3{margin:0 0 4px}.tour p{margin:4px 0}
 .tour .bar2{height:4px;background:var(--line);border-radius:2px;margin-bottom:8px}.tour .bar2 i{display:block;height:4px;background:var(--signal);border-radius:2px}
 .tour-hl{outline:3px solid var(--signal)!important;outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(-24px);opacity:.6}}}
 </style>
 
@@ -226,7 +228,7 @@ const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, samp
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
   settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
-  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, phone:undefined, actDate:""};
+  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)){S.mod="investors";S.sub=v.sub;}else if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0];}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
 loadLetterPeople();
@@ -607,6 +609,18 @@ function renderView(){
   let html; try{ html = fn ? fn() : ""; }catch(e){ html = `<p class="empty">نمایش این بخش با خطا روبه‌رو شد: ${esc(e.message)}</p>`; console.error(e); }
   html=universalTaskToolbar()+html;
   $("#view").innerHTML = html;
+  const view=$("#view"), modTitle=(MODULES.find(x=>x[0]===S.mod)||[])[1]||S.mod, subTitle=((SUBS[S.mod]||[]).find(x=>x[0]===S.sub)||[])[1]||S.sub;
+  if(view&&!view.querySelector("h1")){ const h=document.createElement("h1"); h.className="sr-only"; h.textContent=modTitle+" — "+subTitle; view.prepend(h); }
+  if(view) view.querySelectorAll("input:not([type=hidden]),select,textarea").forEach(el=>{
+    if(el.hasAttribute("aria-label")||el.hasAttribute("aria-labelledby")||el.closest("label")) return;
+    const field=el.closest(".field"), lab=field&&field.querySelector("label");
+    if(lab){ if(!lab.id) lab.id="field-label-"+(el.id||Math.random().toString(36).slice(2)); el.setAttribute("aria-labelledby",lab.id); return; }
+    const explicit=el.id&&Array.from(view.querySelectorAll("label[for]")).find(l=>l.htmlFor===el.id);
+    if(explicit){ if(!explicit.id) explicit.id="field-label-"+el.id; el.setAttribute("aria-labelledby",explicit.id); return; }
+    el.setAttribute("aria-label",el.placeholder||el.title||el.name||el.id||"ورودی فرم");
+  });
+  const taskSearch=$("#taskSearch");
+  if(taskSearch) taskSearch.oninput=e=>{ S.taskSearch=String(e.target.value||"").toLowerCase().trim(); const pos=e.target.selectionStart||S.taskSearch.length; renderView(); const next=$("#taskSearch"); if(next){next.focus();try{next.setSelectionRange(pos,pos)}catch(_){}} };
 }
 
 // ------------------------------------------------------------------ deadline risk: office days vs. deadlines
@@ -2246,8 +2260,8 @@ VIEWS["bpms.tasks"] = () => {
   const strip=`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px" role="group" aria-label="افراد"><button class="btn sm ${S.taskWho?"ghost":"sig"}" data-act="task-who" data-m="">همه (${faNum(S.tasks.length)})</button>${people.map(x=>`<button class="btn sm ${S.taskWho===x.id?"sig":"ghost"}" data-act="task-who" data-m="${esc(x.id)}">${esc(x.name)} <span class="meta">(${faNum(x.open)} باز از ${faNum(x.n)})</span></button>`).join("")}</div>`;
   const QF={"":["همه",()=>true],mine:["مال من",t=>t.assignee===S.me.id],open:["باز",t=>!isDone(t)],today:["مهلت امروز",t=>t.due===today()&&!isDone(t)],late:["عقب‌افتاده",t=>t.due&&t.due<today()&&!isDone(t)],wait:["منتظر تأیید",t=>t.status==="done"],claim:["انجام شده است؟ (بررسی هوشمند)",t=>!isDone(t)&&taskCan(t)],arch:["بایگانی انجام‌شده‌های تأییدشده",()=>true]};
   const qfStrip=`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:10px" role="group" aria-label="فیلتر">${Object.entries(QF).map(([k,[l,f]])=>`<button class="btn sm ${S.taskFilter===k?"sig":"ghost"}" data-act="task-filter" data-k="${k}">${l} (${faNum((k==="arch"?(S.tasksArch||[]):S.tasks).filter(t=>(!S.taskWho||t.assignee===S.taskWho)&&f(t)).length)})</button>`).join("")}</div>`;
-  const list=(S.taskFilter==="arch"?(S.tasksArch||[]):S.tasks).filter(t=>(!S.taskWho||t.assignee===S.taskWho)&&(QF[S.taskFilter]||QF[""])[1](t)&&match(t.title,memberName(t.assignee),TEAMS[t.team])).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"));
-  return strip+qfStrip+`<div class="toolbar"><button class="btn" data-act="task-new">تعریف تسک</button>${S.taskFilter==="claim"?`<div class="banner"><b>انجام شده است؟</b> اگر تسکی را پیش‌تر انجام داده‌اید، روی «انجام شده است» همان تسک بزنید. سامانه‌ی هوشمند سابقه‌ی ثبت‌شده در سامانه (مقاله‌ها، پیگیری‌ها، نامه‌ها، فایل‌های بارگذاری‌شده و …) را با شرح تسک می‌سنجد؛ اگر انجام آن را تأیید کند، تسک از فهرست برداشته می‌شود و در بایگانی می‌ماند، وگرنه علت را می‌نویسد و تسک می‌ماند. متن گزارش عملکرد به‌تنهایی دلیل نیست.</div>`:""}<span class="meta">فهرست کامل همه‌ی تسک‌ها. کار روزانه‌ی تیم روی «تخته‌ی اسکرام» انجام می‌شود. تسکی که عضو برای خودش تعریف کند به مدیر اعلان می‌شود؛ تسکی که مدیر تعریف کند به عضو.</span></div>`+
+  const list=(S.taskFilter==="arch"?(S.tasksArch||[]):S.tasks).filter(t=>(!S.taskWho||t.assignee===S.taskWho)&&(QF[S.taskFilter]||QF[""])[1](t)&&match(t.title,memberName(t.assignee),TEAMS[t.team])&&(!S.taskSearch||[t.title,t.desc,memberName(t.assignee),memberName(t.created_by),TEAMS[t.team],TASK_ST[t.status],PRIORITY[t.priority],t.id].join(" ").toLowerCase().includes(S.taskSearch))).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"));
+  return strip+qfStrip+`<div class="toolbar"><label class="sr-only" for="taskSearch">جست‌وجو در فهرست تسک‌های BPMS</label><input id="taskSearch" type="search" value="${esc(S.taskSearch||"")}" placeholder="جست‌وجو در عنوان، شرح، مسئول، تیم یا شناسه…" aria-label="جست‌وجو و فیلتر تسک‌های BPMS" style="min-width:min(360px,100%)"><span class="meta">${faNum(list.length)} مورد از ${faNum((S.taskFilter==="arch"?(S.tasksArch||[]):S.tasks).length)} مورد</span><button class="btn" data-act="task-new">تعریف تسک</button>${S.taskFilter==="claim"?`<div class="banner"><b>انجام شده است؟</b> اگر تسکی را پیش‌تر انجام داده‌اید، روی «انجام شده است» همان تسک بزنید. سامانه‌ی هوشمند سابقه‌ی ثبت‌شده در سامانه (مقاله‌ها، پیگیری‌ها، نامه‌ها، فایل‌های بارگذاری‌شده و …) را با شرح تسک می‌سنجد؛ اگر انجام آن را تأیید کند، تسک از فهرست برداشته می‌شود و در بایگانی می‌ماند، وگرنه علت را می‌نویسد و تسک می‌ماند. متن گزارش عملکرد به‌تنهایی دلیل نیست.</div>`:""}<span class="meta">فهرست کامل همه‌ی تسک‌ها. کار روزانه‌ی تیم روی «تخته‌ی اسکرام» انجام می‌شود. تسکی که عضو برای خودش تعریف کند به مدیر اعلان می‌شود؛ تسکی که مدیر تعریف کند به عضو.</span></div>`+
   kpis([["کل",faNum(list.length)],["جهت انجام",faNum(list.filter(t=>t.status==="todo").length)],["در حال انجام",faNum(list.filter(t=>t.status==="doing").length)],["عقب‌افتاده",faNum(list.filter(t=>t.due&&t.due<today()&&!isDone(t)).length),true]])+taskTable(list);
 };
 
@@ -4808,10 +4822,11 @@ function actView(){
   actPush("view",`${mod} ← ${sub}`);
 }
 async function actLoad(date){
-  S.actData={date,map:{},loading:true};
-  for(const m of S.members){ try{ const sn=await S.db.doc(`activity/${m.id}/days/${date}`).get(); if(sn.exists) S.actData.map[m.id]=sn.data(); }catch(e){} }
-  S.actData.loading=false; render();
-}
+  const request=S.actReq=(S.actReq||0)+1;
+  S.actData={date,map:{},loading:true}; render();
+  const pairs=await Promise.all(S.members.map(async m=>{ try{ const sn=await S.db.doc(`activity/${m.id}/days/${date}`).get(); return sn.exists?[m.id,sn.data()]:null; }catch(e){ console.warn("activity load",m.id,e); return null; } }));
+  if(request!==S.actReq) return;
+  S.actData.map=Object.fromEntries(pairs.filter(Boolean)); S.actData.loading=false; render(); }
 const actMin = (a,b) => { const f=x=>{ const p=String(x||"").split(":").map(Number); return p[0]*60+(p[1]||0); }; return Math.max(0,f(b)-f(a)); };
 const ACT_K = {in:["ورود","p-ok"],out:["خروج","p-mute"],view:["بخش","p-info"],act:["اقدام","p-warn"]};
 VIEWS["bpms.activity"] = () => {
