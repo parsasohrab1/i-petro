@@ -1,0 +1,846 @@
+{
+  "updated": "2026-12-20T05:50+00:00",
+  "policy": "full_mailbox_per_reg_no_fixed_window",
+  "queries": [
+    {
+      "reg": "97649",
+      "query": "subject:\"97649\" OR \"97649\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "97653",
+      "query": "subject:\"97653\" OR \"97653\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "97690",
+      "query": "subject:\"97690\" OR \"97690\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "97692",
+      "query": "subject:\"97692\" OR \"97692\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-13653",
+      "query": "subject:\"ADVEI-D-26-13653\" OR \"ADVEI-D-26-13653\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-13657",
+      "query": "subject:\"ADVEI-D-26-13657\" OR \"ADVEI-D-26-13657\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-13719",
+      "query": "subject:\"ADVEI-D-26-13719\" OR \"ADVEI-D-26-13719\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-13928",
+      "query": "subject:\"ADVEI-D-26-13928\" OR \"ADVEI-D-26-13928\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-13970",
+      "query": "subject:\"ADVEI-D-26-13970\" OR \"ADVEI-D-26-13970\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14005",
+      "query": "subject:\"ADVEI-D-26-14005\" OR \"ADVEI-D-26-14005\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14006",
+      "query": "subject:\"ADVEI-D-26-14006\" OR \"ADVEI-D-26-14006\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14021",
+      "query": "subject:\"ADVEI-D-26-14021\" OR \"ADVEI-D-26-14021\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14033",
+      "query": "subject:\"ADVEI-D-26-14033\" OR \"ADVEI-D-26-14033\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14089",
+      "query": "subject:\"ADVEI-D-26-14089\" OR \"ADVEI-D-26-14089\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14095",
+      "query": "subject:\"ADVEI-D-26-14095\" OR \"ADVEI-D-26-14095\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14101",
+      "query": "subject:\"ADVEI-D-26-14101\" OR \"ADVEI-D-26-14101\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADVEI-D-26-14751",
+      "query": "subject:\"ADVEI-D-26-14751\" OR \"ADVEI-D-26-14751\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ADWR-D-26-02170",
+      "query": "subject:\"ADWR-D-26-02170\" OR \"ADWR-D-26-02170\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "AIIM-D-26-07903",
+      "query": "subject:\"AIIM-D-26-07903\" OR \"AIIM-D-26-07903\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "AIIM-D-26-08565",
+      "query": "subject:\"AIIM-D-26-08565\" OR \"AIIM-D-26-08565\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "AIIM-D-26-08566",
+      "query": "subject:\"AIIM-D-26-08566\" OR \"AIIM-D-26-08566\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ANUCENE-D-26-01912",
+      "query": "subject:\"ANUCENE-D-26-01912\" OR \"ANUCENE-D-26-01912\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ANUCENE-D-26-02277",
+      "query": "subject:\"ANUCENE-D-26-02277\" OR \"ANUCENE-D-26-02277\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "APEN-D-26-30105",
+      "query": "subject:\"APEN-D-26-30105\" OR \"APEN-D-26-30105\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "APEN-D-26-30105 · APEN-D-26-30617",
+      "query": "subject:\"APEN-D-26-30105 · APEN-D-26-30617\" OR \"APEN-D-26-30105 · APEN-D-26-30617\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "APEN-D-26-31176",
+      "query": "subject:\"APEN-D-26-31176\" OR \"APEN-D-26-31176\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "APEN-D-26-32360",
+      "query": "subject:\"APEN-D-26-32360\" OR \"APEN-D-26-32360\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ASOC-D-26-22354",
+      "query": "subject:\"ASOC-D-26-22354\" OR \"ASOC-D-26-22354\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "BAE-D-26-11187",
+      "query": "subject:\"BAE-D-26-11187\" OR \"BAE-D-26-11187\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "BAE-D-26-11188",
+      "query": "subject:\"BAE-D-26-11188\" OR \"BAE-D-26-11188\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "BIB-26-3308",
+      "query": "subject:\"BIB-26-3308\" OR \"BIB-26-3308\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "BSPC-D-26-25856",
+      "query": "subject:\"BSPC-D-26-25856\" OR \"BSPC-D-26-25856\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CAGEO-D-26-02428",
+      "query": "subject:\"CAGEO-D-26-02428\" OR \"CAGEO-D-26-02428\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CEJ-D-26-67548",
+      "query": "subject:\"CEJ-D-26-67548\" OR \"CEJ-D-26-67548\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CHERD-reformer-monitoring",
+      "query": "subject:\"CHERD-reformer-monitoring\" OR \"CHERD-reformer-monitoring\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CIBM-D-26-07889",
+      "query": "subject:\"CIBM-D-26-07889\" OR \"CIBM-D-26-07889\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CIBM-D-26-08575",
+      "query": "subject:\"CIBM-D-26-08575\" OR \"CIBM-D-26-08575\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CISESI-2026-12-0189",
+      "query": "subject:\"CISESI-2026-12-0189\" OR \"CISESI-2026-12-0189\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CMPB-D-26-10836",
+      "query": "subject:\"CMPB-D-26-10836\" OR \"CMPB-D-26-10836\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CMPB-D-26-10841",
+      "query": "subject:\"CMPB-D-26-10841\" OR \"CMPB-D-26-10841\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CMPB-D-26-10842",
+      "query": "subject:\"CMPB-D-26-10842\" OR \"CMPB-D-26-10842\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "COMCOM-D-26-05668",
+      "query": "subject:\"COMCOM-D-26-05668\" OR \"COMCOM-D-26-05668\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "COMPHY-D-26-01713",
+      "query": "subject:\"COMPHY-D-26-01713\" OR \"COMPHY-D-26-01713\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "COMPTC-D-26-03411",
+      "query": "subject:\"COMPTC-D-26-03411\" OR \"COMPTC-D-26-03411\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CONENGPRAC-D-26-04646",
+      "query": "subject:\"CONENGPRAC-D-26-04646\" OR \"CONENGPRAC-D-26-04646\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "COREL-D-26-07813",
+      "query": "subject:\"COREL-D-26-07813\" OR \"COREL-D-26-07813\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "CR-METHODS-D-26-00833",
+      "query": "subject:\"CR-METHODS-D-26-00833\" OR \"CR-METHODS-D-26-00833\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EAAI-26-37042",
+      "query": "subject:\"EAAI-26-37042\" OR \"EAAI-26-37042\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EAAI-26-40341",
+      "query": "subject:\"EAAI-26-40341\" OR \"EAAI-26-40341\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EAAI-S-26-47311",
+      "query": "subject:\"EAAI-S-26-47311\" OR \"EAAI-S-26-47311\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EFA-reformer-incomplete",
+      "query": "subject:\"EFA-reformer-incomplete\" OR \"EFA-reformer-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGY-D-26-28952",
+      "query": "subject:\"EGY-D-26-28952\" OR \"EGY-D-26-28952\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGY-D-26-30588",
+      "query": "subject:\"EGY-D-26-30588\" OR \"EGY-D-26-30588\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-D-26-05440",
+      "query": "subject:\"EGYR-D-26-05440\" OR \"EGYR-D-26-05440\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-D-26-05441",
+      "query": "subject:\"EGYR-D-26-05441\" OR \"EGYR-D-26-05441\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-D-26-05442",
+      "query": "subject:\"EGYR-D-26-05442\" OR \"EGYR-D-26-05442\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-EOR-incomplete",
+      "query": "subject:\"EGYR-EOR-incomplete\" OR \"EGYR-EOR-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-Incomplete",
+      "query": "subject:\"EGYR-Incomplete\" OR \"EGYR-Incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-building-incomplete",
+      "query": "subject:\"EGYR-building-incomplete\" OR \"EGYR-building-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EGYR-inventory-incomplete",
+      "query": "subject:\"EGYR-inventory-incomplete\" OR \"EGYR-inventory-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10504",
+      "query": "subject:\"ENB-D-26-10504\" OR \"ENB-D-26-10504\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10658",
+      "query": "subject:\"ENB-D-26-10658\" OR \"ENB-D-26-10658\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10731",
+      "query": "subject:\"ENB-D-26-10731\" OR \"ENB-D-26-10731\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10852",
+      "query": "subject:\"ENB-D-26-10852\" OR \"ENB-D-26-10852\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10855",
+      "query": "subject:\"ENB-D-26-10855\" OR \"ENB-D-26-10855\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-D-26-10856",
+      "query": "subject:\"ENB-D-26-10856\" OR \"ENB-D-26-10856\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENB-S-26-11055",
+      "query": "subject:\"ENB-S-26-11055\" OR \"ENB-S-26-11055\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENGEOS-D-26-00436",
+      "query": "subject:\"ENGEOS-D-26-00436\" OR \"ENGEOS-D-26-00436\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04512",
+      "query": "subject:\"ENVSOFT-D-26-04512\" OR \"ENVSOFT-D-26-04512\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04644",
+      "query": "subject:\"ENVSOFT-D-26-04644\" OR \"ENVSOFT-D-26-04644\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ENVSOFT-D-26-04645",
+      "query": "subject:\"ENVSOFT-D-26-04645\" OR \"ENVSOFT-D-26-04645\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EPSR-D-26-12747",
+      "query": "subject:\"EPSR-D-26-12747\" OR \"EPSR-D-26-12747\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EPSR-D-26-12783",
+      "query": "subject:\"EPSR-D-26-12783\" OR \"EPSR-D-26-12783\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "EPSR-D-26-12785",
+      "query": "subject:\"EPSR-D-26-12785\" OR \"EPSR-D-26-12785\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ESWA-D-26-47625",
+      "query": "subject:\"ESWA-D-26-47625\" OR \"ESWA-D-26-47625\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47559",
+      "query": "subject:\"GEOEN47559\" OR \"GEOEN47559\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47720",
+      "query": "subject:\"GEOEN47720\" OR \"GEOEN47720\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47914",
+      "query": "subject:\"GEOEN47914\" OR \"GEOEN47914\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47915",
+      "query": "subject:\"GEOEN47915\" OR \"GEOEN47915\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47916",
+      "query": "subject:\"GEOEN47916\" OR \"GEOEN47916\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47917",
+      "query": "subject:\"GEOEN47917\" OR \"GEOEN47917\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47918",
+      "query": "subject:\"GEOEN47918\" OR \"GEOEN47918\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47919",
+      "query": "subject:\"GEOEN47919\" OR \"GEOEN47919\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47920",
+      "query": "subject:\"GEOEN47920\" OR \"GEOEN47920\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47921",
+      "query": "subject:\"GEOEN47921\" OR \"GEOEN47921\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN47922",
+      "query": "subject:\"GEOEN47922\" OR \"GEOEN47922\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "GEOEN48038",
+      "query": "subject:\"GEOEN48038\" OR \"GEOEN48038\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "HEENG-7366",
+      "query": "subject:\"HEENG-7366\" OR \"HEENG-7366\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "HEENG-incomplete-conformal",
+      "query": "subject:\"HEENG-incomplete-conformal\" OR \"HEENG-incomplete-conformal\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "HYDROL90703",
+      "query": "subject:\"HYDROL90703\" OR \"HYDROL90703\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "HYDROL90741",
+      "query": "subject:\"HYDROL90741\" OR \"HYDROL90741\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IAI2027-paper-52",
+      "query": "subject:\"IAI2027-paper-52\" OR \"IAI2027-paper-52\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IJEPES-LoadRecal",
+      "query": "subject:\"IJEPES-LoadRecal\" OR \"IJEPES-LoadRecal\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IJMEDI-D-26-07707",
+      "query": "subject:\"IJMEDI-D-26-07707\" OR \"IJMEDI-D-26-07707\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IJMEDI-D-26-07763",
+      "query": "subject:\"IJMEDI-D-26-07763\" OR \"IJMEDI-D-26-07763\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IMU-D-26-01039",
+      "query": "subject:\"IMU-D-26-01039\" OR \"IMU-D-26-01039\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IMU-D-26-01040",
+      "query": "subject:\"IMU-D-26-01040\" OR \"IMU-D-26-01040\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "IMU-healthinfo-incomplete",
+      "query": "subject:\"IMU-healthinfo-incomplete\" OR \"IMU-healthinfo-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JBI-26-4453",
+      "query": "subject:\"JBI-26-4453\" OR \"JBI-26-4453\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JBI-26-4826",
+      "query": "subject:\"JBI-26-4826\" OR \"JBI-26-4826\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JCLEPRO-D-26-42982",
+      "query": "subject:\"JCLEPRO-D-26-42982\" OR \"JCLEPRO-D-26-42982\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JFUE-D-26-16198",
+      "query": "subject:\"JFUE-D-26-16198\" OR \"JFUE-D-26-16198\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JFUE-D-26-16563",
+      "query": "subject:\"JFUE-D-26-16563\" OR \"JFUE-D-26-16563\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JFUE-Incomplete-propane",
+      "query": "subject:\"JFUE-Incomplete-propane\" OR \"JFUE-Incomplete-propane\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JGGC-D-26-01307",
+      "query": "subject:\"JGGC-D-26-01307\" OR \"JGGC-D-26-01307\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JGGC-D-26-01308",
+      "query": "subject:\"JGGC-D-26-01308\" OR \"JGGC-D-26-01308\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JGSE-D-26-02603",
+      "query": "subject:\"JGSE-D-26-02603\" OR \"JGSE-D-26-02603\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JMADE-D-26-08860",
+      "query": "subject:\"JMADE-D-26-08860\" OR \"JMADE-D-26-08860\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JMADE-Incomplete-IPIND",
+      "query": "subject:\"JMADE-Incomplete-IPIND\" OR \"JMADE-Incomplete-IPIND\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JMGM-D-26-03651",
+      "query": "subject:\"JMGM-D-26-03651\" OR \"JMGM-D-26-03651\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JMGM-HQCA",
+      "query": "subject:\"JMGM-HQCA\" OR \"JMGM-HQCA\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JMS-TeleCare",
+      "query": "subject:\"JMS-TeleCare\" OR \"JMS-TeleCare\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JOCSCI-D-26-03942",
+      "query": "subject:\"JOCSCI-D-26-03942\" OR \"JOCSCI-D-26-03942\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JOIM-D-26-01530",
+      "query": "subject:\"JOIM-D-26-01530\" OR \"JOIM-D-26-01530\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JOIM-D-26-01531",
+      "query": "subject:\"JOIM-D-26-01531\" OR \"JOIM-D-26-01531\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JPROCONT",
+      "query": "subject:\"JPROCONT\" OR \"JPROCONT\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JPROCONT-DRAFT-e14a34f3",
+      "query": "subject:\"JPROCONT-DRAFT-e14a34f3\" OR \"JPROCONT-DRAFT-e14a34f3\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "JPSE-D-26-00829",
+      "query": "subject:\"JPSE-D-26-00829\" OR \"JPSE-D-26-00829\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MEAS-D-26-26460",
+      "query": "subject:\"MEAS-D-26-26460\" OR \"MEAS-D-26-26460\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MEAS-D-26-26938",
+      "query": "subject:\"MEAS-D-26-26938\" OR \"MEAS-D-26-26938\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MEAS-Incomplete-NOx",
+      "query": "subject:\"MEAS-Incomplete-NOx\" OR \"MEAS-Incomplete-NOx\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MEDIA-D-26-04616",
+      "query": "subject:\"MEDIA-D-26-04616\" OR \"MEDIA-D-26-04616\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MSSP26-9853",
+      "query": "subject:\"MSSP26-9853\" OR \"MSSP26-9853\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MTCOMM-melt-index-transfer",
+      "query": "subject:\"MTCOMM-melt-index-transfer\" OR \"MTCOMM-melt-index-transfer\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "MUTATE-PASS-2026-12-12",
+      "query": "subject:\"MUTATE-PASS-2026-12-12\" OR \"MUTATE-PASS-2026-12-12\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "NED-NPP-titlepage",
+      "query": "subject:\"NED-NPP-titlepage\" OR \"NED-NPP-titlepage\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02604",
+      "query": "subject:\"NETJOURNAL-D-26-02604\" OR \"NETJOURNAL-D-26-02604\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02660",
+      "query": "subject:\"NETJOURNAL-D-26-02660\" OR \"NETJOURNAL-D-26-02660\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02677",
+      "query": "subject:\"NETJOURNAL-D-26-02677\" OR \"NETJOURNAL-D-26-02677\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "POTE-D-26-01482",
+      "query": "subject:\"POTE-D-26-01482\" OR \"POTE-D-26-01482\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "PSEP-D-26-11513",
+      "query": "subject:\"PSEP-D-26-11513\" OR \"PSEP-D-26-11513\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "RESS-returned-2026-12-17-1",
+      "query": "subject:\"RESS-returned-2026-12-17-1\" OR \"RESS-returned-2026-12-17-1\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "RESS-returned-2026-12-17-2",
+      "query": "subject:\"RESS-returned-2026-12-17-2\" OR \"RESS-returned-2026-12-17-2\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "RINENG-D-26-29968",
+      "query": "subject:\"RINENG-D-26-29968\" OR \"RINENG-D-26-29968\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "RINENG-D-26-29973",
+      "query": "subject:\"RINENG-D-26-29973\" OR \"RINENG-D-26-29973\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "RINENG-D-26-29975",
+      "query": "subject:\"RINENG-D-26-29975\" OR \"RINENG-D-26-29975\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "SAFETY-D-26-05467",
+      "query": "subject:\"SAFETY-D-26-05467\" OR \"SAFETY-D-26-05467\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "SAFETY-D-26-05473",
+      "query": "subject:\"SAFETY-D-26-05473\" OR \"SAFETY-D-26-05473\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "SOFTX-healthinfo-incomplete",
+      "query": "subject:\"SOFTX-healthinfo-incomplete\" OR \"SOFTX-healthinfo-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "USER-REG-BAREKAT-GENOMICS-2026-12-12",
+      "query": "subject:\"USER-REG-BAREKAT-GENOMICS-2026-12-12\" OR \"USER-REG-BAREKAT-GENOMICS-2026-12-12\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "USER-REG-GRIDGUARD-2026-12-12",
+      "query": "subject:\"USER-REG-GRIDGUARD-2026-12-12\" OR \"USER-REG-GRIDGUARD-2026-12-12\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "USER-REG-HAI-SENTINEL-2026-12-12",
+      "query": "subject:\"USER-REG-HAI-SENTINEL-2026-12-12\" OR \"USER-REG-HAI-SENTINEL-2026-12-12\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "USER-REG-WARD-CENSUS-2026-12-12",
+      "query": "subject:\"USER-REG-WARD-CENSUS-2026-12-12\" OR \"USER-REG-WARD-CENSUS-2026-12-12\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "WRENG-8084",
+      "query": "subject:\"WRENG-8084\" OR \"WRENG-8084\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "WRENG-8096",
+      "query": "subject:\"WRENG-8096\" OR \"WRENG-8096\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "WRENG-8097",
+      "query": "subject:\"WRENG-8097\" OR \"WRENG-8097\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ai-4753624",
+      "query": "subject:\"ai-4753624\" OR \"ai-4753624\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "amiajnl-2026-021633",
+      "query": "subject:\"amiajnl-2026-021633\" OR \"amiajnl-2026-021633\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "barekat-crmethods",
+      "query": "subject:\"barekat-crmethods\" OR \"barekat-crmethods\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "controltune",
+      "query": "subject:\"controltune\" OR \"controltune\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "damops",
+      "query": "subject:\"damops\" OR \"damops\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "e784eac6-90ae-484a-97af-f62d34057dcb",
+      "query": "subject:\"e784eac6-90ae-484a-97af-f62d34057dcb\" OR \"e784eac6-90ae-484a-97af-f62d34057dcb\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "egyr-incomplete",
+      "query": "subject:\"egyr-incomplete\" OR \"egyr-incomplete\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "fuel-incomplete-duplicate",
+      "query": "subject:\"fuel-incomplete-duplicate\" OR \"fuel-incomplete-duplicate\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "gas-offtake",
+      "query": "subject:\"gas-offtake\" OR \"gas-offtake\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "gridguard",
+      "query": "subject:\"gridguard\" OR \"gridguard\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "hqca-jmgm",
+      "query": "subject:\"hqca-jmgm\" OR \"hqca-jmgm\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "hydrology-4687792",
+      "query": "subject:\"hydrology-4687792\" OR \"hydrology-4687792\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "ipind",
+      "query": "subject:\"ipind\" OR \"ipind\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "jimh-batch",
+      "query": "subject:\"jimh-batch\" OR \"jimh-batch\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "leakgraph-envsoft",
+      "query": "subject:\"leakgraph-envsoft\" OR \"leakgraph-envsoft\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "loadrecal-ijepes",
+      "query": "subject:\"loadrecal-ijepes\" OR \"loadrecal-ijepes\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "machines-4711156",
+      "query": "subject:\"machines-4711156\" OR \"machines-4711156\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "npp-hmi",
+      "query": "subject:\"npp-hmi\" OR \"npp-hmi\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "omicsguard",
+      "query": "subject:\"omicsguard\" OR \"omicsguard\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "pr-2026-011017",
+      "query": "subject:\"pr-2026-011017\" OR \"pr-2026-011017\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "telecare-aiim",
+      "query": "subject:\"telecare-aiim\" OR \"telecare-aiim\"",
+      "window": "full_history"
+    },
+    {
+      "reg": "uavguard",
+      "query": "subject:\"uavguard\" OR \"uavguard\"",
+      "window": "full_history"
+    }
+  ]
+}
