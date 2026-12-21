@@ -1716,14 +1716,15 @@ async function runPlanner(force){
   if(!force&&(cfg.auto===false||cfg.last_run===day)) return;
   if(!["members","tasks"].every(k=>S.got.has(k))) return;
   const now=new Date().toISOString(), writes=[];
-  let reopened=0;
+  let reopened=0, failed=false;
   for(const t of S.tasks){   // standing tasks repeat on their owner's office days once the last round is finished
     if(!t.repeat||!isDone(t)||(t.due||"")>=day) continue;
     const m=S.members.find(x=>x.id===t.assignee); if(!isOfficeDay(m,day)) continue;
     const {id,...rest}=t; writes.push([`tasks/${id}`,{...rest,status:"todo",due:day,updated:now,runs:[...(t.runs||[]),{due:t.due,done:t.updated||""}].slice(-60)}]); reopened++; }
-  for(const [path,data] of writes){ try{ await S.db.doc(path).set(data); }catch(e){ console.error("planner",path,e); } }
-  try{ await S.db.doc("settings/planner").set({...cfg,last_run:day,last_reopened:reopened,updated:now}); }catch(e){}
-  if(force) toast(`${faNum(reopened)} تسک تکرارشونده باز شد.`);
+  for(const [path,data] of writes){ try{ await S.db.doc(path).set(data); }catch(e){ failed=true; console.error("planner",path,e); } }
+  // Do not advance the daily watermark after a partial failure; the next 30-minute check can retry.
+  if(!failed){ try{ await S.db.doc("settings/planner").set({...cfg,last_run:day,last_reopened:reopened,updated:now}); }catch(e){ failed=true; console.error("planner watermark",e); } }
+  if(force) toast(failed? "بخشی از تسک‌های تکرارشونده به‌روزرسانی نشد؛ سامانه دوباره تلاش می‌کند.":`${faNum(reopened)} تسک تکرارشونده باز شد.`);
 }
 const DAILY_FEEDS = [
   ["iran","پروژه‌های هوش مصنوعی ایران","روزانه","market","iran"],
@@ -2138,19 +2139,26 @@ async function unarchiveTask(id){
 let upkeepBusy=false;
 async function taskUpkeep(){
   if(upkeepBusy||!S.db||!S.me.id||!["members","tasks"].every(k=>S.got.has(k))) return;
-  const day=today(), key="ppt-upkeep-"+S.me.id+"-"+day; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,"1"); }catch(e){}
-  upkeepBusy=true; let arch=0, ver=0;
+  const day=today(), key="ppt-upkeep-"+S.me.id+"-"+day;
+  try{ if(localStorage.getItem(key)) return; }catch(e){}
+  upkeepBusy=true; let arch=0, ver=0, failed=false;
   try{
     const now=new Date().toISOString();
     for(const t of [...S.tasks]){
       if(t.archived||t.repeat||!(t.assignee===S.me.id||isAdmin())) continue;
       const dd=String(t.done_at||t.updated||"").slice(0,10);
-      if((t.status==="approved"||(t.status==="done"&&(!t.created_by||t.created_by===t.assignee)))&&dd&&dd<day){ const {id:_i,...c}=t; try{ await S.db.doc("tasks/"+t.id).set({...c,archived:true,archived_by:"auto",archived_at:now}); arch++; }catch(e){ console.error("upkeep",e); } }
+      if((t.status==="approved"||(t.status==="done"&&(!t.created_by||t.created_by===t.assignee)))&&dd&&dd<day){
+        const {id:_i,...c}=t;
+        try{ await S.db.doc("tasks/"+t.id).set({...c,archived:true,archived_by:"auto",archived_at:now}); arch++; }
+        catch(e){ failed=true; console.error("upkeep",e); }
+      }
     }
     const cand=[...S.tasks].filter(t=>t.assignee===S.me.id&&!isDone(t)&&!t.archived&&String(t.created||"").slice(0,10)<day&&!(t.verify_last&&String(t.verify_last.at).slice(0,10)===day)).sort((a,b)=>String(a.due||"9").localeCompare(String(b.due||"9"))).slice(0,4);
     for(const t of cand){ if(await verifyDone(t.id,{silent:true})) ver++; }
-  }catch(e){ console.error("taskUpkeep",e); }
+  }catch(e){ failed=true; console.error("taskUpkeep",e); }
   upkeepBusy=false;
+  // Mark the day only after a clean pass; failed writes can retry on the next hourly check.
+  if(!failed){ try{ localStorage.setItem(key,"1"); }catch(e){} }
   if(arch||ver) toast(`به‌روزرسانی خودکار تسک‌ها: ${faNum(arch)} تسک انجام‌شده از فهرست برداشته شد، ${faNum(ver)} تسک با سوابق سامانه تأیید شد.`);
 }
 function isCapitalTask(t){
