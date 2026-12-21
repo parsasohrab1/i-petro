@@ -672,9 +672,8 @@
       "fail_mode": "IJMEDI-D-26-07827 and IJMEDI-D-26-07809, International Journal of Medical Informatics, Heimar Marin, 2026-12-16: over 50% similarity between sibling manuscripts from the same author at the same journal.",
       "how_to_fix": "Rewrite sibling clinical-informatics manuscripts so they are textually distinct before another IJMEDI registration. List every sibling id reviewed, set `Textual overlap attestation: under 50%` only after a real rewrite, and write a sibling distinctness note of what changed.",
       "required_evidence": [
-        "CHECKLIST `Textual overlap attestation: under 50%`",
-        "CHECKLIST `Sibling manuscript ids reviewed:` listing sibling ids",
-        "CHECKLIST `Sibling distinctness note:` of at least one sentence"
+        "CHECKLIST `Same-journal sibling manuscript ids: none` when there are no siblings",
+        "When siblings exist: `Textual overlap attestation: under 50%`, listed sibling ids, and a distinctness note"
       ],
       "checks": ["ijmedi_sibling_similarity"],
       "sources": [
@@ -744,7 +743,7 @@
       "how_to_fix": "Decline Polymer Testing transfer clicks unless JOURNAL.md names the transfer-target journal, pastes that journal's aims Quote, and the fit paragraph shows polymer-testing or process-scope match. Record `Elsevier transfer offer: declined` unless those lines exist before acceptance.",
       "required_evidence": [
         "CHECKLIST `Elsevier transfer offer: none` or `declined`",
-        "When accepted: JOURNAL.md `Transfer target journal:` and aims Quote for that target"
+        "When accepted: JOURNAL.md `Transfer target journal:`, `Transfer target aims quote:`, and `Transfer target fit:` (destination scope, not the source aims Quote)"
       ],
       "checks": ["elsevier_transfer_scope_fit"],
       "sources": [

@@ -62,6 +62,7 @@ Other live manuscripts at this journal for this study: none
 Elsevier transfer offer: none
 
 ## Sibling manuscripts
+Same-journal sibling manuscript ids: none
 Textual overlap attestation: not applicable
 Sibling manuscript ids reviewed: n/a
 Sibling distinctness note: not applicable for non-IJMEDI packs
@@ -357,6 +358,15 @@ def test_cej_blocks_design_only_methanol_class(tmp_path: Path):
     assert "PSG-017" in failed_ids(result)
 
 
+def test_cej_allows_empirical_m5_digital_twin_wording(tmp_path: Path):
+    cej = write_pack(tmp_path / "cej-ok", journal=_retarget("Chemical Engineering Journal"))
+    (cej / "study-manuscript.md").write_text(
+        "This is not a design study. We benchmarked a digital twin system on measured public plant data.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-017" not in failed_ids(gate.check_pack(cej))
+
+
 def test_same_journal_duplicate_blocks_live_sibling_id(tmp_path: Path):
     checklist = CHECKLIST.replace(
         "Live manuscripts: none",
@@ -366,15 +376,25 @@ def test_same_journal_duplicate_blocks_live_sibling_id(tmp_path: Path):
     assert "PSG-018" in failed_ids(gate.check_pack(pack))
 
 
-def test_ijmedi_requires_sibling_rewrite_attestation(tmp_path: Path):
+def test_ijmedi_allows_no_sibling_packs(tmp_path: Path):
     ijmedi = _retarget("International Journal of Medical Informatics", "publishes medical informatics")
     pack = write_pack(tmp_path / "ijmedi", journal=ijmedi)
     (pack / "study-manuscript.md").write_text(
         "Conformal risk stratification on a clinical cohort.\n",
         encoding="utf-8",
     )
+    assert "PSG-019" not in failed_ids(gate.check_pack(pack))
+
+
+def test_ijmedi_requires_sibling_rewrite_when_siblings_listed(tmp_path: Path):
+    ijmedi = _retarget("International Journal of Medical Informatics", "publishes medical informatics")
+    checklist = CHECKLIST.replace(
+        "Same-journal sibling manuscript ids: none",
+        "Same-journal sibling manuscript ids: IJMEDI-D-26-07809",
+    )
+    pack = write_pack(tmp_path / "ijmedi-sib", journal=ijmedi, checklist=checklist)
     assert "PSG-019" in failed_ids(gate.check_pack(pack))
-    fixed = CHECKLIST.replace(
+    fixed = checklist.replace(
         "Textual overlap attestation: not applicable",
         "Textual overlap attestation: under 50%",
     ).replace(
@@ -385,10 +405,6 @@ def test_ijmedi_requires_sibling_rewrite_attestation(tmp_path: Path):
         "Sibling distinctness note: Rewrote introduction, methods, and results tables so overlap with 07809 is under 50%.",
     )
     ok = write_pack(tmp_path / "ijmedi-ok", journal=ijmedi, checklist=fixed)
-    (ok / "study-manuscript.md").write_text(
-        "Conformal risk stratification on a clinical cohort.\n",
-        encoding="utf-8",
-    )
     assert "PSG-019" not in failed_ids(gate.check_pack(ok))
 
 
@@ -401,11 +417,69 @@ def test_ijmedi_blocks_mri_volumetrics_without_imaging_quote(tmp_path: Path):
     )
     assert "PSG-020" in failed_ids(gate.check_pack(pack))
 
+    clinical_only = write_pack(
+        tmp_path / "mri-clinical-quote",
+        journal=_retarget("International Journal of Medical Informatics", "publishes clinical informatics"),
+    )
+    (clinical_only / "study-manuscript.md").write_text(
+        "MRI-derived brain volumetrics for dementia screening alerts.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-020" in failed_ids(gate.check_pack(clinical_only))
+
+    out_of_scope_quote = write_pack(
+        tmp_path / "mri-bad-quote",
+        journal=_retarget(
+            "International Journal of Medical Informatics",
+            "Note that Image is out of scope for this journal",
+        ),
+    )
+    (out_of_scope_quote / "study-manuscript.md").write_text(
+        "MRI-derived brain volumetrics for dementia screening alerts.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-020" in failed_ids(gate.check_pack(out_of_scope_quote))
+
+    covered = write_pack(
+        tmp_path / "mri-covered",
+        journal=_retarget("International Journal of Medical Informatics", "publishes medical imaging informatics"),
+    )
+    (covered / "study-manuscript.md").write_text(
+        "MRI-derived brain volumetrics for dementia screening alerts.\n",
+        encoding="utf-8",
+    )
+    fixed_checklist = CHECKLIST.replace(
+        "Textual overlap attestation: not applicable",
+        "Textual overlap attestation: not applicable",
+    )
+    covered.joinpath("CHECKLIST.md").write_text(fixed_checklist, encoding="utf-8")
+    assert "PSG-020" not in failed_ids(gate.check_pack(covered))
+
 
 def test_blind_transfer_acceptance_fails_without_named_target(tmp_path: Path):
     checklist = CHECKLIST.replace("Elsevier transfer offer: none", "Elsevier transfer offer: accepted")
     pack = write_pack(tmp_path / "transfer", checklist=checklist)
     assert "PSG-021" in failed_ids(gate.check_pack(pack))
+
+    source_only = write_pack(tmp_path / "transfer-source", checklist=checklist)
+    journal_text = source_only.joinpath("JOURNAL.md").read_text(encoding="utf-8")
+    journal_text += (
+        "\nTransfer target journal: Journal of Process Control\n"
+        'Transfer target aims quote: "publishes empirical process control studies"\n'
+    )
+    source_only.joinpath("JOURNAL.md").write_text(journal_text, encoding="utf-8")
+    assert "PSG-021" in failed_ids(gate.check_pack(source_only))
+
+    complete = write_pack(tmp_path / "transfer-ok", checklist=checklist)
+    journal_text = complete.joinpath("JOURNAL.md").read_text(encoding="utf-8")
+    journal_text += (
+        "\nTransfer target journal: Journal of Process Control\n"
+        'Transfer target aims quote: "publishes empirical process control and soft-sensor studies"\n'
+        "Transfer target fit: This melt-index soft sensor reports hold-out PE plant benchmarks that match "
+        "process-control scope at the transfer destination.\n"
+    )
+    complete.joinpath("JOURNAL.md").write_text(journal_text, encoding="utf-8")
+    assert "PSG-021" not in failed_ids(gate.check_pack(complete))
 
 
 def test_ecn_blocks_computational_protocol_pack(tmp_path: Path):
@@ -416,6 +490,29 @@ def test_ecn_blocks_computational_protocol_pack(tmp_path: Path):
         encoding="utf-8",
     )
     assert "PSG-022" in failed_ids(gate.check_pack(pack))
+
+    cytokine_only = write_pack(
+        tmp_path / "ecn-cytokine-quote",
+        journal=_retarget("European Cytokine Network", "publishes cytokine reviews"),
+    )
+    (cytokine_only / "study-manuscript.md").write_text(
+        "A computational framework for pre-registering cytokine perturbation assays before measurement.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-022" in failed_ids(gate.check_pack(cytokine_only))
+
+    covered = write_pack(
+        tmp_path / "ecn-covered",
+        journal=_retarget(
+            "European Cytokine Network",
+            "publishes experimental cytokine network assays and measurements",
+        ),
+    )
+    (covered / "study-manuscript.md").write_text(
+        "A computational framework for pre-registering cytokine perturbation assays before measurement.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-022" not in failed_ids(gate.check_pack(covered))
 
 
 def test_cli_lint_and_check(tmp_path: Path):

@@ -86,7 +86,7 @@ Returning to a journal that already rejected this manuscript fails, unless the p
 
 PSG-015 reads the manuscript, the title page, and the JOURNAL preamble. An aviation delay-operations paper (flight delay, on-time performance, carrier hold-out) or an NTSB language-model claim paper (NTSB together with a language model, an LLM, or field values) must not name Safety Science unless `Quote:` covers that class. A general safety sentence does not. PSG-016 reads the same study files. Journal of Integrative Medicine requires `Quote:` to contain "integrative medicine" and a manuscript that describes an integrative, traditional, complementary, herbal, or acupuncture study. Pharmacogenomics and imaging-quality manuscripts fail.
 
-PSG-017 blocks Chemical Engineering Journal while a pack is still design-only or below maturity level 5 (CEJ-D-26-67548 methanol novelty desk-reject). PSG-018 blocks a second live manuscript at the same journal (JCLEPRO-D-26-42982 duplicate of 42794). PSG-019 requires an under-50% sibling rewrite attestation before another International Journal of Medical Informatics registration (IJMEDI-D-26-07827/07809). PSG-020 blocks IJMEDI for MRI volumetrics unless the aims Quote covers imaging and requires IJMEDI author-guide checklist lines. PSG-021 requires declining blind Elsevier transfer clicks unless a named transfer-target scope fit is recorded (POTE-D-26-01482). PSG-022 refuses European Cytokine Network for computational cytokine protocol packs unless the aims Quote covers experimental cytokine-network work (Linda Qu, 2026-12-17).
+PSG-017 blocks Chemical Engineering Journal while a pack is still design-only or below maturity level 5 (CEJ-D-26-67548 methanol novelty desk-reject). PSG-018 blocks a second live manuscript at the same journal (JCLEPRO-D-26-42982 duplicate of 42794). PSG-019 requires an under-50% sibling rewrite attestation only when same-journal sibling ids exist (IJMEDI-D-26-07827/07809); `Same-journal sibling manuscript ids: none` passes. PSG-020 blocks IJMEDI for MRI volumetrics unless the aims Quote covers imaging and requires IJMEDI author-guide checklist lines. PSG-021 requires declining blind Elsevier transfer clicks unless a named transfer-target scope fit is recorded (POTE-D-26-01482). PSG-022 refuses European Cytokine Network for computational cytokine protocol packs unless the aims Quote covers experimental cytokine-network work (Linda Qu, 2026-12-17).
 
 ## CHECKLIST.md markers
 
@@ -101,7 +101,10 @@ Other live manuscripts at this journal for this study: none
 ## Elsevier transfer
 Elsevier transfer offer: none
 
+When accepting a transfer, add to JOURNAL.md preamble: `Transfer target journal:`, `Transfer target aims quote:`, and `Transfer target fit:` (or `## Why this transfer target fits`). Do not reuse the source journal aims Quote.
+
 ## Sibling manuscripts
+Same-journal sibling manuscript ids: none
 Textual overlap attestation: not applicable
 Sibling manuscript ids reviewed: n/a
 Sibling distinctness note: not applicable for non-IJMEDI packs

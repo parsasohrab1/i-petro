@@ -778,7 +778,19 @@ _IMAGING_TOPIC = (
     "neuroimaging",
     "dementia screening",
 )
-_IMAGING_COVER = ("medical imaging", "clinical informatics", "health informatics", "image processing")
+_IJMEDI_IMAGING_OUT_OF_SCOPE = (
+    "image is out of scope",
+    "image out of scope",
+    "images are out of scope",
+    "note that image",
+)
+_IJMEDI_IMAGING_POSITIVE = (
+    "medical imaging",
+    "imaging informatics",
+    "radiology informatics",
+    "image processing",
+    "neuroimaging",
+)
 _ECN_PROTOCOL_MARKERS = (
     "pre-registering",
     "pre-registration",
@@ -789,7 +801,29 @@ _ECN_PROTOCOL_MARKERS = (
     "before measurement",
     "locking of pharmacological",
 )
-_ECN_QUOTE_COVER = ("cytokine", "experimental", "assay", "trial", "measurement")
+_ECN_EXPERIMENTAL_COVER = ("experimental", "assay", "trial", "measurement")
+
+
+def _quote_covers_ijmedi_imaging(quote: str) -> bool:
+    folded = quote.casefold()
+    if any(term in folded for term in _IJMEDI_IMAGING_OUT_OF_SCOPE):
+        return False
+    return any(term in folded for term in _IJMEDI_IMAGING_POSITIVE)
+
+
+def _quote_covers_ecn_protocol_work(quote: str) -> bool:
+    folded = quote.casefold()
+    return (
+        "cytokine" in folded
+        and "network" in folded
+        and any(term in folded for term in _ECN_EXPERIMENTAL_COVER)
+    )
+
+
+def _has_design_only_markers(blob: str) -> bool:
+    stripped = re.sub(r"\bnot a design study\b", " ", blob.casefold())
+    stripped = re.sub(r"\bnot design study\b", " ", stripped)
+    return any(marker in stripped for marker in _DESIGN_ONLY_MARKERS)
 
 
 def check_cej_novelty_priority_class(ctx: PackContext) -> list[str]:
@@ -810,8 +844,9 @@ def check_cej_novelty_priority_class(ctx: PackContext) -> list[str]:
             f"Editor comment: \"{CEJ_NOVELTY_QUOTE}\". "
             "Do not target Chemical Engineering Journal until the pack is empirical at maturity level 5."
         )
-    blob = _study_text(ctx).casefold()
-    if any(marker in blob for marker in _DESIGN_ONLY_MARKERS):
+    if level == "maturity level 5" and framing == "empirical":
+        return errors
+    if _has_design_only_markers(_study_text(ctx)):
         errors.append(
             "CEJ-D-26-67548 rejected a design-only / low-maturity methanol digital-twin manuscript: "
             f"\"{CEJ_NOVELTY_QUOTE}\". "
@@ -853,7 +888,11 @@ def check_ijmedi_sibling_similarity(ctx: PackContext) -> list[str]:
     if errors:
         return errors
     attestation = (field(body, "Textual overlap attestation") or "").casefold()
-    reviewed = field(body, "Sibling manuscript ids reviewed") or ""
+    sibling_ids = field(body, "Same-journal sibling manuscript ids") or field(body, "Sibling manuscript ids reviewed") or ""
+    sibling_folded = sibling_ids.casefold().strip()
+    if sibling_folded in {"", "n/a", "none", "no siblings"}:
+        return errors
+    reviewed = field(body, "Sibling manuscript ids reviewed") or sibling_ids
     note = field(body, "Sibling distinctness note") or ""
     if attestation != "under 50%":
         errors.append(
@@ -862,7 +901,7 @@ def check_ijmedi_sibling_similarity(ctx: PackContext) -> list[str]:
             f"\"{IJMEDI_SIBLING_SIMILARITY_QUOTE}\". "
             "Set `Textual overlap attestation: under 50%` only after rewriting away from sibling manuscripts."
         )
-    if len(reviewed) < 8 or "n/a" in reviewed.casefold():
+    if len(reviewed) < 8:
         errors.append(
             "List every sibling id reviewed in `Sibling manuscript ids reviewed:` "
             "(for example IJMEDI-D-26-07809; IJMEDI-D-26-07827)."
@@ -882,11 +921,12 @@ def check_ijmedi_imaging_and_guidelines(ctx: PackContext) -> list[str]:
     study = _study_text(ctx).casefold()
     quote = _aims_quote(ctx).casefold()
     if any(term in study for term in _IMAGING_TOPIC):
-        if not any(term in quote for term in _IMAGING_COVER) and "image" not in quote:
+        if not _quote_covers_ijmedi_imaging(_aims_quote(ctx)):
             errors.append(
                 "IJMEDI-D-26-07827 MRI volumetrics rejection: "
                 f"\"{IJMEDI_IMAGE_SCOPE_QUOTE}\". "
-                "Do not send image/volumetrics work to IJMEDI unless the aims Quote covers medical imaging."
+                "Do not send image/volumetrics work to IJMEDI unless the aims Quote positively covers "
+                "medical imaging (not clinical informatics alone, and not a quote that says Image is out of scope)."
             )
     checklist_body, checklist_errors = _need(ctx, "IJMEDI author guide", "checklist")
     errors.extend(checklist_errors)
@@ -913,20 +953,32 @@ def check_elsevier_transfer_scope_fit(ctx: PackContext) -> list[str]:
     if offer in {"none", "declined", "not applicable"}:
         return []
     if offer in {"accepted", "agreed", "agree to transfer"}:
-        preamble = ctx.journal.get("_preamble", "")
-        transfer_target = field(preamble, "Transfer target journal") or field(body, "Transfer target journal") or ""
-        why, _ = _need(ctx, "Why this paper fits")
-        quote = _aims_quote(ctx)
-        if not transfer_target or len(why or "") < 40:
+        journal_blob = ctx.journal_text
+        transfer_target = (
+            field(journal_blob, "Transfer target journal")
+            or field(body, "Transfer target journal")
+            or ""
+        )
+        transfer_quote = (
+            field(journal_blob, "Transfer target aims quote")
+            or field(body, "Transfer target aims quote")
+            or ""
+        )
+        transfer_fit = field(journal_blob, "Transfer target fit") or ""
+        transfer_section = ctx.section("Why this transfer target fits") or ""
+        if not transfer_fit and transfer_section:
+            transfer_fit = transfer_section.strip()
+        if not transfer_target or len(transfer_quote) < 20:
             errors.append(
                 "POTE-D-26-01482 transfer offer: "
                 f"\"{POTE_NOT_FIT_QUOTE}\". "
-                "Do not click Agree to Transfer until JOURNAL.md names the transfer target and a fit paragraph "
-                "shows the named scope."
+                "Do not click Agree to Transfer until JOURNAL.md names the transfer target and pastes "
+                "`Transfer target aims quote:` for that journal."
             )
-        if len(quote) < 20:
+        if len(transfer_fit) < 40:
             errors.append(
-                "A transfer acceptance needs a pasted aims Quote for the transfer-target journal, not blind transfer."
+                "A transfer acceptance needs `Transfer target fit:` or `## Why this transfer target fits` "
+                "describing scope fit at the destination journal, not only the source journal aims."
             )
         return errors
     errors.append(
@@ -943,10 +995,7 @@ def check_ecn_computational_protocol_class(ctx: PackContext) -> list[str]:
     blob = _study_text(ctx).casefold()
     if not any(marker in blob for marker in _ECN_PROTOCOL_MARKERS):
         return []
-    quote = _aims_quote(ctx).casefold()
-    if "cytokine" in quote and (
-        "network" in quote or any(term in quote for term in _ECN_QUOTE_COVER)
-    ):
+    if _quote_covers_ecn_protocol_work(_aims_quote(ctx)):
         return []
     return [
         "ECN editorial office, Linda Qu, 2026-12-17, six planned computational protocol manuscripts: "
