@@ -410,6 +410,9 @@ def ingest_gmail_export(export_path: Path, overlay: dict, watermarks: dict) -> t
             seen_ids.add(mid)
             continue
         stage, bucket, note = classify_email(msg)
+        detail = str(msg.get("detail") or "").strip()
+        if detail:
+            note = f"{note} {detail}".strip()
         reject_reason = extract_reject_reason(msg) if stage == "rejected" else (msg.get("reject_reason") or "")
         row = {
             "reg": reg,
@@ -557,7 +560,7 @@ def classify_email(msg: dict) -> tuple[str, str, str]:
     body = ((msg.get("snippet") or "") + " " + (msg.get("body") or "")).lower()
     blob = subject + " " + body
     note = ""
-    if "reject" in blob or "declined" in blob or "not accept" in blob or "not suitable" in blob:
+    if "reject" in blob or "declined" in blob or "not accept" in blob or "not been accepted" in blob or "not suitable" in blob:
         return "rejected", "todo", "Decision: rejected (from email)."
     if "out of scope" in blob or "does not fit" in blob or "outside the scope" in blob:
         return "rejected", "todo", "Decision: rejected / out of scope (from email)."
@@ -775,14 +778,23 @@ def run(
     sources["daily_state"]["credential_requests"] = portal_credential_requests(
         reconciled, sources["daily_state"], audit_lock=audit_lock
     )
+    prev_lock = sources["daily_state"].get("portal_lock") or {}
+    if audit_lock:
+        lock_note = (
+            "ON until audit PR lands. Tracker must not write email_status / registration / "
+            "worklist / ARTICLES.md. Clear with --no-audit-lock after merge."
+        )
+    else:
+        lock_note = (
+            "OFF. Cleared after the 12 Dec mutate pass. Daily tracker writes tracker-owned "
+            "files only and still does not rewrite audit-owned status mirrors."
+        )
     sources["daily_state"]["portal_lock"] = {
         "audit_lock": audit_lock,
         "audit_branch": AUDIT_BRANCH_DEFAULT,
-        "note": (
-            "ON until audit PR lands. Tracker must not write email_status / registration / "
-            "worklist / ARTICLES.md. Clear with --no-audit-lock after merge."
-        ),
+        "note": lock_note,
         "updated": _now(),
+        **({"cleared_by": prev_lock.get("cleared_by")} if prev_lock.get("cleared_by") and not audit_lock else {}),
     }
     sources["daily_state"]["gmail_watermarks"] = watermarks
     sources["daily_state"]["gmail_history_policy"] = "full_mailbox_per_reg_no_fixed_window"
@@ -886,6 +898,10 @@ def run(
         "revive_queue_focus": [i.get("id") for i in focus_items],
         "revive_queue_all": [i.get("id") for i in audit_items],
     }
+
+    # Excel reads the overlay from disk, so persist Gmail evidence before export.
+    if write:
+        _save(GMAIL_OVERLAY, sources["gmail_overlay"])
 
     # Persian Excel registry (tracker-owned outputs under exports/articles/).
     excel_info: dict = {}

@@ -114,6 +114,8 @@ def test_normalize_audit_revive_queue():
 def test_classify_email_reject_and_receipt():
     stage, bucket, _ = daily.classify_email({"subject": "Decision on submission – rejected"})
     assert stage == "rejected" and bucket == "todo"
+    stage, bucket, _ = daily.classify_email({"subject": "Your manuscript has not been accepted for review"})
+    assert stage == "rejected" and bucket == "todo"
     stage, bucket, _ = daily.classify_email({"subject": "Confirming your submission to Energy Reports"})
     assert stage == "review" and bucket == "done"
 
