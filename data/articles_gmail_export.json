@@ -1,0 +1,611 @@
+{
+  "updated": "2026-12-21T05:30:00Z",
+  "account": "oil.ms.sohrabi@gmail.com",
+  "policy": "full_history_per_reg_then_incremental_ids; this dump is verified envelopes/snippets, no credentials",
+  "messages": [
+    {
+      "id": "1a297140fb0a388a",
+      "reg": "EAAI-ilift-sent-back",
+      "date": "2026-12-21T05:30:03Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Engineering Applications of Artificial Intelligence requires action",
+      "snippet": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on the Petrobras 3W Dataset. Further action is required. Log in and open Submissions Sent Back to Author.",
+      "body": "Author action required. Title matches the iLift / Petrobras 3W manuscript. Sent Back to Author folder. Tracker does not Edit or Approve.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a2970d5496280be",
+      "reg": "IBMED-smart-triage-sent-back",
+      "date": "2026-12-21T05:22:42Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Intelligence-Based Medicine requires action",
+      "snippet": "smart-triage-JMIRMedInform. Further action is required to complete the submission. Sent Back to Author. Auto-withdraw after 60 days.",
+      "body": "Author action required for smart-triage transfer/destination draft at Intelligence-Based Medicine. Tracker does not Edit or Approve.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a29553de75dd478",
+      "reg": "EGY-D-26-31148",
+      "date": "2026-12-20T21:20:31Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your submission",
+      "snippet": "Ms. Ref. No.: EGY-D-26-31148 Title: How Reliable Are Conformal Rate-of-Penetration Intervals? Initial screening: not likely to pass scientific peer review. Novelty not clear versus ENERGY papers; scope too specific to split conformal prediction.",
+      "body": "Desk reject. Reasons: scientific novelty not clear versus prior ENERGY papers; scope too specific to split conformal prediction and does not fit generalized ENERGY requirements.",
+      "reject_reason": "Desk reject 20 Dec: novelty not clear versus prior ENERGY papers; scope too specific to split conformal prediction.",
+      "stage": "rejected"
+    },
+    {
+      "id": "1a295538460d94e3",
+      "reg": "EGY-D-26-31148",
+      "date": "2026-12-20T21:20:07Z",
+      "from": "submissions.elsevier.com",
+      "subject": "A recommendation for How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs",
+      "snippet": "Elsevier Transfer Recommendation. Manuscript number: EGY-D-26-31148. Previously submitted to Energy. Transfer will not complete without author action.",
+      "body": "Transfer invitation only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a295418a5eca423",
+      "reg": "EGY-D-26-31147",
+      "date": "2026-12-20T21:00:29Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your submission",
+      "snippet": "Ms. Ref. No.: EGY-D-26-31147 Title: Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows. Initial screening: not likely to pass scientific peer review. Novelty not clear; scope too specific to supply-demand balancing.",
+      "body": "Desk reject. Reasons: scientific novelty not clear versus prior ENERGY papers; scope too specific to supply-demand balancing.",
+      "reject_reason": "Desk reject 20 Dec: novelty not clear versus prior ENERGY papers; scope too specific to supply-demand balancing.",
+      "stage": "rejected"
+    },
+    {
+      "id": "1a29540df6eafa45",
+      "reg": "EGY-D-26-31147",
+      "date": "2026-12-20T20:59:45Z",
+      "from": "submissions.elsevier.com",
+      "subject": "A recommendation for Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines",
+      "snippet": "Elsevier Transfer Recommendation. Manuscript number: EGY-D-26-31147. Previously submitted to Energy. Transfer will not complete without author action.",
+      "body": "Transfer invitation only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a294df9c3d69771",
+      "reg": "APEN-D-26-33166",
+      "date": "2026-12-20T19:13:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your submission to Applied Energy",
+      "snippet": "Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records. Not given a high priority rating; not sent for further review. Beyond the scope of Applied Energy.",
+      "body": "Desk decline. Beyond the scope of Applied Energy.",
+      "reject_reason": "Desk reject 20 Dec: beyond the scope of Applied Energy; not sent for review.",
+      "stage": "rejected"
+    },
+    {
+      "id": "1a294df72bfc7ff6",
+      "reg": "APEN-D-26-33166",
+      "date": "2026-12-20T19:13:20Z",
+      "from": "submissions.elsevier.com",
+      "subject": "A recommendation for Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims",
+      "snippet": "Elsevier Transfer Recommendation. Manuscript number: APEN-D-26-33166. Previously submitted to Applied Energy.",
+      "body": "Transfer invitation only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2948da6175feb0",
+      "reg": "JGSE-D-26-02603",
+      "date": "2026-12-20T17:44:00Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Reminder: A recommendation for Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones",
+      "snippet": "Transfer reminder. Manuscript number: JGSE-D-26-02603. Previously submitted to Gas Science and Engineering.",
+      "body": "Transfer reminder only. JGSE-D-26-02603 remains the active Gas offtake host unless a later decision exists. Do not accept transfer without user confirmation.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a29451b6785c8d2",
+      "reg": "IJPHARM-D-26-08207",
+      "date": "2026-12-20T16:38:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your submission IJPHARM-D-26-08207",
+      "snippet": "Polymer-Engineered Delivery Systems for mRNA Therapeutics. After careful evaluation, manuscript is not suitable for publication and is rejected.",
+      "body": "Editor reject: not suitable for International Journal of Pharmaceutics. No more specific technical reason in the letter body.",
+      "reject_reason": "Reject 20 Dec: not suitable for International Journal of Pharmaceutics; no more specific reason in the letter body.",
+      "stage": "rejected"
+    },
+    {
+      "id": "1a29451101eb93fb",
+      "reg": "IJPHARM-D-26-08207",
+      "date": "2026-12-20T16:37:50Z",
+      "from": "submissions.elsevier.com",
+      "subject": "A recommendation for Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "snippet": "Elsevier Transfer Recommendation. Manuscript number: IJPHARM-D-26-08207. Previously submitted to International Journal of Pharmaceutics.",
+      "body": "Transfer invitation only after IJPHARM reject. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a293ed10ef32185",
+      "reg": "ENVSOFT-D-26-04644",
+      "date": "2026-12-20T14:48:36Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Reminder: A recommendation for Digital-Twin Software for Membrane Fouling Forecasts and Multi-Objective Setpoints with Cross-Dataset Validation on Public UF Field and Lab Membrane Records",
+      "snippet": "Transfer reminder. Manuscript number: ENVSOFT-D-26-04644.",
+      "body": "Transfer reminder only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a293867eb9f4621",
+      "reg": "IJPHARM-D-26-08207",
+      "date": "2026-12-20T12:56:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Editor handles IJPHARM-D-26-08207",
+      "snippet": "IJPHARM-D-26-08207 will be handled by Editor-in-Chief Juergen Siepmann.",
+      "body": "Editor assigned before the same-day reject.",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a293829bfa7c4cd",
+      "reg": "MSSP26-9853",
+      "date": "2026-12-20T12:52:19Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Reminder: A recommendation for Conformal Lower-Bound Remaining Useful Life Alerts for Rolling Bearings: Leave-One-Run-Out and External Validation on NASA IMS, XJTU-SY and FEMTO Features",
+      "snippet": "Transfer reminder. Manuscript number: MSSP26-9853.",
+      "body": "Transfer reminder only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a29379e6b90b705",
+      "reg": "EGY-D-26-28952",
+      "date": "2026-12-20T12:42:49Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Reminder: A recommendation for Day-ahead forecasting of gas distribution offtake and the balancing margin it implies: an open-data study of three European zones",
+      "snippet": "Transfer reminder. Manuscript number: EGY-D-26-28952.",
+      "body": "Transfer reminder only. Not accepted by this run.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2935a84360b434",
+      "reg": "APEN-D-26-33173",
+      "date": "2026-12-20T12:08:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "APEN-D-26-33173 - Confirming your submission to Applied Energy",
+      "snippet": "Confirming your submission. Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset.",
+      "body": "Submission receipt. Manuscript number APEN-D-26-33173.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a29334fa8ada3f8",
+      "reg": "APEN-D-26-33166",
+      "date": "2026-12-20T11:27:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "APEN-D-26-33166 - Confirming your submission to Applied Energy",
+      "snippet": "Confirming your submission. Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records.",
+      "body": "Submission receipt later followed by same-day desk reject.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a293323b21342db",
+      "reg": "FUPROC-JFUE-16198-transfer",
+      "date": "2026-12-20T11:24:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Fuel Processing Technology requires action",
+      "snippet": "Short-term forecasting of United States propane supply to market. Further action is required to complete the submission after transfer from Fuel.",
+      "body": "Destination transfer created, not submitted. Tracker does not Edit, Build PDF, or Approve.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a29331a79816417",
+      "reg": "JFUE-D-26-16198",
+      "date": "2026-12-20T11:23:54Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Action required: Complete Your Submission for Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "snippet": "Transfer Succeeded. Manuscript number: JFUE-D-26-16198. Files sent to Fuel Processing Technology. Submission created but not submitted.",
+      "body": "Transfer confirmed and destination draft created. Do not Approve without user confirmation.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a293318a3d6d23f",
+      "reg": "JFUE-D-26-16198",
+      "date": "2026-12-20T11:23:44Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Transfer Confirmed for Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "snippet": "Transfer Confirmed. Manuscript number: JFUE-D-26-16198. Files will be sent to Fuel Processing Technology.",
+      "body": "Author or co-author accepted transfer to Fuel Processing Technology.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2933151ae16ef6",
+      "reg": "GEOEN48048",
+      "date": "2026-12-20T11:23:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "GEOEN48048  - Acknowledgement of receipt of your submitted article",
+      "snippet": "Acknowledgement of receipt. Soft-sensor prediction intervals for public refining-process quality variables. Manuscript number GEOEN48048.",
+      "body": "Submission receipt GEOEN48048.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a2932e9aeeff29b",
+      "reg": "GEOEN48047",
+      "date": "2026-12-20T11:20:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "GEOEN48047  - Acknowledgement of receipt of your submitted article",
+      "snippet": "Acknowledgement of receipt. Conformal Soft-Sensor Screening of Multi-Field Oil Production KPIs on Public UK NSTA PPRS Data. Manuscript number GEOEN48047.",
+      "body": "Submission receipt GEOEN48047.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a2932908bd72fee",
+      "reg": "IJPHARM-D-26-08207",
+      "date": "2026-12-20T11:14:29Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your PDF has been built and requires approval",
+      "snippet": "International Journal of Pharmaceutics PDF built and ready for approval. Polymer-Engineered Delivery Systems for mRNA Therapeutics.",
+      "body": "PDF approval later superseded by same-day submission confirmation and reject.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a293248cee18235",
+      "reg": "ANUCENE-D-26-02335",
+      "date": "2026-12-20T11:09:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "ANUCENE-D-26-02335 - Confirming your submission to Annals of Nuclear Energy",
+      "snippet": "Confirming your submission. Early-Warning Coverage of Public US Reactor Daily Power-Status Series. Manuscript number ANUCENE-D-26-02335.",
+      "body": "Submission receipt ANUCENE-D-26-02335.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a29322ab226abee",
+      "reg": "CIBM-D-26-08742",
+      "date": "2026-12-20T11:07:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "CIBM-D-26-08742 - Confirming your submission to Computers in Biology and Medicine",
+      "snippet": "Confirming your submission. TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI. Manuscript number CIBM-D-26-08742.",
+      "body": "Submission receipt CIBM-D-26-08742.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a29322a60d4ae66",
+      "reg": "CIBM-D-26-08742",
+      "date": "2026-12-20T11:07:31Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your PDF TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets has been built and requires approval",
+      "snippet": "PDF built and requires approval for Computers in Biology and Medicine.",
+      "body": "PDF approval mail; later confirming mail assigned CIBM-D-26-08742.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a29321c128cf001",
+      "reg": "JCLEPRO-D-26-43484",
+      "date": "2026-12-20T11:06:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "JCLEPRO-D-26-43484 - Confirming your submission to Journal of Cleaner Production",
+      "snippet": "Confirming your submission. Public-Data Compliance Scoring for Healthcare Waste Streams. Manuscript number JCLEPRO-D-26-43484.",
+      "body": "Submission receipt JCLEPRO-D-26-43484.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a293197f68ea1b0",
+      "reg": "JRESS-D-26-10855",
+      "date": "2026-12-20T10:57:31Z",
+      "from": "em@editorialmanager.com",
+      "subject": "JRESS-D-26-10855 - Confirming your submission to Reliability Engineering & System Safety",
+      "snippet": "Confirming receipt. Conformal Near-Failure Alerts for Equipment Telemetry. Manuscript number JRESS-D-26-10855.",
+      "body": "Submission receipt JRESS-D-26-10855.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a293140d364354f",
+      "reg": "IJMEDI-D-26-07925",
+      "date": "2026-12-20T10:51:33Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Confirming handling editor for submission to International Journal of Medical Informatics",
+      "snippet": "Manuscript Number: IJMEDI-D-26-07925 Seasonal-Baseline Outpatient ILI Alerts. Handling editor Dr Li Zhou.",
+      "body": "Editor assigned IJMEDI-D-26-07925.",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a293140cfb91909",
+      "reg": "IJMEDI-D-26-07925",
+      "date": "2026-12-20T10:51:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "IJMEDI-D-26-07925 - Confirming your submission to International Journal of Medical Informatics",
+      "snippet": "Confirming your submission. Seasonal-Baseline Outpatient ILI Alerts. Manuscript number IJMEDI-D-26-07925.",
+      "body": "Submission receipt IJMEDI-D-26-07925.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a293132dfb1b59c",
+      "reg": "IJMEDI-D-26-07924",
+      "date": "2026-12-20T10:50:36Z",
+      "from": "em@editorialmanager.com",
+      "subject": "IJMEDI-D-26-07924 - Confirming your submission to International Journal of Medical Informatics",
+      "snippet": "Confirming your submission. Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk. Manuscript number IJMEDI-D-26-07924.",
+      "body": "Submission receipt IJMEDI-D-26-07924.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a293132db4cd18e",
+      "reg": "IJMEDI-D-26-07924",
+      "date": "2026-12-20T10:50:36Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Confirming handling editor for submission to International Journal of Medical Informatics",
+      "snippet": "Manuscript Number: IJMEDI-D-26-07924. Handling editor Dr. Mirela Prgomet.",
+      "body": "Editor assigned IJMEDI-D-26-07924.",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a293131e22dbd44",
+      "reg": "IJMEDI-D-26-07924",
+      "date": "2026-12-20T10:50:33Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to International Journal of Medical Informatics requires approval",
+      "snippet": "PDF built and requires approval. Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk.",
+      "body": "PDF approval later followed by confirming receipt.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a2930f677df6aa9",
+      "reg": "PSEP-new-defect-screening",
+      "date": "2026-12-20T10:46:29Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Confirming submission to Process Safety and Environmental Protection",
+      "snippet": "Confirming submission. Risk-Ranked Visual Surface-Defect Screening for Industrial Inspection Analytics. Manuscript number not in this acknowledgement.",
+      "body": "Submission receipt; manuscript number pending.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a2930a047e1d970",
+      "reg": "EGY-D-26-31148",
+      "date": "2026-12-20T10:40:37Z",
+      "from": "em@editorialmanager.com",
+      "subject": "EGY-D-26-31148 - Confirming your submission to Energy",
+      "snippet": "Confirming your submission. How Reliable Are Conformal Rate-of-Penetration Intervals? Manuscript number EGY-D-26-31148.",
+      "body": "Submission receipt later followed by same-day desk reject.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a29307375351cf1",
+      "reg": "EGY-D-26-31147",
+      "date": "2026-12-20T10:37:33Z",
+      "from": "em@editorialmanager.com",
+      "subject": "EGY-D-26-31147 - Confirming your submission to Energy",
+      "snippet": "Confirming your submission. Forecast-Driven Gas Balancing Decision Support. Manuscript number EGY-D-26-31147.",
+      "body": "Submission receipt later followed by same-day desk reject.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a29302acec2656d",
+      "reg": "IJMEDI-D-26-07925",
+      "date": "2026-12-20T10:32:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to International Journal of Medical Informatics requires approval",
+      "snippet": "PDF built and requires approval. Seasonal-Baseline Outpatient ILI Alerts.",
+      "body": "PDF approval later followed by confirming receipt.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292fd2176df8c8",
+      "reg": "IJMEDI-D-26-07922",
+      "date": "2026-12-20T10:26:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Confirming handling editor for submission to International Journal of Medical Informatics",
+      "snippet": "Manuscript Number: IJMEDI-D-26-07922 Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice. Handling editor Dr Li Zhou.",
+      "body": "Editor assigned IJMEDI-D-26-07922.",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a292fd2039c2f4f",
+      "reg": "IJMEDI-D-26-07922",
+      "date": "2026-12-20T10:26:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "IJMEDI-D-26-07922 - Confirming your submission to International Journal of Medical Informatics",
+      "snippet": "Confirming your submission. Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice. Manuscript number IJMEDI-D-26-07922.",
+      "body": "Submission receipt IJMEDI-D-26-07922.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a292fc374139b1a",
+      "reg": "IJMEDI-D-26-07922",
+      "date": "2026-12-20T10:25:32Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to International Journal of Medical Informatics requires approval",
+      "snippet": "PDF built and requires approval. Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice.",
+      "body": "PDF approval later followed by confirming receipt.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292f6c1692f190",
+      "reg": "IJMEDI-D-26-07921",
+      "date": "2026-12-20T10:19:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Confirming handling editor for submission to International Journal of Medical Informatics",
+      "snippet": "Manuscript Number: IJMEDI-D-26-07921 Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk. Handling editor Dr. Mirela Prgomet.",
+      "body": "Editor assigned IJMEDI-D-26-07921. Later IJMEDI-D-26-07924 is a second receipt of the same title.",
+      "stage": "with_editor"
+    },
+    {
+      "id": "1a292f6c14a55a99",
+      "reg": "IJMEDI-D-26-07921",
+      "date": "2026-12-20T10:19:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "IJMEDI-D-26-07921 - Confirming your submission to International Journal of Medical Informatics",
+      "snippet": "Confirming your submission. Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk. Manuscript number IJMEDI-D-26-07921.",
+      "body": "Submission receipt IJMEDI-D-26-07921.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a292f5e086450fe",
+      "reg": "IJMEDI-D-26-07921",
+      "date": "2026-12-20T10:18:36Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to International Journal of Medical Informatics requires approval",
+      "snippet": "PDF built and requires approval. Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk.",
+      "body": "PDF approval later followed by confirming receipt.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292ed9ea2579c3",
+      "reg": "IJMEDI-D-26-07921",
+      "date": "2026-12-20T10:09:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to International Journal of Medical Informatics requires approval",
+      "snippet": "PDF built and requires approval. Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk.",
+      "body": "PDF approval later followed by confirming receipt.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292da656bd2771",
+      "reg": "JBE-HVAC-transfer",
+      "date": "2026-12-20T09:48:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to Journal of Building Engineering requires approval",
+      "snippet": "PDF built and requires approval. How much HVAC electricity in small public buildings falls outside opening hours?",
+      "body": "Destination PDF approval after ENB-D-26-10658 transfer. Tracker does not Approve.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292ce7499bc64f",
+      "reg": "JBE-HVAC-transfer",
+      "date": "2026-12-20T09:35:33Z",
+      "from": "em@editorialmanager.com",
+      "subject": "PDF for submission to Journal of Building Engineering requires approval",
+      "snippet": "PDF built and requires approval. How much HVAC electricity in small public buildings falls outside opening hours?",
+      "body": "Destination PDF approval after ENB-D-26-10658 transfer. Tracker does not Approve.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292bd19b7d8cd1",
+      "reg": "JBE-HVAC-transfer",
+      "date": "2026-12-20T09:16:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Journal of Building Engineering requires action",
+      "snippet": "How much HVAC electricity in small public buildings falls outside opening hours? Further action required to complete the submission.",
+      "body": "Destination transfer created. Tracker does not Edit or Approve.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a292bcd63a28443",
+      "reg": "ENB-D-26-10658",
+      "date": "2026-12-20T09:16:18Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Transfer Confirmed for How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "snippet": "Transfer Confirmed. Manuscript number: ENB-D-26-10658. Files will be sent to Journal of Building Engineering.",
+      "body": "Transfer confirmed to Journal of Building Engineering. Destination still needs author completion.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a292bb2d233c988",
+      "reg": "IJPHARM-COREL-transfer",
+      "date": "2026-12-20T09:14:29Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to International Journal of Pharmaceutics requires action",
+      "snippet": "Polymer-Engineered Delivery Systems for mRNA Therapeutics. Further action required to complete the submission.",
+      "body": "Destination transfer from COREL. Later assigned IJPHARM-D-26-08207 and rejected.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a292ba5d6cf6f20",
+      "reg": "COREL-D-26-07813",
+      "date": "2026-12-20T09:13:36Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Action required: Complete Your Submission for Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "snippet": "Transfer Succeeded. Manuscript number: COREL-D-26-07813. Files sent to International Journal of Pharmaceutics. Submission created but not submitted.",
+      "body": "Transfer confirmed from Journal of Controlled Release to International Journal of Pharmaceutics.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a292ba3ae820f43",
+      "reg": "COREL-D-26-07813",
+      "date": "2026-12-20T09:13:27Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Transfer Confirmed for Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "snippet": "Transfer Confirmed. Manuscript number: COREL-D-26-07813. Files will be sent to International Journal of Pharmaceutics.",
+      "body": "Author or co-author accepted transfer to International Journal of Pharmaceutics.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a292b885ee17c9e",
+      "reg": "CHERD-reformer-monitoring",
+      "date": "2026-12-20T09:11:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission Confirmation",
+      "snippet": "Chemical Engineering Research and Design received Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation. Reference number after editor assignment.",
+      "body": "CHERD submission confirmation; manuscript number pending.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a2928ba5d1ee2c1",
+      "reg": "CEJA-CEJ-67548-transfer",
+      "date": "2026-12-20T08:22:34Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Submission to Chemical Engineering Journal Advances requires action",
+      "snippet": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation. Further action required to complete the transferred submission.",
+      "body": "Destination transfer created, not submitted. Tracker does not Edit or Approve.",
+      "stage": "author_corrections"
+    },
+    {
+      "id": "1a2928b486dc1fa1",
+      "reg": "CEJ-D-26-67548",
+      "date": "2026-12-20T08:22:10Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Action required: Complete Your Submission for Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "snippet": "Transfer Succeeded. Manuscript number: CEJ-D-26-67548. Files sent to Chemical Engineering Journal Advances. Submission created but not submitted.",
+      "body": "Transfer confirmed to Chemical Engineering Journal Advances. Destination still incomplete.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2928b1dc75999b",
+      "reg": "CEJ-D-26-67548",
+      "date": "2026-12-20T08:21:59Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Transfer Confirmed for Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "snippet": "Transfer Confirmed. Manuscript number: CEJ-D-26-67548. Files will be sent to Chemical Engineering Journal Advances.",
+      "body": "Author or co-author accepted transfer to Chemical Engineering Journal Advances.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2927c21d20df86",
+      "reg": "JFUE-D-26-16932",
+      "date": "2026-12-20T08:05:37Z",
+      "from": "em@editorialmanager.com",
+      "subject": "JFUE-D-26-16932 - Confirming your submission to Fuel",
+      "snippet": "Confirming your submission. AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery. Manuscript number JFUE-D-26-16932.",
+      "body": "Submission receipt JFUE-D-26-16932.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a2927c186e84fdc",
+      "reg": "JFUE-D-26-16932",
+      "date": "2026-12-20T08:05:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "Your PDF has been built and requires approval",
+      "snippet": "Fuel PDF built and requires approval. AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery.",
+      "body": "PDF approval later followed by confirming receipt JFUE-D-26-16932.",
+      "stage": "pdf_approval_needed"
+    },
+    {
+      "id": "1a292701c659d691",
+      "reg": "CMPB-D-26-11239",
+      "date": "2026-12-20T07:52:30Z",
+      "from": "em@editorialmanager.com",
+      "subject": "CMPB-D-26-11239 - Confirming your submission to Computer Methods and Programs in Biomedicine",
+      "snippet": "Confirming your submission. Intelligent Analysis of Diagnostic-Kit qPCR Curves. Manuscript number CMPB-D-26-11239.",
+      "body": "Submission receipt CMPB-D-26-11239.",
+      "stage": "submitted"
+    },
+    {
+      "id": "1a292292a52d889b",
+      "reg": "CEJ-D-26-67548",
+      "date": "2026-12-20T06:35:00Z",
+      "from": "submissions.elsevier.com",
+      "subject": "Reminder: A recommendation for Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "snippet": "Transfer reminder. Manuscript number: CEJ-D-26-67548. Later the same day transfer was confirmed.",
+      "body": "Transfer reminder before later Transfer Confirmed mail.",
+      "stage": "transfer"
+    },
+    {
+      "id": "1a2920a933067d2c",
+      "reg": "WRENG-8097",
+      "date": "2026-12-20T06:01:35Z",
+      "from": "em@editorialmanager.com",
+      "subject": "WRENG-8097: Sent Back to Author Reminder - [EMID:0a029bd373cf7184]",
+      "snippet": "WRENG-8097 sent back for corrections. If no response within two weeks, submission will be withdrawn.",
+      "body": "Author corrections reminder. ASCE login still pending. Tracker does not Edit or submit.",
+      "stage": "author_corrections"
+    }
+  ]
+}
