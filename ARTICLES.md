@@ -68,3 +68,11 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Packs in `articles-manuscripts/retargeted-q1/<slug>/برای-ثبت`.
 - Updated: 2026-12-12 23:57 Asia/Tehran.
 
+### User-registered corrected 14 (14 Dec 2026 Asia/Tehran)
+- User (Parsa Sohrabi) registered all 14 corrected/journal-changed packs in journal portals.
+- Registry status → `ثبت شده و در انتظار داوری`; date `2026-12-14`; MS# pending portal assignment.
+- Slugs: adwr-jhe, adwr-streamflow, healthinfo, ioch, aquiferguard-jstars, telecare-bmcmi, omicsguard-bib, hqca-jmgm, leakgraph-hydro, global-eor, controltune-jpc, damops-jwrpm, ipind-ijp, npp-hmi-annals.
+- Stale journals fixed to current Q1 hosts for aquiferguard (EMS), omicsguard (CBM), healthinfo (IJMI), ioch (CMPB), controltune (JPC), hqca (JCIM).
+- Excel: `exports/articles/latest.xlsx` overwritten in place. Script: `scripts/sync_registered_corrected14_dec14.py`.
+- Ready-to-submit Library count drops to **22** (NEW only). No portal clicks by agent.
+
