@@ -21,7 +21,7 @@ Last updated: 2026-12-16 ~10:40 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run; outcomes: decision/reject/revise/withdrawn/desk-reject/technical-concern |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Remediation | On reject / major-revision / technical-concern: parallel worker per paper → product **maturity level 5** + PR → rewrite → no-APC journal → `docs/articles/` pack → pre-submit gate PASS → register only if no password/2FA/ORCID/payment |
-| Pre-submit gate | `docs/articles/pre-submit-gate.md` + `pre-submit-gate.json`. Pack is not ready to register until `python -m agent pre-submit-gate check` exits 0 and both `CHECKLIST.md` and `PRE-SUBMIT-GATE.json` say PASS. New rejection letters append a rule the same day. |
+| Pre-submit gate | `docs/articles/pre-submit-gate.md` + `pre-submit-gate.json`. Pack is not ready to register until `python -m agent pre-submit-gate check` exits 0 and both `CHECKLIST.md` and `PRE-SUBMIT-GATE.json` say PASS. New rejection letters append a rule the same day. A scope or suitability letter that rejects a paper class becomes its own block rule, quoting the letter, and refuses that journal for the class unless the aims quote covers it. PSG-015 and PSG-016 are the Safety Science and Journal of Integrative Medicine examples. |
 | Skip product work | `NETJOURNAL-D-26-02676` (handled elsewhere) |
 | Author | محمد پارسا سهرابی (Mohammad Parsa Sohrabi) |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |

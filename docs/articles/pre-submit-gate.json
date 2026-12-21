@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-16",
   "author": "محمد پارسا سهرابی (Mohammad Parsa Sohrabi)",
   "maturity_phrase": "maturity level 5",
@@ -515,6 +515,86 @@
           "kind": "registry",
           "recorded_reason": "Process-control draft held until the earlier manuscript was withdrawn.",
           "recorded_in": "docs/state.md"
+        }
+      ]
+    },
+    {
+      "id": "PSG-015",
+      "severity": "block",
+      "title": "Safety Science is not the venue for aviation delay-ops or NTSB language-model claims",
+      "title_fa": "Safety Science جای تأخیر پرواز و ادعای مدل زبانی روی NTSB نیست",
+      "fail_mode": "SAFETY-D-26-05473, operational flight-delay risk on full BTS on-time performance, and SAFETY-D-26-05467, what share of field values stated by a language model match the NTSB record, Georgios Boustras, Editor-in-Chief, 2026-12-16: the manuscript does not fit within the scope of Safety Science.",
+      "how_to_fix": "Do not target Safety Science with an aviation delay-operations paper or an NTSB language-model claim paper unless the aims Quote itself covers that class. A general sentence about safety does not cover flight-delay operations or language-model claim matching. Choose another no-APC journal whose aims quote names the work.",
+      "required_evidence": [
+        "JOURNAL.md `Target journal:`",
+        "JOURNAL.md `Quote:` that covers the class when the target is Safety Science and the manuscript is aviation delay-ops or an NTSB language-model claim paper",
+        "Manuscript text used to detect the class"
+      ],
+      "checks": ["safety_science_topic_class"],
+      "sources": [
+        {
+          "manuscript_id": "SAFETY-D-26-05473",
+          "journal": "Safety Science",
+          "date": "2026-12-16",
+          "editor": "Georgios Boustras",
+          "kind": "decision_letter",
+          "quote": "your manuscript does not fit within the scope of the journal, and I must therefore reject it"
+        },
+        {
+          "manuscript_id": "SAFETY-D-26-05467",
+          "journal": "Safety Science",
+          "date": "2026-12-16",
+          "editor": "Georgios Boustras",
+          "kind": "decision_letter",
+          "quote": "your manuscript does not fit within the scope of the journal, and I must therefore reject it"
+        }
+      ]
+    },
+    {
+      "id": "PSG-016",
+      "severity": "block",
+      "title": "Journal of Integrative Medicine only for an integrative-medicine study",
+      "title_fa": "JOIM فقط برای مطالعهٔ پزشکی تلفیقی",
+      "fail_mode": "JOIM-D-26-01530 (pgx-jimh) and JOIM-D-26-01531 (media-imagingqc), Qing-hui Zhou, Managing EIC, 2026-12-15: the manuscripts were not appropriate and Journal of Integrative Medicine was not the most suitable outlet. Those titles are a pharmacogenomics manuscript and an imaging-quality manuscript, not integrative-medicine studies.",
+      "how_to_fix": "Do not send a non-integrative-medicine manuscript to Journal of Integrative Medicine. The aims Quote must contain integrative medicine, and the manuscript must describe an integrative, traditional, complementary, herbal, or acupuncture study. Pharmacogenomics and imaging-quality manuscripts need a different journal.",
+      "required_evidence": [
+        "JOURNAL.md `Target journal:`",
+        "JOURNAL.md `Quote:` containing integrative medicine when the target is Journal of Integrative Medicine",
+        "Manuscript text that describes an integrative-medicine study and is not a pharmacogenomics or imaging-quality paper"
+      ],
+      "checks": ["joim_integrative_medicine"],
+      "sources": [
+        {
+          "manuscript_id": "JOIM-D-26-01530",
+          "journal": "Journal of Integrative Medicine",
+          "date": "2026-12-15",
+          "editor": "Qing-hui Zhou",
+          "kind": "decision_letter",
+          "quote": "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine."
+        },
+        {
+          "manuscript_id": "JOIM-D-26-01530",
+          "journal": "Journal of Integrative Medicine",
+          "date": "2026-12-15",
+          "editor": "Qing-hui Zhou",
+          "kind": "decision_letter",
+          "quote": "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
+        },
+        {
+          "manuscript_id": "JOIM-D-26-01531",
+          "journal": "Journal of Integrative Medicine",
+          "date": "2026-12-15",
+          "editor": "Qing-hui Zhou",
+          "kind": "decision_letter",
+          "quote": "In light of the appropriateness of your manuscript for our journal, your manuscript has been denied publication in the Journal of Integrative Medicine."
+        },
+        {
+          "manuscript_id": "JOIM-D-26-01531",
+          "journal": "Journal of Integrative Medicine",
+          "date": "2026-12-15",
+          "editor": "Qing-hui Zhou",
+          "kind": "decision_letter",
+          "quote": "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
         }
       ]
     }

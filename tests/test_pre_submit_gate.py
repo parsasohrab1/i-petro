@@ -177,7 +177,7 @@ def test_append_then_lint_and_reject_duplicate(tmp_path: Path):
         json.dumps(
             {
                 "rule": {
-                    "id": "PSG-015",
+                    "id": "PSG-017",
                     "severity": "block",
                     "title": "Example appended rule",
                     "title_fa": "قاعدهٔ نمونه",
@@ -201,6 +201,131 @@ def test_append_then_lint_and_reject_duplicate(tmp_path: Path):
     assert gate.append_rule(payload, rules, checklist) == []
     assert gate.lint(rules, checklist) == []
     assert gate.append_rule(payload, rules, checklist)
+
+
+def _retarget(journal_name: str, quote: str | None = None) -> str:
+    journal = JOURNAL.replace("Target journal: Example Networks", f"Target journal: {journal_name}")
+    if quote is not None:
+        journal = journal.replace(
+            'Quote: "publishes empirical studies of computer and communication networks"',
+            f'Quote: "{quote}"',
+        )
+    return journal
+
+
+def test_safety_science_blocks_delay_ops_and_ntsb_claims_until_the_quote_covers_them(tmp_path: Path):
+    delay = write_pack(tmp_path / "delay", journal=_retarget("Safety Science"))
+    (delay / "study-manuscript.md").write_text(
+        "Operational flight-delay classification on full BTS on-time performance.\n",
+        encoding="utf-8",
+    )
+    blocked = gate.check_pack(delay)
+    assert "PSG-015" in failed_ids(blocked)
+    generic = write_pack(
+        tmp_path / "generic-safety",
+        journal=_retarget("Safety Science", "publishes research on the safety of people"),
+    )
+    (generic / "study-manuscript.md").write_text(
+        "Operational flight-delay classification on full BTS on-time performance.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-015" in failed_ids(gate.check_pack(generic))
+    covered = write_pack(
+        tmp_path / "delay-covered",
+        journal=_retarget("Safety Science", "publishes studies of aviation operations and flight-delay risk"),
+    )
+    (covered / "study-manuscript.md").write_text(
+        "Operational flight-delay classification on full BTS on-time performance.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-015" not in failed_ids(gate.check_pack(covered))
+
+    ntsb = write_pack(tmp_path / "ntsb", journal=_retarget("Safety Science"))
+    (ntsb / "study-manuscript.md").write_text(
+        "What share of field values stated by a language model match the NTSB record.\n",
+        encoding="utf-8",
+    )
+    ntsb_result = gate.check_pack(ntsb)
+    assert "PSG-015" in failed_ids(ntsb_result)
+    ntsb_text = " ".join(
+        failure
+        for row in ntsb_result["results"]
+        if row["id"] == "PSG-015"
+        for failure in row["failures"]
+    )
+    assert "does not fit within the scope of the journal" in ntsb_text
+    ntsb_ok = write_pack(
+        tmp_path / "ntsb-covered",
+        journal=_retarget(
+            "Safety Science",
+            "publishes work on language-model claims checked against the NTSB record",
+        ),
+    )
+    (ntsb_ok / "study-manuscript.md").write_text(
+        "What share of field values stated by a language model match the NTSB record.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-015" not in failed_ids(gate.check_pack(ntsb_ok))
+
+    other = write_pack(
+        tmp_path / "chemical",
+        journal=_retarget("Safety Science", "publishes research on industrial accident learning"),
+    )
+    (other / "study-manuscript.md").write_text(
+        "Retrieval over public chemical-incident narratives for operator briefing.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-015" not in failed_ids(gate.check_pack(other))
+
+
+def test_joim_blocks_non_integrative_manuscripts(tmp_path: Path):
+    joim = _retarget("Journal of Integrative Medicine", "publishes research on integrative medicine")
+    pgx = write_pack(tmp_path / "pgx", journal=joim)
+    (pgx / "study-manuscript.md").write_text(
+        "A pharmacogenomics decision aid for drug-gene pairs.\n",
+        encoding="utf-8",
+    )
+    pgx_result = gate.check_pack(pgx)
+    assert "PSG-016" in failed_ids(pgx_result)
+    pgx_text = " ".join(
+        failure
+        for row in pgx_result["results"]
+        if row["id"] == "PSG-016"
+        for failure in row["failures"]
+    )
+    assert "not the most suitable outlet" in pgx_text
+    assert "appropriateness of your manuscript" in pgx_text
+
+    imaging = write_pack(tmp_path / "imaging", journal=joim)
+    (imaging / "study-manuscript.md").write_text(
+        "media imaging quality control for archived radiology files.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-016" in failed_ids(gate.check_pack(imaging))
+
+    bare = write_pack(
+        tmp_path / "bare",
+        journal=_retarget("Journal of Integrative Medicine", "publishes clinical methods"),
+    )
+    (bare / "study-manuscript.md").write_text(
+        "An herbal medicine and acupuncture study of integrative treatment.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-016" in failed_ids(gate.check_pack(bare))
+
+    practice = write_pack(tmp_path / "practice", journal=joim)
+    (practice / "study-manuscript.md").write_text(
+        "An herbal medicine and acupuncture study of integrative treatment.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-016" not in failed_ids(gate.check_pack(practice))
+
+    elsewhere = write_pack(tmp_path / "elsewhere")
+    (elsewhere / "study-manuscript.md").write_text(
+        "A pharmacogenomics decision aid for drug-gene pairs.\n",
+        encoding="utf-8",
+    )
+    assert "PSG-016" not in failed_ids(gate.check_pack(elsewhere))
 
 
 def test_cli_lint_and_check(tmp_path: Path):
