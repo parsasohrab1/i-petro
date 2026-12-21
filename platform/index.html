@@ -804,7 +804,9 @@ function asgCell(key,title,mod,due){
   const dd=`data-id="${esc(key)}" data-m="${esc(mod)}" data-t="${esc(title)}" data-due="${esc(due||"")}"`;
   const btn=!can?"":a.doer?`<button class="btn sm ghost" data-act="asg" ${dd}>${a.selector===S.me.id&&a.doer!==S.me.id?"ویرایش / لغو واگذاری":"ویرایش / لغو"}</button>`
     :`<button class="btn sm sig" data-act="asg-me" ${dd}>انجام می‌دهم</button>${asgAdmin(mod)?` <button class="btn sm ghost" data-act="asg" data-other="1" ${dd}>تعریف برای عضو دیگر</button>`:""}`;
-  return `<div class="asg" style="margin-top:4px">${clock}${body}${btn}${asgNotifyBtns(a)}</div>`;
+  const history=(a.log||[]).slice(-5).reverse();
+  const historyHtml=history.length?`<details class="meta"><summary>سوابق واگذاری و لغو (${faNum((a.log||[]).length)})</summary>${history.map(h=>`<div>${esc(String(h.at||"").replace("T"," ").slice(0,16))} · ${esc(h.note||"تغییر وضعیت")}</div>`).join("")}</details>`:"";
+  return `<div class="asg" style="margin-top:4px">${clock}${body}${historyHtml}${btn}${asgNotifyBtns(a)}</div>`;
 }
 // A taken or handed-over item also becomes a real task in BPMS (Today / Scrum board) for the doer; handing it over again moves the task, releasing it removes the task.
 const hashKey = str => { let h=5381; for(const c of String(str)) h=((h<<5)+h+c.charCodeAt(0))|0; return Math.abs(h).toString(36); };
