@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "author": "محمد پارسا سهرابی (Mohammad Parsa Sohrabi)",
   "maturity_phrase": "maturity level 5",
   "no_resubmission": [
@@ -595,6 +595,196 @@
           "editor": "Qing-hui Zhou",
           "kind": "decision_letter",
           "quote": "On this occasion Journal of Integrative Medicine is not the most suitable outlet for your manuscript."
+        }
+      ]
+    },
+    {
+      "id": "PSG-017",
+      "severity": "block",
+      "title": "Chemical Engineering Journal rejects design-only / low-maturity novelty desk submissions",
+      "title_fa": "CEJ طراحی-only و بلوغ پایین را با novelty رد می‌کند",
+      "fail_mode": "CEJ-D-26-67548, eign-methanol methanol digital-twin manuscript, 2026-12-17: in scope but declined for insufficient novelty and priority while the pack was still design-only maturity below level 5.",
+      "how_to_fix": "Do not register at Chemical Engineering Journal until the study is empirical at maturity level 5 on real public data with named baselines and results.json from the run. A generic-methods digital-twin design manuscript will desk-reject even when the topic fits the aims.",
+      "required_evidence": [
+        "Maturity `Level: maturity level 5`",
+        "Design framing `Framing: empirical`",
+        "Manuscript text without design-only / low-maturity markers"
+      ],
+      "checks": [
+        "cej_novelty_priority_class",
+        "maturity_level_5",
+        "not_design_study_only"
+      ],
+      "sources": [
+        {
+          "manuscript_id": "CEJ-D-26-67548",
+          "journal": "Chemical Engineering Journal",
+          "date": "2026-12-17",
+          "kind": "decision_letter",
+          "quote": "your submission has not reached the required standards and sufficient priority for publication in Chemical Engineering Journal"
+        },
+        {
+          "manuscript_id": "CEJ-D-26-67548",
+          "journal": "Chemical Engineering Journal",
+          "date": "2026-12-17",
+          "kind": "decision_letter",
+          "quote": "it is being declined due to lack of sufficient novelty"
+        }
+      ]
+    },
+    {
+      "id": "PSG-018",
+      "severity": "block",
+      "title": "No duplicate live submission at the same journal",
+      "title_fa": "ثبت تکراری در همان ژورنال ممنوع",
+      "fail_mode": "JCLEPRO-D-26-42982, Journal of Cleaner Production, 2026-12-17: duplicate of JCLEPRO-D-26-42794 at the same journal while the earlier manuscript was still live.",
+      "how_to_fix": "Keep only one live manuscript per study per journal. Withdraw the earlier id before a new registration, or record `different study:` only when the other manuscript truly is another study. Set `Other live manuscripts at this journal for this study: none` only when checked.",
+      "required_evidence": [
+        "CHECKLIST `Live manuscripts: none` or `different study: <id>`",
+        "CHECKLIST `Other live manuscripts at this journal for this study: none`"
+      ],
+      "checks": [
+        "same_journal_duplicate_submission",
+        "dual_submission"
+      ],
+      "sources": [
+        {
+          "manuscript_id": "JCLEPRO-D-26-42982",
+          "journal": "Journal of Cleaner Production",
+          "date": "2026-12-17",
+          "kind": "decision_letter",
+          "quote": "The duplicate submission (JCLEPRO-D-26-42794) is not allowed."
+        },
+        {
+          "manuscript_id": "JCLEPRO-D-26-42982",
+          "journal": "Journal of Cleaner Production",
+          "date": "2026-12-17",
+          "kind": "decision_letter",
+          "quote": "The manuscript does not meet the required quality standards to be considered for publication."
+        }
+      ]
+    },
+    {
+      "id": "PSG-019",
+      "severity": "block",
+      "title": "IJMEDI sibling manuscripts must stay under 50% textual overlap",
+      "title_fa": "شباهت متنی خواهر در IJMEDI باید زیر ۵۰٪ بماند",
+      "fail_mode": "IJMEDI-D-26-07827 and IJMEDI-D-26-07809, International Journal of Medical Informatics, Heimar Marin, 2026-12-16: over 50% similarity between sibling manuscripts from the same author at the same journal.",
+      "how_to_fix": "Rewrite sibling clinical-informatics manuscripts so they are textually distinct before another IJMEDI registration. List every sibling id reviewed, set `Textual overlap attestation: under 50%` only after a real rewrite, and write a sibling distinctness note of what changed.",
+      "required_evidence": [
+        "CHECKLIST `Same-journal sibling manuscript ids: none` when there are no siblings",
+        "When siblings exist: `Textual overlap attestation: under 50%`, listed sibling ids, and a distinctness note"
+      ],
+      "checks": ["ijmedi_sibling_similarity"],
+      "sources": [
+        {
+          "manuscript_id": "IJMEDI-D-26-07827",
+          "journal": "International Journal of Medical Informatics",
+          "date": "2026-12-16",
+          "editor": "Heimar Marin",
+          "kind": "decision_letter",
+          "quote": "The article has over 50% of similarity with article #7809"
+        },
+        {
+          "manuscript_id": "IJMEDI-D-26-07809",
+          "journal": "International Journal of Medical Informatics",
+          "date": "2026-12-16",
+          "editor": "Heimar Marin",
+          "kind": "decision_letter",
+          "quote": "the article has over 50% of similarity with 2 articles submitted by the same author"
+        }
+      ]
+    },
+    {
+      "id": "PSG-020",
+      "severity": "block",
+      "title": "IJMEDI rejects image/volumetrics scope and author-guide violations",
+      "title_fa": "IJMEDI: Image خارج از scope و نقض راهنمای نویسندگان",
+      "fail_mode": "IJMEDI-D-26-07827 MRI volumetrics out of scope; IJMEDI-D-26-07809 rejected for abstract/word limit/summary table/one-column violations, 2026-12-16.",
+      "how_to_fix": "Send MRI-derived volumetrics to a medical-imaging journal whose aims Quote covers imaging. For IJMEDI, confirm abstract length, summary table, and one-column format before registration. Keep `Manuscript format matches journal guide: yes` honest.",
+      "required_evidence": [
+        "JOURNAL.md aims `Quote:` covering imaging when the manuscript is image/volumetrics work",
+        "CHECKLIST IJMEDI author guide lines for abstract, summary table, and one-column format"
+      ],
+      "checks": ["ijmedi_imaging_and_guidelines"],
+      "sources": [
+        {
+          "manuscript_id": "IJMEDI-D-26-07827",
+          "journal": "International Journal of Medical Informatics",
+          "date": "2026-12-16",
+          "editor": "Heimar Marin",
+          "kind": "decision_letter",
+          "quote": "Note that Image is out of scope."
+        },
+        {
+          "manuscript_id": "IJMEDI-D-26-07809",
+          "journal": "International Journal of Medical Informatics",
+          "date": "2026-12-16",
+          "editor": "Heimar Marin",
+          "kind": "decision_letter",
+          "quote": "IJMEDI does not accept articles that are not in accordance with the submission guidelines"
+        },
+        {
+          "manuscript_id": "IJMEDI-D-26-07809",
+          "journal": "International Journal of Medical Informatics",
+          "date": "2026-12-16",
+          "editor": "Heimar Marin",
+          "kind": "decision_letter",
+          "quote": "the article does not adhere to the submission guidelines (abstract, word limit, summary table, one column format)"
+        }
+      ]
+    },
+    {
+      "id": "PSG-021",
+      "severity": "block",
+      "title": "Do not accept Elsevier transfer offers without named scope fit",
+      "title_fa": "پذیرش کور transfer در Elsevier ممنوع",
+      "fail_mode": "POTE-D-26-01482, Polymer Testing, Mikael Hedenqvist, 2026-12-16: not the right fit; editor offered Agree to Transfer without the pipeline naming a transfer-target scope fit first.",
+      "how_to_fix": "Decline Polymer Testing transfer clicks unless JOURNAL.md names the transfer-target journal, pastes that journal's aims Quote, and the fit paragraph shows polymer-testing or process-scope match. Record `Elsevier transfer offer: declined` unless those lines exist before acceptance.",
+      "required_evidence": [
+        "CHECKLIST `Elsevier transfer offer: none` or `declined`",
+        "When accepted: JOURNAL.md `Transfer target journal:`, `Transfer target aims quote:`, and `Transfer target fit:` (destination scope, not the source aims Quote)"
+      ],
+      "checks": ["elsevier_transfer_scope_fit"],
+      "sources": [
+        {
+          "manuscript_id": "POTE-D-26-01482",
+          "journal": "Polymer Testing",
+          "date": "2026-12-16",
+          "editor": "Mikael Hedenqvist",
+          "kind": "decision_letter",
+          "quote": "it is not the right fit for our journal"
+        }
+      ]
+    },
+    {
+      "id": "PSG-022",
+      "severity": "block",
+      "title": "European Cytokine Network is not the venue for computational protocol packs",
+      "title_fa": "ECN جای بستهٔ پروتکل محاسباتی نیست",
+      "fail_mode": "Linda Qu, Managing Editor, European Cytokine Network, 2026-12-17: six planned computational cytokine protocol manuscripts do not align with ECN scope and editorial priorities; submission is not encouraged.",
+      "how_to_fix": "Do not target European Cytokine Network with computational pre-registration or protocol-locking manuscripts unless the aims Quote explicitly covers cytokine-network experimental work. Retarget cytokine-family software protocol packs to a journal whose scope matches the measured object.",
+      "required_evidence": [
+        "JOURNAL.md `Target journal:`",
+        "JOURNAL.md aims `Quote:` naming cytokine-network experimental scope when the manuscript is a computational protocol pack"
+      ],
+      "checks": ["ecn_computational_protocol_class"],
+      "sources": [
+        {
+          "manuscript_id": "ECN-waiver-six-pack",
+          "journal": "European Cytokine Network",
+          "date": "2026-12-17",
+          "editor": "Linda Qu",
+          "kind": "decision_letter",
+          "quote": "the manuscripts do not appear to align sufficiently with the journal's scope and current editorial priorities"
+        },
+        {
+          "manuscript_id": "ECN-waiver-six-pack",
+          "journal": "European Cytokine Network",
+          "date": "2026-12-17",
+          "editor": "Linda Qu",
+          "kind": "decision_letter",
+          "quote": "we are unable to encourage their submission to ECN at this time"
         }
       ]
     }

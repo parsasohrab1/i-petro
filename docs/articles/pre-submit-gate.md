@@ -86,12 +86,33 @@ Returning to a journal that already rejected this manuscript fails, unless the p
 
 PSG-015 reads the manuscript, the title page, and the JOURNAL preamble. An aviation delay-operations paper (flight delay, on-time performance, carrier hold-out) or an NTSB language-model claim paper (NTSB together with a language model, an LLM, or field values) must not name Safety Science unless `Quote:` covers that class. A general safety sentence does not. PSG-016 reads the same study files. Journal of Integrative Medicine requires `Quote:` to contain "integrative medicine" and a manuscript that describes an integrative, traditional, complementary, herbal, or acupuncture study. Pharmacogenomics and imaging-quality manuscripts fail.
 
+PSG-017 blocks Chemical Engineering Journal while a pack is still design-only or below maturity level 5 (CEJ-D-26-67548 methanol novelty desk-reject). PSG-018 blocks a second live manuscript at the same journal (JCLEPRO-D-26-42982 duplicate of 42794). PSG-019 requires an under-50% sibling rewrite attestation only when same-journal sibling ids exist (IJMEDI-D-26-07827/07809); `Same-journal sibling manuscript ids: none` passes. PSG-020 blocks IJMEDI for MRI volumetrics unless the aims Quote covers imaging and requires IJMEDI author-guide checklist lines. PSG-021 requires declining blind Elsevier transfer clicks unless a named transfer-target scope fit is recorded (POTE-D-26-01482). PSG-022 refuses European Cytokine Network for computational cytokine protocol packs unless the aims Quote covers experimental cytokine-network work (Linda Qu, 2026-12-17).
+
 ## CHECKLIST.md markers
 
 ```markdown
 ## Dual submission
 Live manuscripts: none
 Design-study twin: none
+
+## Same-journal siblings
+Other live manuscripts at this journal for this study: none
+
+## Elsevier transfer
+Elsevier transfer offer: none
+
+When accepting a transfer, add to JOURNAL.md preamble: `Transfer target journal:`, `Transfer target aims quote:`, and `Transfer target fit:` (or `## Why this transfer target fits`). Do not reuse the source journal aims Quote.
+
+## Sibling manuscripts
+Same-journal sibling manuscript ids: none
+Textual overlap attestation: not applicable
+Sibling manuscript ids reviewed: n/a
+Sibling distinctness note: not applicable for non-IJMEDI packs
+
+## IJMEDI author guide
+IJMEDI abstract within word limit: yes
+IJMEDI summary table per guide: yes
+IJMEDI one-column manuscript: yes
 
 ## Open portal items
 Sent back / Incomplete / Waiting Approval: none
@@ -144,7 +165,7 @@ Also include a manuscript file whose name contains `manuscript` and not `cover`,
 
 `checks` must already exist in `agent/pre_submit_gate.py`. A new mechanical check is a code change in the same pull request, with a test. Registry notes that are not the letter use `recorded_reason` and `"kind": "registry"` instead of `quote`.
 
-A scope or suitability letter that rejects a class of paper at one journal is its own block rule. PSG-001 does not already cover that class on a first submission. The new check refuses that journal for that class unless `Quote:` covers the class. PSG-015 and PSG-016 are that kind of rule. Do not append them again.
+A scope or suitability letter that rejects a class of paper at one journal is its own block rule. PSG-001 does not already cover that class on a first submission. The new check refuses that journal for that class unless `Quote:` covers the class. PSG-015 through PSG-022 are that kind of rule for the 16–17 Dec 2026 Gmail rejects. Do not append them again.
 
 4. Run:
 
@@ -397,6 +418,118 @@ python -m agent pre-submit-gate lint
 **چگونه اصلاح شود / how to fix:** Send pharmacogenomics and imaging-quality manuscripts somewhere else. Target Journal of Integrative Medicine only for an integrative-medicine study, and paste an aims quote that says integrative medicine.
 
 **بررسی ماشینی / checks:** joim_integrative_medicine
+
+### PSG-017 — Chemical Engineering Journal rejects design-only / low-maturity novelty desk submissions
+
+**عنوان:** CEJ طراحی-only و بلوغ پایین را با novelty رد می‌کند
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** CEJ-D-26-67548, 2026-12-17: "your submission has not reached the required standards and sufficient priority for publication in Chemical Engineering Journal." Editor comment: "Although your manuscript falls within the aim and scope of this journal, it is being declined due to lack of sufficient novelty." The eign-methanol pack was still design-only below maturity level 5.
+
+**شاهد لازم / required evidence:** `Framing: empirical`, `Level: maturity level 5`, and manuscript text without design-only markers.
+
+**منبع / sources:**
+
+- CEJ-D-26-67548, decision letter 2026-12-17: "your submission has not reached the required standards and sufficient priority for publication in Chemical Engineering Journal."
+- CEJ-D-26-67548, decision letter 2026-12-17: "it is being declined due to lack of sufficient novelty."
+
+**چگونه اصلاح شود / how to fix:** Raise the product to maturity level 5 on real public data before Chemical Engineering Journal. Generic-methods digital-twin design manuscripts desk-reject even in scope.
+
+**بررسی ماشینی / checks:** cej_novelty_priority_class, maturity_level_5, not_design_study_only
+
+### PSG-018 — No duplicate live submission at the same journal
+
+**عنوان:** ثبت تکراری در همان ژورنال ممنوع
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** JCLEPRO-D-26-42982, Journal of Cleaner Production, 2026-12-17, Comments: "The duplicate submission (JCLEPRO-D-26-42794) is not allowed."
+
+**شاهد لازم / required evidence:** `Live manuscripts: none` (or `different study:` when truthful) and `Other live manuscripts at this journal for this study: none`.
+
+**منبع / sources:**
+
+- JCLEPRO-D-26-42982, decision letter 2026-12-17: "The duplicate submission (JCLEPRO-D-26-42794) is not allowed."
+
+**چگونه اصلاح شود / how to fix:** Withdraw the earlier manuscript at that journal before registering another copy of the same study.
+
+**بررسی ماشینی / checks:** same_journal_duplicate_submission, dual_submission
+
+### PSG-019 — IJMEDI sibling manuscripts must stay under 50% textual overlap
+
+**عنوان:** شباهت متنی خواهر در IJMEDI باید زیر ۵۰٪ بماند
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** IJMEDI-D-26-07827, 2026-12-16: "The article has over 50% of similarity with article #7809." IJMEDI-D-26-07809, 2026-12-16: "the article has over 50% of similarity with 2 articles submitted by the same author."
+
+**شاهد لازم / required evidence:** `Textual overlap attestation: under 50%`, sibling ids listed, and a sibling distinctness note.
+
+**منبع / sources:**
+
+- IJMEDI-D-26-07827, decision letter 2026-12-16: "The article has over 50% of similarity with article #7809."
+- IJMEDI-D-26-07809, decision letter 2026-12-16: "the article has over 50% of similarity with 2 articles submitted by the same author."
+
+**چگونه اصلاح شود / how to fix:** Rewrite away from sibling IJMEDI manuscripts before another registration at that journal.
+
+**بررسی ماشینی / checks:** ijmedi_sibling_similarity
+
+### PSG-020 — IJMEDI rejects image/volumetrics scope and author-guide violations
+
+**عنوان:** IJMEDI: Image خارج از scope و نقض راهنمای نویسندگان
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** IJMEDI-D-26-07827, 2026-12-16: "Note that Image is out of scope." IJMEDI-D-26-07809, 2026-12-16: "the article does not adhere to the submission guidelines (abstract, word limit, summary table, one column format)." and "IJMEDI does not accept articles that are not in accordance with the submission guidelines."
+
+**شاهد لازم / required evidence:** Imaging work needs an aims Quote that covers medical imaging. IJMEDI packs need the IJMEDI author-guide checklist lines.
+
+**منبع / sources:**
+
+- IJMEDI-D-26-07827, decision letter 2026-12-16: "Note that Image is out of scope."
+- IJMEDI-D-26-07809, decision letter 2026-12-16: "IJMEDI does not accept articles that are not in accordance with the submission guidelines."
+
+**چگونه اصلاح شود / how to fix:** Retarget MRI volumetrics to a medical-imaging journal. Fix abstract, summary table, and one-column format before IJMEDI.
+
+**بررسی ماشینی / checks:** ijmedi_imaging_and_guidelines
+
+### PSG-021 — Do not accept Elsevier transfer offers without named scope fit
+
+**عنوان:** پذیرش کور transfer در Elsevier ممنوع
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** POTE-D-26-01482, Polymer Testing, Mikael Hedenqvist, 2026-12-16: "it is not the right fit for our journal" with an Agree to Transfer link offered.
+
+**شاهد لازم / required evidence:** `Elsevier transfer offer: none` or `declined` unless `Transfer target journal:` and a transfer-target aims Quote are recorded first.
+
+**منبع / sources:**
+
+- POTE-D-26-01482, decision letter 2026-12-16: "it is not the right fit for our journal."
+
+**چگونه اصلاح شود / how to fix:** Choose a named no-APC journal whose aims quote fits the melt-index / process soft-sensor work. Do not click Agree to Transfer blindly.
+
+**بررسی ماشینی / checks:** elsevier_transfer_scope_fit
+
+### PSG-022 — European Cytokine Network is not the venue for computational protocol packs
+
+**عنوان:** ECN جای بستهٔ پروتکل محاسباتی نیست
+
+**شدت / severity:** block
+
+**حالت شکست / fail mode:** Linda Qu, Managing Editor, European Cytokine Network, 2026-12-17, reply to the six-pack waiver request: "the manuscripts do not appear to align sufficiently with the journal's scope and current editorial priorities." and "we are unable to encourage their submission to ECN at this time."
+
+**شاهد لازم / required evidence:** Aims Quote naming cytokine-network experimental scope when the manuscript is a computational pre-registration / protocol-locking pack.
+
+**منبع / sources:**
+
+- ECN editorial office, 2026-12-17: "the manuscripts do not appear to align sufficiently with the journal's scope and current editorial priorities."
+- ECN editorial office, 2026-12-17: "we are unable to encourage their submission to ECN at this time."
+
+**چگونه اصلاح شود / how to fix:** Retarget cytokine-family computational protocol manuscripts to journals whose scope matches the measured object. Do not submit to ECN on a protocol-pack template.
+
+**بررسی ماشینی / checks:** ecn_computational_protocol_class
 
 <!-- GATE-RULES:END -->
 
