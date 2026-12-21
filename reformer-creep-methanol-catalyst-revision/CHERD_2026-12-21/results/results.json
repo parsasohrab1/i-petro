@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "purpose": "SYNTHETIC identifiability/verification case study - NOT plant validation",
+    "seed": 42,
+    "n_tubes": 24,
+    "history_years": 10.0,
+    "dt_days": 1.0
+  },
+  "creep": {
+    "LMP_model": "LMP = 33500 - 3200*log10(sigma_MPa)  [synthetic master curve]",
+    "C_LM": 20.0,
+    "hoop_MPa_at_nominal": 12.954545454545455,
+    "damage_MAPE_pct_by_T_error": {
+      "0": 0.0,
+      "1": 5.047106848131433,
+      "2": 10.339882370999842,
+      "3": 15.889836635075024,
+      "5": 27.809933643342717,
+      "10": 63.02195678236067,
+      "15": 107.51776557703818
+    },
+    "RUL_MAPE_pct_at_dT10": 49.39581489540708,
+    "sensitivity_rel_tr_change": {
+      "T+10K": -0.39145305780309214,
+      "T-10K": 0.6573525892735497,
+      "P+2bar": -0.1893562140870304,
+      "t-0.5mm": -0.11917172877992666
+    },
+    "hot_band_event": {
+      "tube": 7,
+      "dT_K": 25.0,
+      "duration_d": 30,
+      "alert_T_C": 940.0,
+      "warning_detected": true,
+      "detection_latency_h": 432.0,
+      "delta_D_event": 0.015363036281403175,
+      "baseline_D_same_period": 0.0029679078236778955,
+      "damage_at_event_end": 0.4831771339124887
+    }
+  },
+  "catalyst": {
+    "model": "da/dt = -k0*exp(-Ea/RT)*a, n=1, Ea=150 kJ/mol (fixed, literature-typical)",
+    "k0_true": 131630093584346.33,
+    "k0_fitted": 132572489759499.97,
+    "rate_err_pct": 0.7159427981032059,
+    "rate_true_per_year": 0.13862943611198905,
+    "rate_fitted_per_year": 0.13962194357588392,
+    "trend_pearson_r": 0.9961380858420995,
+    "resid_sigma_log": 0.0460887121218543,
+    "a_now_month": 4.027397260273973,
+    "a_now": 0.5793712336393599,
+    "RUL_years": 0.7923417259378283,
+    "RUL_CI95_years": [
+      0.30654313602956695,
+      1.27814031584609
+    ]
+  }
+}
