@@ -799,7 +799,7 @@ function asgCell(key,title,mod,due){
   const tid=("asg_"+key).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150);
   const task=(S.tasks||[]).find(t=>t.id===tid);
   const when=(task&&task.due)||due||"";
-  const clock=when&&!(task&&isDone(task))?`<div class="meta">مهلت انجام: <b>${esc(faDate(when))}</b> · ${dueLeftHtml(when)}</div>`:"";
+  const clock=when&&!(task&&(isDone(task)||task.archived||task.status==="cancelled"))?`<div class="meta">مهلت انجام: <b>${esc(faDate(when))}</b> · ${dueLeftHtml(when)}</div>`:"";
   const body=a.doer?`<div class="meta">انجام‌دهنده: <b>${esc(asgWho(a.doer,a))}</b>${a.selector&&a.selector!==a.doer?` · واگذارکننده: ${esc(asgWho(a.selector,a))}`:" · انتخاب شخصی"}</div>${a.task?`<details><summary class="meta">شرح تسک</summary><span style="white-space:pre-wrap">${esc(a.task)}</span></details>`:`<span class="meta">شرح تسک ثبت نشده</span>`}`:"";
   const dd=`data-id="${esc(key)}" data-m="${esc(mod)}" data-t="${esc(title)}" data-due="${esc(due||"")}"`;
   const btn=!can?"":a.doer?`<button class="btn sm ghost" data-act="asg" ${dd}>${a.selector===S.me.id&&a.doer!==S.me.id?"ویرایش / لغو واگذاری":"ویرایش / لغو"}</button>`
@@ -812,12 +812,12 @@ async function asgSyncTask(key,title,mod,doer,selector,text,dueDate){
   const tid=("asg_"+key).replace(/[^A-Za-z0-9_\-]/g,"_").slice(0,150), old=(S.tasks||[]).find(t=>t.id===tid), now=new Date().toISOString(), m=(S.roster||[]).find(x=>x.id===doer)||(S.members||[]).find(x=>x.id===doer)||{};
   const capital=/^(inv_|opportunity_)/.test(key);
   try{
-    if(!doer){ if(old) await S.db.doc("tasks/"+tid).delete(); return; }
+    if(!doer){ if(old) await S.db.doc("tasks/"+tid).set({...old,status:"cancelled",archived:true,cancelled:true,cancelled_by:selector||S.me.id,cancelled_at:now,updated:now}); return; }
     const cit=mod==="content"?(S.cc||[]).find(x=>"cc_"+x.id===key):null; if(cit&&!text) text=cit.desc||"";
     const cx=cit?{kind:"content",brand:cit.brand||"",format:cit.format||"",due:(old&&old.assignee===doer&&old.due)?old.due:(cit.date||addDays(today(),3))}:(mod==="content"?{kind:"content"}:{});
     const capNote=capital?"\n\nمسیر انجام و اتمام: ۱ ارسال ایمیل ← ۲ ارسال پیچ‌دک ← ۳ جلسه یا ارائه ← ۴ ثبت نتیجه. تا نتیجه نوشته نشود این تسک تمام‌شده نیست.":"";
     const picked=/^\d{4}-\d{2}-\d{2}/.test(String(dueDate||""))?String(dueDate).slice(0,10):"";
-    await S.db.doc("tasks/"+tid).set({title,desc:(text||"")+(text?"\n\n":"")+`(از بخش «${MODULES.find(x=>x[0]===mod)?.[1]||mod}» برداشته یا واگذار شد؛ واگذارکننده: ${rosterName(selector)||"—"}.)`+capNote,assignee:doer,created_by:selector,team:m.team||"ai",priority:"normal",due:old&&old.assignee===doer&&old.due?old.due:(picked||addDays(today(),3)),status:old&&old.assignee===doer?old.status:"todo",type:"task",blocked:false,points:null,sprint:old?old.sprint||"":"",created:old?old.created||now:now,updated:now,asg_key:key,asg_mod:mod,...(capital?{track:"capital"}:{}),...cx});
+    await S.db.doc("tasks/"+tid).set({title,desc:(text||"")+(text?"\n\n":"")+`(از بخش «${MODULES.find(x=>x[0]===mod)?.[1]||mod}» برداشته یا واگذار شد؛ واگذارکننده: ${rosterName(selector)||"—"}.)`+capNote,assignee:doer,created_by:selector,team:m.team||"ai",priority:"normal",due:old&&old.assignee===doer&&old.due?old.due:(picked||addDays(today(),3)),status:old&&old.assignee===doer&&!old.archived&&old.status!=="cancelled"?old.status:"todo",archived:false,cancelled:false,type:"task",blocked:false,points:null,sprint:old?old.sprint||"":"",created:old?old.created||now:now,updated:now,asg_key:key,asg_mod:mod,...(capital?{track:"capital"}:{}),...cx});
   }catch(e){ console.error("asg task",e); }
 }
 // One scholarship at a time: a person who holds a scholarship cannot take another until it is marked as applied (registration finished).
@@ -832,7 +832,7 @@ function asgForm(key,title,mod,other,due){
   openForm({title:"انتخاب / واگذاری: "+title,fields,values:{doer:other&&!a.doer?"":(a.doer||"")},onSave:o=>{ if(other&&!a.doer&&!o.doer){ toast("عضو انجام‌دهنده را انتخاب کنید."); return false } return asgApply(key,title,mod,a,{...o,due:due||""}); }});
 }
 async function asgApply(key,title,mod,a,o){ {
-    if(!o.doer){ if(a.doer){ await remove(`assign/${key}`); await asgSyncTask(key,title,mod,"",S.me.id,""); } return true; }
+    if(!o.doer){ if(a.doer){ const now=new Date().toISOString(); const ok=await save(`assign/${key}`,{...a,doer:"",cancelled_at:now,cancelled_by:S.me.id,log:[...(a.log||[]),{at:now,by:S.me.id,from:a.doer,to:"",note:"لغو واگذاری و بازگشت مورد به صف"}].slice(-50),updated:now,updated_by:S.me.id},"تسک لغو شد؛ سابقه حفظ شد و مورد به صف بازگشت"); if(ok) await asgSyncTask(key,title,mod,"",S.me.id,""); return ok; } return true; }
     if(mod==="scholar"&&o.doer&&o.doer!==a.doer){ const act=schActiveFor(o.doer,key);
       if(act.length&&!(S.me.isOwner&&confirm(rosterName(o.doer)+" هنوز بورسیه‌ی «"+act[0].uni+"» را تمام نکرده است. با این حال واگذار شود؟"))){ toast((o.doer===S.me.id?"شما":rosterName(o.doer))+" بورسیه‌ی «"+act[0].uni+"» را در دست دارد؛ تا ثبت‌نام نهایی آن (اقدام‌شده) انجام نشود، بورسیه‌ی دیگری قابل دریافت نیست."); return false; } }
     const now=new Date().toISOString(), same=a.doer===o.doer;
