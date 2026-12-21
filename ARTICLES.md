@@ -68,3 +68,9 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Packs in `articles-manuscripts/retargeted-q1/<slug>/برای-ثبت`.
 - Updated: 2026-12-12 23:57 Asia/Tehran.
 
+### SmartTriage revised pack for Intelligence-Based Medicine (21 Dec 2026 Asia/Tehran)
+- Executor: external AI agent (Z.ai sandbox). No portal action taken; board JSONs untouched.
+- Pack: `articles-products-dev -> smart-triage-ibmed/` (00-README-SUBMIT.txt + META.json + REJECT_REMEDIATION.json + 6 DOCX incl. revision report + figures/fig1-fig4).
+- Code repo `inno-medical-triage`: added `docs/paper/PAPER_MANUSCRIPT.md` + `docs/paper/figures/` (same-day commit).
+- Numbers re-reproduced from `validate` (v0.4.0, commit 0ad4223); figures computed from actual outputs; JIMH-era traces removed; TRL-4 synthetic-only scope kept.
+- Dual-submission guard: smart-triage already registered as `IJMEDI-D-26-07707` (2026-12-12, `registered_do_not_resubmit`). Resolve that registration (continue review or withdraw) before any Submit at Intelligence-Based Medicine. Pack status stays `pack_ready`.
