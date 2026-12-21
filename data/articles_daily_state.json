@@ -1,14 +1,395 @@
 {
-  "updated": "2026-12-12T13:15+03:30",
-  "credential_requests": [],
+  "updated": "2026-12-20T05:50+00:00",
+  "credential_requests": [
+    {
+      "portal_id": "jimh-97653",
+      "portal_url": "https://www.editorialmanager.com/ijmedinf/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_JIMH_97653_USER",
+      "env_password": "JOURNAL_PORTAL_JIMH_97653_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "jimh-97653",
+      "reg": "IJMEDI-D-26-07707",
+      "audit_lock": false
+    },
+    {
+      "portal_id": "propeller",
+      "portal_url": "https://www.editorialmanager.com/meas/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_PROPELLER_USER",
+      "env_password": "JOURNAL_PORTAL_PROPELLER_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "propeller",
+      "reg": "MEAS-D-26-26938",
+      "audit_lock": false
+    },
+    {
+      "portal_id": "adwr-streamflow",
+      "portal_url": "https://www.editorialmanager.com/JRNHEENG/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_ADWR_STREAMFLOW_USER",
+      "env_password": "JOURNAL_PORTAL_ADWR_STREAMFLOW_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "adwr-streamflow",
+      "reg": "HEENG-7366",
+      "audit_lock": false
+    },
+    {
+      "portal_id": "wreng-8084",
+      "portal_url": "https://www.editorialmanager.com/JRNWRENG/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_WRENG_8084_USER",
+      "env_password": "JOURNAL_PORTAL_WRENG_8084_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "wreng-8084",
+      "reg": "WRENG-8084",
+      "audit_lock": false
+    },
+    {
+      "portal_id": "wreng-8096",
+      "portal_url": "https://www.editorialmanager.com/JRNWRENG/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_WRENG_8096_USER",
+      "env_password": "JOURNAL_PORTAL_WRENG_8096_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "wreng-8096",
+      "reg": "WRENG-8096",
+      "audit_lock": false
+    },
+    {
+      "portal_id": "wreng-8097",
+      "portal_url": "https://www.editorialmanager.com/JRNWRENG/",
+      "reason": "Portal status re-check required; supply credentials to continue (read-only).",
+      "username_hint": "",
+      "env_user": "JOURNAL_PORTAL_WRENG_8097_USER",
+      "env_password": "JOURNAL_PORTAL_WRENG_8097_PASSWORD",
+      "status": "awaiting_user",
+      "article_id": "wreng-8097",
+      "reg": "WRENG-8097",
+      "audit_lock": false
+    }
+  ],
   "portal_lock": {
     "audit_lock": false,
-    "note": "Cleared after mutate pass 12 Dec: items 2–10 done; 1C JPC draft held (no final Submit until JGGC-01308 withdraw confirmed); 1A/11/12 still open. Daily tracker may write again.",
-    "updated": "2026-12-12T13:15+03:30",
-    "cleared_by": "bc-60c236a1-4e71-583e-8e72-e80de3a53507"
+    "audit_branch": "cursor/articles-status-audit-dec12-3507",
+    "note": "ON until audit PR lands. Tracker must not write email_status / registration / worklist / ARTICLES.md. Clear with --no-audit-lock after merge.",
+    "updated": "2026-12-20T05:50+00:00"
   },
   "rules": [
     "Never store portal passwords in this file",
     "Never submit/withdraw/approve without explicit user confirmation"
-  ]
+  ],
+  "gmail_watermarks": {
+    "JGSE-D-26-02603": {
+      "date": "2026-12-17",
+      "message_id": "1a2851a93d3996a3",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "CIBM-D-26-08575": {
+      "date": "2026-12-17",
+      "message_id": "1a284e6f880eacef",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "CHERD-reformer-monitoring": {
+      "date": "2026-12-17",
+      "message_id": "1a2847adf061c034",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "ENVSOFT-D-26-04644": {
+      "date": "2026-12-17",
+      "message_id": "1a2847a0629a19be",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "MSSP26-9853": {
+      "date": "2026-12-17",
+      "message_id": "1a2840fc69c56b95",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "JBI-26-4826": {
+      "date": "2026-12-17",
+      "message_id": "1a283a083439a6da",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "CEJ-D-26-67548": {
+      "date": "2026-12-17",
+      "message_id": "1a282b6a25b33f52",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "RESS-returned-2026-12-17-2": {
+      "date": "2026-12-17",
+      "message_id": "1a282593874ea5ff",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "RESS-returned-2026-12-17-1": {
+      "date": "2026-12-17",
+      "message_id": "1a282583f9771d22",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "JCLEPRO-D-26-42982": {
+      "date": "2026-12-17",
+      "message_id": "1a2817ab38362d6d",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "IJMEDI-D-26-07763": {
+      "date": "2026-12-18",
+      "message_id": "1a28a66eae07b6f9",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "IJMEDI-D-26-07707": {
+      "date": "2026-12-18",
+      "message_id": "1a28a66f96dc8a40",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47914": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2647ed24ead",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47915": {
+      "date": "2026-12-18",
+      "message_id": "1a28a280bee7de69",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47916": {
+      "date": "2026-12-18",
+      "message_id": "1a28a29153545044",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47917": {
+      "date": "2026-12-18",
+      "message_id": "1a28a29f0180bd30",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47918": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2a93aeb85c0",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47919": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2b047fd3a92",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47920": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2b77175aaf1",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47921": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2bed4e7f50b",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47922": {
+      "date": "2026-12-18",
+      "message_id": "1a28a2c5f5448c92",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "COMCOM-D-26-05668": {
+      "date": "2026-12-18",
+      "message_id": "1a28a0f193acdadd",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "PSEP-D-26-11513": {
+      "date": "2026-12-18",
+      "message_id": "1a28a11caf47a8f7",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "BAE-D-26-11188": {
+      "date": "2026-12-18",
+      "message_id": "1a28a13d27c389f4",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "JOIM-D-26-01531": {
+      "date": "2026-12-18",
+      "message_id": "1a28a68c289c413a",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "JOIM-D-26-01530": {
+      "date": "2026-12-18",
+      "message_id": "1a28a69a9f0ba7d5",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "GEOEN47720": {
+      "date": "2026-12-18",
+      "message_id": "1a28a6a96b96f1b1",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "MEAS-D-26-26938": {
+      "date": "2026-12-18",
+      "message_id": "1a28a6b7ef6895af",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "CAGEO-D-26-02428": {
+      "date": "2026-12-18",
+      "message_id": "1a28a6b91e683af4",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "NETJOURNAL-D-26-02604": {
+      "date": "2026-12-18",
+      "message_id": "1a28a6d645de151e",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "ENB-D-26-10855": {
+      "date": "2026-12-18",
+      "message_id": "1a28a6e581e242f5",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "COMPTC-D-26-03411": {
+      "date": "2026-12-19",
+      "message_id": "1a28cd3bac8a92e4",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "JGGC-D-26-01308": {
+      "date": "2026-12-12",
+      "message_id": "1a26a77ce0eaecb3",
+      "updated": "2026-12-19T05:38+00:00"
+    },
+    "APEN-D-26-32360": {
+      "date": "2026-12-19",
+      "message_id": "1a290722831b3188",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "COMPHY-D-26-01713": {
+      "date": "2026-12-19",
+      "message_id": "1a28f365a4a23124",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "NETJOURNAL-D-26-02677": {
+      "date": "2026-12-19",
+      "message_id": "1a28d56918eb18f8",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "EFA-reformer-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce2af86d1ab2",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "WRENG-8097": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce431fb9e8d6",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "HEENG-incomplete-conformal": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce4873c3306b",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "WRENG-8084": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce54ccd67ac3",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "EGYR-EOR-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce8fe4a5b5fa",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "EGYR-inventory-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce8ff8ee70e6",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "EGYR-building-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28ce9003bccec5",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "IMU-healthinfo-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28d12005b4ca92",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "POTE-D-26-01482": {
+      "date": "2026-12-19",
+      "message_id": "1a28d151ec6ed7fe",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "MTCOMM-melt-index-transfer": {
+      "date": "2026-12-19",
+      "message_id": "1a28d1597b4896c6",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "SOFTX-healthinfo-incomplete": {
+      "date": "2026-12-19",
+      "message_id": "1a28d246748a424e",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "SAFETY-D-26-05467": {
+      "date": "2026-12-19",
+      "message_id": "1a28d2d03099e0ed",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "SAFETY-D-26-05473": {
+      "date": "2026-12-19",
+      "message_id": "1a28d9d825d4844a",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "RINENG-D-26-29968": {
+      "date": "2026-12-19",
+      "message_id": "1a290044b034f5ca",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "NETJOURNAL-D-26-02660": {
+      "date": "2026-12-19",
+      "message_id": "1a28fa7273bf7716",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "EPSR-D-26-12785": {
+      "date": "2026-12-19",
+      "message_id": "1a28e03a63c27178",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "JFUE-D-26-16198": {
+      "date": "2026-12-19",
+      "message_id": "1a28e6769ef5796a",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "GEOEN48038": {
+      "date": "2026-12-19",
+      "message_id": "1a28e9712bfc6bcc",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "COREL-D-26-07813": {
+      "date": "2026-12-19",
+      "message_id": "1a28ed65c1efcd6c",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "HYDROL90703": {
+      "date": "2026-12-19",
+      "message_id": "1a28fbbfcbbdd005",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "ENVSOFT-D-26-04645": {
+      "date": "2026-12-19",
+      "message_id": "1a28fee72ce52a17",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "RINENG-D-26-29975": {
+      "date": "2026-12-19",
+      "message_id": "1a290028d86fd21f",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "RINENG-D-26-29973": {
+      "date": "2026-12-19",
+      "message_id": "1a29003619a323c6",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "ENB-D-26-10658": {
+      "date": "2026-12-20",
+      "message_id": "1a29187902727f66",
+      "updated": "2026-12-20T05:36+00:00"
+    },
+    "ENB-D-26-10731": {
+      "date": "2026-12-20",
+      "message_id": "1a291d47da339a16",
+      "updated": "2026-12-20T05:36+00:00"
+    }
+  },
+  "gmail_history_policy": "full_mailbox_per_reg_no_fixed_window"
 }
