@@ -19,6 +19,10 @@
   python -m agent investor-outreach [--check] [--no-decks]   rebuild pitch decks + per-investor drafts with deck attached, then push them to the info@parsaint.group Drafts folder (IMAP). --check only tests the IMAP login.
   python -m agent articles-daily [--gmail-export PATH] [--no-audit-lock] [--write-pack-stubs]
       Daily rejected/remediated article tracker (Gmail evidence + SoT JSON; credential-gated portals).
+  python -m agent pre-submit-gate lint
+  python -m agent pre-submit-gate check --pack PACK
+  python -m agent pre-submit-gate append --rule rule.json
+      Rejection-prevention gate. A pack is not ready to register until check exits 0.
 """
 import json
 import argparse
@@ -104,7 +108,15 @@ def main(argv=None):
     ad.add_argument("--user-confirm-action",
                     help="explicit user approval token for a portal mutation (submit/withdraw/approve); tracker still does not execute it")
     ad.add_argument("--dry-run", action="store_true", help="compute report without writing data/*.json")
+    gate = sub.add_parser("pre-submit-gate", help="rejection-prevention gate before article registration")
+    gate.add_argument("gate_args", nargs=argparse.REMAINDER, help="lint | check --pack PACK | append --rule FILE")
     a = p.parse_args(argv)
+    if a.cmd == "pre-submit-gate":
+        from .pre_submit_gate import main_cmd
+        code = main_cmd(a.gate_args)
+        if code:
+            sys.exit(code)
+        return
     if a.cmd == "articles-daily":
         from . import articles_daily
         report = articles_daily.run(

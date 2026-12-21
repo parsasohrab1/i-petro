@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "author": "محمد پارسا سهرابی (Mohammad Parsa Sohrabi)",
+  "maturity_phrase": "maturity level 5",
+  "no_resubmission": [
+    {
+      "manuscript_id": "COMCOM-D-26-05668",
+      "journal": "Computer Communications",
+      "quote": "Computer Communications won't consider re-submission of previously rejected manuscripts.",
+      "date": "2026-12-15",
+      "editor": "Carla Fabiana Chiasserini",
+      "kind": "decision_letter"
+    }
+  ],
+  "rules": [
+    {
+      "id": "PSG-001",
+      "severity": "block",
+      "title": "Journal scope fit",
+      "title_fa": "تناسب دامنهٔ ژورنال",
+      "fail_mode": "The manuscript's topic was outside the journal's aims, or a transfer landed in a journal that does not publish this kind of work.",
+      "how_to_fix": "Quote the current aims from the journal site and say why this paper's domain is inside that sentence. If a journal already rejected this manuscript for scope, pick a different journal unless the paper itself changed to match those aims and that change is written down.",
+      "required_evidence": [
+        "JOURNAL.md preamble `Target journal:`",
+        "JOURNAL.md section `## Aims and scope` with `Quote:` and `Source:` URL",
+        "JOURNAL.md section `## Why this paper fits`",
+        "If a prior scope rejection names the same journal: `Scope change since rejection: yes` and `Scope change note:`"
+      ],
+      "checks": ["aims_and_scope", "why_this_paper_fits", "scope_journal_not_repeated"],
+      "sources": [
+        {
+          "manuscript_id": "GEOEN47720",
+          "journal": "Geoenergy Science and Engineering",
+          "date": "2026-12-03",
+          "kind": "decision_letter",
+          "quote": "your manuscript's topic falls outside of this journal's scope"
+        },
+        {
+          "manuscript_id": "GEOEN47720",
+          "journal": "Geoenergy Science and Engineering",
+          "date": "2026-12-03",
+          "kind": "decision_letter",
+          "quote": "The \"Journal of Petroleum Science and Engineering\" is being re-branded as \"Geoenergy Science and Engineering\", and its scope has recently changed."
+        },
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "date": "2026-12-15",
+          "kind": "diagnosis",
+          "recorded_reason": "Oil and gas field telecom design study submitted to a nuclear engineering journal. The decision letter states a quality-standard rejection and does not itself use the words out of scope.",
+          "recorded_in": "Library internal/resub-adaptive-routing/diagnosis-and-resub.md"
+        },
+        {
+          "manuscript_id": "JBI-26-4453",
+          "journal": "Journal of Biomedical Informatics",
+          "kind": "registry",
+          "recorded_reason": "Outside Journal of Biomedical Informatics scientific scope",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "pr-2026-011017",
+          "journal": "Journal of Proteome Research",
+          "kind": "registry",
+          "recorded_reason": "Out of scope; unsolicited review not fitting JPR priorities",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "EPSR-D-26-12747",
+          "journal": "Electric Power Systems Research",
+          "kind": "registry",
+          "recorded_reason": "content does not match journal interests",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "EGY-D-26-28952",
+          "journal": "Energy",
+          "kind": "registry",
+          "recorded_reason": "out of scope",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ADVEI-D-26-13657",
+          "journal": "Advanced Engineering Informatics",
+          "kind": "registry",
+          "recorded_reason": "Out of Advanced Engineering Informatics scope",
+          "recorded_in": "data/articles_revive_queue.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-002",
+      "severity": "block",
+      "title": "Empirical study, not a design-only manuscript",
+      "title_fa": "مطالعهٔ تجربی، نه فقط طرح",
+      "fail_mode": "A design-study manuscript with no runnable product and no measured results was rejected because it did not reach the journal's quality standard.",
+      "how_to_fix": "Reframe as an empirical evaluation. Ship one reproduce command and a results file from that run. Do not register a design-only framing.",
+      "required_evidence": [
+        "JOURNAL.md `## Design framing` with `Framing: empirical`",
+        "Reproduce command in backticks under `## Maturity`",
+        "Pack-relative `Results file:` pointing at non-empty JSON"
+      ],
+      "checks": ["not_design_study_only", "reproduce_command", "results_json"],
+      "sources": [
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "your manuscript does not reach the required quality standard of this journal and we must therefore reject it"
+        },
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil & Gas Field Telecom: A Design Study"
+        },
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "kind": "diagnosis",
+          "recorded_reason": "Product repository was README-only: no runnable pipeline, no real data, no baselines, and abstract figures marked unverified.",
+          "recorded_in": "Library internal/resub-adaptive-routing/diagnosis-and-resub.md"
+        }
+      ]
+    },
+    {
+      "id": "PSG-003",
+      "severity": "block",
+      "title": "Maturity level 5 on real public data",
+      "title_fa": "سطح بلوغ ۵ روی دادهٔ عمومی واقعی",
+      "fail_mode": "Packs were registered from README-only or synthetic stand-ins presented as field results, so the quality bar was not met.",
+      "how_to_fix": "Run the pipeline on a named public dataset. Record the URL, licence, and access date. State maturity level 5 and the limits the data cannot support. If the dataset is unreachable, switch to another real public dataset and say so.",
+      "required_evidence": [
+        "`Level: maturity level 5`",
+        "`Public data: name | https://... | licence | accessed YYYY-MM-DD`",
+        "No forbidden maturity label anywhere in the pack text"
+      ],
+      "checks": ["maturity_level_5", "public_data", "no_forbidden_maturity_token"],
+      "sources": [
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "kind": "diagnosis",
+          "recorded_reason": "No real data and no measured results. The pack was below the maturity bar used for resubmission.",
+          "recorded_in": "Library internal/resub-adaptive-routing/diagnosis-and-resub.md"
+        },
+        {
+          "manuscript_id": "AIIM-D-26-07903",
+          "journal": "Artificial Intelligence in Medicine",
+          "kind": "pack_record",
+          "recorded_reason": "Remediation kept an honest synthetic evaluation rather than presenting it as a field deployment.",
+          "recorded_in": "Library artifacts/journal-change-dec13/telecare-bmcmi/برای-ثبت/REJECT_REMEDIATION.json"
+        },
+        {
+          "manuscript_id": "EPSR-D-26-12747",
+          "journal": "Electric Power Systems Research",
+          "kind": "pack_record",
+          "recorded_reason": "No open PMU/SCADA validation, so a field deployment claim was not supported.",
+          "recorded_in": "Library artifacts/portal-packs-dec12/gridguard-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-004",
+      "severity": "block",
+      "title": "Baselines and a recorded comparison",
+      "title_fa": "خط مبنا و مقایسهٔ ثبت‌شده",
+      "fail_mode": "Desk rejects cited missing quantitative benchmarking, and the design-study pack had no baselines or statistical comparison.",
+      "how_to_fix": "Name the baselines that were actually run. Record the statistical test, or write why a test is not applicable for this study type.",
+      "required_evidence": [
+        "`Baselines:` with at least one name",
+        "`Statistics:` with a test name, or `not applicable: <reason>`"
+      ],
+      "checks": ["baselines", "statistics"],
+      "sources": [
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02676",
+          "journal": "Nuclear Engineering and Technology",
+          "kind": "diagnosis",
+          "recorded_reason": "No baselines and no multi-seed statistical evaluation.",
+          "recorded_in": "Library internal/resub-adaptive-routing/diagnosis-and-resub.md"
+        },
+        {
+          "manuscript_id": "CR-METHODS-D-26-00833",
+          "journal": "Cell Reports Methods",
+          "kind": "registry",
+          "recorded_reason": "Needs greater conceptual advance and quantitative application/benchmarking",
+          "recorded_in": "data/articles_revive_queue.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-005",
+      "severity": "block",
+      "title": "Figures from the run",
+      "title_fa": "شکل‌های حاصل از اجرا",
+      "fail_mode": "Packs went out without figure files, or claims were not tied to a results file.",
+      "how_to_fix": "Export at least one figure from the run and keep it in the pack. Confirm in the checklist that manuscript numbers and figures come from that results file.",
+      "required_evidence": [
+        "A figure file (png, jpg, svg, tif, or a pdf whose name contains fig)",
+        "`Results file:` JSON",
+        "CHECKLIST line `Figures come from the results file: yes`"
+      ],
+      "checks": ["figures", "results_json", "upload_identity"],
+      "sources": [
+        {
+          "manuscript_id": "ENVSOFT-D-26-04512",
+          "journal": "Environmental Modelling & Software",
+          "kind": "pack_record",
+          "recorded_reason": "Remediation required figures taken from the measured results file, with simulation caveats kept visible.",
+          "recorded_in": "Library artifacts/portal-packs-dec12/leakgraph-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-006",
+      "severity": "block",
+      "title": "Novelty against named prior work",
+      "title_fa": "نوآوری در برابر کارهای قبلیِ نام‌برده",
+      "fail_mode": "Editors rejected manuscripts whose novel contribution looked limited in light of prior work, or whose advance was incremental.",
+      "how_to_fix": "Name at least two prior papers and what they already did. State the delta this manuscript adds. If the delta is an incremental application, say so and choose a journal whose bar matches that contribution. Do not send the same manuscript back to a journal that already called the contribution limited.",
+      "required_evidence": [
+        "`Named prior work:` at least two `;`-separated items",
+        "`Delta:` one sentence of what this manuscript adds"
+      ],
+      "checks": ["novelty_prior"],
+      "sources": [
+        {
+          "manuscript_id": "COMCOM-D-26-05668",
+          "journal": "Computer Communications",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "in light of prior work, the novel contribution of the paper appears to be limited"
+        },
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02604",
+          "journal": "Nuclear Engineering and Technology",
+          "kind": "registry",
+          "recorded_reason": "lack of sufficient novelty (within aim/scope but declined)",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ADVEI-D-26-14089",
+          "journal": "Advanced Engineering Informatics",
+          "kind": "registry",
+          "recorded_reason": "insufficient novelty for Informatics",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ADVEI-D-26-14095",
+          "journal": "Advanced Engineering Informatics",
+          "kind": "pack_record",
+          "recorded_reason": "insufficient novelty",
+          "recorded_in": "Library artifacts/portal-packs-dec12/uavguard-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        },
+        {
+          "manuscript_id": "HYDROL90741",
+          "journal": "Journal of Hydrology",
+          "kind": "registry",
+          "recorded_reason": "Insufficient impact / scientific significance",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "JMADE-D-26-08860",
+          "journal": "Materials & Design",
+          "kind": "registry",
+          "recorded_reason": "Originality presentation/attribution; contribution too incremental",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ANUCENE-D-26-01912",
+          "journal": "Annals of Nuclear Energy",
+          "kind": "registry",
+          "recorded_reason": "Not admitted to formal peer review",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ESWA-D-26-47625",
+          "journal": "Expert Systems with Applications",
+          "kind": "registry",
+          "recorded_reason": "rejected (novelty)",
+          "recorded_in": "data/articles_revive_queue.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-007",
+      "severity": "block",
+      "title": "Do not resubmit where the journal forbids it",
+      "title_fa": "ارسال مجدد به ژورنالی که خودش منع کرده ممنوع است",
+      "fail_mode": "Computer Communications rejected the manuscript and stated it will not consider resubmission of previously rejected manuscripts. The same letter still welcomes a different future manuscript.",
+      "how_to_fix": "Set `Revision of:` to the rejected id or `none`. If this pack continues a rejected manuscript, the target journal must be a different journal. Add a `no_resubmission` entry only when a decision letter says resubmission will not be considered. A major revision that the editor invited is `Revision invited: yes` and is not a new rejection.",
+      "required_evidence": [
+        "`Revision of:` in the JOURNAL.md preamble",
+        "`## Prior rejections` lines as `- MS-ID | Journal name | reason` or `- none`",
+        "Target journal different from any journal that already rejected this manuscript, unless `Revision invited: yes`"
+      ],
+      "checks": ["no_forbidden_resubmission"],
+      "sources": [
+        {
+          "manuscript_id": "COMCOM-D-26-05668",
+          "journal": "Computer Communications",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "Computer Communications won't consider re-submission of previously rejected manuscripts."
+        },
+        {
+          "manuscript_id": "COMCOM-D-26-05668",
+          "journal": "Computer Communications",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "We hope that the outcome of this submission will not discourage you from submitting your future work to the journal."
+        }
+      ]
+    },
+    {
+      "id": "PSG-008",
+      "severity": "block",
+      "title": "Subscription or no-APC route",
+      "title_fa": "مسیر اشتراک یا بدون APC",
+      "fail_mode": "Packs were aimed at gold open-access titles with an article processing charge, or a portal Open Choice step could have selected the paid route.",
+      "how_to_fix": "Prefer a subscription or no-APC journal. Record `APC decision: subscription` or `no-apc`. Decline Open Choice. A waiver is allowed only with its URL. Do not pay before acceptance.",
+      "required_evidence": [
+        "`APC decision: subscription` or `no-apc` or `waiver`",
+        "`Open Choice: decline`",
+        "`Payment before acceptance: no`",
+        "Waiver URL when the decision is `waiver`"
+      ],
+      "checks": ["apc_decision"],
+      "sources": [
+        {
+          "manuscript_id": "JMADE-D-26-08860",
+          "journal": "Materials & Design",
+          "kind": "pack_record",
+          "recorded_reason": "Do not pay the gold open-access article processing charge.",
+          "recorded_in": "Library artifacts/portal-packs-dec12/ipind-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        },
+        {
+          "manuscript_id": "COMCOM-D-26-05668",
+          "journal": "Computer Communications",
+          "date": "2026-12-15",
+          "kind": "decision_letter",
+          "quote": "If you are publishing open access with Elsevier, bear in mind that we will never request payment before the paper has been accepted."
+        }
+      ]
+    },
+    {
+      "id": "PSG-009",
+      "severity": "block",
+      "title": "Complete pack before ready-to-register",
+      "title_fa": "بستهٔ کامل پیش از آمادهٔ ثبت",
+      "fail_mode": "Packs were missing the title page, declarations, a separate cover letter, figures, or a stated affiliation, so the portal file set was not a submission.",
+      "how_to_fix": "Add the manuscript, a separate cover letter, declarations, and a title page carrying both forms of the author name. Fill `Affiliation:` from the affiliation already used for this study. Do not invent one.",
+      "required_evidence": [
+        "Manuscript file whose name contains manuscript and not cover",
+        "Separate cover-letter file",
+        "Declaration file",
+        "Title page with محمد پارسا سهرابی and Mohammad Parsa Sohrabi",
+        "CHECKLIST `## Upload identity` attestation lines",
+        "`Affiliation:` in JOURNAL.md"
+      ],
+      "checks": ["pack_files", "author_name", "upload_identity"],
+      "sources": [
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02660",
+          "journal": "Nuclear Engineering and Design",
+          "kind": "registry",
+          "recorded_reason": "Cover letter was submitted as the manuscript, and a title-page file was left in the wrong portal.",
+          "recorded_in": "data/articles_revive_queue.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-010",
+      "severity": "block",
+      "title": "No dual submission",
+      "title_fa": "ثبت دوگانه ممنوع",
+      "fail_mode": "The same study stayed live in another portal, including a design-study twin and a second journal started before the first item was withdrawn.",
+      "how_to_fix": "List every live manuscript for this study. Register only when `Live manuscripts: none` and the design-study twin is `none` or explicitly not live. Withdrawing the other item is user-only.",
+      "required_evidence": [
+        "CHECKLIST `Live manuscripts: none` or `different study: <id>`",
+        "CHECKLIST `Design-study twin: none` or `not live: <id>` or `different study: <id>`"
+      ],
+      "checks": ["dual_submission"],
+      "sources": [
+        {
+          "manuscript_id": "GEOEN47946",
+          "journal": "Geoenergy Science and Engineering",
+          "kind": "diagnosis",
+          "recorded_reason": "The design-study twin of the oil and gas telecom routing paper remained a separate live submission.",
+          "recorded_in": "Library internal/resub-adaptive-routing/diagnosis-and-resub.md"
+        },
+        {
+          "manuscript_id": "JGGC-D-26-01308",
+          "journal": "International Journal of Greenhouse Gas Control",
+          "kind": "registry",
+          "recorded_reason": "A Journal of Process Control draft was held because this manuscript was still live.",
+          "recorded_in": "docs/state.md"
+        }
+      ]
+    },
+    {
+      "id": "PSG-011",
+      "severity": "block",
+      "title": "Manuscript file is the manuscript",
+      "title_fa": "فایل مقاله همان مقاله است",
+      "fail_mode": "A cover letter was uploaded as the manuscript, and a file was left in the wrong portal.",
+      "how_to_fix": "Keep the cover letter in its own file. Confirm the portal URL in the checklist matches JOURNAL.md. Do not approve a wrong-draft portal item; unsubmit or withdraw is user-only.",
+      "required_evidence": [
+        "Separate manuscript and cover files",
+        "`Cover letter is not the manuscript: yes`",
+        "`Portal URL matches JOURNAL.md: yes`"
+      ],
+      "checks": ["manuscript_not_cover"],
+      "sources": [
+        {
+          "manuscript_id": "NETJOURNAL-D-26-02660",
+          "journal": "Nuclear Engineering and Design",
+          "kind": "registry",
+          "recorded_reason": "Manuscript title was the cover letter; a related file sat in the wrong Nuclear Engineering and Design draft.",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ADVEI-D-26-14005",
+          "journal": "Advanced Engineering Informatics",
+          "kind": "pack_record",
+          "recorded_reason": "Abstract and body did not describe the same study.",
+          "recorded_in": "Library artifacts/portal-packs-dec12/ipind-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-012",
+      "severity": "block",
+      "title": "Honest claims and attribution",
+      "title_fa": "ادعای صادقانه و انتساب",
+      "fail_mode": "Decisions cited originality or attribution problems, overstated detection claims, and numbers that the run did not support.",
+      "how_to_fix": "Write a Limits sentence that says what the study does not show. Name reused methods and datasets under Attributions. Label simulation or synthetic data, or say it is not applicable.",
+      "required_evidence": [
+        "`Limits:` under Maturity",
+        "`Attributions:` under Claims",
+        "`Simulation or synthetic labelled: yes` or `not applicable`"
+      ],
+      "checks": ["limits_and_attribution"],
+      "sources": [
+        {
+          "manuscript_id": "JMADE-D-26-08860",
+          "journal": "Materials & Design",
+          "kind": "registry",
+          "recorded_reason": "Originality presentation/attribution; lacks substantive materials design rationale",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "ENVSOFT-D-26-04512",
+          "journal": "Environmental Modelling & Software",
+          "kind": "pack_record",
+          "recorded_reason": "Overstated leak-detection claims; simulation caveat required.",
+          "recorded_in": "Library artifacts/portal-packs-dec12/leakgraph-upload/برای-ثبت/REJECT_REMEDIATION.json"
+        }
+      ]
+    },
+    {
+      "id": "PSG-013",
+      "severity": "block",
+      "title": "Scientific significance",
+      "title_fa": "اهمیت علمی",
+      "fail_mode": "The editor rejected the manuscript because it did not have the scientific significance the journal requires.",
+      "how_to_fix": "Name who would act differently because of the result, and the measured comparison that supports that action. Retargeting the journal does not replace this sentence.",
+      "required_evidence": [
+        "`Who acts:`",
+        "`Measured comparison:`"
+      ],
+      "checks": ["significance"],
+      "sources": [
+        {
+          "manuscript_id": "HYDROL90741",
+          "journal": "Journal of Hydrology",
+          "date": "2026-12-11",
+          "kind": "decision_letter",
+          "quote": "your manuscript does not have the scientific significance required by this journal and we must therefore reject it"
+        }
+      ]
+    },
+    {
+      "id": "PSG-014",
+      "severity": "block",
+      "title": "No open sent-back or incomplete item",
+      "title_fa": "مورد بازِ Sent Back یا Incomplete نماند",
+      "fail_mode": "A new portal was started while Sent Back, Incomplete, or Waiting Approval was still open for the same study.",
+      "how_to_fix": "Set `Sent back / Incomplete / Waiting Approval: none` only after checking the portals. If an item is open, stop registration and list the user-only withdraw, unsubmit, or completion step. The agent does not perform that portal action.",
+      "required_evidence": [
+        "CHECKLIST `Sent back / Incomplete / Waiting Approval: none`"
+      ],
+      "checks": ["open_portal_items"],
+      "sources": [
+        {
+          "manuscript_id": "WRENG-8084",
+          "journal": "Journal of Water Resources Planning and Management",
+          "kind": "registry",
+          "recorded_reason": "Sent Back to Author remained open.",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "JMGM-D-26-03651",
+          "journal": "Journal of Molecular Graphics and Modelling",
+          "kind": "registry",
+          "recorded_reason": "Transfer was sent back and the draft stayed incomplete.",
+          "recorded_in": "data/articles_revive_queue.json"
+        },
+        {
+          "manuscript_id": "JGGC-D-26-01308",
+          "journal": "International Journal of Greenhouse Gas Control",
+          "kind": "registry",
+          "recorded_reason": "Process-control draft held until the earlier manuscript was withdrawn.",
+          "recorded_in": "docs/state.md"
+        }
+      ]
+    }
+  ]
+}
