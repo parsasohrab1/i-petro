@@ -70,13 +70,29 @@ def task_category(task):
 
 
 def assignee_login(task):
+    """Return a verified GitHub login; never silently assign unknown work to the owner."""
     uid = str(task.get("assignee") or "").strip()
     name = str(task.get("assignee_name") or "").strip()
     if uid in ASSIGNEE_MAP:
         return ASSIGNEE_MAP[uid]
     if name in NAME_MAP:
         return NAME_MAP[name]
-    return OWNER_LOGIN
+    return "UNASSIGNED"
+
+
+def owner_escalation_reason(task):
+    """Explain why an item needs owner triage, without exposing its title or private data."""
+    if assignee_login(task) != "UNASSIGNED":
+        return ""
+    category = task_category(task)
+    if category == "مقالات":
+        kind = str(task.get("kind") or "").lower()
+        action = " ".join(str(task.get(k) or "") for k in ("title", "desc", "action", "required_action"))
+        if any(word in action.lower() for word in ("اصلاح", "correction", "revision", "sent back", "sent_back")):
+            return "مسئول اصلاح مقاله: مهرشاد؛ حساب/دسترسی قابل تطبیق نیست"
+        if any(word in action.lower() for word in ("ثبت", "ارسال", "submission", "register")) or kind in {"submit", "resubmit", "registration"}:
+            return "مسئول ثبت و پیگیری مقاله: امیر طاها؛ حساب/دسترسی قابل تطبیق نیست"
+    return "مسئول یا شناسه دسترسی شناسایی نشد"
 
 
 def due_date(task):
@@ -94,10 +110,20 @@ def collect_report():
     by_tab = Counter()
     due_by_owner = defaultdict(list)
     overdue_by_owner = defaultdict(list)
+    owner_escalations = []
     for task in open_tasks:
         login = assignee_login(task)
         tab = task_category(task)
-        by_owner[login] += 1
+        if login == "UNASSIGNED":
+            login = OWNER_LOGIN
+            owner_escalations.append({
+                "id": str(task.get("id") or "task"),
+                "category": tab,
+                "reason": owner_escalation_reason(task),
+            })
+            by_owner[OWNER_LOGIN] += 1
+        else:
+            by_owner[login] += 1
         by_tab[tab] += 1
         due = due_date(task)
         if due:
@@ -149,6 +175,7 @@ def collect_report():
         "task_total": len(tasks), "task_open": len(open_tasks),
         "by_owner": dict(by_owner), "by_tab": dict(by_tab),
         "due_by_owner": dict(due_by_owner), "overdue_by_owner": dict(overdue_by_owner),
+        "owner_escalations": owner_escalations,
         "domestic_projects": len(domestic), "international_projects": len(international),
         "papers_total": len(papers), "papers_status": dict(paper_status),
         "scholarships_total": len(scholarships), "scholarships_due_30d": len(scholarship_due),
@@ -182,6 +209,52 @@ def api(method, path, payload=None):
         raise RuntimeError(f"GitHub API connection failed: {exc}") from exc
 
 
+OWNER_TRIAGE_MARKER = "<!-- ipetro-owner-triage:v1 -->"
+
+
+def find_owner_escalation_issue(issues, title):
+    """Only reuse the issue created by the owner; public titles alone are not trusted."""
+    for item in issues if isinstance(issues, list) else []:
+        if item.get("title") != title or item.get("pull_request"):
+            continue
+        author = (item.get("user") or {}).get("login")
+        assignees = {x.get("login") for x in item.get("assignees", []) if isinstance(x, dict)}
+        body = item.get("body") or ""
+        if author == OWNER_LOGIN and OWNER_LOGIN in assignees and OWNER_TRIAGE_MARKER in body:
+            return item
+    return None
+
+
+def ensure_owner_escalation_issue(report):
+    """Create/update one owner-assigned GitHub task for unresolved task routing."""
+    escalations = report.get("owner_escalations", [])
+    if not escalations:
+        return None
+    title = "[i-Petro Owner Triage] Unresolved task assignments"
+    open_issues = api("GET", "/issues?state=open&per_page=100")
+    existing = find_owner_escalation_issue(open_issues, title)
+    rows = [
+        OWNER_TRIAGE_MARKER,
+        "موارد زیر مسئول یا شناسه دسترسی قابل تطبیق ندارند و نیازمند تعیین تکلیف مالک هستند.",
+        "",
+        "| شناسه تسک | بخش | اقدام پیشنهادی |",
+        "|---|---|---|",
+    ]
+    for item in escalations[:100]:
+        rows.append(f"| {item['id']} | {item['category']} | {item['reason']} |")
+    rows += ["", "قاعده مقالات: اصلاح با مهرشاد؛ ثبت و پیگیری با امیر طاها. اگر حساب/دسترسی قابل تطبیق نیست، مالک باید مسئول را تعیین یا دسترسی را اصلاح کند."]
+    body = "\n".join(rows)
+    if existing:
+        api("POST", f"/issues/{existing['number']}/comments", {"body": "به‌روزرسانی پایش روزانه:\n\n" + body})
+        return existing["number"]
+    created = api("POST", "/issues", {
+        "title": title,
+        "body": body,
+        "assignees": [OWNER_LOGIN],
+    })
+    return created.get("number")
+
+
 def render_comment(report):
     mentions = []
     if report["by_owner"].get("Parsel-Official", 0):
@@ -211,8 +284,16 @@ def render_comment(report):
         f"- سرمایه‌گذاران/شتاب‌دهنده‌ها: {report['investors_active']} رکورد فعال",
         f"- طراحی سایت و SEO: {report['web_leads_active']} سرنخ فعال",
         "",
-        "### سررسید و تأخیر",
+        "### موارد ارجاع‌شده به مالک برای تعیین تکلیف",
     ]
+    escalations = report.get("owner_escalations", [])
+    if escalations:
+        lines.append(f"- **{len(escalations)}** تسک فاقد شناسه مسئول قابل تطبیق؛ پیگیری مالک: @parsasohrab1")
+        for item in escalations[:30]:
+            lines.append(f"  - {item['id']} ({item['category']}): {item['reason']}")
+    else:
+        lines.append("- مورد بدون مسئول شناسایی نشد.")
+    lines += ["", "### سررسید و تأخیر"]
     found_due = False
     for login in sorted(set(report["by_owner"]) | set(report["due_by_owner"]) | set(report["overdue_by_owner"])):
         overdue = report["overdue_by_owner"].get(login, [])
@@ -239,6 +320,9 @@ def main():
         print(render_comment(report))
         return
     state = load_json(STATE_PATH, {})
+    owner_issue = ensure_owner_escalation_issue(report)
+    if owner_issue:
+        print(f"Owner triage task is open/updated: issue #{owner_issue}")
     today = TODAY.isoformat()
     if state.get("last_notification_date") == today:
         print("Notification already sent today; skipping duplicate GitHub comment.")
