@@ -98,8 +98,7 @@ def _session_user(request: Request):
     return {"id": row[0], "email": row[1], "name": row[2], "role": row[3],
             "phonebook_ids": phonebook_ids if isinstance(phonebook_ids, list) else [],
             "tab_access": {k: v for k, v in tab_access.items() if isinstance(v, list)},
-            "member_role": member_data.get("role"), "role_title": member_data.get("role_title"),
-            "team": member_data.get("team"), "staff_type": member_data.get("staff_type"),
+            "member_role": member_data.get("role"),
             "letters_access": bool(member_data.get("letters_access"))}
 
 
