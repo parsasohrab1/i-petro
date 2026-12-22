@@ -5,6 +5,7 @@ Measures actual word counts from generated Word files, not hand-entered fields.
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from collections import Counter
@@ -24,10 +25,12 @@ def test_manuscripts_generated():
     """Manuscripts must be generated successfully"""
     # Generate manuscripts
     result = subprocess.run(
-        ["python3", str(SCRIPTS_DIR / "generate_unique_manuscripts.py")],
+        [sys.executable, str(SCRIPTS_DIR / "generate_unique_manuscripts.py")],
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        env={**os.environ, "PYTHONIOENCODING": "utf-8"},
         timeout=60
     )
     
