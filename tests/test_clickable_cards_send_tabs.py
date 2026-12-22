@@ -232,8 +232,9 @@ def test_filtered_rows_render():
     if archview_match:
         # Check that archView has a return statement with table
         archview_start = archview_match.end()
-        # Find the closing brace (simplified - just check next few thousand chars)
-        archview_section = content[archview_start:archview_start + 5000]
+        # Inspect the complete archView body; it grew beyond the former 5,000-char window.
+        archview_end = content.find("\n};", archview_start)
+        archview_section = content[archview_start:archview_end if archview_end >= 0 else len(content)]
         assert "return" in archview_section and "table(" in archview_section, \
             "archView should return template with table"
     
