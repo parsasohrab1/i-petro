@@ -111,3 +111,63 @@ def test_phonebook_member_can_delete_only_own_records():
     assert rules.can_write(member, "phonebook/own", own, None)
     assert not rules.can_write(member, "phonebook/other", other, None)
     assert rules.can_write(member, "phonebook/other", other, {"created_by": "u2", "company": "B2"})
+
+
+def test_tab_access_lists_restrict_reads_and_writes_per_workspace():
+    user = {**_u("member", "u1"), "tab_access": {"market": ["u1"], "events": ["u2"]}}
+    assert rules.can_read(user, "market/data/tenders/t1")
+    assert not rules.can_read(user, "market/data/events/e1")
+    assert not rules.can_write(user, "market/data/events/e1", None, {"name": "x"})
+    assert rules.can_read(_u("owner"), "market/data/events/e1")
+    assert rules.can_write(_u("owner"), "market/data/events/e1", None, {"name": "x"})
+
+
+def test_tab_access_missing_doc_preserves_legacy_default():
+    user = _u("member", "u1")
+    assert rules.can_read(user, "market/data/tenders/t1")
+    # Market writes remain admin-only under the pre-existing rules; Events writes remain open.
+    assert not rules.can_write(user, "market/data/tenders/t1", None, {"title": "x"})
+    assert rules.can_write(user, "events/e1", None, {"name": "x"})
+
+
+def test_erp_tab_access_is_additional_to_phonebook_allow_list():
+    user = {**_u("member", "u1"), "tab_access": {"erp": ["u1"]}, "phonebook_ids": ["u1"]}
+    assert rules.can_read(user, "phonebook/c1")
+    denied = {**user, "tab_access": {"erp": ["u2"]}}
+    assert not rules.can_read(denied, "phonebook/c1")
+    assert not rules.can_write(denied, "phonebook/c1", None, {"created_by": "u1"})
+
+
+def test_all_main_workspace_access_docs_are_owner_managed():
+    expected = {
+        "content_access", "market_access", "events_access",
+        "erp_access", "bpms_access", "investors_access",
+    }
+    assert expected.issubset(rules.ACCESS_DOCS)
+    assert rules.tab_for_path(["market", "data", "events", "e1"]) == "events"
+    assert rules.tab_for_path(["market", "data", "investors", "i1"]) == "investors"
+    assert rules.tab_for_path(["market", "data", "tenders", "t1"]) == "market"
+
+
+def test_letters_access_legacy_office_grants_are_preserved():
+    denied = {**_u("member", "u1"), "tab_access": {"letters": []}}
+    office = {**denied, "member_role": "office_manager"}
+    explicit = {**denied, "letters_access": True}
+    assert not rules.can_read(denied, "letters_archive/l1")
+    assert rules.can_read(office, "letters_archive/l1")
+    assert rules.can_read(explicit, "letters_archive/l1")
+
+
+def test_personal_mailreq_drafts_remain_available_without_letters_tab():
+    user = {**_u("member", "u1"), "tab_access": {"letters": []}}
+    assert rules.can_read(user, "mailreq/draft-1", {"by": "u1"})
+    assert not rules.can_read(user, "letters_archive/letter-1")
+
+
+def test_own_tasks_remain_available_when_bpms_tab_is_restricted():
+    user = {**_u("member", "u1"), "tab_access": {"bpms": []}}
+    own = {"assignee": "u1", "created_by": "u2", "title": "Article task"}
+    other = {"assignee": "u2", "created_by": "u2", "title": "Other task"}
+    assert rules.can_read(user, "tasks/t1", own)
+    assert not rules.can_read(user, "tasks/t2", other)
+    assert rules.can_write(user, "tasks/t1", own, {**own, "status": "doing"})
