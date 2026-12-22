@@ -229,7 +229,7 @@ const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, samp
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
   settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, aiTurkey:null, aiTurkeyLoading:false, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
-  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, contentAcc:{ids:[],_exists:false}, marketAcc:{ids:[],_exists:false}, eventsAcc:{ids:[],_exists:false}, erpAcc:{ids:[],_exists:false}, bpmsAcc:{ids:[],_exists:false}, investorsAcc:{ids:[],_exists:false}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
+  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, contentAcc:{ids:[],_exists:false,_loaded:false}, marketAcc:{ids:[],_exists:false,_loaded:false}, eventsAcc:{ids:[],_exists:false,_loaded:false}, erpAcc:{ids:[],_exists:false,_loaded:false}, bpmsAcc:{ids:[],_exists:false,_loaded:false}, investorsAcc:{ids:[],_exists:false,_loaded:false}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)){S.mod="investors";S.sub=v.sub;}else if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0];}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
 loadLetterPeople();
@@ -413,12 +413,12 @@ function subscribe(){
   S.db.doc("settings/letters_access").onSnapshot(d => { S.letAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/notice_access").onSnapshot(d => { S.noticeAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/phonebook_access").onSnapshot(d => { S.phoneAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
-  S.db.doc("settings/content_access").onSnapshot(d => { S.contentAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
-  S.db.doc("settings/market_access").onSnapshot(d => { S.marketAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
-  S.db.doc("settings/events_access").onSnapshot(d => { S.eventsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
-  S.db.doc("settings/erp_access").onSnapshot(d => { S.erpAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
-  S.db.doc("settings/bpms_access").onSnapshot(d => { S.bpmsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
-  S.db.doc("settings/investors_access").onSnapshot(d => { S.investorsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/content_access").onSnapshot(d => { S.contentAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
+  S.db.doc("settings/market_access").onSnapshot(d => { S.marketAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
+  S.db.doc("settings/events_access").onSnapshot(d => { S.eventsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
+  S.db.doc("settings/erp_access").onSnapshot(d => { S.erpAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
+  S.db.doc("settings/bpms_access").onSnapshot(d => { S.bpmsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
+  S.db.doc("settings/investors_access").onSnapshot(d => { S.investorsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists,_loaded:true}; render(); }, ()=>{});
   S.db.collection("taskclaims").onSnapshot(snap => { const t={}; snap.docs.forEach(d=>t[d.id]=d.data()); S.tclaims=t; render(); }, ()=>{});
   S.db.collection("mailreq").onSnapshot(snap => { const t={}; snap.docs.forEach(d=>t[d.id]=d.data()); S.mailreq=t; render(); }, ()=>{});
   S.db.doc("settings/news_access").onSnapshot(d => { S.newsAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});   // News: owner always, others only when ticked in BPMS ← دسترسی تب‌ها
@@ -5681,10 +5681,12 @@ function moduleTabAllowed(mod){
   const ma=MOD_ACC[mod];
   if(!ma||!ma[3]||S.repoView||isAdmin()) return true;
   const cfg=S[ma[0]]||{};
+  if(cfg._loaded!==true) return true;
   return cfg._exists!==true || ((cfg.ids||[]).includes(S.me.id));
 }
 const accessView = mod => () => { if(!S.me.isOwner) return `<p class="empty">فقط مالک سامانه می‌تواند دسترسی افراد را تعریف کند.</p>`;
   const ma=MOD_ACC[mod], cfg=S[ma[0]]||{}, ids=new Set(cfg.ids||[]);
+  if(ma[3]&&cfg._loaded!==true) return '<p class="empty">در حال دریافت تنظیمات دسترسی…</p>';
   const defaultOpen=!!ma[3]&&cfg._exists!==true;
   return `<p class="note"><b>دسترسی افراد به تب ${esc(ma[2])}.</b> ${defaultOpen?"این تب در وضعیت اولیه برای همه‌ی اعضا باز است؛ با ذخیره‌ی فهرست دسترسی، فقط افراد تیک‌خورده تب را خواهند دید.":"هر نفری که تیک بخورد این تب را در منوی بالا می‌بیند؛ برداشتن تیک بلافاصله دسترسی را می‌گیرد."} مالک همیشه به همه‌چیز دسترسی دارد.${mod==="basket"?" در سبد محصولات، فرد دارای دسترسی فقط محصولات پزشکی و داده‌هاشان را می‌بیند.":""}${mod==="letters"?" کارکنان اداری و دبیرخانه به‌خاطر نقش‌شان نامه‌ها را می‌بینند، حتی اگر اینجا تیک نخورده باشند.":""}</p>`+
    table(["نفر","نقش","دسترسی"],S.members.map(m=>`<tr>${td("نفر",esc(m.full_name||"—"),"t")}${td("نقش",esc(ROLES[m.role]||m.role_title||""))}${td("دسترسی",`<label><input type="checkbox" data-act="mod-acc" data-k="${mod}" data-id="${esc(m.id)}"${(ids.has(m.id)||defaultOpen)?" checked":""}> دارد</label>`)}</tr>`),"هنوز عضوی ثبت‌نام نکرده است."); };
