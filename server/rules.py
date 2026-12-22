@@ -58,6 +58,8 @@ def can_read(u, path: str, data=None) -> bool:
     top = s[0]
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"                                   # the owner's personal applications
+    if top == "phonebook":
+        return _admin(u) or uid in set(u.get("phonebook_ids", []))
     if top in ("finance", "clients"):
         return _admin(u)                                               # includes finance/_portal (submission-portal logins)
     if top in ("reports", "mindtest", "iqtest"):                       # /<member>/items/*: the person and the owner only
@@ -80,6 +82,12 @@ def can_write(u, path: str, old=None, new=None) -> bool:
     top = s[0]
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"
+    if top == "phonebook":
+        if _admin(u):
+            return True
+        if uid not in set(u.get("phonebook_ids", [])):
+            return False
+        return new is not None or bool(old and old.get("created_by") == uid)
     if top in ("finance", "clients"):
         return _admin(u)
     # removing a person: the owner may delete (never edit) the records kept under that member
