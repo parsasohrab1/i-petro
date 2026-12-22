@@ -87,7 +87,7 @@ def _session_user(request: Request):
     access_paths = ["settings/" + name for name in set(rules.TAB_ACCESS_DOCS.values()) | {"phonebook_access"}]
     with db.pool().connection() as c:
         access_rows = c.execute("SELECT path, data FROM docs WHERE path = ANY(%s)", (access_paths,)).fetchall()
-    access_docs = {path.rsplit("/", 1)[-1]: (data or {}) for path, data in access_rows}
+    access_docs = {path.rsplit("/", 1)[-1]: (data if isinstance(data, dict) else {}) for path, data in access_rows}
     phonebook_ids = access_docs.get("phonebook_access", {}).get("ids", [])
     tab_access = {
         module: (access_docs.get(doc_name, {}).get("ids", []) or [])
