@@ -582,11 +582,13 @@ const areaMineView = mod => { const all=areaTasks(mod).sort((a,b)=>(a.due||"9999
    table(["تسک","مهلت","وضعیت","شرح",""],ts.map(t=>`<tr>${td("تسک",esc(t.title),"t")}${td("مهلت",dueCell(t))}${td("وضعیت",`<span class="pill ${t.status==="done"||t.status==="approved"?"p-ok":t.status==="doing"?"p-info":"p-warn"}">${esc(TASK_ST[t.status]||t.status)}</span>`)}${td("شرح",`<span style="white-space:pre-wrap">${esc(t.desc||"")}</span>`)}${td("",mod==="articles"&&t.venue&&absOf(t.venue)&&S.downloads?`<button class="btn sm" data-act="art-abs" data-id="${esc(t.venue)}" title="چکیده طبق قالب همین ژورنال یا کنفرانس (فایل Word)">چکیده (Word)</button>`:"")}</tr>`),"تسکی برای شما تعریف نشده است.")+(mod==="scholar"?[...new Set([...ts.filter(t=>t.ref).map(t=>t.ref),...asgMine("scholar").map(a=>String(a.key).replace(/^sch_/,""))])].map(id=>{ const p=SCH.find(x=>x.id===id); return p?schPublicCard(p):""; }).join(""):""); };
 VIEWS["patent.mine"]=()=>areaMineView("patent"); VIEWS["scholar.mine"]=()=>areaMineView("scholar"); VIEWS["articles.mine"]=()=>areaMineView("articles");
 function paintNav(){
+  const available=visibleModules();
+  if(!S.repoView&&!available.length){ S.mod=""; S.sub=""; $("#mods").innerHTML=""; $("#subs").innerHTML=""; $("#view").innerHTML='<p class="empty">مالک سامانه هنوز دسترسی به هیچ‌یک از تب‌های اصلی را برای شما فعال نکرده است.</p>'; return; }
   if(S.mod==="market"&&INV_SUB_KEYS.has(S.sub)){ S.mod="investors"; }
-  if(!S.repoView&&(!moduleTabAllowed(S.mod)||(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="none")||(S.mod==="news"&&!newsOpen())||(S.mod==="letters"&&!canSeeLetters())||(S.mod==="basket"&&!S.me.isOwner&&!basAcc()&&!asgMine("basket").length))){ const fb=visibleModules()[0]||MODULES[0]; S.mod=fb[0]; S.sub=(visibleSubs(S.mod)[0]||SUBS[S.mod][0])[0]; }
+  if(!S.repoView&&(!moduleTabAllowed(S.mod)||(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="none")||(S.mod==="news"&&!newsOpen())||(S.mod==="letters"&&!canSeeLetters())||(S.mod==="basket"&&!S.me.isOwner&&!basAcc()&&!asgMine("basket").length))){ const fb=available[0]; S.mod=fb[0]; S.sub=(visibleSubs(S.mod)[0]||SUBS[S.mod][0])[0]; }
   else if(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine") S.sub="mine";
   { const vs=visibleSubs(S.mod); if(vs.length&&!vs.some(x=>x[0]===S.sub)&&!(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")) S.sub=vs[0][0]; }
-  $("#mods").innerHTML = visibleModules().map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
+  $("#mods").innerHTML = available.map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
   { let subs=(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")?[["mine","تسک‌های من"]]:visibleSubs(S.mod), more="";
     if(S.mod==="bpms"&&!S.subsAll){   // BPMS has 16 sections; show the daily ones and fold the rest behind one button
       const core=new Set(["claims","activity","daily","define","home","myday","tasks","board",...(mindBlocked()?["mind"]:[])]), rest=subs.filter(([k])=>!core.has(k)&&k!==S.sub);
