@@ -71,7 +71,7 @@ def tab_for_path(segs):
         return "erp"
     if top in ("tasks", "taskclaims", "sprints", "taskcomments", "bpms"):
         return "bpms"
-    if top in ("letters", "letters_archive", "mailreq"):
+    if top in ("letters", "letters_archive"):
         return "letters"
     if top == "schol":
         return "scholar"
