@@ -87,7 +87,6 @@ def can_write(u, path: str, old=None, new=None) -> bool:
             return True
         if uid not in set(u.get("phonebook_ids", [])):
             return False
-        # A granted member may maintain shared contacts, but may delete only records they created.
         return new is not None or bool(old and old.get("created_by") == uid)
     if top in ("finance", "clients"):
         return _admin(u)
