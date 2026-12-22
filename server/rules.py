@@ -86,10 +86,13 @@ def tab_for_path(segs):
     return None
 
 
-def _tab_denied(u, segs):
+def _tab_denied(u, segs, data=None, old=None, new=None):
     if _admin(u):
         return False
     module = tab_for_path(segs)
+    # Members retain access to their own assigned/created task records even if BPMS is hidden.
+    if segs[0] == "tasks" and (_mine(data, u["id"]) or _mine(old, u["id"]) or _mine(new, u["id"])):
+        return False
     # The legacy letters workspace also grants access to office-secretariat staff.
     if module == "letters" and (
         u.get("letters_access") or u.get("member_role") == "office_manager"
@@ -115,7 +118,7 @@ def _escalates(old, new) -> bool:
 def can_read(u, path: str, data=None) -> bool:
     s, uid = split(path), u["id"]
     top = s[0]
-    if _tab_denied(u, s):
+    if _tab_denied(u, s, data=data):
         return False
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"                                   # the owner's personal applications
@@ -141,7 +144,7 @@ def can_read(u, path: str, data=None) -> bool:
 def can_write(u, path: str, old=None, new=None) -> bool:
     s, uid = split(path), u["id"]
     top = s[0]
-    if _tab_denied(u, s):
+    if _tab_denied(u, s, old=old, new=new):
         return False
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"
