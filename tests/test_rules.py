@@ -134,3 +134,14 @@ def test_erp_tab_access_is_additional_to_phonebook_allow_list():
     denied = {**user, "tab_access": {"erp": ["u2"]}}
     assert not rules.can_read(denied, "phonebook/c1")
     assert not rules.can_write(denied, "phonebook/c1", None, {"created_by": "u1"})
+
+
+def test_all_main_workspace_access_docs_are_owner_managed():
+    expected = {
+        "content_access", "market_access", "events_access",
+        "erp_access", "bpms_access", "investors_access",
+    }
+    assert expected.issubset(rules.ACCESS_DOCS)
+    assert rules.tab_for_path(["market", "data", "events", "e1"]) == "events"
+    assert rules.tab_for_path(["market", "data", "investors", "i1"]) == "investors"
+    assert rules.tab_for_path(["market", "data", "tenders", "t1"]) == "market"
