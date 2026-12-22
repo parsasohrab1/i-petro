@@ -89,6 +89,14 @@ def _tab_denied(u, segs):
     if _admin(u):
         return False
     module = tab_for_path(segs)
+    # The legacy letters workspace also grants access to office-secretariat staff.
+    if module == "letters" and (
+        u.get("letters_access") or u.get("member_role") == "office_manager"
+        or u.get("team") == "admin"
+        or u.get("staff_type") in {"adm_trainee", "adm_employee", "admin"}
+        or re.search(r"اداری|دفتر|دبیرخانه", u.get("role_title") or "")
+    ):
+        return False
     access = u.get("tab_access") or {}
     return bool(module in access and u["id"] not in set(access[module]))
 
