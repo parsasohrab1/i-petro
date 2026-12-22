@@ -91,11 +91,10 @@ def _session_user(request: Request):
     member_data = member_row[0] if member_row and isinstance(member_row[0], dict) else {}
     access_docs = {path.rsplit("/", 1)[-1]: (data if isinstance(data, dict) else {}) for path, data in access_rows}
     phonebook_ids = access_docs.get("phonebook_access", {}).get("ids", [])
-    tab_access = {
-        module: (access_docs.get(doc_name, {}).get("ids", []) or [])
-        for module, doc_name in rules.TAB_ACCESS_DOCS.items()
-        if doc_name in access_docs
-    }
+    tab_access = {module: [] for module in rules.DEFAULT_RESTRICTED_TABS}
+    for module, doc_name in rules.TAB_ACCESS_DOCS.items():
+        if doc_name in access_docs:
+            tab_access[module] = access_docs[doc_name].get("ids", []) or []
     return {"id": row[0], "email": row[1], "name": row[2], "role": row[3],
             "phonebook_ids": phonebook_ids if isinstance(phonebook_ids, list) else [],
             "tab_access": {k: v for k, v in tab_access.items() if isinstance(v, list)},
