@@ -1043,19 +1043,19 @@
     },
     {
       "id": "hs_kcl_eng_portal",
-      "title": "پیام پورتال King's Apply – معرف تکراری و دامنهٔ .com",
-      "desc": "۹ دسامبر پیام تازه در پورتال آمده. پذیرش گفته ایمیل .com برای معرف قبول نیست و باید پیام از خود پورتال برود. https://apply.kcl.ac.uk را باز کنید، پیام را بخوانید، و دربارهٔ معرف تکراری/نرسیدن درخواست توضیح بدهید. شمارهٔ پیام را اینجا بنویسید.",
-      "assignee": "u_XY7N3V7ch4cgDD8j5850WQ",
-      "assignee_name": "نرگس فراهانی",
+      "title": "پاسخ فوری پورتال King's Apply – مهلت ~۲۳ دسامبر",
+      "desc": "۲۱ دسامبر ۲۰۲۶ ساعت ۱۷:۵۰ UTC ایمیل King's Apply: برای Engineering Research MPhil/PhD (Full-time) پاسخ لازم است و مهلت حدود ۴۸ ساعت دیگر است (~۲۳ دسامبر ۲۰۲۶، ۱۷:۵۰ UTC). وارد https://apply.kcl.ac.uk شوید و از سامانهٔ پیام‌رسانی پاسخ بدهید (به این ایمیل جواب ندهید). موضوع‌های باز قبلی (معرف تکراری / ایمیل .com) را هم در همان پیام پوشش دهید.",
+      "assignee": "u_narges_scholarship_01",
+      "assignee_name": "نرگس",
       "status": "todo",
       "priority": "high",
       "type": "task",
       "kind": "human_scholar",
       "related_record_id": "kcl_eng_research_mphil_phd",
       "related_record_type": "scholarship",
-      "due": "2026-12-16",
+      "due": "2026-12-23",
       "created": "2026-12-09T11:25:15.000Z",
-      "updated": "2026-12-15T12:00:00"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "hs_aalto_bef",
@@ -1997,10 +1997,10 @@
     {
       "id": "task_paper_ned_pwr_complete",
       "title": "تکمیل ارسال انتقال NED (تشخیص حادثه PWR)",
-      "desc": "انتقال NETJOURNAL-D-26-02604 به Nuclear Engineering and Design در ۱۸ دسامبر ۲۰۲۶ ایجاد شده ولی ارسال نشده (msgs 1a28a6d29fcf8e80 / 1a28a6d645de151e). در EM → Submissions Sent Back to Author ویرایش، Build PDF و Approve کنید.",
+      "desc": "انتقال NETJOURNAL-D-26-02604 به Nuclear Engineering and Design در ۱۸ دسامبر ۲۰۲۶ ایجاد شده ولی ارسال نشده (msgs 1a28a6d29fcf8e80 / 1a28a6d645de151e). در EM → Submissions Sent Back to Author ویرایش، Build PDF و Approve کنید.\n\n[Update Dec 21–22, 2026]: ارسال تکمیل و سپس رد شد به‌عنوان NED-D-26-02057 (msg 1a2997727cb23322). تسک تکمیل بسته شد؛ تصمیم انتقال در تسک choose_journal.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
       "type": "task",
       "kind": "submit",
@@ -2008,7 +2008,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_rineng_propeller_complete",
@@ -2045,7 +2045,7 @@
     {
       "id": "task_paper_eaai_high_recall_complete",
       "title": "تکمیل ارسال انتقال EAAI (High Recall Petrobras)",
-      "desc": "انتقال GEOEN47720 به EAAI در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a69f9d5a9260 / 1a28a6a96b96f1b1). قواعد اختصار EAAI را رعایت کنید (بدون acronym در عنوان/کلیدواژه).",
+      "desc": "انتقال GEOEN47720 به EAAI در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a69f9d5a9260 / 1a28a6a96b96f1b1). قواعد اختصار EAAI را رعایت کنید (بدون acronym در عنوان/کلیدواژه).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299dd0e80f4945] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/EAAI",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2054,9 +2054,9 @@
       "kind": "submit",
       "related_record_id": "paper_eaai_high_recall_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_eaai_qubit_complete",
@@ -2077,7 +2077,7 @@
     {
       "id": "task_paper_meegid_pgx_complete",
       "title": "تکمیل ارسال انتقال MEEGID (pgx-jimh)",
-      "desc": "انتقال JOIM-D-26-01530 به Infection, Genetics and Evolution در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a68f34a4a9be / 1a28a69a9f0ba7d5).",
+      "desc": "انتقال JOIM-D-26-01530 به Infection, Genetics and Evolution در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a68f34a4a9be / 1a28a69a9f0ba7d5).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299dc097e1003a] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/MEEGID",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2086,14 +2086,14 @@
       "kind": "submit",
       "related_record_id": "paper_meegid_pgx_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_pmedr_imagingqc_complete",
       "title": "تکمیل ارسال انتقال PMEDR (media-imagingqc)",
-      "desc": "انتقال JOIM-D-26-01531 به Preventive Medicine Reports در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a681dc45d3c6 / 1a28a68c289c413a).",
+      "desc": "انتقال JOIM-D-26-01531 به Preventive Medicine Reports در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a681dc45d3c6 / 1a28a68c289c413a).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299db312194377] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/PMEDR",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2102,14 +2102,14 @@
       "kind": "submit",
       "related_record_id": "paper_pmedr_imagingqc_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_ibmed_smart_triage_complete",
       "title": "تکمیل ارسال انتقال IBMED (smart-triage)",
-      "desc": "انتقال IJMEDI-D-26-07707 به Intelligence-Based Medicine در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a66acd9d7c3d / 1a28a66f96dc8a40).",
+      "desc": "انتقال IJMEDI-D-26-07707 به Intelligence-Based Medicine در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a66acd9d7c3d / 1a28a66f96dc8a40).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299d9c394c3e16] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/IBMED",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2118,14 +2118,14 @@
       "kind": "submit",
       "related_record_id": "paper_ibmed_smart_triage_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_cmpbup_healthinfo_complete",
       "title": "تکمیل ارسال انتقال CMPB Update (Health Informatics)",
-      "desc": "انتقال IJMEDI-D-26-07763 به CMPB Update در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a661909e9fc8 / 1a28a66eae07b6f9). قبل از Approve انحصار با GEOEN47915 را چک کنید.",
+      "desc": "انتقال IJMEDI-D-26-07763 به CMPB Update در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a661909e9fc8 / 1a28a66eae07b6f9). قبل از Approve انحصار با GEOEN47915 را چک کنید.\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299d92f5fc6b79] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/CMPBUP",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2134,14 +2134,14 @@
       "kind": "submit",
       "related_record_id": "paper_cmpbup_healthinfo_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_jlp_pipeline_complete",
       "title": "تکمیل ارسال انتقال JLP (Pipeline PHMSA)",
-      "desc": "انتقال PSEP-D-26-11513 به Journal of Loss Prevention در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a1125224416c / 1a28a11caf47a8f7).",
+      "desc": "انتقال PSEP-D-26-11513 به Journal of Loss Prevention در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a1125224416c / 1a28a11caf47a8f7).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a2998436a94c979] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/JLP",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2150,14 +2150,14 @@
       "kind": "submit",
       "related_record_id": "paper_jlp_pipeline_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_acags_conformal_complete",
       "title": "تکمیل ارسال انتقال ACAGS (Conformal Coverage SEG/FORCE)",
-      "desc": "Applied Computing and Geosciences در ۱۸ دسامبر ۲۰۲۶ requires action (msg 1a28a6b91e683af4) برای عنوان conformal coverage مرتبط با CAGEO-D-26-02428.",
+      "desc": "Applied Computing and Geosciences در ۱۸ دسامبر ۲۰۲۶ requires action (msg 1a28a6b91e683af4) برای عنوان conformal coverage مرتبط با CAGEO-D-26-02428.\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299de816f1d764] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/ACAGS",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2166,17 +2166,17 @@
       "kind": "submit",
       "related_record_id": "paper_acags_conformal_pending",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_comnet_routing_complete",
       "title": "تکمیل ارسال انتقال COMNET (Field Telecom Routing)",
-      "desc": "Computer Networks در ۱۸ دسامبر ۲۰۲۶ requires action (msg 1a28a0f193acdadd). قبل از Approve با GEOEN47964 / NETJOURNAL-D-26-02676 از نظر ارسال تکراری تطبیق دهید.",
+      "desc": "Computer Networks در ۱۸ دسامبر ۲۰۲۶ requires action (msg 1a28a0f193acdadd). قبل از Approve با GEOEN47964 / NETJOURNAL-D-26-02676 از نظر ارسال تکراری تطبیق دهید.\n\n[Update Dec 21–22, 2026]: ارسال تکمیل و سپس رد شد به‌عنوان COMNET-D-26-10915 (msg 1a299fa17d14a50c). تسک تکمیل بسته شد؛ تصمیم انتقال در تسک choose_journal.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
       "type": "task",
       "kind": "submit",
@@ -2184,7 +2184,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_jress_10569_amend",
@@ -2493,7 +2493,7 @@
     {
       "id": "task_paper_geoen47914_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47914",
-      "desc": "مقاله‌ی GEOEN47914: رد خارج از محدوده ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47914: رد خارج از محدوده ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a299995c6082c2d: https://journalfinder.elsevier.com/transfers/1d36a0d8-097e-3814-8728-4ad85b86dc2c?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2504,12 +2504,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47916_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47916",
-      "desc": "مقاله‌ی GEOEN47916: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47916: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999c2b6602d4b: https://journalfinder.elsevier.com/transfers/07fc917f-82f9-34d9-b4e4-be3e8723e77e?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2520,12 +2520,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47917_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47917",
-      "desc": "مقاله‌ی GEOEN47917: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47917: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999d06e12b032: https://journalfinder.elsevier.com/transfers/f89f8fae-108a-35f3-b10c-a2f1b606a83e?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2536,12 +2536,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47918_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47918",
-      "desc": "مقاله‌ی GEOEN47918: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47918: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999da855e60e1: https://journalfinder.elsevier.com/transfers/fe712305-d028-3530-ab00-7e918e7fd1c4?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2552,12 +2552,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47919_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47919",
-      "desc": "مقاله‌ی GEOEN47919: رد ۱۸ دسامبر؛ با paper_aimed هم‌عنوان — انحصار را چک کنید.",
+      "desc": "مقاله‌ی GEOEN47919: رد ۱۸ دسامبر؛ با paper_aimed هم‌عنوان — انحصار را چک کنید.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999e1905daf61: https://journalfinder.elsevier.com/transfers/2efe2d29-bfb6-333f-972f-b5e7a93015e9?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2568,12 +2568,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47920_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47920",
-      "desc": "مقاله‌ی GEOEN47920: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47920: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999e8c308b7cc: https://journalfinder.elsevier.com/transfers/4e52d1bc-991f-30ee-b49a-682af37e5679?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2584,12 +2584,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47921_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47921",
-      "desc": "مقاله‌ی GEOEN47921: رد ۱۸ دسامبر؛ با CMPB-D-26-10975 هم‌عنوان — انحصار را چک کنید.",
+      "desc": "مقاله‌ی GEOEN47921: رد ۱۸ دسامبر؛ با CMPB-D-26-10975 هم‌عنوان — انحصار را چک کنید.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999f03df991b8: https://journalfinder.elsevier.com/transfers/d8b17d56-5e8b-33b4-810d-72eaf194a12c?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2600,12 +2600,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_paper_geoen47922_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47922",
-      "desc": "مقاله‌ی GEOEN47922: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "desc": "مقاله‌ی GEOEN47922: رد ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a2999f7408fba75: https://journalfinder.elsevier.com/transfers/52f338eb-d9f5-34b8-886f-d0ca5f73f678?dgcid=jf:reminder",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2616,7 +2616,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-22T04:55:00.000Z"
     },
     {
       "id": "task_sch_rsm_phd_portal_monitor",
@@ -2921,6 +2921,150 @@
       "due": "",
       "created": "2026-12-21T04:45:00.000Z",
       "updated": "2026-12-21T04:45:00.000Z"
+    },
+    {
+      "id": "task_paper_geoen47951_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): Conformal Decline-Curve Calibration on Public Norwegian Offshore Production with Equinor Volve External Validation",
+      "desc": "مقاله‌ی GEOEN47951 در ۲۲ دسامبر ۲۰۲۶ در Geoenergy Science and Engineering به‌خاطر خارج از محدوده (rebranding) رد شد (msg 1a29c12955e07c25). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/7f52d2fe-67b8-3c03-acca-006e2d54f7fb?dgcid=jf:invitation (msg 1a29c121e5073746). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_geoen47951",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_geoen47947_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): How Reliable Are Conformal Facies Sets? Well-by-Well Coverage and Certified Reservoir-Fraction Bounds on SEG 2016 and FORCE 2020 Well Logs",
+      "desc": "مقاله‌ی GEOEN47947 در ۲۲ دسامبر ۲۰۲۶ در Geoenergy Science and Engineering به‌خاطر خارج از محدوده (rebranding) رد شد (msg 1a29c087ad7f7e1d؛ شمارهٔ قبلی acknowledgement: GEOEN47965). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/63efe133-9dab-3e3c-926f-2a002c90679f?dgcid=jf:invitation (msg 1a29c07c5deac4ba). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_geoen47947",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_geoen47946_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): Adaptive Multi-Criteria Data Routing for Heterogeneous Oil & Gas Field Telecom: A Design Study",
+      "desc": "مقاله‌ی GEOEN47946 در ۲۲ دسامبر ۲۰۲۶ در Geoenergy Science and Engineering به‌خاطر خارج از محدوده (rebranding) رد شد (msg 1a29c05ca0132772؛ شمارهٔ قبلی acknowledgement: GEOEN47964). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/fc03a441-82aa-3a3c-bb57-62050b8c2397?dgcid=jf:invitation (msg 1a29c0599d46c8d3). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید. نسخهٔ Empirical Evaluation جداگانه در COMNET-D-26-10915 رد شده است.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_geoen47946",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_aiim_08798_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): Smart Triage: a rule-based Emergency Severity Index decision-support and short-horizon arrival-forecasting laboratory prototype evaluated on synthetic emergency department data",
+      "desc": "مقاله‌ی AIIM-D-26-08798 (Smart Triage) در ۲۲ دسامبر ۲۰۲۶ در Artificial Intelligence In Medicine رد شد (msg 1a29bdab08cfa5c9). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/96270f81-cd09-3ab0-a9fd-481c6d993124?dgcid=jf:invitation (msg 1a29bda09f2002a0). قبل از ارسال/Approve با مسیر IBMED (IJMEDI-D-26-07707) از نظر ارسال تکراری تطبیق دهید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_aiim_08798",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_aiim_08566_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data",
+      "desc": "مقاله‌ی AIIM-D-26-08566 در ۲۱ دسامبر ۲۰۲۶ در Artificial Intelligence In Medicine رد شد (msg 1a2996f0f8717bd1؛ Editor Carlo Combi). ژورنال جدید انتخاب و ارسال مجدد کنید (Journal Finder در نامهٔ رد؛ پیشنهاد انتقال جداگانه در این بازه نیامد).",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_aiim_08566",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_comnet_10915_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "desc": "مقاله‌ی COMNET-D-26-10915 در ۲۱ دسامبر ۲۰۲۶ در Computer Networks رد شد (msg 1a299fa17d14a50c؛ premature / insufficient significance). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/7d55b99e-1048-36d6-a5d1-4f18beb10c01?dgcid=jf:invitation (msg 1a299f9918e6ec33). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_comnet_routing_pending",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_jprocont_01403_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "desc": "مقاله‌ی JPROCONT-D-26-01403 در ۲۱ دسامبر ۲۰۲۶ در Journal of Process Control رد شد (msg 1a299a6d5363d885). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/5395d8a5-f64d-34e5-a1ca-313773897884?dgcid=jf:invitation (msg 1a299a6aee80677d). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_jprocont_01403",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_ned_02057_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "desc": "مقاله‌ی NED-D-26-02057 در ۲۱ دسامبر ۲۰۲۶ در Nuclear Engineering and Design رد شد (msg 1a2997727cb23322). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/9914106f-ad86-3f48-b66e-b68c9605edd2?dgcid=jf:invitation (msg 1a29976a57fd865c). ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_ned_pwr_accident_pending",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_geoen47915_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
+      "desc": "یادآوری پیشنهاد انتقال Elsevier برای GEOEN47915 در ۲۱ دسامبر ۲۰۲۶ (msg 1a2999b1fa40b6a0: https://journalfinder.elsevier.com/transfers/f6ddb7fe-2899-30c8-8742-87bf10a79453?dgcid=jf:reminder). مسیر موازی CMPB Update از IJMEDI-D-26-07763 باز است — قبل از تصمیم انحصار را چک کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_geoen47915",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-22T04:55:00.000Z",
+      "updated": "2026-12-22T04:55:00.000Z"
     }
   ]
 }
