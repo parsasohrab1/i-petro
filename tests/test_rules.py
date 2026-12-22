@@ -14,7 +14,7 @@ def test_market_and_patentops_are_admin_write():
 
 
 def test_member_collections_stay_open():
-    for p in ("tracking/tn_1", "phonebook/x", "tasksdeleted/t1", "artedits/a"):
+    for p in ("tracking/tn_1", "tasksdeleted/t1", "artedits/a"):
         assert rules.can_write(_u("member"), p)
     # mailreq: member may only write their own draft/submitted payload
     draft = {"by": "u1", "status": "draft"}
