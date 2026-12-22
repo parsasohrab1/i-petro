@@ -14,7 +14,7 @@ def test_market_and_patentops_are_admin_write():
 
 
 def test_member_collections_stay_open():
-    for p in ("tracking/tn_1", "phonebook/x", "tasksdeleted/t1", "artedits/a"):
+    for p in ("tracking/tn_1", "tasksdeleted/t1", "artedits/a"):
         assert rules.can_write(_u("member"), p)
     # mailreq: member may only write their own draft/submitted payload
     draft = {"by": "u1", "status": "draft"}
@@ -90,3 +90,24 @@ def test_member_cannot_raise_own_access():
     assert not rules.can_write(m, p, {}, {"letters_access": True})
     assert rules.can_write(m, p, {"role": "manager"}, {"role": "manager", "phone": "1"})
     assert rules.can_write(_u("admin", "a"), p, {"role": "member"}, {"role": "manager"})
+
+
+def test_phonebook_requires_explicit_access_for_non_admin_members():
+    p = "phonebook/contact-1"
+    member = _u("member", "u1")
+    assert not rules.can_read(member, p)
+    assert not rules.can_write(member, p, None, {"company": "A"})
+    granted = {**member, "phonebook_ids": ["u1"]}
+    assert rules.can_read(granted, p)
+    assert rules.can_write(granted, p, None, {"company": "A"})
+    assert rules.can_read(_u("admin"), p) and rules.can_write(_u("admin"), p)
+    assert rules.can_read(_u("owner"), p) and rules.can_write(_u("owner"), p)
+
+
+def test_phonebook_member_can_delete_only_own_records():
+    member = {**_u("member", "u1"), "phonebook_ids": ["u1"]}
+    own = {"created_by": "u1", "company": "A"}
+    other = {"created_by": "u2", "company": "B"}
+    assert rules.can_write(member, "phonebook/own", own, None)
+    assert not rules.can_write(member, "phonebook/other", other, None)
+    assert rules.can_write(member, "phonebook/other", other, {"created_by": "u2", "company": "B2"})
