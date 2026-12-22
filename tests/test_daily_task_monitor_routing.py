@@ -1,5 +1,7 @@
 import unittest
 
+import scripts.daily_task_monitor as monitor
+
 from scripts.daily_task_monitor import (
     OWNER_LOGIN,
     assignee_login,
@@ -33,6 +35,23 @@ class TaskRoutingTests(unittest.TestCase):
         self.assertEqual(assignee_login(task), "UNASSIGNED")
         self.assertIn("امیر طاها", owner_escalation_reason(task))
 
+
+    def test_owner_triage_issue_ignores_public_title_spoof(self):
+        title = "[i-Petro Owner Triage] Unresolved task assignments"
+        spoof = {
+            "title": title,
+            "user": {"login": "untrusted-user"},
+            "assignees": [],
+            "body": "fake issue",
+        }
+        valid = {
+            "title": title,
+            "user": {"login": monitor.OWNER_LOGIN},
+            "assignees": [{"login": monitor.OWNER_LOGIN}],
+            "body": monitor.OWNER_TRIAGE_MARKER + "\nowner triage",
+        }
+        self.assertIsNone(monitor.find_owner_escalation_issue([spoof], title))
+        self.assertEqual(monitor.find_owner_escalation_issue([spoof, valid], title), valid)
 
 if __name__ == "__main__":
     unittest.main()
