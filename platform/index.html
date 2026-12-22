@@ -6562,7 +6562,7 @@ document.addEventListener("click", async e => {
     case "unclaim": { const t=S.tracking[id]||{}; if(t.owner&&t.owner!==S.me.id&&!isAdmin()){toast("فقط مسئول همین مورد یا مدیر می‌تواند آن را بازگرداند.");break}
       await save(`tracking/${id}`,{...t,owner:"",log:[...(t.log||[]),{at:new Date().toISOString(),by:S.me.id,note:"به فهرست بازگردانده شد"}].slice(-40),updated:new Date().toISOString(),updated_by:S.me.id},"به فهرست بازگردانده شد"); break; }
     case "art-new": artForm(); break;
-    case "mod-acc": { if(!S.me.isOwner){ toast("فقط مالک سامانه می‌تواند دسترسی را تغییر دهد."); render(); break; } const k=b.dataset.k, ma=MOD_ACC[k]||EXTRA_ACC[k]; if(!ma) break; const set=new Set((S[ma[0]]||{}).ids||[]); if(b.checked) set.add(id); else set.delete(id); await save("settings/"+ma[1],{...(S[ma[0]]||{}),ids:[...set]},"دسترسی ذخیره شد"); break; }
+    case "mod-acc": { if(!S.me.isOwner){ toast("فقط مالک سامانه می‌تواند دسترسی را تغییر دهد."); render(); break; } const k=b.dataset.k, ma=MOD_ACC[k]||EXTRA_ACC[k]; if(!ma) break; const cfg=S[ma[0]]||{}; const set=new Set(ma[3]&&cfg._exists!==true?S.members.map(m=>m.id):(cfg.ids||[])); if(b.checked) set.add(id); else set.delete(id); await save("settings/"+ma[1],{ids:[...set]},"دسترسی ذخیره شد"); break; }
     case "art-acc": { if(!S.me.isOwner){ toast("فقط مالک سامانه می‌تواند دسترسی را تغییر دهد."); render(); break; } const s=new Set((S.artAcc||{}).ids||[]); if(b.checked) s.add(id); else s.delete(id); await save("settings/article_access",{ids:[...s]},"دسترسی تب مقالات ذخیره شد"); break; }
     case "art-abs": await downloadAbstract(id); break;
     case "art-ms": await downloadMs(id); break;
