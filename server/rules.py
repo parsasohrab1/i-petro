@@ -36,8 +36,55 @@ def _mine(data, uid):
 
 
 # who may use each module is chosen by the owner: those lists are written by the owner only (everyone reads them to know their own access)
-ACCESS_DOCS = {"article_access", "basket_access", "letters_access", "news_access", "notice_access", "patent_access",
-               "phonebook_access", "scholar_access", "task_assigners"}
+TAB_ACCESS_DOCS = {
+    "letters": "letters_access", "patent": "patent_access", "scholar": "scholar_access",
+    "articles": "article_access", "basket": "basket_access", "news": "news_access",
+    "content": "content_access", "market": "market_access", "events": "events_access",
+    "erp": "erp_access", "bpms": "bpms_access", "investors": "investors_access",
+}
+ACCESS_DOCS = set(TAB_ACCESS_DOCS.values()) | {"notice_access", "phonebook_access", "task_assigners"}
+
+
+def tab_for_path(segs):
+    """Map stored document paths to their main dashboard workspace."""
+    top = segs[0]
+    if top == "market":
+        if len(segs) >= 3 and segs[1] == "data" and segs[2] == "events":
+            return "events"
+        if len(segs) >= 3 and segs[1] == "data" and segs[2] == "investors":
+            return "investors"
+        return "market"
+    if top in ("events",):
+        return "events"
+    if top in ("investors",):
+        return "investors"
+    if top in ("content", "brands"):
+        return "content"
+    if top in ("phonebook", "finance", "clients", "erp"):
+        return "erp"
+    if top in ("tasks", "taskclaims", "sprints", "taskcomments", "bpms"):
+        return "bpms"
+    if top in ("letters", "letters_archive", "mailreq"):
+        return "letters"
+    if top == "schol":
+        return "scholar"
+    if top in ("articles", "artedits", "papers", "calls", "artrec", "artmail"):
+        return "articles"
+    if top in ("patentops", "patents"):
+        return "patent"
+    if top == "products":
+        return "basket"
+    if top == "news":
+        return "news"
+    return None
+
+
+def _tab_denied(u, segs):
+    if _admin(u):
+        return False
+    module = tab_for_path(segs)
+    access = u.get("tab_access") or {}
+    return bool(module in access and u["id"] not in set(access[module]))
 
 
 # values in a member's own record that grant access: only the owner or an admin may raise them
@@ -56,6 +103,8 @@ def _escalates(old, new) -> bool:
 def can_read(u, path: str, data=None) -> bool:
     s, uid = split(path), u["id"]
     top = s[0]
+    if _tab_denied(u, s):
+        return False
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"                                   # the owner's personal applications
     if top == "phonebook":
@@ -80,6 +129,8 @@ def can_read(u, path: str, data=None) -> bool:
 def can_write(u, path: str, old=None, new=None) -> bool:
     s, uid = split(path), u["id"]
     top = s[0]
+    if _tab_denied(u, s):
+        return False
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"
     if top == "phonebook":
