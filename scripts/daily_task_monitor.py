@@ -209,6 +209,36 @@ def api(method, path, payload=None):
         raise RuntimeError(f"GitHub API connection failed: {exc}") from exc
 
 
+def ensure_owner_escalation_issue(report):
+    """Create/update one owner-assigned GitHub task for unresolved task routing."""
+    escalations = report.get("owner_escalations", [])
+    if not escalations:
+        return None
+    title = "[i-Petro Owner Triage] Unresolved task assignments"
+    open_issues = api("GET", "/issues?state=open&per_page=100")
+    existing = next((item for item in open_issues
+                     if item.get("title") == title and not item.get("pull_request")), None)
+    rows = [
+        "موارد زیر مسئول یا شناسه دسترسی قابل تطبیق ندارند و نیازمند تعیین تکلیف مالک هستند.",
+        "",
+        "| شناسه تسک | بخش | اقدام پیشنهادی |",
+        "|---|---|---|",
+    ]
+    for item in escalations[:100]:
+        rows.append(f"| {item['id']} | {item['category']} | {item['reason']} |")
+    rows += ["", "قاعده مقالات: اصلاح با مهرشاد؛ ثبت و پیگیری با امیر طاها. اگر حساب/دسترسی قابل تطبیق نیست، مالک باید مسئول را تعیین یا دسترسی را اصلاح کند."]
+    body = "\n".join(rows)
+    if existing:
+        api("POST", f"/issues/{existing['number']}/comments", {"body": "به‌روزرسانی پایش روزانه:\n\n" + body})
+        return existing["number"]
+    created = api("POST", "/issues", {
+        "title": title,
+        "body": body,
+        "assignees": [OWNER_LOGIN],
+    })
+    return created.get("number")
+
+
 def render_comment(report):
     mentions = []
     if report["by_owner"].get("Parsel-Official", 0):
@@ -274,6 +304,9 @@ def main():
         print(render_comment(report))
         return
     state = load_json(STATE_PATH, {})
+    owner_issue = ensure_owner_escalation_issue(report)
+    if owner_issue:
+        print(f"Owner triage task is open/updated: issue #{owner_issue}")
     today = TODAY.isoformat()
     if state.get("last_notification_date") == today:
         print("Notification already sent today; skipping duplicate GitHub comment.")
