@@ -145,3 +145,12 @@ def test_all_main_workspace_access_docs_are_owner_managed():
     assert rules.tab_for_path(["market", "data", "events", "e1"]) == "events"
     assert rules.tab_for_path(["market", "data", "investors", "i1"]) == "investors"
     assert rules.tab_for_path(["market", "data", "tenders", "t1"]) == "market"
+
+
+def test_letters_access_legacy_office_grants_are_preserved():
+    denied = {**_u("member", "u1"), "tab_access": {"letters": []}}
+    office = {**denied, "member_role": "office_manager"}
+    explicit = {**denied, "letters_access": True}
+    assert not rules.can_read(denied, "letters_archive/l1")
+    assert rules.can_read(office, "letters_archive/l1")
+    assert rules.can_read(explicit, "letters_archive/l1")
