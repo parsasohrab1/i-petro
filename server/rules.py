@@ -43,6 +43,7 @@ TAB_ACCESS_DOCS = {
     "erp": "erp_access", "bpms": "bpms_access", "investors": "investors_access",
 }
 ACCESS_DOCS = set(TAB_ACCESS_DOCS.values()) | {"notice_access", "phonebook_access", "task_assigners"}
+DEFAULT_RESTRICTED_TABS = {"letters", "patent", "scholar", "articles", "basket", "news"}
 
 
 def tab_for_path(segs):
