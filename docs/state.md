@@ -1,6 +1,6 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-22 ~06:10 UTC (daily tracker)
 
 ## Merged PRs (status + Excel)
 
@@ -19,7 +19,7 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Gmail | Full history per manuscript id; watermark after first run |
 | Portal | Computer use on Automation Cloud Agent (EM magic-link); ASCE pending password |
 | Excel | `exports/articles/latest.xlsx` (overwrite daily) |
-| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; URL pending first Drive login |
+| Google Sheet | `data/articles_google_sheet.json` — title `iPetro Articles Registry (daily)`; https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit |
 | Report | `data/articles_daily_report.json` → `full_daily_summary` |
 | `audit_lock` | **OFF** (cleared after mutate pass 12 Dec) |
 
@@ -49,8 +49,8 @@ Last updated: 2026-12-12 ~13:20 Asia/Tehran
 | Field | Value |
 |---|---|
 | Title | `iPetro Articles Registry (daily)` |
-| URL | _(pending — Google Drive password on agent desktop)_ |
-| Spreadsheet ID | _(pending)_ |
+| URL | https://docs.google.com/spreadsheets/d/1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE/edit |
+| Spreadsheet ID | `1zHST0gALGMD8_cvnoCGHRGhCAn6j_feE` |
 | Sync | Overwrite in place each daily run; same sheets `خلاصه` + `رجیستری مقالات` |
 | Pointer file | `data/articles_google_sheet.json` |
 
@@ -69,16 +69,20 @@ Board: store `internal/portal-mutate-status-dec12.md`
 
 ## Pending user / office actions
 
-- Gmail confirm that **JGGC-D-26-01308** is withdrawn → then Submit held JPC draft (or user says submit anyway)
-- ASCE / JRNWRENG username+password once on desktop (item 12)
-- Google Drive password on headed Chrome (Sheet create) — never paste in chat
+- Portal 22 Dec read-only scrape: **JGGC-D-26-01308** Completed - Withdrawn. **JPROCONT-D-26-01403** Completed - Reject (21 Dec). Do not submit another JPC copy.
+- Portal rejects also verified: JGSE-D-26-02603, MEAS-D-26-26938, CAGEO-D-26-02428, ASOC-D-26-22354, NED-D-26-02057, COMNET-D-26-10915, NEURI-D-26-00422, IJPHARM-D-26-08207, COREL-D-26-07813
+- ASCE / JRNWRENG username+password once on desktop (item 12); WRENG-8084 approval reminder 19 Dec; WRENG-8097 Sent Back reminder 20 Dec
+- Google Sheet overwrite needs a signed-in Google session on the desktop — never paste the password in chat
 - JMGM HQCA Authors/Ringgold complete (item 11; Excel may take)
+- 21–22 Dec Gmail/portal rejects needing user path choice: JPROCONT-D-26-01403, JGSE-D-26-02603, MEAS-D-26-26938, COMNET-D-26-10915, AIIM-D-26-08798, AIIM-D-26-08566, NED-D-26-02057, NEURI-D-26-00422, IJMEDI-D-26-07921/07924, GEOEN47946/47947/47951/47964/47965
+- Destination drafts still open: FUPROC Incomplete, CEJA Incomplete, JLP Incomplete, EGYR Sent Back 05441/05442, EAAI Sent Back — do not Approve without confirmation
+- Possible duplicate: IJMEDI-D-26-07921 and IJMEDI-D-26-07924 (both rejected 21 Dec, same title)
 
 ## Safety
 
 - Never store portal/Google passwords in git
 - Daily run is read-only on portals unless a mutate is pre-approved for that article
-- **Never dual-submit ControlTune to JPC while JGGC-01308 is still live**
+- **Never dual-submit ControlTune.** JGGC-01308 is withdrawn; JPC-01403 is now Rejected.
 
 ## Articles registry — 2026-12-12 15:11 Asia/Tehran
 

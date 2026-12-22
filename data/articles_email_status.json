@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T12:35+03:30",
+  "updated": "2026-12-21T06:00+00:00",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Incremental verified editorial decision/author-correction audit. Excludes the 55 awaiting-peer-review records from changes. Added WRENG-8096/8097 and updated WRENG-8084 and HEENG-7366 author-correction evidence; exact-title duplicate holds recorded separately.",
+  "note": "Daily tracker 21 Dec appended verified Gmail receipts/decisions after audit_lock OFF. No credentials stored.",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -342,12 +342,12 @@
     },
     {
       "reg": "JFUE-D-26-16198",
-      "subject": "Portal: With Editor propane",
-      "bucket": "done",
-      "stage": "with_editor",
-      "date": "2026-12-12",
-      "note": "Incomplete duplicate same title still present.",
-      "from": "editorialmanager.com"
+      "subject": "Transfer Confirmed for Short-term forecasting of United States propane supply to market",
+      "bucket": "doing",
+      "stage": "transfer",
+      "date": "2026-12-20",
+      "note": "Transfer confirmed to Fuel Processing Technology; destination created but not submitted.",
+      "from": "submissions.elsevier.com"
     },
     {
       "reg": "JGGC-D-26-01307",
@@ -750,12 +750,12 @@
     },
     {
       "reg": "CEJ-D-26-67548",
-      "subject": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
-      "bucket": "todo",
-      "stage": "rejected_novelty",
-      "date": "2026-12-17",
-      "note": "Editor explicitly says lack of sufficient novelty; the submission is within scope but does not meet required standards/priority. Separate transfer invitation exists.",
-      "from": "em@editorialmanager.com",
+      "subject": "Transfer Confirmed for Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation",
+      "bucket": "doing",
+      "stage": "transfer",
+      "date": "2026-12-20",
+      "note": "Transfer confirmed to Chemical Engineering Journal Advances; destination created but not submitted. Same title also confirmed at CHERD 20 Dec.",
+      "from": "submissions.elsevier.com",
       "gmail_thread_id": "1a282b6a25b33f52"
     },
     {
@@ -1080,12 +1080,12 @@
     {
       "reg": "WRENG-8097",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
-      "subject": "WRENG-8097 Manuscript Requires Correction / Sent Back Reminder",
+      "subject": "WRENG-8097: Sent Back to Author Reminder",
       "bucket": "doing",
       "stage": "author_corrections",
       "from": "editorialmanager.com",
-      "date": "2026-12-16",
-      "note": "Returned before editor assignment on 2026-12-15. Requirements: continuous line numbering; double-spaced single-column layout; separate Data Availability Statement matching portal response; answer Yes to prior ASCE submission and enter previous manuscript ID; embed all called-out figures. Sent Back reminder 2026-12-16 gives two weeks before withdrawal; deadline 2026-12-30. Same title also registered as HEENG-7366, HEENG-7369 and HYDROL91215; do not resubmit until a single exclusive host is selected.",
+      "date": "2026-12-20",
+      "note": "Sent Back reminder 20 Dec; two-week withdraw warning. ASCE login pending.",
       "gmail_thread_id": "1a278c927afe11c3",
       "reminder_thread_id": "1a27d78abff2e019"
     },
@@ -1099,6 +1099,209 @@
       "date": "2026-12-18",
       "note": "Reminder confirms existing submission Sent Back to Author; deadline two weeks from 2026-12-18 = 2027-01-01. Exact itemized correction checklist must be retrieved in portal Correspondence. Same exact title also appears as HEENG-7369, WRENG-8097 and HYDROL91215; hold upload/resubmission until records and versions are reconciled.",
       "gmail_thread_id": "1a287c8fa29147be"
+    },
+    {
+      "reg": "EGY-D-26-31147",
+      "title": "Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines",
+      "subject": "Your submission",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Desk reject 20 Dec: novelty not clear; scope too specific to supply-demand balancing. Transfer invitation not accepted by tracker.",
+      "reject_reason": "Desk reject 20 Dec: novelty not clear versus prior ENERGY papers; scope too specific to supply-demand balancing."
+    },
+    {
+      "reg": "EGY-D-26-31148",
+      "title": "How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs",
+      "subject": "Your submission",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Desk reject 20 Dec: novelty not clear; scope too specific to split conformal prediction. Transfer invitation not accepted by tracker.",
+      "reject_reason": "Desk reject 20 Dec: novelty not clear versus prior ENERGY papers; scope too specific to split conformal prediction."
+    },
+    {
+      "reg": "APEN-D-26-33166",
+      "title": "Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims",
+      "subject": "Your submission to Applied Energy",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Desk reject 20 Dec: beyond the scope of Applied Energy. Transfer invitation not accepted by tracker.",
+      "reject_reason": "Desk reject 20 Dec: beyond the scope of Applied Energy; not sent for review."
+    },
+    {
+      "reg": "APEN-D-26-33173",
+      "title": "Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset",
+      "subject": "APEN-D-26-33173 - Confirming your submission to Applied Energy",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "IJPHARM-D-26-08207",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "subject": "Your submission IJPHARM-D-26-08207",
+      "bucket": "todo",
+      "stage": "rejected",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Reject 20 Dec: not suitable for IJPHARM. Follow-up of COREL-D-26-07813 transfer.",
+      "reject_reason": "Reject 20 Dec: not suitable for International Journal of Pharmaceutics; no more specific reason in the letter body."
+    },
+    {
+      "reg": "COREL-D-26-07813",
+      "subject": "Transfer Confirmed for Polymer-Engineered Delivery Systems for mRNA Therapeutics",
+      "bucket": "doing",
+      "stage": "transfer",
+      "from": "submissions.elsevier.com",
+      "date": "2026-12-20",
+      "note": "Transfer confirmed to IJPHARM as IJPHARM-D-26-08207; destination later rejected 20 Dec."
+    },
+    {
+      "reg": "ENB-D-26-10658",
+      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "subject": "Transfer Confirmed for How much HVAC electricity in small public buildings falls outside opening hours?",
+      "bucket": "doing",
+      "stage": "transfer",
+      "from": "submissions.elsevier.com",
+      "date": "2026-12-20",
+      "note": "Transfer confirmed to Journal of Building Engineering; destination PDF waiting for author approval."
+    },
+    {
+      "reg": "GEOEN48047",
+      "title": "Conformal Soft-Sensor Screening of Multi-Field Oil Production KPIs on Public UK NSTA PPRS Data",
+      "subject": "GEOEN48047  - Acknowledgement of receipt of your submitted article",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "GEOEN48048",
+      "title": "Soft-sensor prediction intervals for public refining-process quality variables: debutanizer butane and SRU SO2 benchmarks with split conformal calibration",
+      "subject": "GEOEN48048  - Acknowledgement of receipt of your submitted article",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "ANUCENE-D-26-02335",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "subject": "ANUCENE-D-26-02335 - Confirming your submission to Annals of Nuclear Energy",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "CIBM-D-26-08742",
+      "title": "TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets",
+      "subject": "CIBM-D-26-08742 - Confirming your submission to Computers in Biology and Medicine",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "JCLEPRO-D-26-43484",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "subject": "JCLEPRO-D-26-43484 - Confirming your submission to Journal of Cleaner Production",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "JRESS-D-26-10855",
+      "title": "Conformal Near-Failure Alerts for Equipment Telemetry: A Domain-Transfer Study of MedEQM Methods on NASA C-MAPSS and UCI AI4I Benchmarks",
+      "subject": "JRESS-D-26-10855 - Confirming your submission to Reliability Engineering & System Safety",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "IJMEDI-D-26-07921",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "subject": "IJMEDI-D-26-07921 - Confirming your submission to International Journal of Medical Informatics",
+      "bucket": "done",
+      "stage": "with_editor",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Receipt + handling editor 20 Dec. Same title also IJMEDI-D-26-07924."
+    },
+    {
+      "reg": "IJMEDI-D-26-07922",
+      "title": "Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA",
+      "subject": "IJMEDI-D-26-07922 - Confirming your submission to International Journal of Medical Informatics",
+      "bucket": "done",
+      "stage": "with_editor",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Receipt + handling editor 20 Dec."
+    },
+    {
+      "reg": "IJMEDI-D-26-07924",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "subject": "IJMEDI-D-26-07924 - Confirming your submission to International Journal of Medical Informatics",
+      "bucket": "done",
+      "stage": "with_editor",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Receipt + handling editor 20 Dec. Possible duplicate of IJMEDI-D-26-07921."
+    },
+    {
+      "reg": "IJMEDI-D-26-07925",
+      "title": "Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet",
+      "subject": "IJMEDI-D-26-07925 - Confirming your submission to International Journal of Medical Informatics",
+      "bucket": "done",
+      "stage": "with_editor",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Receipt + handling editor 20 Dec."
+    },
+    {
+      "reg": "JFUE-D-26-16932",
+      "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
+      "subject": "JFUE-D-26-16932 - Confirming your submission to Fuel",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "CMPB-D-26-11239",
+      "title": "Intelligent Analysis of Diagnostic-Kit qPCR Curves: Software Validation in a Simulated Relevant Environment with Honest Limits on Clinical TRL",
+      "subject": "CMPB-D-26-11239 - Confirming your submission to Computer Methods and Programs in Biomedicine",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "Submission receipt 20 Dec."
+    },
+    {
+      "reg": "CHERD-reformer-monitoring",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "subject": "Submission Confirmation",
+      "bucket": "done",
+      "stage": "submitted",
+      "from": "editorialmanager.com",
+      "date": "2026-12-20",
+      "note": "CHERD submission confirmation 20 Dec; manuscript number pending. Same title transferred CEJ→CEJA the same day — dual-submission risk."
     }
   ]
 }
