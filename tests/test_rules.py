@@ -90,3 +90,15 @@ def test_member_cannot_raise_own_access():
     assert not rules.can_write(m, p, {}, {"letters_access": True})
     assert rules.can_write(m, p, {"role": "manager"}, {"role": "manager", "phone": "1"})
     assert rules.can_write(_u("admin", "a"), p, {"role": "member"}, {"role": "manager"})
+
+
+def test_phonebook_requires_explicit_access_for_non_admin_members():
+    p = "phonebook/contact-1"
+    member = _u("member", "u1")
+    assert not rules.can_read(member, p)
+    assert not rules.can_write(member, p, None, {"company": "A"})
+    granted = {**member, "phonebook_ids": ["u1"]}
+    assert rules.can_read(granted, p)
+    assert rules.can_write(granted, p, None, {"company": "A"})
+    assert rules.can_read(_u("admin"), p) and rules.can_write(_u("admin"), p)
+    assert rules.can_read(_u("owner"), p) and rules.can_write(_u("owner"), p)
