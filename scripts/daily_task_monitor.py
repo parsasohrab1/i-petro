@@ -115,6 +115,7 @@ def collect_report():
         login = assignee_login(task)
         tab = task_category(task)
         if login == "UNASSIGNED":
+            login = OWNER_LOGIN
             owner_escalations.append({
                 "id": str(task.get("id") or "task"),
                 "category": tab,
