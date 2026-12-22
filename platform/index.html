@@ -5683,7 +5683,7 @@ function moduleTabAllowed(mod){
   const ma=MOD_ACC[mod];
   if(!ma||!ma[3]||S.repoView||isAdmin()) return true;
   const cfg=S[ma[0]]||{};
-  if(cfg._loaded!==true) return true;
+  if(cfg._loaded!==true) return false;
   return cfg._exists!==true || ((cfg.ids||[]).includes(S.me.id));
 }
 const accessView = mod => () => { if(!S.me.isOwner) return `<p class="empty">فقط مالک سامانه می‌تواند دسترسی افراد را تعریف کند.</p>`;
