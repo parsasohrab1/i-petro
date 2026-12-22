@@ -197,7 +197,7 @@ const SUBS = {
 const INV_SUBS = [["investors","فهرست"],["iran_inv","ایران · Iran"],["qatar","قطر · Qatar"],["global","جهان · Global"],["uae","امارات · UAE"],["saudi","عربستان · Saudi"],["oman","عمان · Oman"],["bahrain","بحرین · Bahrain"],["egypt","مصر · Egypt"],["tunisia","تونس · Tunisia"],["kuwait","کویت · Kuwait"],["azerbaijan","آذربایجان · Azerbaijan"],["kazakhstan","قزاقستان · Kazakhstan"],["uzbekistan","ازبکستان · Uzbekistan"],["singapore","سنگاپور · Singapore"],["asean","سایر ASEAN"]];
 INV_SUBS.push(["access","دسترسی افراد"]);
 SUBS.investors = INV_SUBS;
-const INV_SUB_KEYS = new Set(INV_SUBS.map(x=>x[0]));
+const INV_SUB_KEYS = new Set(INV_SUBS.map(x=>x[0]).filter(k=>k!=="access"));
 const TEAMS = {finance:"مالی",admin:"اداری",ai:"هوش مصنوعی"};
 const STAFF_FORM = {ai_trainee:"هوش مصنوعی – کارآموز",ai_junior:"هوش مصنوعی – جونیور",ai_senior:"هوش مصنوعی – سنیور",fin_trainee:"مالی – کارآموز",fin_assistant:"مالی – کمک حسابدار",fin_accountant:"مالی – حسابدار",adm_trainee:"امور اداری – کارآموز",adm_employee:"امور اداری – کارمند",product:"سبد محصولات هوشمند"};
 const STAFF = {...STAFF_FORM,trainee_ai:"کارآموز هوش مصنوعی",admin:"اداری و دفتری",finance:"مالی (بیمه، مالیات، حقوق)"};
