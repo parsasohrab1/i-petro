@@ -125,7 +125,9 @@ def test_tab_access_lists_restrict_reads_and_writes_per_workspace():
 def test_tab_access_missing_doc_preserves_legacy_default():
     user = _u("member", "u1")
     assert rules.can_read(user, "market/data/tenders/t1")
-    assert rules.can_write(user, "market/data/tenders/t1", None, {"title": "x"})
+    # Market writes remain admin-only under the pre-existing rules; Events writes remain open.
+    assert not rules.can_write(user, "market/data/tenders/t1", None, {"title": "x"})
+    assert rules.can_write(user, "events/e1", None, {"name": "x"})
 
 
 def test_erp_tab_access_is_additional_to_phonebook_allow_list():
