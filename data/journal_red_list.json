@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-22",
+  "policy": "blocked",
+  "items": [
+    {
+      "journal": "Geoenergy Science and Engineering",
+      "issn": "2949-8910",
+      "aliases": [
+        "Geoenergy Science & Engineering",
+        "Journal of Petroleum Science and Engineering",
+        "JPSE"
+      ],
+      "publisher": "Elsevier",
+      "status": "RED",
+      "decision": "Do not recommend, shortlist, assign, or submit new manuscripts to this journal.",
+      "reason_fa": "به درخواست مالک، به دلیل سابقه چندین رد مقاله به علت عدم تطابق با حوزه موضوعی (Out of Scope) در فرایند انتخاب ژورنال ممنوع است.",
+      "evidence": [
+        {
+          "manuscript_id": "GEOEN47559",
+          "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+          "date": "2026-11-23",
+          "outcome": "Rejected; transfer suggestion was not approval to submit elsewhere."
+        }
+      ],
+      "scope_note": "The journal's official scope focuses on geoenergy and sustainable hydrocarbon production, including CCUS, geothermal, hydrogen, underground gas storage, AI/ML in the energy industry, and sustainable hydrocarbon exploration and production.",
+      "source_url": "https://www.sciencedirect.com/journal/geoenergy-science-and-engineering/publish/guide-for-authors",
+      "added_by_user": true
+    }
+  ]
+}

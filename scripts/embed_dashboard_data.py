@@ -55,6 +55,7 @@ def build():
         "patents": seed.get("patents_from_repos", []),
         "art_registry": _load("data/articles_export/article_registry.json", default={"list": []}),
         "art_decisions": _load("data/articles_gmail_decision_audit_2026-12-17.json", default={"items": []}),
+        "journal_red_list": _load("data/journal_red_list.json", default={"items": []}),
         "art_drafts": _load("data/article_drafts.json", default={"drafts": {}}),
     }
 
