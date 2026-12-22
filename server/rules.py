@@ -50,7 +50,7 @@ def tab_for_path(segs):
     top = segs[0]
     if top == "settings" and len(segs) > 1:
         key = segs[1]
-        if key in {"company", "company_docs", "content_calendar"}:
+        if key in {"company_docs", "content_calendar"}:
             return "content"
         if key in {"article_status", "article_records", "article_mail", "article_decision_audit"}:
             return "articles"
