@@ -162,3 +162,12 @@ def test_personal_mailreq_drafts_remain_available_without_letters_tab():
     user = {**_u("member", "u1"), "tab_access": {"letters": []}}
     assert rules.can_read(user, "mailreq/draft-1", {"by": "u1"})
     assert not rules.can_read(user, "letters_archive/letter-1")
+
+
+def test_own_tasks_remain_available_when_bpms_tab_is_restricted():
+    user = {**_u("member", "u1"), "tab_access": {"bpms": []}}
+    own = {"assignee": "u1", "created_by": "u2", "title": "Article task"}
+    other = {"assignee": "u2", "created_by": "u2", "title": "Other task"}
+    assert rules.can_read(user, "tasks/t1", own)
+    assert not rules.can_read(user, "tasks/t2", other)
+    assert rules.can_write(user, "tasks/t1", own, {**own, "status": "doing"})
