@@ -184,7 +184,7 @@ const SUBS = {
   content:[["hamraz","همراز"],["ppt","پترو پالاتوس"],["ithub","آیتی هاب"],["pig","پارسا اینترنشنال گروپ"],["all","همه‌ی برندها"]],
   basket:[["list","محصولات سبد"],["data","داده‌ها و آپلود"],["trl","داده‌ی واقعی و ارتقای TRL ۴ به ۵"],["ideas","محصولات پیشنهادی نو"],["access","دسترسی افراد"]],
   news:[["feed","اخبار هوش مصنوعی"],["access","دسترسی افراد"]],
-  market:[["iran","Iran AI Projects"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
+  market:[["iran","Iran AI Projects"],["turkey","AI in Turkey · Türkiye"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
   events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
   erp:[["phonebook","دفترچه تلفن کارفرمایان"],["notices","اطلاعیه‌های مدیریتی"],["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
   bpms:[["claims","پیشنهاد کار خارج از فهرست"],["activity","گزارش فعالیت اعضا"],["daily","تسک روزانه"],["define","تعریف تسک"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
@@ -227,7 +227,7 @@ const logoSrc = () => S.settings.logo_asset ? blobUrl(S.settings.logo_asset) : D
 const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, sample:null, downloads:null,
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
-  settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
+  settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, aiTurkey:null, aiTurkeyLoading:false, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
   myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)){S.mod="investors";S.sub=v.sub;}else if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0];}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
@@ -1180,6 +1180,32 @@ const mk = filter => () => {
   const list = S.m.tenders.filter(filter).filter(t=>ACTIVE.has(t.status)&&!owned(t.id)).filter(t=>match(t.title,t.country,t.buyer,t.source,t.sector)).filter(t=>secOn(sk,secKey(tenderCat(t))));
   const soon = list.filter(t=>t.days_left!=null&&t.days_left<=7).length;
   return secBar(sk)+kpis([["فرصت فعال",faNum(list.length)],["مهلت ≤ ۷ روز",faNum(soon),soon>0],["دولتی",faNum(list.filter(t=>(t.sector||"").startsWith("دولتی")).length)],["شرکت دولتی / عمومی",faNum(list.filter(t=>(t.sector||"").includes("شرکت")).length)],...Object.entries(TCAT).map(([c,l])=>[l.split(" (")[0],faNum(list.filter(t=>tenderCat(t)===c).length)])]) + (list.length?Object.entries(TCAT).map(([c,l])=>{const sub=list.filter(t=>tenderCat(t)===c); return sub.length?`<h3 style="margin-top:18px">${esc(l)} <span class="pill p-info">${faNum(sub.length)}</span></h3>`+tenderTable(sub):""}).join(""):tenderTable(list));
+};
+function loadAiTurkey(){
+  if(S.aiTurkey||S.aiTurkeyLoading) return;
+  S.aiTurkeyLoading=true;
+  fetch("/data/ai_in_turkey.json",{cache:"no-cache"})
+    .then(r=>{if(!r.ok) throw new Error("AI in Turkey data unavailable");return r.json();})
+    .then(data=>{S.aiTurkey=data;S.aiTurkeyLoading=false;render();})
+    .catch(err=>{S.aiTurkeyLoading=false;console.error(err);toast("بارگذاری داده‌های ترکیه انجام نشد.");});
+}
+VIEWS["market.turkey"] = () => {
+  loadAiTurkey();
+  if(!S.aiTurkey) return '<p class="empty">در حال بارگذاری بانک فرصت‌های هوش مصنوعی ترکیه…</p>';
+  const d=S.aiTurkey;
+  const events=d.events.filter(x=>match(x.name,x.city,x.type,x.fit,x.why,x.date));
+  const investors=d.investors.filter(x=>match(x.name,x.type,x.stage,x.focus,x.city,x.fit));
+  const projects=d.projects.filter(x=>match(x.sector,x.opportunity,x.solution,x.buyers,x.priority,x.type));
+  const programs=d.programs.filter(x=>match(x.name,x.status,x.deadline,x.budget,x.focus));
+  const sources=d.sources||[];
+  return '<p class="note">'+esc(d.scope_note||"")+' آخرین گردآوری: '+esc(d.updated_at||"—")+' · ارزهای مرجع: '+esc(d.currency||"TRY / USD")+'</p>'+
+    kpis([["رویدادها",faNum(d.events.length)],["سرمایه‌گذاران و شتاب‌دهنده‌ها",faNum(d.investors.length)],["فرصت‌های صنعتی",faNum(d.projects.length)],["برنامه‌های حمایتی",faNum(d.programs.length)]])+
+    '<h3>رویدادها و نمایشگاه‌ها</h3>'+table(["رویداد","تاریخ","شهر","نوع","تناسب","اهمیت","منبع"],events.map(x=>'<tr>'+td("رویداد",link(x.url,x.name),"t")+td("تاریخ",esc(x.date||"—"))+td("شهر",esc(x.city||"—"))+td("نوع",esc(x.type||"—"))+td("تناسب",esc(x.fit||"—"))+td("اهمیت",esc(x.why||"—"))+td("منبع",link(x.source,"منبع"))+'</tr>'),"رویدادی با این جست‌وجو پیدا نشد.")+
+    '<h3>سرمایه‌گذاران و شتاب‌دهنده‌ها</h3>'+table(["نام","نوع","مرحله","حوزه تمرکز","شهر","تناسب","وب‌سایت"],investors.map(x=>'<tr>'+td("نام",link(x.url,x.name),"t")+td("نوع",esc(x.type||"—"))+td("مرحله",esc(x.stage||"—"))+td("تمرکز",esc(x.focus||"—"))+td("شهر",esc(x.city||"—"))+td("تناسب",esc(x.fit||"—"))+td("منبع",link(x.source,"منبع"))+'</tr>'),"سرمایه‌گذاری با این جست‌وجو پیدا نشد.")+
+    '<h3>فرصت‌های صنعتی و پروژه‌ای</h3><p class="note">این موارد فرصت توسعه بازار هستند و تا زمان مشاهده فراخوان رسمی، مناقصه یا قرارداد مشخص، نباید به‌عنوان پروژه قطعی گزارش شوند.</p>'+table(["بخش","فرصت","راهکار پیشنهادی","خریداران بالقوه","اولویت","نوع فرصت"],projects.map(x=>'<tr>'+td("بخش",esc(x.sector||"—"))+td("فرصت",esc(x.opportunity||"—"),"t")+td("راهکار",esc(x.solution||"—"))+td("خریداران",esc(x.buyers||"—"))+td("اولویت",esc(x.priority||"—"))+td("وضعیت",esc(x.type||"—"))+'</tr>'),"فرصتی با این جست‌وجو پیدا نشد.")+
+    '<h3>برنامه‌ها و حمایت‌ها</h3>'+table(["برنامه","وضعیت","مهلت","بودجه / حمایت","تمرکز","منبع"],programs.map(x=>'<tr>'+td("برنامه",link(x.url,x.name),"t")+td("وضعیت",esc(x.status||"—"))+td("مهلت",esc(x.deadline||"—"))+td("بودجه",esc(x.budget||"—"))+td("تمرکز",esc(x.focus||"—"))+td("منبع",link(x.source,"منبع"))+'</tr>'),"برنامه‌ای با این جست‌وجو پیدا نشد.")+
+    '<h3>منابع مرجع</h3><ul>'+sources.map(x=>'<li>'+link(x.url,x.name)+'</li>').join("")+'</ul>'+
+    '<p class="note">پیش از تماس، ارسال درخواست یا ثبت‌نام، وضعیت جاری فراخوان، بودجه، شرایط حقوقی، تاریخ و اطلاعات تماس را از منبع رسمی بازبینی کنید.</p>';
 };
 VIEWS["market.iran"] = mk(t=>t.market==="domestic"&&t.line!=="web");
 const WEBMAIL_DEFAULT = "https://parsaint.group/webmail";   // Parsa International Group corporate mailbox (cPanel); the login form opens there
