@@ -4819,7 +4819,7 @@ async function calIcs(){
 
 
 // ================================================================== ERP: management notices and the employer phonebook
-const EXTRA_ACC = {erp:["noticeAcc","notice_access","اعلان‌های مدیریتی"], phone:["phoneAcc","phonebook_access","دفترچه‌ی شماره‌ها"]};
+const EXTRA_ACC = {notice:["noticeAcc","notice_access","اعلان‌های مدیریتی"], phone:["phoneAcc","phonebook_access","دفترچه‌ی شماره‌ها"]};
 const accTable = key => { const ma=MOD_ACC[key]||EXTRA_ACC[key], ids=new Set(((S[ma[0]]||{}).ids)||[]);
   return table(["نفر","نقش","دسترسی"],S.members.map(m=>`<tr>${td("نفر",esc(m.full_name||"—"),"t")}${td("نقش",esc(ROLES[m.role]||m.role_title||""))}${td("دسترسی",`<label><input type="checkbox" data-act="mod-acc" data-k="${key}" data-id="${esc(m.id)}"${ids.has(m.id)?" checked":""}> دارد</label>`)}</tr>`),"هنوز عضوی ثبت‌نام نکرده است."); };
 VIEWS["erp.notices"]=()=>{
@@ -4840,7 +4840,7 @@ VIEWS["erp.notices"]=()=>{
   try{ for(const c of callsList()) if(!c.ack && artOpen(c) && callNoProduct(c)) items.push(["فراخوان بدون محصول",c.name||c.id]); }catch(e){}
   return `<h3>اطلاعیه‌های مدیریتی</h3><p class="note">هشدارهای مدیریتی اینجاست: پشتیبان‌گیری، امضانشدن قرارداد محرمانگی و فرم آموزش، ورود بدون موقعیت، فراخوان بدون محصول، درخواست کار روی محصول، و تسکی که عضو برای خودش ساخته است.</p>`+
    (items.length?table(["موضوع","جزئیات"],items.map(([x,y])=>`<tr>${td("موضوع",esc(x),"t")}${td("جزئیات",esc(y))}</tr>`),"اطلاعیهٔ بازی نیست."):`<p class="empty">الان اطلاعیه‌ی مدیریتی بازی نیست.</p>`)+
-   (S.me.isOwner?`<h3>چه کسی این اطلاعیه‌ها را ببیند</h3><p class="note">مالک و مدیران این صفحه را می‌بینند. هر عضو دیگری را تیک بزنید تا همین هشدارها بالای داشبورد او هم بیاید. تأیید ورودِ بدون موقعیت فقط برای مالک و مدیری است که این دسترسی را دارد.</p>`+accTable("erp"):"");
+   (S.me.isOwner?`<h3>چه کسی این اطلاعیه‌ها را ببیند</h3><p class="note">مالک و مدیران این صفحه را می‌بینند. هر عضو دیگری را تیک بزنید تا همین هشدارها بالای داشبورد او هم بیاید. تأیید ورودِ بدون موقعیت فقط برای مالک و مدیری است که این دسترسی را دارد.</p>`+accTable("notice"):"");
 };
 function phoneSub(){ if(S.phoneSub||!S.db||!canPhone()) return; S.phoneSub=1;
   S.db.collection("phonebook").onSnapshot(q=>{ S.phone=q.docs.map(d=>({id:d.id,...d.data()})); render(); },e=>{ S.phoneSub=2; S.phone=[]; console.error("phonebook",e); }); }
