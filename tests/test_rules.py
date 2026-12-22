@@ -111,3 +111,26 @@ def test_phonebook_member_can_delete_only_own_records():
     assert rules.can_write(member, "phonebook/own", own, None)
     assert not rules.can_write(member, "phonebook/other", other, None)
     assert rules.can_write(member, "phonebook/other", other, {"created_by": "u2", "company": "B2"})
+
+
+def test_tab_access_lists_restrict_reads_and_writes_per_workspace():
+    user = {**_u("member", "u1"), "tab_access": {"market": ["u1"], "events": ["u2"]}}
+    assert rules.can_read(user, "market/data/tenders/t1")
+    assert not rules.can_read(user, "market/data/events/e1")
+    assert not rules.can_write(user, "market/data/events/e1", None, {"name": "x"})
+    assert rules.can_read(_u("owner"), "market/data/events/e1")
+    assert rules.can_write(_u("owner"), "market/data/events/e1", None, {"name": "x"})
+
+
+def test_tab_access_missing_doc_preserves_legacy_default():
+    user = _u("member", "u1")
+    assert rules.can_read(user, "market/data/tenders/t1")
+    assert rules.can_write(user, "market/data/tenders/t1", None, {"title": "x"})
+
+
+def test_erp_tab_access_is_additional_to_phonebook_allow_list():
+    user = {**_u("member", "u1"), "tab_access": {"erp": ["u1"]}, "phonebook_ids": ["u1"]}
+    assert rules.can_read(user, "phonebook/c1")
+    denied = {**user, "tab_access": {"erp": ["u2"]}}
+    assert not rules.can_read(denied, "phonebook/c1")
+    assert not rules.can_write(denied, "phonebook/c1", None, {"created_by": "u1"})
