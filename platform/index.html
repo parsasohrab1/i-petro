@@ -181,13 +181,13 @@ document.documentElement.lang="fa"; document.documentElement.dir="rtl"; // the l
 const MODULES = [
   ["market","REQUEST FOR PROPOSALS"],["investors","AI Investors & Accelerators"],["events","Events"],["erp","ERP"],["bpms","BPMS"],["content","Content"],["letters","Letters"],["patent","Patent"],["scholar","Scholarship"],["articles","Articles"],["basket","Products Basket"],["news","News"]];
 const SUBS = {
-  content:[["hamraz","همراز"],["ppt","پترو پالاتوس"],["ithub","آیتی هاب"],["pig","پارسا اینترنشنال گروپ"],["all","همه‌ی برندها"]],
+  content:[["hamraz","همراز"],["ppt","پترو پالاتوس"],["ithub","آیتی هاب"],["pig","پارسا اینترنشنال گروپ"],["all","همه‌ی برندها"],["access","دسترسی افراد"]],
   basket:[["list","محصولات سبد"],["data","داده‌ها و آپلود"],["trl","داده‌ی واقعی و ارتقای TRL ۴ به ۵"],["ideas","محصولات پیشنهادی نو"],["access","دسترسی افراد"]],
   news:[["feed","اخبار هوش مصنوعی"],["access","دسترسی افراد"]],
-  market:[["iran","Iran AI Projects"],["turkey","AI in Turkey · Türkiye"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"]],
-  events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"]],
-  erp:[["phonebook","دفترچه تلفن کارفرمایان"],["notices","اطلاعیه‌های مدیریتی"],["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"]],
-  bpms:[["claims","پیشنهاد کار خارج از فهرست"],["activity","گزارش فعالیت اعضا"],["daily","تسک روزانه"],["define","تعریف تسک"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"]],
+  market:[["iran","Iran AI Projects"],["turkey","AI in Turkey · Türkiye"],["docs_ir","مدارک پترو پالاتوس (داخلی)"],["overseas","Overseas AI Projects"],["techneeds","نیازهای فناورانه"],["docs_int","مدارک پارسا اینت (بین‌المللی)"],["partners","شرکای تجاری بین‌المللی"],["web","Web Design & SEO"],["taskpool","انتخاب تسک / واگذاری"],["followup","پیگیری روند پیشرفت"],["tracking","Project Tracking"],["pipeline","Pipeline"],["memory","Team Memory"],["access","دسترسی افراد"]],
+  events:[["iran","ایران"],["world","جهان"],["all","همه"],["taken","در دست پیگیری"],["access","دسترسی افراد"]],
+  erp:[["phonebook","دفترچه تلفن کارفرمایان"],["notices","اطلاعیه‌های مدیریتی"],["ops","برنامه‌ی عملیات و واگذاری"],["domains","حوزه‌های فعالیت"],["products","توسعه‌ی محصول هوشمند"],["people","نیروی انسانی"],["finance","مالی"],["clients","مشتریان و قراردادها"],["backup","پشتیبان‌گیری"],["access","دسترسی افراد"]],
+  bpms:[["claims","پیشنهاد کار خارج از فهرست"],["activity","گزارش فعالیت اعضا"],["daily","تسک روزانه"],["define","تعریف تسک"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"],["access","دسترسی افراد"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["now","اولویت انجام"],["human","مسئول انسانی"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
   articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["decisions","دلایل داوری، رد و انتقال ژورنال"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
@@ -195,6 +195,7 @@ const SUBS = {
 };
 // Country workspaces are the sub-tabs of the main AI Investors tab.
 const INV_SUBS = [["investors","فهرست"],["iran_inv","ایران · Iran"],["qatar","قطر · Qatar"],["global","جهان · Global"],["uae","امارات · UAE"],["saudi","عربستان · Saudi"],["oman","عمان · Oman"],["bahrain","بحرین · Bahrain"],["egypt","مصر · Egypt"],["tunisia","تونس · Tunisia"],["kuwait","کویت · Kuwait"],["azerbaijan","آذربایجان · Azerbaijan"],["kazakhstan","قزاقستان · Kazakhstan"],["uzbekistan","ازبکستان · Uzbekistan"],["singapore","سنگاپور · Singapore"],["asean","سایر ASEAN"]];
+INV_SUBS.push(["access","دسترسی افراد"]);
 SUBS.investors = INV_SUBS;
 const INV_SUB_KEYS = new Set(INV_SUBS.map(x=>x[0]));
 const TEAMS = {finance:"مالی",admin:"اداری",ai:"هوش مصنوعی"};
@@ -228,7 +229,7 @@ const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, samp
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
   settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, aiTurkey:null, aiTurkeyLoading:false, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
-  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
+  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, contentAcc:{ids:[],_exists:false}, marketAcc:{ids:[],_exists:false}, eventsAcc:{ids:[],_exists:false}, erpAcc:{ids:[],_exists:false}, bpmsAcc:{ids:[],_exists:false}, investorsAcc:{ids:[],_exists:false}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)){S.mod="investors";S.sub=v.sub;}else if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0];}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
 loadLetterPeople();
@@ -412,6 +413,12 @@ function subscribe(){
   S.db.doc("settings/letters_access").onSnapshot(d => { S.letAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/notice_access").onSnapshot(d => { S.noticeAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/phonebook_access").onSnapshot(d => { S.phoneAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
+  S.db.doc("settings/content_access").onSnapshot(d => { S.contentAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/market_access").onSnapshot(d => { S.marketAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/events_access").onSnapshot(d => { S.eventsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/erp_access").onSnapshot(d => { S.erpAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/bpms_access").onSnapshot(d => { S.bpmsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
+  S.db.doc("settings/investors_access").onSnapshot(d => { S.investorsAcc = {...(d.exists?d.data():{ids:[]}),_exists:d.exists}; render(); }, ()=>{});
   S.db.collection("taskclaims").onSnapshot(snap => { const t={}; snap.docs.forEach(d=>t[d.id]=d.data()); S.tclaims=t; render(); }, ()=>{});
   S.db.collection("mailreq").onSnapshot(snap => { const t={}; snap.docs.forEach(d=>t[d.id]=d.data()); S.mailreq=t; render(); }, ()=>{});
   S.db.doc("settings/news_access").onSnapshot(d => { S.newsAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});   // News: owner always, others only when ticked in BPMS ← دسترسی تب‌ها
@@ -565,7 +572,7 @@ const areaTasks = mod => (S.tasks||[]).filter(t=>t.assignee===S.me.id&&(AREA_KIN
 const schAccess = () => !!(S.me.id&&(((S.schAcc||{}).ids||[]).includes(S.me.id)||asgMine("scholar").length));
 const areaAccess = mod => S.me.isOwner?"full":(mod==="scholar"&&schAccess())?"full":(mod==="patent"&&S.me.id&&((S.patAcc||{}).ids||[]).includes(S.me.id))?"full":(mod==="articles"&&S.me.id&&((S.artDeny||{}).ids||[]).includes(S.me.id))?"none":(mod==="articles"&&S.me.id&&((S.artAcc||{}).ids||[]).includes(S.me.id))?"full":(areaTasks(mod).length||asgMine(mod).length)?"mine":"none";   // settings/article_deny {ids}: people with article tasks who must not see the Articles tab
 const newsOpen = () => !!(S.me.isOwner||(S.me.id&&((S.newsAcc||{}).ids||[]).includes(S.me.id)));
-const visibleModules = () => MODULES.filter(([k])=>S.repoView||((!AREA_KINDS[k]||areaAccess(k)!=="none")&&(k!=="news"||newsOpen())&&(k!=="letters"||canSeeLetters())&&(k!=="basket"||!!S.me.isOwner||basAcc()||asgMine("basket").length>0)));   // repoView (read-only, no artifact DB): every module opens; write actions stay gated by role and save() refuses without a DB
+const visibleModules = () => MODULES.filter(([k])=>S.repoView||(moduleTabAllowed(k)&&(!AREA_KINDS[k]||areaAccess(k)!=="none")&&(k!=="news"||newsOpen())&&(k!=="letters"||canSeeLetters())&&(k!=="basket"||!!S.me.isOwner||basAcc()||asgMine("basket").length>0)));   // repoView (read-only, no artifact DB): every module opens; write actions stay gated by role and save() refuses without a DB
 const basAcc = () => !!(S.me.id&&((S.basAcc||{}).ids||[]).includes(S.me.id));
 const basMed = p => basAcc()&&!!p&&PROD_SEC[p.id]==="medical";   // explicit map only: the keyword guess in prSec also tags energy products as medical ("diagnosis", "surveillance")
 const areaMineView = mod => { const all=areaTasks(mod).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")), ts=S.mineDone?all:all.filter(t=>!(t.status==="done"||t.status==="approved"));
@@ -5663,11 +5670,24 @@ VIEWS["articles.fees"]=()=>{
    +table(["مقصد","نوع","نحوه‌ی هزینه","مبلغ","ارائه‌ی آنلاین","زمان پرداخت","وضعیت","تصمیم / یادداشت"],rows.map(x=>`<tr>${td("مقصد",esc(x.name)+(x.declined?` <span class="pill p-bad">پذیرفته شد؛ به‌دلیل هزینه ادامه داده نمی‌شود</span>`:""),"t")}${td("نوع",x.type==="journal"?"ژورنال":"کنفرانس")}${td("نحوه",esc(x.model||"—"))}${td("مبلغ",esc(x.amount||"—"))}${td("آنلاین",esc(x.online||"—"))}${td("زمان پرداخت",esc(x.pay_when||"—"))}${td("وضعیت",`<span class="pill ${(RK[x.risk]||RK.unknown)[1]}">${esc((RK[x.risk]||RK.unknown)[0])}</span>`)}${td("تصمیم",esc(x.decision||"")+(x.note?`<br><span class="meta">${esc(x.note)}</span>`:"")+(x.src?`<br>${link(x.src,"منبع")}${x.checked?` <span class="meta">${faDate(x.checked)}</span>`:""}`:""))}</tr>`),"موردی با این فیلتر نیست.");
 };
 // Owner's access matrix: the first five tabs (RFP, Events, ERP, BPMS, Content) are open to every member; these five are granted per person.
-const MOD_ACC = {letters:["letAcc","letters_access","Letters (نامه‌ها)"],patent:["patAcc","patent_access","Patent (پتنت)"],scholar:["schAcc","scholar_access","Scholarship (بورسیه)"],articles:["artAcc","article_access","Articles (مقاله)"],basket:["basAcc","basket_access","Products Basket (سبد محصولات)"],news:["newsAcc","news_access","News (اخبار)"]};
+const MOD_ACC = {
+  letters:["letAcc","letters_access","نامه‌ها"],patent:["patAcc","patent_access","پتنت"],scholar:["schAcc","scholar_access","بورسیه"],
+  articles:["artAcc","article_access","مقالات"],basket:["basAcc","basket_access","سبد محصولات"],news:["newsAcc","news_access","اخبار"],
+  content:["contentAcc","content_access","محتوا",true],market:["marketAcc","market_access","پروژه‌ها و RFP",true],
+  events:["eventsAcc","events_access","رویدادها",true],erp:["erpAcc","erp_access","ERP",true],
+  bpms:["bpmsAcc","bpms_access","BPMS",true],investors:["investorsAcc","investors_access","سرمایه‌گذاران",true]
+};
+function moduleTabAllowed(mod){
+  const ma=MOD_ACC[mod];
+  if(!ma||!ma[3]||S.repoView||isAdmin()) return true;
+  const cfg=S[ma[0]]||{};
+  return cfg._exists!==true || ((cfg.ids||[]).includes(S.me.id));
+}
 const accessView = mod => () => { if(!S.me.isOwner) return `<p class="empty">فقط مالک سامانه می‌تواند دسترسی افراد را تعریف کند.</p>`;
-  const ma=MOD_ACC[mod], ids=new Set(((S[ma[0]]||{}).ids)||[]);
-  return `<p class="note"><b>دسترسی افراد به تب ${esc(ma[2])}.</b> هر نفری که تیک بخورد این تب را در منوی بالا می‌بیند؛ برداشتن تیک بلافاصله دسترسی را می‌گیرد. پنج تب اول (RFP، Events، ERP، BPMS، Content) برای همه‌ی اعضا آزاد است. مالک همیشه به همه‌چیز دسترسی دارد.${mod==="basket"?" در سبد محصولات، فرد دارای دسترسی فقط محصولات پزشکی و داده‌هاشان را می‌بیند.":""}${mod==="letters"?" کارکنان اداری و دبیرخانه به‌خاطر نقش‌شان نامه‌ها را می‌بینند، حتی اگر اینجا تیک نخورده باشند.":""}${mod==="news"?" اخبار فقط با تیک دیده می‌شود.":" کسی که فقط تسک یا واگذاری در همین بخش دارد، مثل قبل فقط موارد خودش را می‌بیند."}</p>`+
-   table(["نفر","نقش","دسترسی"],S.members.map(m=>`<tr>${td("نفر",esc(m.full_name||"—"),"t")}${td("نقش",esc(ROLES[m.role]||m.role_title||""))}${td("دسترسی",`<label><input type="checkbox" data-act="mod-acc" data-k="${mod}" data-id="${esc(m.id)}"${ids.has(m.id)?" checked":""}> دارد</label>`)}</tr>`),"هنوز عضوی ثبت‌نام نکرده است."); };
+  const ma=MOD_ACC[mod], cfg=S[ma[0]]||{}, ids=new Set(cfg.ids||[]);
+  const defaultOpen=!!ma[3]&&cfg._exists!==true;
+  return `<p class="note"><b>دسترسی افراد به تب ${esc(ma[2])}.</b> ${defaultOpen?"این تب در وضعیت اولیه برای همه‌ی اعضا باز است؛ با ذخیره‌ی فهرست دسترسی، فقط افراد تیک‌خورده تب را خواهند دید.":"هر نفری که تیک بخورد این تب را در منوی بالا می‌بیند؛ برداشتن تیک بلافاصله دسترسی را می‌گیرد."} مالک همیشه به همه‌چیز دسترسی دارد.${mod==="basket"?" در سبد محصولات، فرد دارای دسترسی فقط محصولات پزشکی و داده‌هاشان را می‌بیند.":""}${mod==="letters"?" کارکنان اداری و دبیرخانه به‌خاطر نقش‌شان نامه‌ها را می‌بینند، حتی اگر اینجا تیک نخورده باشند.":""}</p>`+
+   table(["نفر","نقش","دسترسی"],S.members.map(m=>`<tr>${td("نفر",esc(m.full_name||"—"),"t")}${td("نقش",esc(ROLES[m.role]||m.role_title||""))}${td("دسترسی",`<label><input type="checkbox" data-act="mod-acc" data-k="${mod}" data-id="${esc(m.id)}"${(ids.has(m.id)||defaultOpen)?" checked":""}> دارد</label>`)}</tr>`),"هنوز عضوی ثبت‌نام نکرده است."); };
 for(const k of Object.keys(MOD_ACC)) if(k!=="articles") VIEWS[k+".access"]=accessView(k);   // Articles keeps its own access view (with the GitHub note)
 VIEWS["articles.access"]=()=>{ if(!S.me.isOwner) return `<p class="empty">فقط مالک سامانه می‌تواند دسترسی افراد به تب مقالات را مدیریت کند.</p>`;
   const ids=new Set((S.artAcc||{}).ids||[]);
