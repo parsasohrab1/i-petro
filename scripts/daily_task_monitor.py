@@ -209,6 +209,22 @@ def api(method, path, payload=None):
         raise RuntimeError(f"GitHub API connection failed: {exc}") from exc
 
 
+OWNER_TRIAGE_MARKER = "<!-- ipetro-owner-triage:v1 -->"
+
+
+def find_owner_escalation_issue(issues, title):
+    """Only reuse the issue created by the owner; public titles alone are not trusted."""
+    for item in issues if isinstance(issues, list) else []:
+        if item.get("title") != title or item.get("pull_request"):
+            continue
+        author = (item.get("user") or {}).get("login")
+        assignees = {x.get("login") for x in item.get("assignees", []) if isinstance(x, dict)}
+        body = item.get("body") or ""
+        if author == OWNER_LOGIN and OWNER_LOGIN in assignees and OWNER_TRIAGE_MARKER in body:
+            return item
+    return None
+
+
 def ensure_owner_escalation_issue(report):
     """Create/update one owner-assigned GitHub task for unresolved task routing."""
     escalations = report.get("owner_escalations", [])
@@ -216,9 +232,9 @@ def ensure_owner_escalation_issue(report):
         return None
     title = "[i-Petro Owner Triage] Unresolved task assignments"
     open_issues = api("GET", "/issues?state=open&per_page=100")
-    existing = next((item for item in open_issues
-                     if item.get("title") == title and not item.get("pull_request")), None)
+    existing = find_owner_escalation_issue(open_issues, title)
     rows = [
+        OWNER_TRIAGE_MARKER,
         "موارد زیر مسئول یا شناسه دسترسی قابل تطبیق ندارند و نیازمند تعیین تکلیف مالک هستند.",
         "",
         "| شناسه تسک | بخش | اقدام پیشنهادی |",
