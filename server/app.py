@@ -87,6 +87,8 @@ def _session_user(request: Request):
     access_paths = ["settings/" + name for name in set(rules.TAB_ACCESS_DOCS.values()) | {"phonebook_access"}]
     with db.pool().connection() as c:
         access_rows = c.execute("SELECT path, data FROM docs WHERE path = ANY(%s)", (access_paths,)).fetchall()
+        member_row = c.execute("SELECT data FROM docs WHERE path = %s", ("members/" + row[0],)).fetchone()
+    member_data = member_row[0] if member_row and isinstance(member_row[0], dict) else {}
     access_docs = {path.rsplit("/", 1)[-1]: (data if isinstance(data, dict) else {}) for path, data in access_rows}
     phonebook_ids = access_docs.get("phonebook_access", {}).get("ids", [])
     tab_access = {
@@ -96,7 +98,10 @@ def _session_user(request: Request):
     }
     return {"id": row[0], "email": row[1], "name": row[2], "role": row[3],
             "phonebook_ids": phonebook_ids if isinstance(phonebook_ids, list) else [],
-            "tab_access": {k: v for k, v in tab_access.items() if isinstance(v, list)}}
+            "tab_access": {k: v for k, v in tab_access.items() if isinstance(v, list)},
+            "member_role": member_data.get("role"), "role_title": member_data.get("role_title"),
+            "team": member_data.get("team"), "staff_type": member_data.get("staff_type"),
+            "letters_access": bool(member_data.get("letters_access"))}
 
 
 def _issue_session(response: Response, user_id: str, ip: str):
