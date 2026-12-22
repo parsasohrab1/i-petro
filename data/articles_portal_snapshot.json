@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-12T13:15+03:30",
-  "source": "Post-mutate EM iframe scrape 2026-12-12 + JPC new submission service",
+  "updated": "2026-12-22T06:10+00:00",
+  "source": "Read-only EM author-menu scrape 2026-12-22 via Elsevier one-time link + per-journal Continue with Elsevier; no mutate clicks",
   "account_hint": "oil.ms.sohrabi@gmail.com",
-  "login": "Elsevier one-time link succeeded; SSO carried to most journals via 'Continue with Elsevier' (no password). Read-only; nothing clicked besides folder list pages and SSO.",
+  "login": "Elsevier one-time link succeeded; SSO carried across journals via Continue with Elsevier. ASCE JRNWRENG still pending password.",
   "portals": [
     {
       "url": "https://www.editorialmanager.com/jggc/",
@@ -11,27 +11,35 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 2,
-        "Submissions with a Decision": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
           "id": "JGGC-D-26-01307",
           "status": "With Editor",
-          "folder": "Submissions Being Processed"
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results JGGC-D-26-01307 Do Screening Intervals Cross Borders? Record Consistency and Conformal Calibration of CO2 Storage Capacity in the European CO2StoP Database Dec 09, 2026 Dec 09, 2026 With Editor"
         },
         {
           "id": "JGGC-D-26-01308",
-          "status": "With Editor",
-          "folder": "Submissions Being Processed",
-          "note": "withdraw emailed, not confirmed"
+          "status": "Completed - Withdrawn",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission JGGC-D-26-01308 How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records Dec 09, 2026 Dec 12, 2026 Completed - Withdrawn Dec 12, 2026 Withdrawn"
         }
       ],
       "notes": "",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T05:58+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/jgse/",
@@ -40,28 +48,28 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 1,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
         "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
         "Incomplete Submissions Being Revised": 0,
         "Revisions Waiting for Author's Approval": 0,
         "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 0,
         "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
           "id": "JGSE-D-26-02603",
-          "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones",
-          "submitted_or_began": "Dec 09, 2026",
-          "status_date": "Dec 10, 2026",
-          "status": "With Editor",
-          "folder": "Submissions Being Processed"
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links JGSE-D-26-02603 Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones Dec 09, 2026 Dec 17, 2026 Completed - Reject Dec 17, 2026 Reject"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-22T05:59+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/jmade/",
@@ -73,18 +81,25 @@
         "Submissions Being Processed": 0,
         "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
           "id": "JMADE-D-26-08860",
-          "status": "Rejected",
-          "folder": "Submissions with a Decision"
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail JMADE-D-26-08860 IPIND: Intelligent Platform for Integrated Nanocarrier Design — Public Transfection Benchmark, Component-Holdout Conformal Applicability Domain, and Honest Molecular-Dynamics Status Dec 09, 2026 Dec 11, 2026 Completed - Reject Dec 11,"
         }
       ],
       "notes": "",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T05:59+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/netjournal/",
@@ -94,26 +109,47 @@
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 1,
-        "Submissions with a Decision": 1,
+        "Submissions with a Decision": 3,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0
       },
       "manuscripts": [
         {
           "id": "NETJOURNAL-D-26-02660",
-          "status": "Submitted to Journal",
+          "status": "With Editor",
+          "status_date": "",
           "folder": "Submissions Being Processed",
-          "note": "withdraw emailed"
+          "row": "View Submission View Reference Checking Results Send E-mail NETJOURNAL-D-26-02660 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR DataMohammad Parsa SohrabiPetro Pala Toos, Tehran, Iran. Corresponding author: oi"
         },
         {
           "id": "NETJOURNAL-D-26-02604",
-          "status": "Rejected",
-          "folder": "Submissions with a Decision"
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail NETJOURNAL-D-26-02604 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Dec 08, 2026 Dec 10, 2026 Completed - Reject Dec 10, 2026 Reject"
+        },
+        {
+          "id": "NETJOURNAL-D-26-02677",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail NETJOURNAL-D-26-02677 Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data? Dec 14, 2026 Dec 19, 2026 Completed - Reject Dec 19, 2026 Reject"
+        },
+        {
+          "id": "NETJOURNAL-D-26-02676",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail NETJOURNAL-D-26-02676 Adaptive Multi-Criteria Data Routing for Heterogeneous Oil & Gas Field Telecom: A Design Study Dec 14, 2026 Dec 14, 2026 Completed - Reject Dec 14, 2026 Reject"
         }
       ],
-      "notes": "NETJOURNAL-D-26-02660 'Submitted to Journal' (cover-letter text used as title; Dec 12) is new; -02604 is Rejected Dec 10.",
+      "notes": "",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T05:59+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/ned/",
@@ -123,14 +159,27 @@
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 0,
-        "Submissions with a Decision": 0,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
-      "manuscripts": [],
-      "notes": "Waiting Approval + Incomplete deleted in mutate pass",
+      "manuscripts": [
+        {
+          "id": "NED-D-26-02057",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail NED-D-26-02057 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Dec 21, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
+      ],
+      "notes": "retry_ok",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:06+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/meas/",
@@ -139,26 +188,35 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 2,
-        "Submissions with a Decision": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
-          "id": "MEAS-D-26-26938",
+          "id": "MEAS-D-26-26460",
           "status": "With Editor",
-          "folder": "Submissions Being Processed"
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links MEAS-D-26-26460 Title page Empty Conformal Sets as Out-of-Envelope Alarms on a Hydraulic Test Rig: A Matched Stable Hold-Out and a Sensor-Family Check Mohammad Parsa Sohrabi Petro Pala Toos, Tehran, Iran Corresponding author Mohammad Parsa Sohrabi Petro Pala Toos, Tehran, Iran Email: oi"
         },
         {
-          "id": "MEAS-D-26-26460",
-          "status": "Submitted/With Editor",
-          "folder": "Submissions Being Processed"
+          "id": "MEAS-D-26-26938",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links MEAS-D-26-26938 How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Condition? A Split-Protocol Audit on Public Laser-Doppler Vibration Data Dec 11, 2026 Dec 14, 2026 Completed - Reject Dec 14, 2026 Reject"
         }
       ],
-      "notes": "",
+      "notes": "retry_ok",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:06+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/epsr/",
@@ -167,29 +225,49 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 0,
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 2,
         "Submissions Needing Revision": 0,
         "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
         "Incomplete Submissions Being Revised": 0,
         "Revisions Waiting for Author's Approval": 0,
         "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 1,
         "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
+          "id": "EPSR-D-26-13246",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links EPSR-D-26-13246 Multi-Scale Reliability of Conformal Recalibration for Day-Ahead Electricity Load Prediction Intervals: An Empirical Study of Eleven Updating Rules on 313 Clients Mohammad Parsa Sohrabi Parsa International Group, Istanbul, Türkiye; Postal address: Kharazmi University Gro"
+        },
+        {
+          "id": "EPSR-D-26-12783",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links EPSR-D-26-12783 Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift Dec 12, 2026 Dec 12, 2026 With Editor"
+        },
+        {
           "id": "EPSR-D-26-12747",
-          "title": "Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift",
-          "submitted_or_began": "Dec 11, 2026",
-          "status_date": "Dec 11, 2026",
           "status": "Completed - Reject",
+          "status_date": "",
           "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "row": "Action Links EPSR-D-26-12747 Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift Dec 11, 2026 Dec 11, 2026 Completed - Reject Dec 11, 2026 Reject"
+        },
+        {
+          "id": "EPSR-D-26-12785",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links EPSR-D-26-12785 QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case Dec 12, 2026 Dec 19, 2026 Completed - Reject Dec 19, 2026 Reject"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-22T05:59+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/jprocont/",
@@ -199,28 +277,27 @@
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 0,
-        "Submissions with a Decision": 0,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
-      "manuscripts": [],
-      "notes": "Classic EM Incomplete=0. New submission service has 1 Incomplete ControlTune draft UUID e14a34f3-14aa-4a74-9d5e-b2e75e6ab756 (held — no Submit).",
-      "blockers": [
-        "final Submit held until JGGC-D-26-01308 withdrawn"
+      "manuscripts": [
+        {
+          "id": "JPROCONT-D-26-01403",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links JPROCONT-D-26-01403 How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records Dec 14, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
       ],
-      "verified_at": "2026-12-12T13:15+03:30",
-      "new_submission_service": {
-        "url": "https://submit.editorialmanager.com/JPROCONT/submissions",
-        "incomplete": [
-          {
-            "uuid": "e14a34f3-14aa-4a74-9d5e-b2e75e6ab756",
-            "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?…",
-            "status": "Incomplete submission",
-            "last_updated": "2026-12-12",
-            "review_url": "https://submit.editorialmanager.com/JPROCONT/e14a34f3-14aa-4a74-9d5e-b2e75e6ab756/steps/review"
-          }
-        ]
-      }
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:00+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/ijepes/",
@@ -232,36 +309,47 @@
         "Submissions Being Processed": 0,
         "Submissions with a Decision": 0,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
       "manuscripts": [],
-      "notes": "Sent Back abandoned; ENB-10856 is the live LoadRecal path",
+      "notes": "",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:00+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/jmgm/",
       "logged_in": true,
       "menu_counts": {
         "Submissions Sent Back to Author": 0,
-        "Incomplete Submissions": 1,
+        "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
         "Submissions Being Processed": 0,
-        "Submissions with a Decision": 0,
+        "Submissions with a Decision": 1,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
-          "id": null,
-          "title": "HQCA: A Hybrid Quantum-Classical Simulator…",
-          "status": "Incomplete",
-          "folder": "Incomplete Submissions"
+          "id": "JMGM-D-26-03651",
+          "status": "",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail JMGM-D-26-03651 HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits Dec 12, 2026 Dec 12, 2026 Transfer Pending"
         }
       ],
-      "notes": "Sent Back cleared into Incomplete after edit attempt; Authors/Ringgold save stuck — pending item 11",
+      "notes": "retry_ok",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:06+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/jfue/",
@@ -270,21 +358,27 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 1,
-        "Submissions with a Decision": 0,
-        "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0
       },
       "manuscripts": [
         {
-          "id": "JFUE-D-26-16198",
+          "id": "JFUE-D-26-16932",
           "status": "With Editor",
-          "folder": "Submissions Being Processed"
+          "folder": "Submissions Being Processed",
+          "status_date": "Dec 20, 2026"
+        },
+        {
+          "id": "JFUE-D-26-16563",
+          "status": "With Editor",
+          "folder": "Submissions Being Processed",
+          "status_date": "Dec 12, 2026"
         }
       ],
-      "notes": "",
+      "notes": "retry_ok",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:10+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/apen/",
@@ -293,47 +387,63 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 5,
         "Submissions Needing Revision": 0,
         "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
         "Incomplete Submissions Being Revised": 0,
         "Revisions Waiting for Author's Approval": 0,
         "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 3,
         "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
+          "id": "APEN-D-26-33173",
+          "status": "",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links APEN-D-26-33173 Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset Dec 20, 2026 Dec 20, 2026 Submitted to Journal"
+        },
+        {
           "id": "APEN-D-26-30105",
-          "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients",
-          "submitted_or_began": "Nov 28, 2026",
-          "status_date": "Nov 29, 2026",
           "status": "Completed - Reject",
+          "status_date": "",
           "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "row": "Action Links APEN-D-26-30105 Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients Nov 28, 2026 Nov 29, 2026 Completed - Reject Nov 29, 2026 Reject"
         },
         {
           "id": "APEN-D-26-30617",
-          "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients",
-          "submitted_or_began": "Dec 01, 2026",
-          "status_date": "Dec 01, 2026",
           "status": "Completed - Reject",
+          "status_date": "",
           "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "row": "Action Links APEN-D-26-30617 Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable? A Study of Conformal Updating on 313 Electricity Clients Dec 01, 2026 Dec 01, 2026 Completed - Reject Dec 01, 2026 Reject"
         },
         {
           "id": "APEN-D-26-31176",
-          "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Energy-Systems Study",
-          "submitted_or_began": "Dec 05, 2026",
-          "status_date": "Dec 05, 2026",
           "status": "Completed - Reject",
+          "status_date": "",
           "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
+          "row": "Action Links APEN-D-26-31176 Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Energy-Systems Study Dec 05, 2026 Dec 05, 2026 Completed - Reject Dec 05, 2026 Reject"
+        },
+        {
+          "id": "APEN-D-26-32360",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links APEN-D-26-32360 Efficiency Lower-Bound Decision Support for Hydraulic Pumps: UCI Test-Rig Validation with OPSD Heat-Pump and Centrifugal-Pump External Checks Dec 14, 2026 Dec 19, 2026 Completed - Reject Dec 19, 2026 Reject"
+        },
+        {
+          "id": "APEN-D-26-33166",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links APEN-D-26-33166 Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims Dec 20, 2026 Dec 20, 2026 Completed - Reject Dec 20, 2026 Reject"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-22T06:00+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/enb/",
@@ -342,104 +452,64 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 1,
-        "Submissions with a Decision": 5,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 6,
         "Submissions Needing Revision": 0,
-        "Declined Revisions": 0
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
       },
-      "manuscripts": [
-        {
-          "id": "ENB-D-26-10856",
-          "status": "With Editor",
-          "folder": "Submissions Being Processed"
-        },
-        {
-          "id": "ENB-D-26-10504",
-          "title": "Previous-Year Hourly Electricity Forecasts the Next Year: Building-Wise Conformal Intervals on One Site of Building Data Genome Project 2",
-          "submitted_or_began": "Nov 28, 2026",
-          "status_date": "Nov 28, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
-        },
-        {
-          "id": "ENB-D-26-10731",
-          "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
-          "submitted_or_began": "Dec 04, 2026",
-          "status_date": "Dec 06, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
-        },
-        {
-          "id": "ENB-D-26-10658",
-          "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
-          "submitted_or_began": "Dec 02, 2026",
-          "status_date": "Dec 05, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
-        },
-        {
-          "id": "ENB-D-26-10852",
-          "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 07, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
-        },
-        {
-          "id": "ENB-D-26-10855",
-          "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
-          "submitted_or_began": "Dec 07, 2026",
-          "status_date": "Dec 07, 2026",
-          "status": "Completed - Reject",
-          "folder": "Submissions with a Decision",
-          "final_disposition": "Reject"
-        }
-      ],
-      "notes": " Being Processed verified post-mutate; decision list retained from prior snapshot.",
+      "manuscripts": [],
+      "notes": "retry_ok",
       "blockers": [],
-      "verified_at": "2026-12-12T13:15+03:30"
+      "verified_at": "2026-12-22T06:06+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/eaai/",
       "logged_in": true,
       "menu_counts": {
-        "Submissions Sent Back to Author": 0,
+        "Submissions Sent Back to Author": 1,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 2,
+        "Submissions Being Processed": 3,
+        "Submissions with a Decision": 0,
         "Submissions Needing Revision": 0,
         "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
         "Incomplete Submissions Being Revised": 0,
         "Revisions Waiting for Author's Approval": 0,
         "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 0,
         "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
+          "id": "EAAI-26-42731",
+          "status": "",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results EAAI-26-42731 How Well Can the Next Qubit Calibration Be Forecast? Conformal Bounds on T1 Drift in Public IBM Quantum Calibration History Dec 21, 2026 Dec 21, 2026 Submitted to Journal"
+        },
+        {
           "id": "EAAI-26-40341",
-          "title": "A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models",
-          "submitted_or_began": "Dec 03, 2026",
-          "status_date": "Dec 03, 2026",
-          "status": "Submitted to Journal",
-          "folder": "Submissions Being Processed"
+          "status": "",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results EAAI-26-40341 A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models Dec 03, 2026 Dec 03, 2026 Submitted to Journal"
         },
         {
           "id": "EAAI-26-37042",
-          "title": "Six-Month Groundwater-Head Forecasts with Conformal Intervals on Held-Out California Monitoring Sites, and Why Subsidence Alerts Fail on This Network",
-          "submitted_or_began": "Nov 10, 2026",
-          "status_date": "Nov 10, 2026",
-          "status": "Submitted to Journal",
-          "folder": "Submissions Being Processed"
+          "status": "",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results EAAI-26-37042 Six-Month Groundwater-Head Forecasts with Conformal Intervals on Held-Out California Monitoring Sites, and Why Subsidence Alerts Fail on This Network Nov 10, 2026 Nov 10, 2026 Submitted to Journal"
         }
       ],
       "notes": "",
-      "blockers": []
+      "blockers": [],
+      "verified_at": "2026-12-22T06:01+00:00"
     },
     {
       "url": "https://www.editorialmanager.com/hydrol/",
@@ -448,48 +518,1097 @@
         "Submissions Sent Back to Author": 0,
         "Incomplete Submissions": 0,
         "Submissions Waiting for Author's Approval": 0,
-        "Submissions Being Processed": 1,
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 2,
         "Submissions Needing Revision": 0,
         "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
         "Incomplete Submissions Being Revised": 0,
         "Revisions Waiting for Author's Approval": 0,
         "Revisions Being Processed": 0,
-        "Declined Revisions": 0,
-        "Submissions with a Decision": 1,
         "Submissions with Production Completed": 0
       },
       "manuscripts": [
         {
-          "id": "HYDROL90703",
-          "title": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",
-          "submitted_or_began": "05 Dec 2026",
-          "status_date": "07 Dec 2026",
+          "id": "HYDROL91221",
           "status": "Editor Assigned",
-          "folder": "Submissions Being Processed"
+          "status_date": "15 Dec 2026",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links HYDROL91221 Urban High-Flow Early Warning with Conformal Alerts: Multi-Basin USGS NWIS Operational Replay 14 Dec 2026 15 Dec 2026 Editor Assigned"
+        },
+        {
+          "id": "HYDROL91215",
+          "status": "Editor Assigned",
+          "status_date": "15 Dec 2026",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links HYDROL91215 Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges 14 Dec 2026 15 Dec 2026 Editor Assigned"
+        },
+        {
+          "id": "HYDROL90703",
+          "status": "Reject",
+          "status_date": "19 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links HYDROL90703 HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations 05 Dec 2026 19 Dec 2026 Rejected"
         },
         {
           "id": "HYDROL90741",
-          "title": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
-          "submitted_or_began": "06 Dec 2026",
+          "status": "Reject",
           "status_date": "11 Dec 2026",
-          "status": "Rejected",
           "folder": "Submissions with a Decision",
-          "final_disposition": ""
+          "row": "Action Links HYDROL90741 Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals 06 Dec 2026 11 Dec 2026 Rejected"
         }
       ],
       "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:01+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/rineng/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 3,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:01+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/geoen/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 3,
+        "Submissions with a Decision": 16,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "GEOEN48047",
+          "status": "Editor Assigned",
+          "status_date": "20 Dec 2026",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail GEOEN48047 Conformal Soft-Sensor Screening of Multi-Field Oil Production KPIs on Public UK NSTA PPRS Data 20 Dec 2026 20 Dec 2026 Editor Assigned"
+        },
+        {
+          "id": "GEOEN48048",
+          "status": "Editor Assigned",
+          "status_date": "20 Dec 2026",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail GEOEN48048 Soft-sensor prediction intervals for public refining-process quality variables: debutanizer butane and SRU SO2 benchmarks with split conformal calibration 20 Dec 2026 20 Dec 2026 Editor Assigned"
+        },
+        {
+          "id": "GEOEN48038",
+          "status": "Editor Assigned",
+          "status_date": "19 Dec 2026",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail GEOEN48038 Field-grouped sets for historical enhanced-oil-recovery families 19 Dec 2026 19 Dec 2026 Editor Assigned"
+        },
+        {
+          "id": "GEOEN47559",
+          "status": "Reject",
+          "status_date": "23 Nov 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47559 Field-grouped sets for historical enhanced-oil-recovery families 17 Nov 2026 23 Nov 2026 Rejected 23 Nov 2026 Reject"
+        },
+        {
+          "id": "GEOEN47720",
+          "status": "Reject",
+          "status_date": "03 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47720 When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on the Petrobras 3W Dataset 29 Nov 2026 03 Dec 2026 Rejected 03 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47914",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47914 When High Recall Means No Detection: Conformal Alarm Thresholds for Oil-Well Fault Detection on Real Petrobras 3W Data 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47915",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47915 An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47916",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47916 Position-dependent bias limits randomness extraction in public bit sequences from nine IBM quantum computers 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47917",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47917 Log Zonation by Change-Point Segmentation for Drilling and Completion Data: A Neutral Result on Eight SEG 2016 Wells 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47918",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47918 ReadmitCal: Are 30-Day Readmission Models for Patients with Diabetes Already Calibrated? A Negative Result on 69,990 Patients 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47919",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47919 INEsCape: An Open-Source AI Platform for Esophageal Cancer Risk Prediction and Clinical Decision Support, with a Pre-Registered Retrospective Validation of its Prognostic Module 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47920",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47920 Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        },
+        {
+          "id": "GEOEN47921",
+          "status": "Reject",
+          "status_date": "18 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail GEOEN47921 Intelligent Analysis of Diagnostic-Kit qPCR Curves: Software Validation in a Simulated Relevant Environment with Honest Limits on Clinical TRL 12 Dec 2026 18 Dec 2026 Rejected 18 Dec 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:01+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/comphy/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "COMPHY-D-26-01713",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links COMPHY-D-26-01713 Reproducible Quantum Device Benchmarking from Real IBM Calibration Snapshots in Aer Noise-Model Operational Replay Dec 14, 2026 Dec 19, 2026 Completed - Reject Dec 19, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:01+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/egyr/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 2,
+        "Incomplete Submissions": 1,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "EGYR-D-26-05441",
+          "status": "Sent Back to Author",
+          "status_date": "",
+          "folder": "Submissions Sent Back to Author",
+          "row": "Action Links EGYR-D-26-05441 Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring Elsevier Submit (NSE) Dec 07, 2026 Dec 16, 2026 Sent Back to Author"
+        },
+        {
+          "id": "EGYR-D-26-05442",
+          "status": "Sent Back to Author",
+          "status_date": "",
+          "folder": "Submissions Sent Back to Author",
+          "row": "Action Links EGYR-D-26-05442 Previous-Year Hourly Electricity Forecasts the Next Year: Building-Wise Conformal Intervals on One Site of Building Data Genome Project 2 Elsevier Submit (NSE) Dec 07, 2026 Dec 16, 2026 Sent Back to Author"
+        },
+        {
+          "id": "EGYR-D-26-05440",
+          "status": "Incomplete",
+          "status_date": "",
+          "folder": "Incomplete Submissions",
+          "row": "Action Links EGYR-D-26-05440 Field-grouped sets for historical enhanced-oil-recovery families Dec 07, 2026 Dec 19, 2026 Incomplete"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:02+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/comnet/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "COMNET-D-26-10915",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links COMNET-D-26-10915 Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation Dec 21, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:02+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/aiim/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 4,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "AIIM-D-26-07903",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links AIIM-D-26-07903 TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks Nov 18, 2026 Nov 18, 2026 Completed - Reject Nov 18, 2026 Reject"
+        },
+        {
+          "id": "AIIM-D-26-08565",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links AIIM-D-26-08565 ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random Dec 12, 2026 Dec 12, 2026 Completed - Reject Dec 12, 2026 Reject"
+        },
+        {
+          "id": "AIIM-D-26-08566",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links AIIM-D-26-08566 A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data Dec 12, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        },
+        {
+          "id": "AIIM-D-26-08798",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links AIIM-D-26-08798 Smart Triage: a rule-based Emergency Severity Index decision-support and short-horizon arrival-forecasting laboratory prototype evaluated on synthetic emergency department data Dec 21, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:02+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/ijmedi/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 4,
+        "Submissions with a Decision": 6,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "IJMEDI-D-26-07922",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail IJMEDI-D-26-07922 Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA Dec 20, 2026 Dec 20, 2026 With Editor"
+        },
+        {
+          "id": "IJMEDI-D-26-07925",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail IJMEDI-D-26-07925 Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet Target journal: Computer Methods and Programs in Biomedicine (subscription / non-OA route) Dec 20, 2026 Dec 20, 2026 With Edi"
+        },
+        {
+          "id": "IJMEDI-D-26-07808",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail IJMEDI-D-26-07808 Diagnostic Triage Ranking with Conformal Abstention: Real UCI Acute Inflammations and External Heart Disease Replay Dec 15, 2026 Dec 15, 2026 With Editor"
+        },
+        {
+          "id": "IJMEDI-D-26-07110",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "View Submission View Reference Checking Results Send E-mail IJMEDI-D-26-07110 Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts for Hospital Pharmacy and University Drug-Supply Networks Nov 22, 2026 Nov 22, 2026 With Editor"
+        },
+        {
+          "id": "IJMEDI-D-26-07707",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07707 smart-triage-JMIRMedInform Dec 12, 2026 Dec 18, 2026 Completed - Reject Dec 18, 2026 Reject"
+        },
+        {
+          "id": "IJMEDI-D-26-07763",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07763 An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits Dec 14, 2026 Dec 17, 2026 Completed - Reject Dec 17, 2026 Reject"
+        },
+        {
+          "id": "IJMEDI-D-26-07809",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07809 Conformal Risk Stratification with Abstention on UCI Diabetes 130: Temporal and Unit Hold-Out Plus Heart External ReplayConformal Risk Stratification with Abstention on UCI Diabetes 130: Temporal and Unit Hold-Out Plus Heart External"
+        },
+        {
+          "id": "IJMEDI-D-26-07827",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07827 MRI-Derived Brain Volumetrics for Dementia Screening Alerts: Baselines, Calibration, Conformal Sets, and OASIS-2 Operational Replay Dec 16, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        },
+        {
+          "id": "IJMEDI-D-26-07924",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07924 Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype Dec 20, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        },
+        {
+          "id": "IJMEDI-D-26-07921",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail IJMEDI-D-26-07921 Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype Dec 20, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:02+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/cmpb/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 7,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "retry_ok",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:07+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/anucene/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 2,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "ANUCENE-D-26-01912",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ANUCENE-D-26-01912 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Nov 08, 2026 Nov 15, 2026 Completed - Reject Nov 15, 2026 Reject"
+        },
+        {
+          "id": "ANUCENE-D-26-02277",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ANUCENE-D-26-02277 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Dec 14, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        },
+        {
+          "id": "ANUCENE-D-26-02335",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links ANUCENE-D-26-02335 Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer Dec 20, 2026 Dec 21, 2026 With Editor"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:02+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/jclepro/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "JCLEPRO-D-26-43484",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links JCLEPRO-D-26-43484 Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test Dec 20, 2026 Dec 21, 2026 With Editor"
+        },
+        {
+          "id": "JCLEPRO-D-26-42794",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links JCLEPRO-D-26-42794 Design of Real-Time Energy Forecasting and Carbon Accounting System for Petrochemical Units Using Virtual Sample Generation Dec 14, 2026 Dec 15, 2026 With Editor"
+        },
+        {
+          "id": "JCLEPRO-D-26-42982",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links JCLEPRO-D-26-42982 An Intelligent Energy and Carbon Management Platform for Petrochemical Plants Dec 15, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:03+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/neuri/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "NEURI-D-26-00422",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "View Submission View Decision Letter Send E-mail NEURI-D-26-00422 NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment Dec 14, 2026 Dec 21, 2026 Completed - Reject Dec 21, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:03+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/cherd/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 2,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "retry_ok",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:07+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/fuproc/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 1,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:03+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/ceja/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 1,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:03+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/jbe/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "JBE-D-26-24025",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links JBE-D-26-24025 How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds Dec 20, 2026 Dec 21, 2026 With Editor"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:04+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/ijpharm/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "IJPHARM-D-26-08207",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links IJPHARM-D-26-08207 Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application Dec 20, 2026 Dec 20, 2026 Completed - Reject Dec 20, 2026 Reject"
+        }
+      ],
+      "notes": "retry_ok",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:07+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/egy/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 4,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "EGY-D-26-28952",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links EGY-D-26-28952 Day-ahead forecasting of gas distribution offtake and the balancing margin it implies: an open-data study of three European zones Nov 29, 2026 Nov 29, 2026 Completed - Reject Nov 29, 2026 Reject"
+        },
+        {
+          "id": "EGY-D-26-30588",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links EGY-D-26-30588 Conformal Short-Term Load Forecasting on Open Power System Data: Germany Temporal Replay with Austria and Netherlands External Zero-Shot Checks Dec 14, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        },
+        {
+          "id": "EGY-D-26-31147",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links EGY-D-26-31147 Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines Dec 20, 2026 Dec 20, 2026 Completed - Reject Dec 20, 2026 Reject"
+        },
+        {
+          "id": "EGY-D-26-31148",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links EGY-D-26-31148 How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs Dec 20, 2026 Dec 20, 2026 Completed - Reject Dec 20, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:04+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/corel/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "COREL-D-26-07813",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links COREL-D-26-07813 Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application Dec 12, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:04+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/safety/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 2,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "SAFETY-D-26-05467",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links SAFETY-D-26-05467 What Share of Field Values Stated by a Language Model Match the NTSB Record? A Sample of Public Occurrence Narratives Dec 14, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        },
+        {
+          "id": "SAFETY-D-26-05473",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links SAFETY-D-26-05473 Operational Flight-Delay Risk Classification on Full BTS On-Time Performance: Temporal, Carrier-Held-Out, and Cross-Season Validation with Daily Replay Dec 14, 2026 Dec 16, 2026 Completed - Reject Dec 16, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:04+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/psep/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 1,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "PSEP-D-26-11513",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links PSEP-D-26-11513 Pipeline Incident Significance Screening on PHMSA Records without Outcome Leakage: Temporal, Leave-One-System-Out and Cross-System External Validation Dec 14, 2026 Dec 15, 2026 Completed - Reject Dec 15, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:04+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/jlp/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 1,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 0,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:05+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/advei/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 14,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "ADVEI-D-26-13653",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13653 A Data-Driven Seven-Day Ward Census Forecast and Discharge Candidate Recommender for Hospital Bed Capacity Management Nov 23, 2026 Dec 08, 2026 Completed - Reject Dec 08, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-13657",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13657 Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application Nov 23, 2026 Nov 23, 2026 Completed - Reject Nov 23, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-13659",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13659 A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models Nov 23, 2026 Nov 26, 2026 Completed - Reject Nov 26, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-13719",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13719 DamOps: Conformal One-Month Inflow Forecasting and Stochastic Dynamic Programming for Reservoir Release Planning – An Open-Source TRL 4 Prototype Nov 24, 2026 Nov 26, 2026 Completed - Reject Nov 26, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-13928",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13928 A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models Nov 28, 2026 Nov 29, 2026 Completed - Reject Nov 29, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-13970",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-13970 Class-Conditional Reliability of Conformal Abstention for Power Grid Stability Screening Under Covariate Shift: A Controlled Study on Simulated Data Nov 29, 2026 Dec 08, 2026 Completed - Reject Dec 08, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-14005",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-14005 IPIND: An Intelligent Platform for Integrated Nanocarrier Design Using Generative AI and Multi-Objective Optimization Nov 30, 2026 Dec 04, 2026 Completed - Reject Dec 04, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-14006",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-14006 How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data Nov 30, 2026 Dec 04, 2026 Completed - Reject Dec 04, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-14021",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-14021 Class-Conditional Conformal Sets Can Hide Unseen Tumour Types: A Leave-One-Type-Out Study on Pan-Cancer RNA-Seq Nov 30, 2026 Dec 08, 2026 Completed - Reject Dec 08, 2026 Reject"
+        },
+        {
+          "id": "ADVEI-D-26-14033",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ADVEI-D-26-14033 Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries Nov 30, 2026 Dec 02, 2026 Completed - Reject Dec 02, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:05+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/cibm/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 3,
+        "Submissions with a Decision": 2,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "CIBM-D-26-08742",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links CIBM-D-26-08742 TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets Dec 20, 2026 Dec 20, 2026 With Editor"
+        },
+        {
+          "id": "CIBM-D-26-08629",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links CIBM-D-26-08629 Post-Hoc Calibration and Conformal Reliability Alerts on Real Clinical Tables: Heart Disease and an Independent WDBC Operational Replay Dec 15, 2026 Dec 15, 2026 With Editor"
+        },
+        {
+          "id": "CIBM-D-26-08576",
+          "status": "With Editor",
+          "status_date": "",
+          "folder": "Submissions Being Processed",
+          "row": "Action Links CIBM-D-26-08576 TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks Dec 14, 2026 Dec 14, 2026 With Editor"
+        },
+        {
+          "id": "CIBM-D-26-07889",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links CIBM-D-26-07889 HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits Nov 21, 2026 Nov 23, 2026 Completed - Reject Nov 23, 2026 Reject"
+        },
+        {
+          "id": "CIBM-D-26-08575",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links CIBM-D-26-08575 OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification Dec 14, 2026 Dec 14, 2026 Completed - Reject Dec 14, 2026 Reject"
+        }
+      ],
+      "notes": "retry_ok",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:07+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/cageo/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "CAGEO-D-26-02428",
+          "status": "Completed - Reject",
+          "status_date": "",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links CAGEO-D-26-02428 A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020 Dec 07, 2026 Dec 14, 2026 Completed - Reject Dec 14, 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:05+00:00"
+    },
+    {
+      "url": "https://www.editorialmanager.com/asoc/",
+      "logged_in": true,
+      "menu_counts": {
+        "Submissions Sent Back to Author": 0,
+        "Incomplete Submissions": 0,
+        "Submissions Waiting for Author's Approval": 0,
+        "Submissions Being Processed": 0,
+        "Submissions with a Decision": 1,
+        "Submissions Needing Revision": 0,
+        "Revisions Sent Back to Author": 0,
+        "Declined Revisions": 0,
+        "Incomplete Submissions Being Revised": 0,
+        "Revisions Waiting for Author's Approval": 0,
+        "Revisions Being Processed": 0,
+        "Submissions with Production Completed": 0
+      },
+      "manuscripts": [
+        {
+          "id": "ASOC-D-26-22354",
+          "status": "Completed - Reject",
+          "status_date": "12 Dec 2026",
+          "folder": "Submissions with a Decision",
+          "row": "Action Links ASOC-D-26-22354 Multi-Source InSAR and In Situ Fusion for Site-Held-Out Groundwater Head Forecasting: A Reproducible California Baseline for Water Resources Monitoring 06 Dec 2026 12 Dec 2026 Completed - Reject 12 Dec 2026 Reject"
+        }
+      ],
+      "notes": "",
+      "blockers": [],
+      "verified_at": "2026-12-22T06:05+00:00"
+    },
+    {
+      "url": "https://submit.editorialmanager.com/JPROCONT/submissions",
+      "logged_in": true,
+      "menu_counts": {},
+      "manuscripts": [],
+      "notes": "Skip to main content\nSubmit your manuscript logo\nSubmit your manuscript\nYour submissions\nMS\nJournal of Process Control\nGuide for authors\nThis is a new submission service. Your \nfeedback\nOpens in a new window\n will help us improve it.\nYour Journal of Process Control submissions (2)\nStart a new submission\nSubmission title\n\t\nJournal\n\t\nSubmitted\n\t\nLast updated\n\t\nStatus\n\t\nActions\n\n\nHow Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Rec",
       "blockers": []
     },
     {
-      "url": "https://www.editorialmanager.com/JRNWRENG/",
+      "url": "https://www.editorialmanager.com/jrnwreng/login.asp",
       "logged_in": false,
       "menu_counts": {},
       "manuscripts": [],
-      "notes": "ASCE journal (Journal of Water Resources Planning and Management); separate Aries login with Username/Password fields, no Elsevier SSO.",
+      "notes": "ASCE JRNWRENG login wall; password not entered or stored",
       "blockers": [
-        "need JRNWRENG username/password (fields: username, password at https://www.editorialmanager.com/jrnwreng/login.asp)"
+        "pending-credential: ASCE username+password required; Elsevier SSO not available"
       ]
     }
   ],
-  "note": "Mutate verify pass. JPC Incomplete lives on submit.editorialmanager.com (classic Incomplete=0)."
+  "note": "Read-only scrape. No Submit/Withdraw/Approve/Decline/Delete clicked. Credentials not stored."
 }
