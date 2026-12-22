@@ -4825,7 +4825,7 @@ VIEWS["erp.phonebook"]=()=>{
   const tel=x=>x?`<a class="mono" dir="ltr" href="tel:${esc(String(x).replace(/[^\d+]/g,""))}">${esc(x)}</a>`:"—";
   return `<p class="note">دفترچه‌ی شماره‌ی کارفرمایان: نام شرکت، رابط کارفرما، سمت و شماره‌ی تماس (تلفن، فکس، موبایل). فقط مالک سامانه و افراد دارای دسترسی این بخش را می‌بینند. ${S.me.isOwner?"دسترسی افراد را از جدول پایین‌ِ همین صفحه تعیین کنید.":""}</p>`+
    kpis([["رکورد",faNum((S.phone||[]).length)],["شرکت",faNum(new Set((S.phone||[]).map(r=>r.company).filter(Boolean)).size)]])+
-   `<div class="toolbar"><button class="btn sig" data-act="phone-new">+ افزودن شماره</button><button class="btn ghost" data-act="phone-csv">دریافت CSV</button></div>`+
+   `<div class="toolbar"><button class="btn sig" data-act="phone-new">+ افزودن شماره</button><button class="btn ghost" data-act="phone-import-open">ورود گروهی CSV</button><button class="btn ghost" data-act="phone-template">دریافت الگوی CSV</button><button class="btn ghost" data-act="phone-csv">خروجی CSV</button><input id="phoneCsvInput" data-phone-import type="file" accept=".csv,text/csv" hidden></div>`+
    table(["شرکت / کارفرما","نام رابط","سمت","تلفن","فکس","موبایل","یادداشت",""],rows.map(r=>`<tr>${td("شرکت",esc(r.company||"—"),"t")}${td("رابط",esc(r.contact||"—"))}${td("سمت",esc(r.role||"—"))}${td("تلفن",tel(r.phone))}${td("فکس",tel(r.fax))}${td("موبایل",tel(r.mobile))}${td("یادداشت",esc(r.note||""))}${td("",`<button class="btn sm ghost" data-act="phone-edit" data-id="${esc(r.id)}">ویرایش</button>${(S.me.isOwner||r.created_by===S.me.id)?` <button class="btn sm ghost" data-act="phone-del" data-id="${esc(r.id)}">حذف</button>`:""}`)}</tr>`),S.phone===undefined?"در حال بارگذاری…":"هنوز شماره‌ای ثبت نشده است.")+
    (S.me.isOwner?`<h3>دسترسی افراد به دفترچه‌ی شماره‌ها</h3>`+accTable("phone"):"");
 };
@@ -6669,6 +6669,8 @@ document.addEventListener("click", async e => {
     case "phone-new": phoneForm(); break;
     case "phone-edit": { const r=(S.phone||[]).find(x=>x.id===id); if(r&&canPhone()) phoneForm(r); break; }
     case "phone-del": { const r=(S.phone||[]).find(x=>x.id===id); if(!r||!canPhone()||!(S.me.isOwner||r.created_by===S.me.id)) break; if(confirm(`شماره‌ی «${r.contact||r.company}» حذف شود؟`)) await remove(`phonebook/${id}`); break; }
+    case "phone-import-open": { if(canPhone()) document.getElementById("phoneCsvInput")?.click(); break; }
+    case "phone-template": phoneCsvTemplate(); break;
     case "phone-csv": await phoneCsv(); break;
     case "phone-template": phoneCsvTemplate(); break;
     case "sprint-new": sprintForm(); break;
