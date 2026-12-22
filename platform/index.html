@@ -583,7 +583,7 @@ const areaMineView = mod => { const all=areaTasks(mod).sort((a,b)=>(a.due||"9999
 VIEWS["patent.mine"]=()=>areaMineView("patent"); VIEWS["scholar.mine"]=()=>areaMineView("scholar"); VIEWS["articles.mine"]=()=>areaMineView("articles");
 function paintNav(){
   if(S.mod==="market"&&INV_SUB_KEYS.has(S.sub)){ S.mod="investors"; }
-  if(!S.repoView&&((AREA_KINDS[S.mod]&&areaAccess(S.mod)==="none")||(S.mod==="news"&&!newsOpen())||(S.mod==="letters"&&!canSeeLetters())||(S.mod==="basket"&&!S.me.isOwner&&!basAcc()&&!asgMine("basket").length))){ S.mod="market"; S.sub=SUBS.market[0][0]; }
+  if(!S.repoView&&(!moduleTabAllowed(S.mod)||(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="none")||(S.mod==="news"&&!newsOpen())||(S.mod==="letters"&&!canSeeLetters())||(S.mod==="basket"&&!S.me.isOwner&&!basAcc()&&!asgMine("basket").length))){ const fb=visibleModules()[0]||MODULES[0]; S.mod=fb[0]; S.sub=(visibleSubs(S.mod)[0]||SUBS[S.mod][0])[0]; }
   else if(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine") S.sub="mine";
   { const vs=visibleSubs(S.mod); if(vs.length&&!vs.some(x=>x[0]===S.sub)&&!(AREA_KINDS[S.mod]&&areaAccess(S.mod)==="mine")) S.sub=vs[0][0]; }
   $("#mods").innerHTML = visibleModules().map(([k,l])=>`<button role="tab" aria-selected="${k===S.mod}" data-act="mod" data-k="${k}">${l}</button>`).join("");
