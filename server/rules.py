@@ -83,7 +83,12 @@ def can_write(u, path: str, old=None, new=None) -> bool:
     if top in ("scholarships",) or (top == "settings" and len(s) > 1 and s[1] == "scholar"):
         return u["role"] == "owner"
     if top == "phonebook":
-        return _admin(u) or uid in set(u.get("phonebook_ids", []))
+        if _admin(u):
+            return True
+        if uid not in set(u.get("phonebook_ids", [])):
+            return False
+        # A granted member may maintain shared contacts, but may delete only records they created.
+        return new is not None or bool(old and old.get("created_by") == uid)
     if top in ("finance", "clients"):
         return _admin(u)
     # removing a person: the owner may delete (never edit) the records kept under that member
