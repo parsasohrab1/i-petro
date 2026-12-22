@@ -48,6 +48,12 @@ ACCESS_DOCS = set(TAB_ACCESS_DOCS.values()) | {"notice_access", "phonebook_acces
 def tab_for_path(segs):
     """Map stored document paths to their main dashboard workspace."""
     top = segs[0]
+    if top == "settings" and len(segs) > 1:
+        key = segs[1]
+        if key in {"company", "company_docs", "content_calendar"}:
+            return "content"
+        if key in {"article_status", "article_records", "article_mail", "article_decision_audit"}:
+            return "articles"
     if top == "market":
         if len(segs) >= 3 and segs[1] == "data" and segs[2] == "events":
             return "events"
