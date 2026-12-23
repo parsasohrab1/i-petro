@@ -96,6 +96,7 @@ def extract_docx(path: Path):
         r"\([A-Z][A-Za-z-]+(?:\s+et al\.)?,?\s*(?:19|20)\d{2}[a-z]?\)", text
     )
     reference_paragraphs = []
+    main_text_paragraphs = []
     in_references = False
     for paragraph in doc.paragraphs:
         value = paragraph.text.strip()
@@ -108,6 +109,13 @@ def extract_docx(path: Path):
             break
         if in_references:
             reference_paragraphs.append(value)
+        else:
+            main_text_paragraphs.append(value)
+    reference_text = "\\n".join(reference_paragraphs)
+    reference_entries = [part.strip() for part in re.split(r"(?m)(?=^\\s*\\[\\d+\\])", reference_text) if part.strip()]
+    if len(reference_entries) <= 1:
+        reference_entries = reference_paragraphs
+    in_text_numeric_citations = re.findall(r"\\[\\d+(?:\\s*[-,]\\s*\\d+)*\\]", "\\n".join(main_text_paragraphs))
     return {
         "paragraph_count": len(paragraphs),
         "word_count_extracted": len(re.findall(r"\b\w+\b", text)),
@@ -124,8 +132,9 @@ def extract_docx(path: Path):
         "doi_candidates_unverified": dois,
         "url_candidates_unverified": urls[:100],
         "author_year_citation_pattern_count": len(author_year_citations),
-        "reference_entry_candidate_count": len(reference_paragraphs),
-        "reference_entry_samples_unverified": reference_paragraphs[:8],
+        "reference_entry_candidate_count": len(reference_entries),
+        "reference_entry_samples_unverified": reference_entries[:12],
+        "in_text_numeric_citation_candidate_count": len(in_text_numeric_citations),
     }
 
 def main():
