@@ -6,6 +6,16 @@ on:
     paths:
       - ".github/workflows/daily-task-notifications.yml"
       - "scripts/daily_task_monitor.py"
+      - "tasks_seed.json"
+      - "papers_seed.json"
+      - "scholarships_seed.json"
+      - "data/tenders.json"
+      - "data/events.json"
+      - "data/ai_competitions_seed.json"
+      - "data/patent_competitions_seed.json"
+      - "data/investors.json"
+      - "data/leads.json"
+      - "data/articles_public_status.json"
   schedule:
     # Run after the tender and article trackers; avoid the top of the hour.
     - cron: "17 6 * * *"
