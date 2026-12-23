@@ -5,7 +5,7 @@
     "data/articles_export/article_registry.json"
   ],
   "source_registry_records": 37,
-  "rollout_scope": "All currently assigned-doing and open correction-task records found in the worklist snapshot. This is not a complete audit of every manuscript folder.",
+  "rollout_scope": "3 assigned-doing records and 80 open correction-task records from the current worklist snapshot. Completed tasks excluded. This is a task-level rollout overlay, not a complete audit of every manuscript folder.",
   "gate_policy": "data/manuscript_quality_gate_policy.json",
   "product_spec": "https://github.com/parsasohrab1/articles-products-dev/tree/main/quality-gate",
   "default_gate_outcome": "NOT_ASSESSED",
@@ -44,7 +44,7 @@
       "gate_note": "Quality review not yet performed; existing assignment/status preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ward-census-advei",
       "article_id": "ward-census-advei",
       "title": "A Data-Driven Seven-Day Ward Census Forecast and Discharge Candidate Recommender for Hospital Bed Capacity Management",
@@ -61,7 +61,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-13928",
       "article_id": "ADVEI-D-26-13928",
       "title": "A Layered Explainable Artificial Intelligence Framework for Trustworthy Clinical Decision Support with Foundation Models",
@@ -78,7 +78,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CAGEO-D-26-02428",
       "article_id": "CAGEO-D-26-02428",
       "title": "A Nominal 90 Percent Conformal Coverage Does Not Protect the Worst Well or the Thin Lithologies: SEG 2016 and FORCE 2020",
@@ -95,7 +95,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_NETJOURNAL-D-26-02660",
       "article_id": "NETJOURNAL-D-26-02660",
       "title": "Ad Hoc withdraw emailed",
@@ -112,7 +112,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_enb-nox-10855",
       "article_id": "enb-nox-10855",
       "title": "Adaptive conformal intervals hold nitrogen-oxide coverage for four years of gas-turbine operation",
@@ -129,7 +129,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_COMCOM-D-26-05668",
       "article_id": "COMCOM-D-26-05668",
       "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
@@ -146,7 +146,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_IJMEDI-D-26-07763",
       "article_id": "IJMEDI-D-26-07763",
       "title": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
@@ -163,7 +163,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JCLEPRO-D-26-42982",
       "article_id": "JCLEPRO-D-26-42982",
       "title": "An Intelligent Energy and Carbon Management Platform for Petrochemical Plants",
@@ -180,7 +180,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_s_icmhi",
       "article_id": "s_icmhi",
       "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage under Chemical-Series Shift",
@@ -197,7 +197,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14033",
       "article_id": "ADVEI-D-26-14033",
       "title": "Auditing and local calibration of conformal screening intervals for CO2 storage capacity across countries",
@@ -214,7 +214,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_MEDIA-D-26-04616",
       "article_id": "MEDIA-D-26-04616",
       "title": "Author query MEDIA-D-26-04616 / Correction of Author Names",
@@ -231,7 +231,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CR-METHODS-D-26-00833",
       "article_id": "CR-METHODS-D-26-00833",
       "title": "barekat-Genomics: An Integrated Genomic and Pharmacogenomic Analysis Platform from Raw FASTQ to Machine-Learning-Based Clinical Interpretation",
@@ -248,7 +248,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JBI-26-4826",
       "article_id": "JBI-26-4826",
       "title": "ClaimsGuard: Explainable Anomaly Detection in Health Insurance Claim Documents Using Three Statistical Signals on Synthetic Data",
@@ -265,7 +265,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14021",
       "article_id": "ADVEI-D-26-14021",
       "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types: A Leave-One-Type-Out Study on Pan-Cancer RNA-Seq",
@@ -282,7 +282,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14101",
       "article_id": "ADVEI-D-26-14101",
       "title": "Class-Conditional Reliability of Conformal Abstention for Power Grid Stability Screening Under Covariate Shift: A Controlled Study on Simulated Data",
@@ -299,7 +299,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_USER-REG-GRIDGUARD-2026-12-12",
       "article_id": "USER-REG-GRIDGUARD-2026-12-12",
       "title": "Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift",
@@ -316,7 +316,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_EPSR-D-26-12783",
       "article_id": "EPSR-D-26-12783",
       "title": "Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift",
@@ -333,7 +333,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CISESI-2026-12-0189",
       "article_id": "CISESI-2026-12-0189",
       "title": "Computing in Science and Engineering, CISESI-2026-12-0189, manuscript submitted",
@@ -350,7 +350,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ASOC-D-26-22354",
       "article_id": "ASOC-D-26-22354",
       "title": "Confirming your submission to Applied Soft Computing Journal",
@@ -367,7 +367,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_EGYR-D-26-05441",
       "article_id": "EGYR-D-26-05441",
       "title": "Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring",
@@ -384,7 +384,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_jpse-inventory",
       "article_id": "jpse-inventory",
       "title": "Conformal Forecast Intervals for Crude-Oil Inventories: Weekly US Data as a Proxy for Terminal-Level Monitoring",
@@ -401,7 +401,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_MSSP26-9853",
       "article_id": "MSSP26-9853",
       "title": "Conformal Lower-Bound Remaining Useful Life Alerts for Rolling Bearings: Leave-One-Run-Out and External Validation on NASA IMS, XJTU-SY and FEMTO Features",
@@ -418,7 +418,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-13719",
       "article_id": "ADVEI-D-26-13719",
       "title": "DamOps: Conformal One-Month Inflow Forecasting and Stochastic Dynamic Programming",
@@ -435,7 +435,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-13657",
       "article_id": "ADVEI-D-26-13657",
       "title": "Decision AEI mRNA delivery out of scope",
@@ -452,7 +452,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_AIIM-D-26-07903",
       "article_id": "AIIM-D-26-07903",
       "title": "Decision AIIM TeleCare rejected",
@@ -469,7 +469,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JBI-26-4453",
       "article_id": "JBI-26-4453",
       "title": "Decision JBI outside scope",
@@ -486,7 +486,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_97692",
       "article_id": "97692",
       "title": "Decision Letter of [97692] From JIMH",
@@ -503,7 +503,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_RESS-returned-2026-12-17-1",
       "article_id": "RESS-returned-2026-12-17-1",
       "title": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation",
@@ -520,7 +520,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ENVSOFT-D-26-04644",
       "article_id": "ENVSOFT-D-26-04644",
       "title": "Digital-Twin Software for Membrane Fouling Forecasts and Multi-Objective Setpoints with Cross-Dataset Validation on Public UF Field and Lab Membrane Records",
@@ -537,7 +537,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_s_iqim",
       "article_id": "s_iqim",
       "title": "Distribution-Free Uncertainty Intervals for Binding-Affinity Predictions: Global versus Mondrian Conformal Calibration on COX-2 and EGFR",
@@ -554,7 +554,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_RESS-returned-2026-12-17-2",
       "article_id": "RESS-returned-2026-12-17-2",
       "title": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels",
@@ -571,7 +571,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_EGYR-D-26-05440",
       "article_id": "EGYR-D-26-05440",
       "title": "Field-grouped sets for historical enhanced-oil-recovery families",
@@ -588,7 +588,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_hvac-enb",
       "article_id": "hvac-enb",
       "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
@@ -605,7 +605,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CONENGPRAC-D-26-04646",
       "article_id": "CONENGPRAC-D-26-04646",
       "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
@@ -622,7 +622,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14095",
       "article_id": "ADVEI-D-26-14095",
       "title": "How Much Propeller-Fault Accuracy Survives an Unseen Recording or Rotor Speed? A Split-Protocol Audit of Drone Vibration Diagnosis",
@@ -639,7 +639,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_controltune",
       "article_id": "controltune",
       "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome?",
@@ -656,7 +656,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14751",
       "article_id": "ADVEI-D-26-14751",
       "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
@@ -673,7 +673,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14089",
       "article_id": "ADVEI-D-26-14089",
       "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
@@ -690,7 +690,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14006",
       "article_id": "ADVEI-D-26-14006",
       "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
@@ -707,7 +707,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_npp-anucene-prior",
       "article_id": "npp-anucene-prior",
       "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis…",
@@ -724,7 +724,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_hqca-cibm",
       "article_id": "hqca-cibm",
       "title": "hqca-cibm",
@@ -741,7 +741,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CIBM-D-26-07889",
       "article_id": "CIBM-D-26-07889",
       "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction",
@@ -758,7 +758,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JMGM-D-26-03651",
       "article_id": "JMGM-D-26-03651",
       "title": "HQCA: A Hybrid Quantum-Classical Simulator for Drug-Target Binding Affinity Prediction with Angle-Embedded Variational Quantum Circuits",
@@ -775,7 +775,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_hqca-jmgm",
       "article_id": "hqca-jmgm",
       "title": "HQCA: A Hybrid Quantum-Classical Simulator…",
@@ -792,7 +792,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JMADE-Incomplete-IPIND",
       "article_id": "JMADE-Incomplete-IPIND",
       "title": "Incomplete IPIND draft",
@@ -809,7 +809,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADVEI-D-26-14005",
       "article_id": "ADVEI-D-26-14005",
       "title": "IPIND: An Intelligent Platform for Integrated Nanocarrier Design Using Generative AI and Multi-Objective Optimization",
@@ -826,7 +826,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JMADE-D-26-08860",
       "article_id": "JMADE-D-26-08860",
       "title": "IPIND: Intelligent Platform for Integrated Nanocarrier Design — Public Transfection Benchmark, Component-Holdout Conformal Applicability Domain, and Honest Molecular-Dynamics Status",
@@ -843,7 +843,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ipind",
       "article_id": "ipind",
       "title": "IPIND: Intelligent Platform for Integrated Nanocarrier Design…",
@@ -860,7 +860,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_jimh-batch",
       "article_id": "jimh-batch",
       "title": "jimh-batch",
@@ -877,7 +877,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ESWA-D-26-47625",
       "article_id": "ESWA-D-26-47625",
       "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark",
@@ -894,7 +894,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_WRENG-8096",
       "article_id": "wreng-8096",
       "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
@@ -911,7 +911,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_IMU-D-26-01039",
       "article_id": "IMU-D-26-01039",
       "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
@@ -928,7 +928,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JOIM-D-26-01531",
       "article_id": "JOIM-D-26-01531",
       "title": "media-imagingqc",
@@ -945,7 +945,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CIBM-D-26-08575",
       "article_id": "CIBM-D-26-08575",
       "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification",
@@ -962,7 +962,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_omicsguard",
       "article_id": "omicsguard",
       "title": "OmicsGuard: A Multi-Omics Integration Framework…",
@@ -979,7 +979,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_SAFETY-D-26-05473",
       "article_id": "SAFETY-D-26-05473",
       "title": "Operational Flight-Delay Risk Classification on Full BTS On-Time Performance: Temporal, Carrier-Held-Out, and Cross-Season Validation with Daily Replay",
@@ -996,7 +996,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_pr-2026-011017",
       "article_id": "pr-2026-011017",
       "title": "outside scope",
@@ -1013,7 +1013,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JOIM-D-26-01530",
       "article_id": "JOIM-D-26-01530",
       "title": "pgx-jimh",
@@ -1030,7 +1030,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_PSEP-D-26-11513",
       "article_id": "PSEP-D-26-11513",
       "title": "Pipeline Incident Significance Screening on PHMSA Records without Outcome Leakage: Temporal, Leave-One-System-Out and Cross-System External Validation",
@@ -1047,7 +1047,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_hold_streamflow_multi_journal_conflict",
       "article_id": "streamflow-multi-journal-conflict",
       "title": "Potential duplicate submissions: Where Do Conformal Streamflow Forecast Intervals Fail?",
@@ -1064,7 +1064,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_CEJ-D-26-67548",
       "article_id": "CEJ-D-26-67548",
       "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
@@ -1081,7 +1081,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_cherd-reformer-monitoring",
       "article_id": "cherd-reformer-monitoring",
       "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
@@ -1098,7 +1098,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ENVSOFT-D-26-04512",
       "article_id": "ENVSOFT-D-26-04512",
       "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
@@ -1115,7 +1115,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_wreng-8084",
       "article_id": "wreng-8084",
       "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
@@ -1132,7 +1132,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_EGYR-D-26-05442",
       "article_id": "EGYR-D-26-05442",
       "title": "Previous-Year Hourly Electricity Forecasts the Next Year: Building-Wise Conformal Intervals on One Site of Building Data Genome Project 2",
@@ -1149,7 +1149,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_NETJOURNAL-D-26-02604",
       "article_id": "NETJOURNAL-D-26-02604",
       "title": "Reject",
@@ -1166,7 +1166,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ENB-D-26-10731",
       "article_id": "ENB-D-26-10731",
       "title": "Reject (prior HVAC attempt)",
@@ -1183,7 +1183,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JMGM-HQCA",
       "article_id": "JMGM-HQCA",
       "title": "Sent Back to Author (no MS number)",
@@ -1200,7 +1200,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JOCSCI-D-26-03942",
       "article_id": "JOCSCI-D-26-03942",
       "title": "Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows",
@@ -1217,7 +1217,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_COMPTC-D-26-03411",
       "article_id": "COMPTC-D-26-03411",
       "title": "StretchWatch: Loss of the Hartree–Fock Reference along Bond-Stretching Curves, with Relevance to Quantum Energy Materials",
@@ -1234,7 +1234,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_telecare-aiim",
       "article_id": "telecare-aiim",
       "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework…",
@@ -1251,7 +1251,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_SAFETY-D-26-05467",
       "article_id": "SAFETY-D-26-05467",
       "title": "What Share of Field Values Stated by a Language Model Match the NTSB Record? A Sample of Public Occurrence Narratives",
@@ -1268,7 +1268,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_GEOEN47720",
       "article_id": "GEOEN47720",
       "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on the Petrobras 3W Dataset",
@@ -1285,7 +1285,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_WRENG-8097",
       "article_id": "wreng-8097",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
@@ -1302,7 +1302,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_adwr-streamflow",
       "article_id": "adwr-streamflow",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
@@ -1319,7 +1319,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_ADWR-D-26-02170",
       "article_id": "ADWR-D-26-02170",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
@@ -1336,7 +1336,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_JGGC-D-26-01308",
       "article_id": "JGGC-D-26-01308",
       "title": "withdraw emailed, not confirmed",
@@ -1353,7 +1353,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_IMU-D-26-01040",
       "article_id": "IMU-D-26-01040",
       "title": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
@@ -1370,7 +1370,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_damops",
       "article_id": "damops",
       "title": "Would an Inflow Forecast Have Changed Reservoir Releases? Retrospective ResOpsUS Simulation with Conformal Intervals",
@@ -1387,58 +1387,7 @@
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     },
     {
-      "record_type": "correction_task",
-      "record_id": "art_corr_hydrology-4687792",
-      "article_id": "hydrology-4687792",
-      "title": "[Hydrology] Declined for Publication",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Journal of Hydrology (active)",
-      "registration_id": "HYDROLOGY-4687792",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not resubmit; monitor JoH",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_machines-4711156",
-      "article_id": "machines-4711156",
-      "title": "[Machines] Declined for Publication",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Measurement (active)",
-      "registration_id": "MACHINES-4711156",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not resubmit; monitor Measurement",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_persian-discharge-jbi",
-      "article_id": "persian-discharge-jbi",
-      "title": "A Lightweight Clinical NLP Pipeline for Persian-Language Discharge Summaries…",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Computer Methods and Programs in Biomedicine",
-      "registration_id": "CMPB-D-26-10836",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
+      "record_type": "open_correction_task",
       "record_id": "art_corr_barekat-crmethods",
       "article_id": "barekat-crmethods",
       "title": "barekat-Genomics: An Integrated Genomic and Pharmacogenomic Analysis Platform…",
@@ -1451,465 +1400,6 @@
       "registration_id": "",
       "required_action": "already_submitted_do_not_resubmit",
       "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_hydroguard-hydraulic-diagnosis",
-      "article_id": "hydroguard-hydraulic-diagnosis",
-      "title": "Certified Diagnosis Sets with an Out-of-Envelope Alarm for Hydraulic Condition Monitoring",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Measurement",
-      "registration_id": "HYDROGUARD-HYDRAULIC-DIAGNOSIS",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not resubmit",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_tumour-conformal-advei",
-      "article_id": "tumour-conformal-advei",
-      "title": "Class-Conditional Conformal Sets Can Hide Unseen Tumour Types…",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Briefings in Bioinformatics",
-      "registration_id": "BIB-26-3308",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_gridguard",
-      "article_id": "gridguard",
-      "title": "Class-Conditional Reliability of Conformal Abstention for Power-Grid Stability Screening under Covariate Shift",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "IEEE Access",
-      "registration_id": "EPSR-D-26-12747",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_EGY-D-26-30588",
-      "article_id": "EGY-D-26-30588",
-      "title": "Conformal Short-Term Load Forecasting on Open Power System Data: Germany Temporal Replay with Austria and Netherlands External Zero-Shot Checks",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-24",
-      "journal": "Energy",
-      "registration_id": "EGY-D-26-30588",
-      "required_action": "تکمیل ثبت / ارسال مجدد",
-      "existing_gap": "Rejected as not suitable for publication after editorial evaluation; decision email does not provide a specific reviewer reason.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_APEN-D-26-31176",
-      "article_id": "APEN-D-26-31176",
-      "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Energy-Systems Study",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Gas Science and Engineering (JGSE-D-26-02603)",
-      "registration_id": "APEN-D-26-31176",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Decline APEN transfers only",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_gas-offtake",
-      "article_id": "gas-offtake",
-      "title": "Day-Ahead Gas Distribution Offtake Forecasts, Balancing Margins, and Weather-Information Limits: An Open-Data Study on Three European Zones",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Gas Science and Engineering",
-      "registration_id": "JGSE-D-26-02603",
-      "required_action": "تکمیل ثبت / ارسال مجدد",
-      "existing_gap": "Elsevier transfer invitation following rejection by Gas Science and Engineering; invitation explicitly says transfer is optional and will not complete without author action. The decision reason is not yet confirmed from the editor letter.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ADVEI-D-26-13970",
-      "article_id": "ADVEI-D-26-13970",
-      "title": "Decision AEI GridGuard",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "IEEE Access",
-      "registration_id": "ADVEI-D-26-13970",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ENGEOS-D-26-00436",
-      "article_id": "ENGEOS-D-26-00436",
-      "title": "Decision Energy Geoscience rejected",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Computers and Geosciences (active)",
-      "registration_id": "ENGEOS-D-26-00436",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not open second PG track while CAGEO active",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_97649",
-      "article_id": "97649",
-      "title": "Decision Letter of [97649] From JIMH",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Journal of Biomedical Informatics",
-      "registration_id": "97649",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_97653",
-      "article_id": "97653",
-      "title": "Decision Letter of [97653] From JIMH",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "International Journal of Medical Informatics",
-      "registration_id": "97653",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_97690",
-      "article_id": "97690",
-      "title": "Decision Letter of [97690] From JIMH",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "International Journal of Infectious Diseases",
-      "registration_id": "97690",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12 · Gmail: IJID received; manuscript number pending",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ai-4753624",
-      "article_id": "ai-4753624",
-      "title": "Declined for Publication",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy Reports `EGYR-D-26-05441`",
-      "registration_id": "AI-4753624",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "None for resubmit",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_hydrogate-streamflow-gating",
-      "article_id": "hydrogate-streamflow-gating",
-      "title": "Does Hydrograph-State Gating Improve Seven-Day Streamflow Forecasts?",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Journal of Hydrology `HYDROL90703`",
-      "registration_id": "HYDROGATE-STREAMFLOW-GATING",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Same as ADWR row",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_AIIM-D-26-08565",
-      "article_id": "AIIM-D-26-08565",
-      "title": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-24",
-      "journal": "Artificial Intelligence in Medicine",
-      "registration_id": "AIIM-D-26-08565",
-      "required_action": "تکمیل ثبت / ارسال مجدد",
-      "existing_gap": "Editor-in-Chief says the manuscript is not suitable for publication and rejects it; the retrieved decision contains no specific technical or reviewer diagnosis.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_GEOEN47559",
-      "article_id": "GEOEN47559",
-      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy Reports `EGYR-D-26-05440`",
-      "registration_id": "GEOEN47559",
-      "required_action": "انتقال انجام شد؛ پیگیری فقط در شناسه ارسال جدید",
-      "existing_gap": "Editor explicitly declined the original submission because the journal's scope had changed following its rebranding from Journal of Petroleum Science and Engineering to Geoenergy Science and Engineering. No technical or scientific defect was stated in the retrieved decision letter.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ENB-D-26-10504",
-      "article_id": "ENB-D-26-10504",
-      "title": "Gmail decision = rejected (ENB-D-26-10504)",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy Reports (active EGYR-D-26-05442)",
-      "registration_id": "ENB-D-26-10504",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not resubmit ENB/JoBE",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_BAE-D-26-11187",
-      "article_id": "BAE-D-26-11187",
-      "title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Building and Environment",
-      "registration_id": "BAE-D-26-11187",
-      "required_action": "تکمیل ثبت / ارسال مجدد",
-      "existing_gap": "Editor recommended alternative journal(s); Elsevier transfer offer names Energy & Buildings. No explicit technical rejection reason in the letter.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ANUCENE-D-26-02277",
-      "article_id": "ANUCENE-D-26-02277",
-      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-24",
-      "journal": "Annals of Nuclear Energy",
-      "registration_id": "ANUCENE-D-26-02277",
-      "required_action": "تکمیل ثبت / ارسال مجدد",
-      "existing_gap": "Rejected as not suitable for publication; no specific editorial/reviewer reason appears in the decision. Elsevier transfer reminder is separate.",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_amiajnl-2026-021633",
-      "article_id": "amiajnl-2026-021633",
-      "title": "JAMIA",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "JAMIA",
-      "registration_id": "AMIAJNL-2026-021633",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Do not second-submit; wait for decision/Sent Back",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_EGY-D-26-28952",
-      "article_id": "EGY-D-26-28952",
-      "title": "Out of Scope due to rebranding / Energy decision",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Gas Science and Engineering (active)",
-      "registration_id": "EGY-D-26-28952",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Decline APEN transfers (user)",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_mrna-delivery-advei",
-      "article_id": "mrna-delivery-advei",
-      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Journal of Controlled Release",
-      "registration_id": "COREL-D-26-07813",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_IJEPES-LoadRecal",
-      "article_id": "IJEPES-LoadRecal",
-      "title": "Sent Back to Author (no MS number)",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy & Buildings (ENB-D-26-10856)",
-      "registration_id": "IJEPES-LOADRECAL",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "User abandon/remove IJEPES Sent Back",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_JFUE-D-26-16198",
-      "article_id": "JFUE-D-26-16198",
-      "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Fuel (active)",
-      "registration_id": "JFUE-D-26-16198",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "User delete Incomplete duplicate",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ilift-3w-geoen",
-      "article_id": "ilift-3w-geoen",
-      "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Journal of Petroleum Science and Engineering",
-      "registration_id": "GEOEN47914",
-      "required_action": "already_submitted_do_not_resubmit",
-      "existing_gap": "ثبت توسط کاربر 2026-12-12",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_APEN-D-26-30105_APEN-D-26-30617",
-      "article_id": "APEN-D-26-30105 · APEN-D-26-30617",
-      "title": "Which Recalibration Keeps Day-Ahead Load Prediction Intervals Reliable?",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy & Buildings (ENB-D-26-10856)",
-      "registration_id": "APEN-D-26-30105 · APEN-D-26-30617",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Abandon IJEPES if still open",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_ENB-D-26-10856",
-      "article_id": "ENB-D-26-10856",
-      "title": "With Editor LoadRecal",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy & Buildings",
-      "registration_id": "ENB-D-26-10856",
-      "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "existing_gap": "تکمیل Sent Back / اصلاح و ارسال مجدد · مقصد: Energy & Buildings",
-      "gate_outcome": "NOT_ASSESSED",
-      "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
-    },
-    {
-      "record_type": "correction_task",
-      "record_id": "art_corr_APEN-D-26-30105",
-      "article_id": "APEN-D-26-30105",
-      "title": "Your submission to Applied Energy / Decision",
-      "original_performer": "Mohammad Parsa Sohrabi",
-      "assignee": "AI agent (Cursor)",
-      "status": "بسته",
-      "status_en": "done",
-      "due": "2026-12-19",
-      "journal": "Energy & Buildings (ENB-D-26-10856)",
-      "registration_id": "APEN-D-26-30105",
-      "required_action": "پایش پورتال / بدون اقدام اصلاحی",
-      "existing_gap": "Same as LoadRecal",
       "gate_outcome": "NOT_ASSESSED",
       "gate_note": "Quality review not yet performed; original performer, task status and editorial evidence preserved."
     }
