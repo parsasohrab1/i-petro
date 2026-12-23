@@ -812,9 +812,13 @@ function renderBanners(){
   if(auto){
     const c=auto.coverage||{}, a=c.articles||{}, sch=c.scholarships||{}, ir=c.iran_projects||{}, intl=c.international_projects||{}, ev=c.events||{}, comp=c.competitions||{};
     const stamp=auto.generated_at?new Date(auto.generated_at).toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}):"زمان نامشخص";
-    const stale=!!(a.stale || auto.overall==="unavailable");
+    const generatedAt=auto.generated_at?Date.parse(auto.generated_at):NaN;
+    const snapshotAgeHours=Number.isFinite(generatedAt)?Math.max(0,(Date.now()-generatedAt)/3600000):Infinity;
+    const unavailable=auto.overall==="unavailable";
+    const stale=!!(a.stale || unavailable || snapshotAgeHours>36);
+    const healthy=(auto.overall==="healthy" || auto.overall==="ok")&&!stale;
     const cls=stale?"banner bad":"banner";
-    const state=auto.overall==="healthy"&&!stale?"سالم":stale?"گزارش در دسترس نیست":"نیازمند بازبینی داده‌ها";
+    const state=healthy?"سالم":stale?"گزارش سلامت در دسترس نیست یا قدیمی است":"نیازمند بازبینی داده‌ها";
     const stats=[
       ["تسک باز",((auto.tasks||{}).open??"—")],
       ["مقاله",a.records??"—"],
@@ -822,7 +826,8 @@ function renderBanners(){
       ["فرصت داخلی فعال",ir.active??"—"],
       ["فرصت بین‌المللی فعال",intl.active??"—"],
       ["رویداد فعال",ev.active??"—"],
-      ["مسابقه فعال",comp.active??"—"]
+      ["مسابقه فعال",comp.active??"—"],
+      ["سن گزارش (ساعت)",Number.isFinite(snapshotAgeHours)?Math.round(snapshotAgeHours*10)/10:"—"]
     ];
     out.unshift(`<section class="${cls}" aria-label="سلامت اتوماسیون i-Petro"><div class="row" style="justify-content:space-between"><b>سلامت اتوماسیون i-Petro · ${state}</b><span class="meta">آخرین گزارش: ${esc(stamp)}</span></div><div class="row" style="gap:6px;margin-top:7px;flex-wrap:wrap">${stats.map(([k,v])=>`<span class="chip"><b>${esc(typeof v==="number"?faNum(v):v)}</b> ${esc(k)}</span>`).join("")}</div><div class="meta" style="margin-top:6px">این اعداد از داده‌های ثبت‌شده در مخزن استخراج شده‌اند؛ به‌تنهایی به معنی خزیدن زنده و تأیید همه منابع خارجی نیستند. ${a.stale?"هشدار: گزارش مقالات قدیمی است.":""} ${(ir.active??0)===0?"فرصت داخلی فعالی در داده فعلی ثبت نشده است.":""}</div></section>`);
   }
