@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T05:45:21+00:00",
+  "timezone": "UTC",
+  "overall": "ok",
+  "tasks": {
+    "total": 191,
+    "open": 157,
+    "by_tab": {
+      "مقالات": 131,
+      "بورسیه": 26
+    },
+    "by_owner": {
+      "parsasohrab1": 131,
+      "Parsel-Official": 26
+    }
+  },
+  "coverage": {
+    "articles": {
+      "records": 189,
+      "worklist_open": 0,
+      "report_updated": "2026-12-23T05:44+00:00",
+      "report_age_hours": 0.0,
+      "tracker_run_at": "2026-12-23T05:44:42+00:00",
+      "tracker_age_hours": 0.0,
+      "stale": false
+    },
+    "scholarships": {
+      "records": 99,
+      "due_30d": 15,
+      "expired": 36
+    },
+    "iran_projects": {
+      "active": 0,
+      "expired": 135
+    },
+    "international_projects": {
+      "active": 18
+    },
+    "events": {
+      "active": 43,
+      "expired": 13
+    },
+    "competitions": {
+      "active": 13,
+      "expired": 6
+    },
+    "investors": {
+      "active": 74
+    },
+    "web_design_seo": {
+      "active": 8
+    }
+  },
+  "notes": [
+    "Counts are derived from repository seed/data files; they do not prove external websites or portals were freshly crawled.",
+    "Raw article report and private application details are intentionally excluded from this public snapshot."
+  ]
+}
