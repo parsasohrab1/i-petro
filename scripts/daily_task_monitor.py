@@ -170,7 +170,11 @@ def collect_report():
     international_all = [x for x in tender_rows if x.get("market", "international") == "international"]
     domestic = [x for x in domestic_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
     international = [x for x in international_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
-    tenders_expired = sum(1 for x in tender_rows if x.get("status") == "expired" or not record_is_current(x, "deadline"))
+    tenders_expired = sum(
+        1 for x in tender_rows
+        if str(x.get("status", "new")).lower() not in CLOSED_TASK_STATES
+        and (str(x.get("status", "")).lower() == "expired" or not record_is_current(x, "deadline"))
+    )
 
     papers = load_json(ROOT / "papers_seed.json", [])
     if isinstance(papers, dict):
@@ -189,13 +193,21 @@ def collect_report():
     events = load_json(ROOT / "data" / "events.json", {}).get("events", {})
     event_rows = dict_values(events)
     active_events = [x for x in event_rows if x.get("status", "new") not in CLOSED_TASK_STATES and record_is_current(x, "end", "deadline", "start")]
-    events_expired = sum(1 for x in event_rows if not record_is_current(x, "end", "deadline", "start"))
+    events_expired = sum(
+        1 for x in event_rows
+        if str(x.get("status", "new")).lower() not in CLOSED_TASK_STATES
+        and not record_is_current(x, "end", "deadline", "start")
+    )
     ai_comps = load_json(ROOT / "data" / "ai_competitions_seed.json", {}).get("competitions", [])
     patent_payload = load_json(ROOT / "data" / "patent_competitions_seed.json", [])
     patent_comps = patent_payload.get("competitions", []) if isinstance(patent_payload, dict) else patent_payload
     all_comps = ai_comps + patent_comps
     open_comps = [x for x in all_comps if x.get("status") in {"open", "upcoming", "rolling"} and record_is_current(x, "deadline", "end")]
-    competitions_expired = sum(1 for x in all_comps if not record_is_current(x, "deadline", "end"))
+    competitions_expired = sum(
+        1 for x in all_comps
+        if str(x.get("status", "")).lower() in {"open", "upcoming", "rolling"}
+        and not record_is_current(x, "deadline", "end")
+    )
 
     investors = load_json(ROOT / "data" / "investors.json", {}).get("investors", {})
     investor_rows = dict_values(investors)
@@ -224,14 +236,15 @@ def collect_report():
         "by_owner": dict(by_owner), "by_tab": dict(by_tab),
         "due_by_owner": dict(due_by_owner), "overdue_by_owner": dict(overdue_by_owner),
         "owner_escalations": owner_escalations,
-        "domestic_projects": len(domestic), "international_projects": len(international),
+        "tenders_total": len(tender_rows), "domestic_projects": len(domestic), "international_projects": len(international),
         "tenders_expired": tenders_expired,
         "papers_total": len(papers), "papers_status": dict(paper_status),
-        "scholarships_total": len(scholarships), "scholarships_due_30d": len(scholarship_due),
+        "scholarships_total": len(scholarships), "scholarships_active": len(scholarships) - scholarships_expired, "scholarships_due_30d": len(scholarship_due),
         "scholarships_expired": scholarships_expired,
-        "events_active": len(active_events), "events_expired": events_expired,
-        "competitions_active": len(open_comps), "competitions_expired": competitions_expired,
-        "investors_active": len(active_investors), "web_leads_active": len(active_leads),
+        "events_total": len(event_rows), "events_active": len(active_events), "events_expired": events_expired,
+        "competitions_total": len(all_comps), "competitions_active": len(open_comps), "competitions_expired": competitions_expired,
+        "investors_total": len(investor_rows), "investors_active": len(active_investors),
+        "web_leads_total": len(lead_rows), "web_leads_active": len(active_leads),
         "articles_worklist_open": article_open,
         "article_report_updated": article_updated,
         "article_report_age_hours": article_report_age,
@@ -325,13 +338,13 @@ def write_automation_status(report):
         },
         "coverage": {
             "articles": {"records": report["papers_total"], "worklist_open": report["articles_worklist_open"], "report_updated": report["article_report_updated"], "report_age_hours": report["article_report_age_hours"], "tracker_run_at": report["article_tracker_run_at"], "tracker_age_hours": report["article_tracker_age_hours"], "stale": report["article_report_stale"]},
-            "scholarships": {"records": report["scholarships_total"], "due_30d": report["scholarships_due_30d"], "expired": report["scholarships_expired"]},
-            "iran_projects": {"active": report["domestic_projects"], "expired": report["tenders_expired"]},
+            "scholarships": {"records": report["scholarships_total"], "active_or_rolling": report["scholarships_active"], "due_30d": report["scholarships_due_30d"], "expired": report["scholarships_expired"]},
+            "iran_projects": {"records": report["tenders_total"], "active": report["domestic_projects"], "expired_or_overdue": report["tenders_expired"]},
             "international_projects": {"active": report["international_projects"]},
-            "events": {"active": report["events_active"], "expired": report["events_expired"]},
-            "competitions": {"active": report["competitions_active"], "expired": report["competitions_expired"]},
-            "investors": {"active": report["investors_active"]},
-            "web_design_seo": {"active": report["web_leads_active"]},
+            "events": {"records": report["events_total"], "active": report["events_active"], "expired_or_ended": report["events_expired"]},
+            "competitions": {"records": report["competitions_total"], "active": report["competitions_active"], "expired_or_closed_deadline": report["competitions_expired"]},
+            "investors": {"records": report["investors_total"], "active": report["investors_active"]},
+            "web_design_seo": {"records": report["web_leads_total"], "active": report["web_leads_active"]},
         },
         "notes": [
             "Counts are derived from repository seed/data files; they do not prove external websites or portals were freshly crawled.",
@@ -368,10 +381,10 @@ def render_comment(report):
         "### پایش همه تب‌ها",
         f"- ثبت/ارسال مقاله: {report['papers_total']} رکورد مقاله؛ {report['articles_worklist_open']} مورد باز در worklist",
         f"- آخرین اجرای ردیاب مقالات: {report['article_tracker_run_at'] or 'ثبت‌نشده'}؛ آخرین داده گزارش: {report['article_report_updated'] or 'بدون تاریخ'} — " + ("هشدار: قدیمی/ناموجود" if report["article_report_stale"] else f"{report['article_tracker_age_hours']} ساعت از اجرا"),
-        f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده؛ {report['scholarships_expired']} منقضی",
+        f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_active']} فعال/بدون مهلت منقضی؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده؛ {report['scholarships_expired']} منقضی",
         f"- پروژه‌های ایرانی: {report['domestic_projects']} فرصت فعال؛ {report['tenders_expired']} منقضی",
         f"- پروژه‌های بین‌المللی: {report['international_projects']} فرصت فعال",
-        f"- رویدادها: {report['events_active']} مورد فعال؛ {report['events_expired']} منقضی؛ مسابقات/هکاتون‌ها: {report['competitions_active']} فراخوان فعال/آتی",
+        f"- رویدادها: {report['events_active']} از {report['events_total']} فعال؛ {report['events_expired']} پایان‌یافته؛ مسابقات/هکاتون‌ها: {report['competitions_active']} از {report['competitions_total']} فعال/آتی",
         f"- سرمایه‌گذاران/شتاب‌دهنده‌ها: {report['investors_active']} رکورد فعال",
         f"- طراحی سایت و SEO: {report['web_leads_active']} سرنخ فعال",
         "",
