@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:44:18.756006+00:00",
+  "generated_at": "2026-12-23T19:46:21.577367+00:00",
   "report_type": "read_only_docx_structural_inventory_not_scientific_audit",
   "source_registry": "data/articles_export/article_registry.json",
   "registered_manuscript_count": 21,
@@ -407,8 +407,11 @@
         "• Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R.J. and Wasserman, L. (2018) Distribution-free predictive inference for regression. Journal of the American Statistical Association, 113(523), 1094–1111.",
         "• Netzeva, T.I. et al. (2005) Current status of methods for defining the applicability domain of (quantitative) structure–activity relationships. Alternatives to Laboratory Animals, 33(2), 155–173.",
         "• Rogers, D. and Hahn, M. (2010) Extended-connectivity fingerprints. Journal of Chemical Information and Modeling, 50(5), 742–754.",
-        "• Sheridan, R.P., Feuston, B.P., Maiorov, V.N. and Kearsley, S.K. (2004) Similarity to molecules in the training set is a good discriminator for prediction accuracy in QSAR. Journal of Chemical Information and Computer Sciences, 44(6), 1912–1928."
-      ]
+        "• Sheridan, R.P., Feuston, B.P., Maiorov, V.N. and Kearsley, S.K. (2004) Similarity to molecules in the training set is a good discriminator for prediction accuracy in QSAR. Journal of Chemical Information and Computer Sciences, 44(6), 1912–1928.",
+        "• Sydow, D. et al. (2019) TeachOpenCADD: a teaching platform for computer-aided drug design using open source packages and data. Journal of Cheminformatics, 11, 29.",
+        "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_eg",
@@ -966,8 +969,11 @@
         "• Gibbs, I. and Candès, E. (2021) Adaptive conformal inference under distribution shift. Advances in Neural Information Processing Systems 34.",
         "• Hall, B. (2016) Facies classification using machine learning. The Leading Edge, 35(10), 906–909.",
         "• Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R.J. and Wasserman, L. (2018) Distribution-free predictive inference for regression. Journal of the American Statistical Association, 113(523), 1094–1111.",
-        "• Tibshirani, R.J., Barber, R.F., Candès, E.J. and Ramdas, A. (2019) Conformal prediction under covariate shift. Advances in Neural Information Processing Systems 32."
-      ]
+        "• Tibshirani, R.J., Barber, R.F., Candès, E.J. and Ramdas, A. (2019) Conformal prediction under covariate shift. Advances in Neural Information Processing Systems 32.",
+        "• Viterbi, A.J. (1967) Error bounds for convolutional codes and an asymptotically optimum decoding algorithm. IEEE Transactions on Information Theory, 13(2), 260–269.",
+        "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_qip",
@@ -1268,7 +1274,8 @@
         "• Peruzzo, A. et al. (2014) A variational eigenvalue solver on a photonic quantum processor. Nature Communications, 5, 4213.",
         "• Sun, Q. et al. (2018) PySCF: the Python-based simulations of chemistry framework. WIREs Computational Molecular Science, 8, e1340.",
         "• Wecker, D., Hastings, M.B. and Troyer, M. (2015) Progress towards practical quantum variational algorithms. Physical Review A, 92, 042303."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_icmhi",
@@ -1634,7 +1641,8 @@
         "• Sheridan, R.P., Feuston, B.P., Maiorov, V.N. and Kearsley, S.K. (2004) Similarity to molecules in the training set is a good discriminator for prediction accuracy in QSAR. Journal of Chemical Information and Computer Sciences, 44(6), 1912–1928.",
         "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer.",
         "• Xu, Y. et al. (2024) AGILE platform: a deep learning powered approach to accelerate LNP development for mRNA delivery. Nature Communications, 15, 6305."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_isie",
@@ -1977,8 +1985,10 @@
         "• Robertson, T., Wright, F.T. and Dykstra, R.L. (1988) Order Restricted Statistical Inference. Wiley.",
         "• Saxena, A., Goebel, K., Simon, D. and Eklund, N. (2008) Damage propagation modeling for aircraft engine run-to-failure simulation. Proceedings of the International Conference on Prognostics and Health Management.",
         "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer.",
-        "• Zio, E. (2022) Prognostics and Health Management (PHM): where are we and where do we (need to) go in theory and practice. Reliability Engineering & System Safety, 218, 108119."
-      ]
+        "• Zio, E. (2022) Prognostics and Health Management (PHM): where are we and where do we (need to) go in theory and practice. Reliability Engineering & System Safety, 218, 108119.",
+        "• bhavjeetsinghh. ims-bearing-label-free-early-warning (feature tables extracted from the IMS data; MIT licence). GitHub repository."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_hydro",
@@ -2250,7 +2260,8 @@
         "• Kratzert, F., Klotz, D., Brenner, C., Schulz, K. and Herrnegger, M. (2018) Rainfall–runoff modelling using long short-term memory (LSTM) networks. Hydrology and Earth System Sciences, 22, 6005–6022.",
         "• Nash, J.E. and Sutcliffe, J.V. (1970) River flow forecasting through conceptual models part I – a discussion of principles. Journal of Hydrology, 10(3), 282–290.",
         "• U.S. Geological Survey. National Water Information System (NWIS), daily values. https://waterdata.usgs.gov/nwis"
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_iai",
@@ -2577,7 +2588,8 @@
         "• Dubois, M.K., Bohling, G.C. and Chakrabarti, S. (2007) Comparison of four approaches to a rock facies classification problem. Computers & Geosciences, 33(5), 599–617.",
         "• Killick, R., Fearnhead, P. and Eckley, I.A. (2012) Optimal detection of changepoints with a linear computational cost. Journal of the American Statistical Association, 107(500), 1590–1598.",
         "• Truong, C., Oudre, L. and Vayatis, N. (2020) Selective review of offline change point detection methods. Signal Processing, 167, 107299."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_iqicsa",
@@ -2944,7 +2956,8 @@
         "• Thurner, L. et al. (2018) pandapower: an open-source Python tool for convenient modeling, analysis, and optimization of electric power systems. IEEE Transactions on Power Systems, 33(6), 6510–6521.",
         "• Zhou, L., Wang, S.-T., Choi, S., Pichler, H. and Lukin, M.D. (2020) Quantum approximate optimization algorithm: performance, mechanism, and implementation on near-term devices. Physical Review X, 10, 021067.",
         "• Zimmerman, R.D., Murillo-Sánchez, C.E. and Thomas, R.J. (2011) MATPOWER: steady-state operations, planning, and analysis tools for power systems research and education. IEEE Transactions on Power Systems, 26(1), 12–19."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_mimar",
@@ -3455,8 +3468,11 @@
         "Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R.J. and Wasserman, L. (2018) Distribution-free predictive inference for regression. Journal of the American Statistical Association, 113(523), 1094–1111.",
         "Si, M., Tarnoczi, T.J., Wiens, B.M. and Du, K. (2019) Development of predictive emissions monitoring system using open source machine learning library – Keras: a case study on a cogeneration unit. IEEE Access, 7, 113463–113475.",
         "Tibshirani, R.J., Barber, R.F., Candès, E.J. and Ramdas, A. (2019) Conformal prediction under covariate shift. Advances in Neural Information Processing Systems 32.",
-        "Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
-      ]
+        "Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer.",
+        "Xu, C. and Xie, Y. (2021) Conformal prediction interval for dynamic time-series. Proceedings of the 38th International Conference on Machine Learning, PMLR 139, 11559–11569.",
+        "Zaffran, M., Féron, O., Goude, Y., Josse, J. and Dieuleveut, A. (2022) Adaptive conformal predictions for time series. Proceedings of the 39th International Conference on Machine Learning, PMLR 162, 25834–25866."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_jimg",
@@ -3693,7 +3709,8 @@
         "• Popejoy, A.B. and Fullerton, S.M. (2016) Genomics is failing on diversity. Nature, 538, 161–164.",
         "• Relling, M.V. and Klein, T.E. (2011) CPIC: Clinical Pharmacogenetics Implementation Consortium of the Pharmacogenomics Research Network. Clinical Pharmacology & Therapeutics, 89(3), 464–467.",
         "• The 1000 Genomes Project Consortium, Auton, A. et al. (2015) A global reference for human genetic variation. Nature, 526, 68–74."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_icqe",
@@ -4013,7 +4030,8 @@
         "• Raghavachari, K., Trucks, G.W., Pople, J.A. and Head-Gordon, M. (1989) A fifth-order perturbation comparison of electron correlation theories. Chemical Physics Letters, 157(6), 479–483.",
         "• Sun, Q. et al. (2018) PySCF: the Python-based simulations of chemistry framework. WIREs Computational Molecular Science, 8, e1340.",
         "• Tilly, J. et al. (2022) The variational quantum eigensolver: a review of methods and best practices. Physics Reports, 986, 1–128."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_cmi",
@@ -4325,8 +4343,12 @@
         "• Samek, W., Binder, A., Montavon, G., Lapuschkin, S. and Müller, K.-R. (2017) Evaluating the visualization of what a deep neural network has learned. IEEE Transactions on Neural Networks and Learning Systems, 28(11), 2660–2673.",
         "• Selvaraju, R.R. et al. (2017) Grad-CAM: visual explanations from deep networks via gradient-based localization. Proceedings of ICCV, 618–626.",
         "• Shrikumar, A., Greenside, P., Shcherbina, A. and Kundaje, A. (2016) Not just a black box: learning important features through propagating activation differences. arXiv:1605.01713.",
-        "• Simonyan, K., Vedaldi, A. and Zisserman, A. (2014) Deep inside convolutional networks: visualising image classification models and saliency maps. ICLR Workshop."
-      ]
+        "• Simonyan, K., Vedaldi, A. and Zisserman, A. (2014) Deep inside convolutional networks: visualising image classification models and saliency maps. ICLR Workshop.",
+        "• Yang, J., Shi, R., Wei, D. et al. (2023) MedMNIST v2: a large-scale lightweight benchmark for 2D and 3D biomedical image classification. Scientific Data, 10, 41.",
+        "• Zech, J.R. et al. (2018) Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. PLOS Medicine, 15(11), e1002683.",
+        "• Zeiler, M.D. and Fergus, R. (2014) Visualizing and understanding convolutional networks. Proceedings of ECCV, 818–833."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_front_nuc",
@@ -4625,7 +4647,8 @@
         "• Hendrycks, D. and Gimpel, K. (2017) A baseline for detecting misclassified and out-of-distribution examples in neural networks. Proceedings of ICLR.",
         "• Qi, B. et al. (2022) An open time-series simulated dataset covering various accidents for nuclear power plants. Scientific Data, 9, 766.",
         "• Scheirer, W.J., de Rezende Rocha, A., Sapkota, A. and Boult, T.E. (2013) Toward open set recognition. IEEE Transactions on Pattern Analysis and Machine Intelligence, 35(7), 1757–1772."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_jpse",
@@ -4950,8 +4973,10 @@
         "• Hyndman, R.J. and Athanasopoulos, G. (2021) Forecasting: Principles and Practice, 3rd edition. OTexts.",
         "• Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R.J. and Wasserman, L. (2018) Distribution-free predictive inference for regression. Journal of the American Statistical Association, 113(523), 1094–1111.",
         "• Tibshirani, R.J., Barber, R.F., Candès, E.J. and Ramdas, A. (2019) Conformal prediction under covariate shift. Advances in Neural Information Processing Systems 32.",
-        "• U.S. Energy Information Administration. Weekly Petroleum Status Report: crude oil stocks excluding the Strategic Petroleum Reserve (series WCESTUS1). https://www.eia.gov/petroleum/supply/weekly/"
-      ]
+        "• U.S. Energy Information Administration. Weekly Petroleum Status Report: crude oil stocks excluding the Strategic Petroleum Reserve (series WCESTUS1). https://www.eia.gov/petroleum/supply/weekly/",
+        "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_mie",
@@ -5328,7 +5353,8 @@
         "• Platt, J.C. (1999) Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In: Advances in Large Margin Classifiers, MIT Press, 61–74.",
         "• Strack, B. et al. (2014) Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. BioMed Research International, 2014, 781670.",
         "• Zadrozny, B. and Elkan, C. (2002) Transforming classifier scores into accurate multiclass probability estimates. Proceedings of KDD, 694–699."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_npj",
@@ -5625,7 +5651,8 @@
         "• Roberts, D.R. et al. (2017) Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913–929.",
         "• Saeb, S., Lonini, L., Jayaraman, A., Mohr, D.C. and Kording, K.P. (2017) The need to approximate the use-case in clinical machine learning. GigaScience, 6(5), gix019.",
         "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "s_pet",
@@ -6014,7 +6041,8 @@
         "• Tibshirani, R.J., Barber, R.F., Candès, E.J. and Ramdas, A. (2019) Conformal prediction under covariate shift. Advances in Neural Information Processing Systems 32.",
         "• Vargas, R.E.V., Munaro, C.J., Ciarelli, P.M., Medeiros, A.G., do Amaral, B.G. and Barrionuevo, D.C. (2019) A realistic and public dataset with rare undesirable real events in oil wells. Journal of Petroleum Science and Engineering, 181, 106223.",
         "• Vovk, V., Gammerman, A. and Shafer, G. (2005) Algorithmic Learning in a Random World. Springer."
-      ]
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "applied_energy_elsevier",
@@ -6352,10 +6380,15 @@
         "https://www.ipcc-nggip.iges.or.jp"
       ],
       "author_year_citation_pattern_count": 0,
-      "reference_entry_candidate_count": 1,
+      "reference_entry_candidate_count": 5,
       "reference_entry_samples_unverified": [
-        "[1] IEA, Energy Technology Perspectives 2020. https://www.iea.org\n[2] IPCC, 2006 Guidelines for GHG Inventories Vol. 2. https://www.ipcc-nggip.iges.or.jp\n[3] GHG Protocol Corporate Standard. https://ghgprotocol.org\n[4] Huang et al., ELM theory, Neurocomputing 70:489-501, 2006.\n[5] Hochreiter & Schmidhuber, LSTM, Neural Computation 9(8):1735-1780, 1997."
-      ]
+        "[1] IEA, Energy Technology Perspectives 2020. https://www.iea.org",
+        "[2] IPCC, 2006 Guidelines for GHG Inventories Vol. 2. https://www.ipcc-nggip.iges.or.jp",
+        "[3] GHG Protocol Corporate Standard. https://ghgprotocol.org",
+        "[4] Huang et al., ELM theory, Neurocomputing 70:489-501, 2006.",
+        "[5] Hochreiter & Schmidhuber, LSTM, Neural Computation 9(8):1735-1780, 1997."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "intellisys_2027_ml",
@@ -6654,10 +6687,13 @@
         "https://www.st.com/stm32h7"
       ],
       "author_year_citation_pattern_count": 0,
-      "reference_entry_candidate_count": 1,
+      "reference_entry_candidate_count": 3,
       "reference_entry_samples_unverified": [
-        "[1] Beard & McLain, Small Unmanned Aircraft: Theory and Practice. Princeton, 2012.\n[2] Hwang & Yoon, Multiple Attribute Decision Making. Springer, 1981.\n[3] STMicroelectronics, STM32H7 Series Datasheet. https://www.st.com/stm32h7"
-      ]
+        "[1] Beard & McLain, Small Unmanned Aircraft: Theory and Practice. Princeton, 2012.",
+        "[2] Hwang & Yoon, Multiple Attribute Decision Making. Springer, 1981.",
+        "[3] STMicroelectronics, STM32H7 Series Datasheet. https://www.st.com/stm32h7"
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "global_energy_show_2027",
@@ -6929,10 +6965,13 @@
       "doi_candidates_unverified": [],
       "url_candidates_unverified": [],
       "author_year_citation_pattern_count": 0,
-      "reference_entry_candidate_count": 1,
+      "reference_entry_candidate_count": 3,
       "reference_entry_samples_unverified": [
-        "[1] Lake et al., Fundamentals of Enhanced Oil Recovery. SPE, 2014.\n[2] CMG, Computer Modelling Group simulator documentation.\n[3] SPE Reservoir Evaluation & Engineering Journal (various EOR case studies)."
-      ]
+        "[1] Lake et al., Fundamentals of Enhanced Oil Recovery. SPE, 2014.",
+        "[2] CMG, Computer Modelling Group simulator documentation.",
+        "[3] SPE Reservoir Evaluation & Engineering Journal (various EOR case studies)."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     },
     {
       "manuscript_id": "eign_2027_gas",
@@ -7291,10 +7330,13 @@
       "doi_candidates_unverified": [],
       "url_candidates_unverified": [],
       "author_year_citation_pattern_count": 0,
-      "reference_entry_candidate_count": 1,
+      "reference_entry_candidate_count": 3,
       "reference_entry_samples_unverified": [
-        "[1] API 579-1/ASME FFS-1, Fitness-For-Service standard.\n[2] Larson-Miller parameter correlations for reformer tube alloys.\n[3] Methanol catalyst degradation kinetics literature (various manufacturers)."
-      ]
+        "[1] API 579-1/ASME FFS-1, Fitness-For-Service standard.",
+        "[2] Larson-Miller parameter correlations for reformer tube alloys.",
+        "[3] Methanol catalyst degradation kinetics literature (various manufacturers)."
+      ],
+      "in_text_numeric_citation_candidate_count": 0
     }
   ]
 }
