@@ -120,6 +120,16 @@ def record_is_current(record, *date_keys):
     return relevant_date is None or relevant_date >= TODAY
 
 
+def record_is_expired(record, *date_keys, eligible_statuses=None):
+    """Count only still-actionable records whose deadline/end date has passed."""
+    status = str(record.get("status", "new")).lower()
+    if status in CLOSED_TASK_STATES:
+        return False
+    if eligible_statuses is not None and status not in eligible_statuses:
+        return False
+    return status == "expired" or not record_is_current(record, *date_keys)
+
+
 def article_report_age_hours(updated, now=None):
     if not updated:
         return None
@@ -170,11 +180,7 @@ def collect_report():
     international_all = [x for x in tender_rows if x.get("market", "international") == "international"]
     domestic = [x for x in domestic_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
     international = [x for x in international_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
-    tenders_expired = sum(
-        1 for x in tender_rows
-        if str(x.get("status", "new")).lower() not in CLOSED_TASK_STATES
-        and (str(x.get("status", "")).lower() == "expired" or not record_is_current(x, "deadline"))
-    )
+    tenders_expired = sum(1 for x in tender_rows if record_is_expired(x, "deadline"))
 
     papers = load_json(ROOT / "papers_seed.json", [])
     if isinstance(papers, dict):
@@ -193,11 +199,7 @@ def collect_report():
     events = load_json(ROOT / "data" / "events.json", {}).get("events", {})
     event_rows = dict_values(events)
     active_events = [x for x in event_rows if x.get("status", "new") not in CLOSED_TASK_STATES and record_is_current(x, "end", "deadline", "start")]
-    events_expired = sum(
-        1 for x in event_rows
-        if str(x.get("status", "new")).lower() not in CLOSED_TASK_STATES
-        and not record_is_current(x, "end", "deadline", "start")
-    )
+    events_expired = sum(1 for x in event_rows if record_is_expired(x, "end", "deadline", "start"))
     ai_comps = load_json(ROOT / "data" / "ai_competitions_seed.json", {}).get("competitions", [])
     patent_payload = load_json(ROOT / "data" / "patent_competitions_seed.json", [])
     patent_comps = patent_payload.get("competitions", []) if isinstance(patent_payload, dict) else patent_payload
@@ -205,8 +207,7 @@ def collect_report():
     open_comps = [x for x in all_comps if x.get("status") in {"open", "upcoming", "rolling"} and record_is_current(x, "deadline", "end")]
     competitions_expired = sum(
         1 for x in all_comps
-        if str(x.get("status", "")).lower() in {"open", "upcoming", "rolling"}
-        and not record_is_current(x, "deadline", "end")
+        if record_is_expired(x, "deadline", "end", eligible_statuses={"open", "upcoming", "rolling"})
     )
 
     investors = load_json(ROOT / "data" / "investors.json", {}).get("investors", {})
