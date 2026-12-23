@@ -1,3 +1,17 @@
+# Manuscript Integrity Gate — i-Petro integration
+
+The evidence-first quality gate is documented at [MANUSCRIPT_INTEGRITY_GATE.md](docs/articles/MANUSCRIPT_INTEGRITY_GATE.md). Its machine-readable policy is [manuscript_quality_gate_policy.json](data/manuscript_quality_gate_policy.json), and the read-only first-pass DOCX inventory utility is [agent/manuscript_quality_gate.py](agent/manuscript_quality_gate.py).
+
+The standalone product specification and roadmap are maintained in [articles-products-dev/quality-gate](https://github.com/parsasohrab1/articles-products-dev/tree/main/quality-gate).
+
+Important: the initial scanner is deliberately conservative. It reports presence hints only and leaves every scientific criterion as NOT_ASSESSED until the manuscript, source data, references and linked product evidence are reviewed. It never rewrites manuscript files or changes editorial/portal status.
+
+Run locally from the i-Petro root:
+`python -m unittest tests.test_manuscript_quality_gate`
+`python agent/manuscript_quality_gate.py articles --output outputs/manuscript_quality_gate_report.json`
+
+---
+
 # Overseas Market Development
 ایجنت توسعه‌ی بازار – Parsa International Group, Istanbul
 
