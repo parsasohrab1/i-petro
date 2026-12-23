@@ -41,3 +41,22 @@ def test_automation_status_is_aggregate_only(tmp_path, monkeypatch):
     assert status["overall"] == "warning"
     assert "private manuscript title" not in saved
     assert status["coverage"]["articles"]["stale"] is True
+
+
+def test_public_article_status_contains_only_aggregates(tmp_path, monkeypatch):
+    from scripts import write_articles_public_status as public_status
+
+    report_path = tmp_path / "articles_daily_report.json"
+    output_path = tmp_path / "articles_public_status.json"
+    report_path.write_text(
+        '{"updated":"2026-12-23T08:00:00+00:00","reconciled_count":7,'
+        '"needs_remediation":2,"articles_needing_attention":[{"id":"private-id","title":"private title"}]}',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(public_status, "REPORT", report_path)
+    monkeypatch.setattr(public_status, "OUTPUT", output_path)
+    public_status.main()
+    saved = output_path.read_text(encoding="utf-8")
+    assert '"reconciled_count": 7' in saved
+    assert "private-id" not in saved
+    assert "private title" not in saved
