@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T05:45:21+00:00",
+  "generated_at": "2026-12-23T05:46:05+00:00",
   "timezone": "UTC",
-  "overall": "ok",
+  "overall": "warning",
   "tasks": {
     "total": 191,
     "open": 157,
@@ -54,6 +54,7 @@
   },
   "notes": [
     "Counts are derived from repository seed/data files; they do not prove external websites or portals were freshly crawled.",
-    "Raw article report and private application details are intentionally excluded from this public snapshot."
+    "Raw article report and private application details are intentionally excluded from this public snapshot.",
+    "Warning status also flags expired seed records that were excluded from active opportunity counts."
   ]
 }
