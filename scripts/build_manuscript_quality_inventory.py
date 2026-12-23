@@ -90,10 +90,10 @@ def extract_docx(path: Path):
                 "numbers": numbers[:20],
                 "text_excerpt": value[:320],
             })
-    dois = sorted(set(re.findall(r"\\b10\\.\\d{4,9}/[-._;()/:A-Z0-9]+", text, re.I)))
-    urls = sorted(set(re.findall(r"https?://[^\\s)\\]>]+", text, re.I)))
+    dois = sorted(set(re.findall(r"\b10\.\d{4,9}/[-._;()/:A-Z0-9]+", text, re.I)))
+    urls = sorted(set(re.findall(r"https?://[^\s)\]>]+", text, re.I)))
     author_year_citations = re.findall(
-        r"\\([A-Z][A-Za-z-]+(?:\\s+et al\\.)?,?\\s*(?:19|20)\\d{2}[a-z]?\\)", text
+        r"\([A-Z][A-Za-z-]+(?:\s+et al\.)?,?\s*(?:19|20)\d{2}[a-z]?\)", text
     )
     return {
         "paragraph_count": len(paragraphs),
