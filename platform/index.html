@@ -192,7 +192,7 @@ const SUBS = {
   bpms:[["claims","پیشنهاد کار خارج از فهرست"],["activity","گزارش فعالیت اعضا"],["daily","تسک روزانه"],["define","تعریف تسک"],["home","خانه‌ی BPMS"],["contacts","مخاطبین و ارتباط"],["myday","روز من"],["mind","ذهن‌نگار (آزمون خصوصی)"],["iq","تست هوش"],["board","تخته‌ی اسکرام"],["backlog","بک‌لاگ و برنامه‌ریزی"],["sprints","اسپرینت‌ها"],["tasks","فهرست تسک‌ها"],["reports","گزارش عملکرد"],["rarchive","بایگانی گزارش‌ها"],["teams","تیم‌ها"],["process","فرایندها"],["calendar","تقویم"],["members","اعضا و ثبت‌نام"],["nda","قرارداد محرمانگی"],["training","فرم آموزش"],["access","دسترسی افراد"]],
   letters:[["new","نامه‌ی جدید (ساخت فایل Word)"],["pp","پترو پالا توس"],["sosh","سوشیانت"],["progress","پیشرفت نامه‌نگاری"],["access","دسترسی افراد"]],
   scholar:[["now","اولویت انجام"],["mastersci","Master Science Scholarship"],["human","مسئول انسانی"],["failed","ناموفق (بسته‌شده)"],["postdocs","ارتباط: پست‌داک‌ها"],["target","فهرست هدف: AI · CS · IT · مدیریت"],["profile","مشخصات و رزومه من"],["cv","رزومه محمد پارسا سهرابی"],["access","دسترسی افراد"]],
-  articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["decisions","دلایل داوری، رد و انتقال ژورنال"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["redlist","فهرست قرمز ژورنال‌ها"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
+  articles:[["overview","وضعیت کلی مقالات"],["sent","وضعیت ارسال به ژورنال"],["applied","اقدام‌شده و در دست بررسی"],["doing","در دست اقدام"],["todo","اقدام‌نشده"],["product","محصول ویژه‌ی مقاله"],["claude","تسک برای Claude"],["evidence","شواهد و داده‌ی واقعی"],["submit","ثبت چکیده و ثبت‌نام (مسئول انسانی)"],["list","فهرست کامل"],["reg","وضعیت ثبت (ریپو · محصول · وضعیت)"],["pipe","خط لوله تا ویزا"],["mail","مسیر ایمیل: ثبت · تاییدیه · مقاله کامل"],["decisions","دلایل داوری، رد و انتقال ژورنال"],["fees","هزینه ورودی و ارائه آنلاین"],["ready","آمادگی ثبت (۶ معیار)"],["fitgate","دروازه‌ی تناسب ژورنال"],["quality","کنترل کیفیت علمی (MIG)"],["redlist","فهرست قرمز ژورنال‌ها"],["pool","استخر محصولات برای ژورنال‌های جدید"],["upload","آپلود داده‌ها"],["access","دسترسی افراد"]],
   patent:[["home","پتنت‌ها"],["human","مسئول انسانی"],["ops","فرصت‌های ثبت اختراع"],["products","محصولات ریپو"],["access","دسترسی افراد"]]
 };
 // Country workspaces are the sub-tabs of the main AI Investors tab.
@@ -327,6 +327,8 @@ async function loadRepoData(){
   else fetch("/data/articles_gmail_decision_audit_2026-12-17.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.artDecisionAudit=d||{items:[]};render();}).catch(()=>{});
   fetch("/data/articles_email_status.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artEmailSync=d;render();}}).catch(()=>{});
   fetch("/data/articles_worklist.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artWorklist=d;render();}}).catch(()=>{});
+  fetch("/data/manuscript_quality_gate_rollout.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artQualityRollout=d;render();}}).catch(()=>{S.artQualityRollout=null;});
+  fetch("/data/manuscript_quality_gate_policy.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artQualityPolicy=d;render();}}).catch(()=>{S.artQualityPolicy=null;});
   fetch("/data/articles_correction_tasks.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artCorrTasks=d;render();}}).catch(()=>{});
   fetch("/data/automation_status.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.automationStatus=d||null;render();}).catch(()=>{S.automationStatus={overall:"unavailable",notes:["گزارش سلامت اتوماسیون در دسترس نیست."]};render();});
   for(const key of Object.keys(REPO_BASE)) mergeRepo(key);
@@ -6077,6 +6079,30 @@ VIEWS["articles.fitgate"] = () => {
    kpis([["فراخوان بررسی‌شده",faNum(cs.length),false],["مسدود",faNum(n("blocked")),n("blocked")>0],["خطر بالا",faNum(n("high")),n("high")>0],["نیازمند کار",faNum(n("medium")),false],["عبور از ۱ تا ۵",faNum(cs.filter(fgPassed).length),false]])+
    `<div class="tablewrap rows"><table><thead><tr><th>فراخوان</th><th>سطح</th><th>۱۰ بند (کلیک: — ← ✓ ← ضعیف ← ✗)</th><th>یادداشت</th></tr></thead><tbody>${cs.map(row).join("")||'<tr><td colspan="4" class="empty">هنوز فراخوانی بررسی نشده است.</td></tr>'}</tbody></table></div>`+
    `<p class="meta">بندها: ${FG_CHECKS.map(([k,l])=>esc(l)).join("؛ ")}.</p>`;
+};
+VIEWS["articles.quality"] = () => {
+  const data=S.artQualityRollout||{}, entries=Array.isArray(data.entries)?data.entries:[];
+  const policy=S.artQualityPolicy||{}, q=S.q||"";
+  const shown=entries.filter(x=>match(x.title,x.record_id,x.article_id,x.assignee,x.original_performer,x.journal,x.required_action,x.existing_gap));
+  const open=entries.filter(x=>x.record_type==="open_correction_task").length;
+  const doing=entries.filter(x=>x.record_type==="assigned_doing").length;
+  const outcomes={}; entries.forEach(x=>{const k=x.gate_outcome||"NOT_ASSESSED";outcomes[k]=(outcomes[k]||0)+1;});
+  const pill='<span class="pill p-warn">بررسی‌نشده</span>';
+  const rows=shown.map(x=>'<tr>'+
+    td("نوع",x.record_type==="open_correction_task"?"اصلاح باز":"در دست انجام")+
+    td("عنوان",'<span dir="ltr" style="display:block;text-align:left">'+esc(x.title||x.record_id||"—")+'</span>',"t")+
+    td("مسئول",esc(x.assignee||x.assignee_name||x.original_performer||"—"))+
+    td("ژورنال",esc(x.journal||"—"))+
+    td("مهلت",esc(x.due||"—"))+
+    td("شناسه",'<span class="mono" dir="ltr">'+esc(x.record_id||"—")+'</span>')+
+    td("دروازه",pill)+
+    td("اقدام",esc(x.required_action||x.existing_gap||"پس از ممیزی شواهد تعیین شود"))+
+    '</tr>').join("");
+  return '<div class="banner"><b>Manuscript Integrity Gate (MIG)</b> — کنترل کیفیت شواهد‌محور برای مقالات. این صفحه وضعیت تسک‌های فعال را از rollout می‌خواند؛ وضعیت editorial و پورتال را تغییر نمی‌دهد. تا زمان بررسی فایل مقاله، داده‌ها و منابع، نتیجه باید NOT_ASSESSED بماند.</div>'+
+    kpis([["تسک‌های اصلاح باز",faNum(open),open>0],["مقاله‌های در دست انجام",faNum(doing),false],["پرونده‌های واردشده",faNum(entries.length),false],["نیازمند ممیزی",faNum(outcomes.NOT_ASSESSED||0),true]])+
+    '<div class="card"><h3>۱۰ کنترل اجباری کیفیت</h3><div class="glance">'+(policy.rules||[]).map(r=>'<div><b>'+esc(r.id)+' · '+esc(r.severity)+'</b>'+esc(r.area)+'</div>').join("")+'</div><p class="note">کنترل‌ها: تطبیق اعداد؛ اعتبار منابع؛ شکل‌ها و جدول‌ها؛ روش تحقیق؛ منشأ داده؛ تناسب ادعا با شواهد؛ بازتولیدپذیری؛ نوآوری؛ اخلاق و اظهارنامه‌ها؛ انطباق مقصد و فهرست قرمز.</p><p class="note">محصول: <a href="https://github.com/parsasohrab1/articles-products-dev/tree/main/quality-gate" target="_blank" rel="noopener">مشخصات و نقشه راه MIG</a> · سیاست ماشینی: <code>data/manuscript_quality_gate_policy.json</code> · رجیستر rollout: <code>data/manuscript_quality_gate_rollout.json</code></p></div>'+
+    '<div class="card"><h3>صف اعمال استاندارد روی پرونده‌های فعال</h3><p class="note">این فهرست شامل '+faNum(open)+' تسک اصلاح باز و '+faNum(doing)+' رکورد در دست انجام از snapshot فعلی است. تکمیل ممیزی به معنی بررسی واقعی نسخه و شواهد است، نه صرفاً قرار گرفتن در این صف.</p><div class="tablewrap rows"><table><thead><tr><th>نوع</th><th>مقاله</th><th>مسئول</th><th>ژورنال</th><th>مهلت</th><th>شناسه</th><th>وضعیت کیفیت</th><th>اقدام بعدی</th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="empty">رکوردی برای نمایش نیست.</td></tr>')+'</tbody></table></div></div>'+
+    '<div class="banner">محدودیت ایمنی: هیچ داده، عدد، DOI، آزمایش، مجوز اخلاق یا نتیجه‌ای ساخته نمی‌شود. فایل اصلی دست‌نخورده می‌ماند؛ اصلاحات فقط در نسخه جداگانه ثبت می‌شوند. ارسال یا تغییر وضعیت در پورتال ژورنال خودکار نیست. مقالات ارسالی و آرشیوی تا دریافت مجوز معتبر فقط خواندنی‌اند.</div>';
 };
 VIEWS["articles.redlist"] = () => {
   const items=((S.journalRedList&&S.journalRedList.items)||JOURNAL_RED_FALLBACK);
