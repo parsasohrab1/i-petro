@@ -316,7 +316,7 @@ def write_automation_status(report):
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "timezone": "UTC",
-        "overall": "warning" if report.get("article_report_stale") else "ok",
+        "overall": "warning" if (report.get("article_report_stale") or report.get("tenders_expired", 0) or report.get("scholarships_expired", 0) or report.get("events_expired", 0) or report.get("competitions_expired", 0)) else "ok",
         "tasks": {
             "total": report["task_total"],
             "open": report["task_open"],
@@ -336,6 +336,7 @@ def write_automation_status(report):
         "notes": [
             "Counts are derived from repository seed/data files; they do not prove external websites or portals were freshly crawled.",
             "Raw article report and private application details are intentionally excluded from this public snapshot.",
+            "Warning status also flags expired seed records that were excluded from active opportunity counts.",
         ],
     }
     target = ROOT / "data" / "automation_status.json"
