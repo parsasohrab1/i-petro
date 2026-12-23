@@ -31,10 +31,11 @@ def test_automation_status_is_aggregate_only(tmp_path, monkeypatch):
         "by_owner": {"parsasohrab1": 2}, "papers_total": 1,
         "articles_worklist_open": 1, "article_report_updated": "2026-12-12",
         "article_report_age_hours": 264.0, "article_tracker_run_at": "", "article_tracker_age_hours": None, "article_report_stale": True,
-        "scholarships_total": 1, "scholarships_due_30d": 0, "scholarships_expired": 1,
-        "domestic_projects": 0, "tenders_expired": 2, "international_projects": 0,
-        "events_active": 0, "events_expired": 1, "competitions_active": 0,
-        "competitions_expired": 1, "investors_active": 0, "web_leads_active": 0,
+        "scholarships_total": 1, "scholarships_active": 0, "scholarships_due_30d": 0, "scholarships_expired": 1,
+        "tenders_total": 2, "domestic_projects": 0, "tenders_expired": 2, "international_projects": 0,
+        "events_total": 1, "events_active": 0, "events_expired": 1,
+        "competitions_total": 1, "competitions_active": 0, "competitions_expired": 1,
+        "investors_total": 0, "investors_active": 0, "web_leads_total": 0, "web_leads_active": 0,
     }
     status = monitor.write_automation_status(report)
     saved = (tmp_path / "data" / "automation_status.json").read_text(encoding="utf-8")
