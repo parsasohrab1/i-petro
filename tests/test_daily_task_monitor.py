@@ -61,3 +61,25 @@ def test_public_article_status_contains_only_aggregates(tmp_path, monkeypatch):
     assert '"reconciled_count": 7' in saved
     assert "private-id" not in saved
     assert "private title" not in saved
+
+
+
+def test_closed_or_skipped_opportunities_are_not_counted_as_expired(monkeypatch):
+    monkeypatch.setattr(monitor, "TODAY", date(2026, 12, 23))
+    assert not monitor.record_is_expired(
+        {"status": "skipped", "deadline": "2026-10-01"}, "deadline"
+    )
+    assert not monitor.record_is_expired(
+        {"status": "completed", "end": "2026-10-01"}, "end"
+    )
+    assert monitor.record_is_expired(
+        {"status": "new", "deadline": "2026-10-01"}, "deadline"
+    )
+    assert not monitor.record_is_expired(
+        {"status": "new", "deadline": "2026-12-24"}, "deadline"
+    )
+    assert not monitor.record_is_expired(
+        {"status": "new", "deadline": "2026-10-01"},
+        "deadline",
+        eligible_statuses={"open", "upcoming"},
+    )
