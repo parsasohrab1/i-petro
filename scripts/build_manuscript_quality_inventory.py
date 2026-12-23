@@ -162,6 +162,25 @@ def main():
                 base.update({"file_exists": True, **extract_docx(path)})
             except Exception as exc:
                 base.update({"file_exists": True, "extraction_error": f"{type(exc).__name__}: {exc}"})
+        flags = []
+        sections = base.get("section_heading_signals", {})
+        if not sections.get("discussion"):
+            flags.append({"code": "DISCUSSION_NOT_DETECTED", "severity": "major", "note": "No Discussion heading detected; author review required."})
+        if not sections.get("limitations"):
+            flags.append({"code": "LIMITATIONS_NOT_DETECTED", "severity": "major", "note": "No explicit limitations heading detected; author review required."})
+        if not sections.get("results"):
+            flags.append({"code": "RESULTS_NOT_DETECTED", "severity": "major", "note": "No Results heading detected; distinguish results from design targets and planned validation."})
+        if not base.get("author_year_citation_pattern_count") and not base.get("in_text_numeric_citation_candidate_count"):
+            flags.append({"code": "IN_TEXT_CITATIONS_NOT_DETECTED", "severity": "major", "note": "No recognizable in-text citation markers detected; manually link references to claims."})
+        if not base.get("sample_size_signal", base.get("content_presence_signals", {}).get("sample_size_signal", False)):
+            flags.append({"code": "SAMPLE_SIZE_NOT_DETECTED", "severity": "review", "note": "Sample size/denominator not detected by keyword scan; confirm n, groups, controls or justify design-only study."})
+        if not base.get("doi_candidates_unverified"):
+            flags.append({"code": "NO_DOI_CANDIDATES", "severity": "review", "note": "No DOI string detected; verify reference metadata and DOI availability manually. Not every source requires a DOI."})
+        if not base.get("inline_image_count"):
+            flags.append({"code": "NO_EMBEDDED_FIGURES", "severity": "review", "note": "No embedded figure image detected; confirm journal requirements and whether evidence plots are needed."})
+        if base.get("table_count") == 0:
+            flags.append({"code": "NO_TABLES", "severity": "review", "note": "No table detected; confirm whether a structured results/data table would improve transparency."})
+        base["review_flags"] = flags
         entries.append(base)
 
     report = {
