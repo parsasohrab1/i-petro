@@ -33,7 +33,10 @@ Workflow در .github/workflows/daily-task-notifications.yml هر روز ساع�
 
 ## فایل‌ها
 - scripts/daily_task_monitor.py
+- scripts/write_articles_public_status.py
 - .github/workflows/daily-task-notifications.yml
+- data/articles_public_status.json
+- data/automation_status.json
 - data/task_monitor_state.json
 - Issue مرکزی: https://github.com/parsasohrab1/i-petro/issues/147
 
