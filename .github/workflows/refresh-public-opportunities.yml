@@ -49,11 +49,11 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh public tender and grant opportunities"
-          # The collector also refreshes the tracked platform export for local consumers.
-          # This workflow intentionally publishes only data/tenders.json, so discard
-          # those generated export changes before rebasing the committed register.
-          git clean -fd -- data/platform_export
-          git restore --worktree --staged -- data/platform_export
+          # The collector refreshes additional generated files for local consumers.
+          # Only data/tenders.json is published by this workflow; the runner is ephemeral,
+          # so reset every other tracked/untracked collector output before rebasing.
+          git reset --hard HEAD
+          git clean -fd
           for i in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main

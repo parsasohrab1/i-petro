@@ -234,6 +234,8 @@ def collect_report():
 
     return {
         "task_total": len(tasks), "task_open": len(open_tasks),
+        "tasks_due_7d": sum(len(rows) for rows in due_by_owner.values()),
+        "tasks_overdue": sum(len(rows) for rows in overdue_by_owner.values()),
         "by_owner": dict(by_owner), "by_tab": dict(by_tab),
         "due_by_owner": dict(due_by_owner), "overdue_by_owner": dict(overdue_by_owner),
         "owner_escalations": owner_escalations,
@@ -334,6 +336,8 @@ def write_automation_status(report):
         "tasks": {
             "total": report["task_total"],
             "open": report["task_open"],
+            "due_7d": report.get("tasks_due_7d", 0),
+            "overdue": report.get("tasks_overdue", 0),
             "by_tab": report["by_tab"],
             "by_owner": report["by_owner"],
         },

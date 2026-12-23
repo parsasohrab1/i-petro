@@ -821,6 +821,8 @@ function renderBanners(){
     const state=healthy?"سالم":stale?"گزارش سلامت در دسترس نیست یا قدیمی است":"نیازمند بازبینی داده‌ها";
     const stats=[
       ["تسک باز",((auto.tasks||{}).open??"—")],
+      ["تسک معوق",((auto.tasks||{}).overdue??"—")],
+      ["سررسید تا ۷ روز",((auto.tasks||{}).due_7d??"—")],
       ["مقاله",a.records??"—"],
       ["بورسیه فعال/درحال ثبت‌نام",sch.active_or_rolling??"—"],
       ["فرصت داخلی فعال",ir.active??"—"],

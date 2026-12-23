@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:05:10+00:00",
+  "generated_at": "2026-12-23T07:13:34+00:00",
   "timezone": "UTC",
   "overall": "warning",
   "tasks": {
     "total": 191,
     "open": 157,
+    "due_7d": 4,
+    "overdue": 17,
     "by_tab": {
       "مقالات": 131,
       "بورسیه": 26
@@ -20,9 +22,9 @@
       "records": 189,
       "worklist_open": 0,
       "report_updated": "2026-12-23T05:44+00:00",
-      "report_age_hours": 0.4,
+      "report_age_hours": 1.5,
       "tracker_run_at": "2026-12-23T05:44:42+00:00",
-      "tracker_age_hours": 0.3,
+      "tracker_age_hours": 1.5,
       "stale": false
     },
     "scholarships": {

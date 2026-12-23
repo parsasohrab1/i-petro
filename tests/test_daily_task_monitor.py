@@ -27,8 +27,8 @@ def test_article_report_age_handles_timezone_and_missing_values():
 def test_automation_status_is_aggregate_only(tmp_path, monkeypatch):
     monkeypatch.setattr(monitor, "ROOT", tmp_path)
     report = {
-        "task_total": 3, "task_open": 2, "by_tab": {"مقالات": 2},
-        "by_owner": {"parsasohrab1": 2}, "papers_total": 1,
+        "task_total": 3, "task_open": 2, "tasks_due_7d": 1, "tasks_overdue": 1,
+        "by_tab": {"مقالات": 2}, "by_owner": {"parsasohrab1": 2}, "papers_total": 1,
         "articles_worklist_open": 1, "article_report_updated": "2026-12-12",
         "article_report_age_hours": 264.0, "article_tracker_run_at": "", "article_tracker_age_hours": None, "article_report_stale": True,
         "scholarships_total": 1, "scholarships_active": 0, "scholarships_due_30d": 0, "scholarships_expired": 1,
@@ -40,6 +40,8 @@ def test_automation_status_is_aggregate_only(tmp_path, monkeypatch):
     status = monitor.write_automation_status(report)
     saved = (tmp_path / "data" / "automation_status.json").read_text(encoding="utf-8")
     assert status["overall"] == "warning"
+    assert status["tasks"]["due_7d"] == 1
+    assert status["tasks"]["overdue"] == 1
     assert "private manuscript title" not in saved
     assert status["coverage"]["articles"]["stale"] is True
 
