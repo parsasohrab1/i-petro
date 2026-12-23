@@ -1,6 +1,11 @@
 name: daily-task-notifications
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily-task-notifications.yml"
+      - "scripts/daily_task_monitor.py"
   schedule:
     # Run after the tender and article trackers; avoid the top of the hour.
     - cron: "17 6 * * *"
