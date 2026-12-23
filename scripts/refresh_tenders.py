@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh data/tenders.json from the recorded source sites.
+"""Refresh data/tenders.json from the recorded source sites. This collector is also run by the public-safe scheduled workflow.
 
 Live collection runs for the sources reachable from this sandbox (TED EU notices,
 World Bank procurement); Horizon Europe grant calls come back in from
