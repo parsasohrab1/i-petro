@@ -88,7 +88,7 @@ def extract_docx(path: Path):
 
 def main():
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    manuscripts = [r for r in registry.get("list", []) if r.get("status_key") == "ms"]
+    manuscripts = [r for r in registry.get("list", []) if r.get("status_key") == "ms" or (r.get("status_key") == "pack_ready" and r.get("manuscript_file"))]
     entries = []
     for row in manuscripts:
         rel = row.get("manuscript_file") or ""
@@ -99,6 +99,7 @@ def main():
             "venue": row.get("venue"),
             "manuscript_file": rel,
             "registry_word_count": row.get("manuscript_words"),
+            "registry_status_key": row.get("status_key"),
             "editorial_status": row.get("status"),
             "registration_status": row.get("registration_status"),
             "gate_outcome": "NOT_ASSESSED",
@@ -117,6 +118,7 @@ def main():
         "report_type": "read_only_docx_structural_inventory_not_scientific_audit",
         "source_registry": "data/articles_export/article_registry.json",
         "registered_manuscript_count": len(manuscripts),
+        "scope_note": "Includes status_key=ms plus pack_ready records that have a manuscript DOCX path. Abstract-only pack_ready records are excluded.",
         "docx_file_count": sum(bool(x.get("file_exists")) for x in entries),
         "extraction_success_count": sum("word_count_extracted" in x for x in entries),
         "extraction_error_count": sum("extraction_error" in x for x in entries),
