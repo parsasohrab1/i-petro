@@ -424,6 +424,10 @@ def main():
     if os.getenv("TASK_MONITOR_DRY_RUN") == "1":
         print(render_comment(report))
         return
+    if os.getenv("TASK_MONITOR_STATUS_ONLY") == "1":
+        write_automation_status(report)
+        print("Status-only mode: snapshot refreshed; no notifications or issues were changed.")
+        return
     write_automation_status(report)
     state = load_json(STATE_PATH, {})
     today = TODAY.isoformat()
