@@ -6092,7 +6092,7 @@ VIEWS["articles.quality"] = () => {
       td("کلمات",faNum(x.registry_word_count||x.word_count_extracted||0))+
       td("متن",extraction)+td("سیگنال‌های ساختاری",esc(missing.length?("بررسی لازم: "+missing.join("، ")):"سرفصل‌های اصلی پیدا شدند"))+
       td("جداول / شکل‌ها",faNum(x.table_count||0)+" / "+faNum(x.inline_image_count||0))+
-      td("منابع",faNum(x.reference_entry_candidate_count||0)+" رکورد؛ DOI: "+faNum((x.doi_candidates_unverified||[]).length))+
+      td("منابع",faNum(x.reference_entry_candidate_count||0)+" رکورد؛ ارجاع متن: "+faNum(x.in_text_numeric_citation_candidate_count||x.author_year_citation_pattern_count||0)+"؛ DOI: "+faNum((x.doi_candidates_unverified||[]).length))+
       td("جای‌نگهدار",faNum(x.placeholder_candidate_count||0))+
       td("وضعیت",'<span class="pill p-warn">NOT_ASSESSED</span>')+'</tr>';
   }).join("");
