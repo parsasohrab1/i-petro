@@ -6087,16 +6087,16 @@ VIEWS["articles.quality"] = () => {
   const shown=entries.filter(x=>match(x.title,x.record_id,x.article_id,x.assignee,x.original_performer,x.journal,x.required_action,x.existing_gap));
   const manuscriptRows=manuscripts.filter(x=>match(x.title,x.venue,x.manuscript_id,x.manuscript_file)).map(x=>{
     const missing=Object.entries(x.section_heading_signals||{}).filter(([k,v])=>!v).map(([k])=>k.replace(/_/g," "));
-    const extraction=x.file_exists?'<span class="pill p-info">فایل DOCX استخراج‌شده</span>':'<span class="pill p-warn">نیازمند استخراج</span>';
+    const extraction=x.word_count_extracted?'<span class="pill p-info">استخراج موفق</span>':'<span class="pill p-warn">استخراج ناموفق</span>';
     return '<tr>'+td("مقاله",'<span dir="ltr" style="display:block;text-align:left">'+esc(x.title||x.manuscript_id)+'</span><div class="meta">'+esc(x.venue||"")+'</div>',"t")+
-      td("کلمات",faNum(x.registry_word_count||x.extracted_word_count||0))+
+      td("کلمات",faNum(x.registry_word_count||x.word_count_extracted||0))+
       td("متن",extraction)+td("سیگنال‌های ساختاری",esc(missing.length?("بررسی لازم: "+missing.join("، ")):"سرفصل‌های اصلی پیدا شدند"))+
       td("جای‌نگهدار",faNum(x.placeholder_candidate_count||0))+
       td("وضعیت",'<span class="pill p-warn">NOT_ASSESSED</span>')+'</tr>';
   }).join("");
   const open=entries.filter(x=>x.record_type==="open_correction_task").length;
   const doing=entries.filter(x=>x.record_type==="assigned_doing").length;
-  const notExtracted=manuscripts.filter(x=>!x.file_exists).length;
+  const notExtracted=manuscripts.filter(x=>!x.word_count_extracted).length;
   const outcomes={}; entries.forEach(x=>{const k=x.gate_outcome||"NOT_ASSESSED";outcomes[k]=(outcomes[k]||0)+1;});
   const pill='<span class="pill p-warn">NOT_ASSESSED</span>';
   const rows=shown.map(x=>'<tr>'+
