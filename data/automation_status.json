@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T05:46:05+00:00",
+  "generated_at": "2026-12-23T05:51:19+00:00",
   "timezone": "UTC",
   "overall": "warning",
   "tasks": {
@@ -20,35 +20,41 @@
       "records": 189,
       "worklist_open": 0,
       "report_updated": "2026-12-23T05:44+00:00",
-      "report_age_hours": 0.0,
+      "report_age_hours": 0.1,
       "tracker_run_at": "2026-12-23T05:44:42+00:00",
-      "tracker_age_hours": 0.0,
+      "tracker_age_hours": 0.1,
       "stale": false
     },
     "scholarships": {
       "records": 99,
+      "active_or_rolling": 63,
       "due_30d": 15,
       "expired": 36
     },
     "iran_projects": {
+      "records": 215,
       "active": 0,
-      "expired": 135
+      "expired_or_overdue": 111
     },
     "international_projects": {
       "active": 18
     },
     "events": {
+      "records": 56,
       "active": 43,
-      "expired": 13
+      "expired_or_ended": 13
     },
     "competitions": {
+      "records": 42,
       "active": 13,
-      "expired": 6
+      "expired_or_closed_deadline": 6
     },
     "investors": {
+      "records": 74,
       "active": 74
     },
     "web_design_seo": {
+      "records": 8,
       "active": 8
     }
   },
