@@ -72,6 +72,29 @@ def extract_docx(path: Path):
     for key, pattern in SIGNALS.items():
         headings_found[key] = any(re.search(pattern, h, re.I) for h in normalized)
     placeholders = sorted(set(m.group(0) for m in PLACEHOLDER.finditer(text)))
+    numeric_evidence = []
+    current_section = "front_matter"
+    for index, paragraph in enumerate(doc.paragraphs):
+        value = paragraph.text.strip()
+        if not value:
+            continue
+        style = paragraph.style.name.lower() if paragraph.style else ""
+        if style.startswith("heading"):
+            current_section = value[:160]
+            continue
+        numbers = NUMBER.findall(value)
+        if numbers:
+            numeric_evidence.append({
+                "paragraph_index": index,
+                "section_candidate": current_section,
+                "numbers": numbers[:20],
+                "text_excerpt": value[:320],
+            })
+    dois = sorted(set(re.findall(r"\\b10\\.\\d{4,9}/[-._;()/:A-Z0-9]+", text, re.I)))
+    urls = sorted(set(re.findall(r"https?://[^\\s)\\]>]+", text, re.I)))
+    author_year_citations = re.findall(
+        r"\\([A-Z][A-Za-z-]+(?:\\s+et al\\.)?,?\\s*(?:19|20)\\d{2}[a-z]?\\)", text
+    )
     return {
         "paragraph_count": len(paragraphs),
         "word_count_extracted": len(re.findall(r"\b\w+\b", text)),
@@ -84,6 +107,10 @@ def extract_docx(path: Path):
         "placeholder_candidates": placeholders[:30],
         "numeric_token_count": len(NUMBER.findall(text)),
         "numeric_token_samples": NUMBER.findall(text)[:40],
+        "numeric_evidence_candidates": numeric_evidence[:100],
+        "doi_candidates_unverified": dois,
+        "url_candidates_unverified": urls[:100],
+        "author_year_citation_pattern_count": len(author_year_citations),
     }
 
 def main():
