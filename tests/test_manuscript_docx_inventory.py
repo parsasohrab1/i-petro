@@ -10,7 +10,7 @@ class ManuscriptDocxInventoryTests(unittest.TestCase):
         self.assertTrue(report_path.exists(), "CI must build the DOCX inventory before tests")
         report = json.loads(report_path.read_text(encoding="utf-8"))
         registry = json.loads((ROOT / "data/articles_export/article_registry.json").read_text(encoding="utf-8"))
-        expected = sum(x.get("status_key") == "ms" or (x.get("status_key") == "pack_ready" and x.get("manuscript_file")) for x in registry.get("list", []))
+        expected = sum(bool(x.get("status_key") == "ms" or (x.get("status_key") == "pack_ready" and x.get("manuscript_file"))) for x in registry.get("list", []))
         self.assertEqual(report["registered_manuscript_count"], expected)
         self.assertEqual(report["docx_file_count"], expected)
         self.assertEqual(report["extraction_success_count"], expected)
