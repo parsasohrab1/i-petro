@@ -230,7 +230,7 @@ const S = {mod:"market", sub:"iran", q:"", db:null, user:null, assets:null, samp
   me:{id:null,isOwner:false,canEdit:false}, canWrite:null, repoView:false,
   m:{tenders:[],events:[],investors:[],leads:[],partners:[],requests:[],pool:[]}, opsList:[], outlook:{}, poolDone:{ids:[]}, invMail:{},
   settings:{}, members:[], tasks:[], letters:[], lettersArchive:[], shTrk:[], lh:null, draft:null, archF:"all", archStageF:"", letterF:"all", ra:{member:null,from:"",to:""}, repLoaded:false, allLoaded:false, forceFull:false, products:[], patents:[], finance:[], clients:[], tracking:{}, schol:[], mscAcc:{ids:[]}, sp:{}, cdocs:{}, ip:{countries:{},drafts:{}}, ipTab:"partners", news:{items:[]}, aiTurkey:null, aiTurkeyLoading:false, bi:{list:[]}, arts:[], tn:[], tnF:{src:"",ai:false,dom:"",st:""}, artRec:{}, artProd:{}, artSt:{}, artAcc:{ids:[]}, artDeny:{ids:[]}, artMail:{}, artDecisionAudit:{items:[]}, ct:[], artF:{field:"",mode:"",type:"",past:false},
-  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, contentAcc:{ids:[],_exists:false,_loaded:false}, marketAcc:{ids:[],_exists:false,_loaded:false}, eventsAcc:{ids:[],_exists:false,_loaded:false}, erpAcc:{ids:[],_exists:false,_loaded:false}, bpmsAcc:{ids:[],_exists:false,_loaded:false}, investorsAcc:{ids:[],_exists:false,_loaded:false}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:""};
+  myAtt:[], myReports:[], allReports:[], allAtt:[], loaded:false, sprints:[], boardMine:false, tour:null, got:new Set(), welcomed:false, calMine:false, calTypes:null, seenTasks:new Set(), planner:{}, taskWho:"", taskFilter:"", subsAll:false, erpLog:{}, erpDept:"", letterPeople:[], currentUser:"", tclaims:{}, mailreq:{}, noticeAcc:{ids:[]}, phoneAcc:{ids:[]}, contentAcc:{ids:[],_exists:false,_loaded:false}, marketAcc:{ids:[],_exists:false,_loaded:false}, eventsAcc:{ids:[],_exists:false,_loaded:false}, erpAcc:{ids:[],_exists:false,_loaded:false}, bpmsAcc:{ids:[],_exists:false,_loaded:false}, investorsAcc:{ids:[],_exists:false,_loaded:false}, phone:undefined, actDate:"", actReq:0, taskSearch:"", cc:[], ccD:{}, ccLoadedDocs:new Set(), ccLoadError:"", automationStatus:null};
 try{const v=JSON.parse(localStorage.getItem("ppt-view")||"{}");if(v.mod==="market"&&INV_SUB_KEYS.has(v.sub)){S.mod="investors";S.sub=v.sub;}else if(v.mod&&SUBS[v.mod]){S.mod=v.mod;S.sub=SUBS[v.mod].some(x=>x[0]===v.sub)?v.sub:SUBS[v.mod][0][0];}}catch(e){}
 try{S.seenTasks=new Set(JSON.parse(localStorage.getItem("ppt-seen")||"[]"))}catch(e){}
 loadLetterPeople();
@@ -327,6 +327,7 @@ async function loadRepoData(){
   fetch("/data/articles_email_status.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artEmailSync=d;render();}}).catch(()=>{});
   fetch("/data/articles_worklist.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artWorklist=d;render();}}).catch(()=>{});
   fetch("/data/articles_correction_tasks.json").then(r=>r.ok?r.json():null).then(d=>{if(d){S.artCorrTasks=d;render();}}).catch(()=>{});
+  fetch("/data/automation_status.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{S.automationStatus=d||null;render();}).catch(()=>{S.automationStatus={overall:"unavailable",notes:["گزارش سلامت اتوماسیون در دسترس نیست."]};render();});
   for(const key of Object.keys(REPO_BASE)) mergeRepo(key);
   render();
 }
@@ -807,6 +808,24 @@ function renderBanners(){
   try{ if(S.me.id){ const rs=deadlineRisks(S.me.id); if(rs.length) out.push(riskBanner(rs)); }
     if(canNotice()&&S.got.has("members")){ const tb=teamRiskBanner(); if(tb) out.push(tb); } }catch(e){ console.error("risk",e); }
   try{ const f=fuMine(); if(f.length) out.unshift(fuBanner(f)); }catch(e){ console.error("follow-up",e); }
+  const auto=S.automationStatus;
+  if(auto){
+    const c=auto.coverage||{}, a=c.articles||{}, sch=c.scholarships||{}, ir=c.iran_projects||{}, intl=c.international_projects||{}, ev=c.events||{}, comp=c.competitions||{};
+    const stamp=auto.generated_at?new Date(auto.generated_at).toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}):"زمان نامشخص";
+    const stale=!!(a.stale || auto.overall==="unavailable");
+    const cls=stale?"banner bad":"banner";
+    const state=auto.overall==="healthy"&&!stale?"سالم":stale?"گزارش در دسترس نیست":"نیازمند بازبینی داده‌ها";
+    const stats=[
+      ["تسک باز",((auto.tasks||{}).open??"—")],
+      ["مقاله",a.records??"—"],
+      ["بورسیه فعال/درحال ثبت‌نام",sch.active_or_rolling??"—"],
+      ["فرصت داخلی فعال",ir.active??"—"],
+      ["فرصت بین‌المللی فعال",intl.active??"—"],
+      ["رویداد فعال",ev.active??"—"],
+      ["مسابقه فعال",comp.active??"—"]
+    ];
+    out.unshift(`<section class="${cls}" aria-label="سلامت اتوماسیون i-Petro"><div class="row" style="justify-content:space-between"><b>سلامت اتوماسیون i-Petro · ${state}</b><span class="meta">آخرین گزارش: ${esc(stamp)}</span></div><div class="row" style="gap:6px;margin-top:7px;flex-wrap:wrap">${stats.map(([k,v])=>`<span class="chip"><b>${esc(faNum(v))}</b> ${esc(k)}</span>`).join("")}</div><div class="meta" style="margin-top:6px">این اعداد از داده‌های ثبت‌شده در مخزن استخراج شده‌اند؛ به‌تنهایی به معنی خزیدن زنده و تأیید همه منابع خارجی نیستند. ${a.stale?"هشدار: گزارش مقالات قدیمی است.":""} ${(ir.active??0)===0?"فرصت داخلی فعالی در داده فعلی ثبت نشده است.":""}</div></section>`);
+  }
   $("#banners").innerHTML = out.join("");
 }
 
