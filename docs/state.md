@@ -1,6 +1,9 @@
 # Article tracking — live coordination state
 
-Last updated: 2026-12-12 ~13:20 Asia/Tehran
+Last updated: 2026-12-23 — automation health review
+
+> **وضعیت تازگی:** آخرین مقدار قابل مشاهده `data/articles_daily_report.json` برابر `2026-12-12T07:20+00:00` است؛ بنابراین گزارش خام مقالات در شاخه اصلی قدیمی است. گردش‌کار روزانه برای مخزن عمومی عمداً این گزارش خام را Commit نمی‌کند تا جزئیات مقاله و اطلاعات خصوصی منتشر نشود. از ۲۳ دسامبر، پایشگر روزانه snapshot تجمیعی و بدون اطلاعات حساس را در `data/automation_status.json` منتشر می‌کند و قدیمی بودن گزارش مقالات را هشدار می‌دهد. اجرای واقعی Cursor/Actions و همگام‌سازی Gmail یا پورتال باید از لاگ اجرای همان ابزار تأیید شود؛ صرف وجود schedule اثبات اجرای موفق نیست.
+
 
 ## Merged PRs (status + Excel)
 
