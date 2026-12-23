@@ -148,6 +148,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install python-docx
+      - name: Regenerate current manuscript files and registry
+        run: |
+          python scripts/generate_unique_manuscripts.py
+          python scripts/build_article_word_files.py
       - name: Generate current DOCX inventory
         run: python scripts/build_manuscript_quality_inventory.py
       - name: Commit refreshed inventory
