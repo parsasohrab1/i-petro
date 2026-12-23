@@ -30,7 +30,7 @@ def test_automation_status_is_aggregate_only(tmp_path, monkeypatch):
         "task_total": 3, "task_open": 2, "by_tab": {"مقالات": 2},
         "by_owner": {"parsasohrab1": 2}, "papers_total": 1,
         "articles_worklist_open": 1, "article_report_updated": "2026-12-12",
-        "article_report_age_hours": 264.0, "article_report_stale": True,
+        "article_report_age_hours": 264.0, "article_tracker_run_at": "", "article_tracker_age_hours": None, "article_report_stale": True,
         "scholarships_total": 1, "scholarships_due_30d": 0, "scholarships_expired": 1,
         "domestic_projects": 0, "tenders_expired": 2, "international_projects": 0,
         "events_active": 0, "events_expired": 1, "competitions_active": 0,
