@@ -1,0 +1,52 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-23",
+  "product_repo": "https://github.com/parsasohrab1/articles-products-dev/tree/main/quality-gate",
+  "scope": [
+    "in_progress",
+    "draft",
+    "revision_required",
+    "returned_for_author_corrections",
+    "rejected_under_remediation",
+    "awaiting_author_review"
+  ],
+  "read_only_statuses": [
+    "submitted",
+    "under_review",
+    "accepted",
+    "withdrawn",
+    "historical",
+    "duplicate"
+  ],
+  "default_outcome": "NOT_ASSESSED",
+  "rules": [
+    "NUM-01",
+    "REF-01",
+    "FIG-01",
+    "MET-01",
+    "DAT-01",
+    "CLM-01",
+    "REP-01",
+    "NOV-01",
+    "ETH-01",
+    "SUB-01"
+  ],
+  "outcomes": [
+    "BLOCKED",
+    "NEEDS_AUTHOR",
+    "REVISION_REQUIRED",
+    "PASS_WITH_NOTES",
+    "NOT_ASSESSED"
+  ],
+  "safeguards": {
+    "no_fabricated_evidence": true,
+    "no_silent_overwrite": true,
+    "no_auto_portal_mutations": true,
+    "require_human_scientific_review": true,
+    "check_journal_red_list": true
+  },
+  "red_list": [
+    "Geoenergy Science and Engineering",
+    "Journal of Petroleum Science and Engineering"
+  ]
+}
