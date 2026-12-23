@@ -20,11 +20,11 @@ OUTPUT = ROOT / "outputs/manuscript_quality_gate_docx_inventory.json"
 SIGNALS = {
     "abstract": r"^abstract$",
     "introduction": r"^\d*\.?\s*introduction$",
-    "methods": r"^(?:\d+\.?\s*)?(?:methods?|materials and methods|methodology|study design|experimental setup)$",
-    "results": r"^(?:\d+\.?\s*)?results?(?: and discussion)?$",
-    "discussion": r"^(?:\d+\.?\s*)?discussion$",
+    "methods": r"^(?:\d+\.?\s*)?(?:methods?|materials and methods|methodology|study design|experimental setup|system requirements|system architecture|decision system architecture|simulation protocol.*|.*methods.*|.*model.*|.*implementation.*|.*optimization.*|.*architecture.*|.*design.*)$",
+    "results": r"^(?:\d+\.?\s*)?results?(?: and discussion)?(?:\s*[:–-].*)?$",
+    "discussion": r"^(?:\d+\.?\s*)?discussion(?:\s+and\s+limitations)?$",
     "conclusion": r"^(?:\d+\.?\s*)?conclusions?$",
-    "limitations": r"^(?:\d+\.?\s*)?limitations?$",
+    "limitations": r"^(?:\d+\.?\s*)?limitations?$|^(?:\d+\.?\s*)?discussion\s+and\s+limitations$",
     "references": r"^(?:references|bibliography)$",
 }
 PLACEHOLDER = re.compile(
@@ -95,6 +95,19 @@ def extract_docx(path: Path):
     author_year_citations = re.findall(
         r"\([A-Z][A-Za-z-]+(?:\s+et al\.)?,?\s*(?:19|20)\d{2}[a-z]?\)", text
     )
+    reference_paragraphs = []
+    in_references = False
+    for paragraph in doc.paragraphs:
+        value = paragraph.text.strip()
+        if not value:
+            continue
+        if re.fullmatch(r"(?:references|bibliography)", value, re.I):
+            in_references = True
+            continue
+        if in_references and paragraph.style and paragraph.style.name.lower().startswith("heading"):
+            break
+        if in_references:
+            reference_paragraphs.append(value)
     return {
         "paragraph_count": len(paragraphs),
         "word_count_extracted": len(re.findall(r"\b\w+\b", text)),
@@ -111,6 +124,8 @@ def extract_docx(path: Path):
         "doi_candidates_unverified": dois,
         "url_candidates_unverified": urls[:100],
         "author_year_citation_pattern_count": len(author_year_citations),
+        "reference_entry_candidate_count": len(reference_paragraphs),
+        "reference_entry_samples_unverified": reference_paragraphs[:8],
     }
 
 def main():
