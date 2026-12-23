@@ -86,11 +86,11 @@ jobs:
           import json
           from pathlib import Path
           report = json.loads(Path("outputs/manuscript_quality_gate_docx_inventory.json").read_text(encoding="utf-8"))
-          assert report["registered_manuscript_count"] == 19, report["registered_manuscript_count"]
-          assert report["docx_file_count"] == 19, report["docx_file_count"]
-          assert report["extraction_success_count"] == 19, report["extraction_success_count"]
+          assert report["registered_manuscript_count"] == 21, report["registered_manuscript_count"]
+          assert report["docx_file_count"] == 21, report["docx_file_count"]
+          assert report["extraction_success_count"] == 21, report["extraction_success_count"]
           assert all(x["gate_outcome"] == "NOT_ASSESSED" for x in report["entries"])
-          print("19 registered manuscript DOCX files inventoried; none auto-approved.")
+          print("21 registered manuscript DOCX files inventoried; none auto-approved.")
           PY
       - name: Verify generated manuscript inventory and affiliations
         run: |
