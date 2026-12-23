@@ -24,3 +24,9 @@ def test_official_deadline_and_team_followup_are_separate_sources():
     assert "tr.next_date" in HTML
     assert "x.deadline||x.due||x.task_due" in HTML
     assert "مهلت رسمی برنامه و مهلت داخلی انجام کار" in HTML
+
+
+def test_overdue_view_respects_existing_module_and_task_permissions():
+    assert "function overdueSourceAllowed(mod,task)" in HTML
+    assert "!overdueSourceAllowed(mod,task)" in HTML
+    assert "S.me.isOwner||isAdmin()||taskCan(task)" in HTML

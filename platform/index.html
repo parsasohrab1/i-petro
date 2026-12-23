@@ -674,12 +674,21 @@ function turkeyView(key){
 for(const key of ["projects","investors","events","programs"]) VIEWS["turkey."+key]=()=>turkeyView(key);
 
 
+function overdueSourceAllowed(mod,task){
+  if(task && !(S.me.isOwner||isAdmin()||taskCan(task))) return false;
+  if(mod==="scholar") return !!(S.me.isOwner||schAccess()||mscGranted());
+  if(mod==="articles"||mod==="patent") return areaAccess(mod)!=="none";
+  if(mod==="letters") return canSeeLetters();
+  if(mod==="news") return newsOpen();
+  if(mod==="basket") return !!(S.me.isOwner||basAcc()||asgMine("basket").length);
+  return task ? true : moduleTabAllowed(mod);
+}
 function overdueDeadlineView(){
   const rows=[], seen=new Set(), todayKey=today();
   const closed=new Set(["approved","applied","closed","completed","cancelled","canceled","archived","won","lost"]);
   const add=(key,title,due,status,kind,mod,sub,owner,url,task)=>{
     const d=String(due||"").slice(0,10), st=String(status||"").toLowerCase();
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>=todayKey||closed.has(st)||seen.has(key)) return;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>=todayKey||closed.has(st)||seen.has(key)||!overdueSourceAllowed(mod,task)) return;
     seen.add(key); rows.push({key,title:title||"مورد بدون عنوان",due:d,status:status||"open",kind,mod:mod||"bpms",sub:sub||"tasks",owner:owner||"",url:url||"",task:task||null});
   };
   // "done" stays visible until final approval; only approved/cancelled tasks are closed.
