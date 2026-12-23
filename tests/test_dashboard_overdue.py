@@ -33,7 +33,7 @@ def test_overdue_view_respects_existing_module_and_task_permissions():
 
 
 def test_overdue_cards_keep_task_context_and_deadline_type():
-    assert "dateLabel:dateLabel||\\\"سررسید\\\"" in HTML
+    assert 'dateLabel:dateLabel||"سررسید"' in HTML
     assert "مهلت انجام تسک" in HTML
     assert "مهلت رسمی برنامه" in HTML
     assert "شرح و اقدام بعدی" in HTML
