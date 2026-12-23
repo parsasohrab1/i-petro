@@ -1,6 +1,12 @@
 name: daily-articles-tracker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily-articles.yml"
+      - "agent/articles_daily.py"
+      - "scripts/write_articles_public_status.py"
   schedule:
     # 05:00 UTC ≈ 08:30 Asia/Tehran (standard); adjust if DST rules change
     - cron: "0 5 * * *"
@@ -149,7 +155,8 @@ jobs:
                     data/articles_correction_tasks.json \
                     data/articles_google_sheet.json \
                     data/articles_public_status.json || true
-          fi          git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
+          fi
+          git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
             sleep $((i * 5))
