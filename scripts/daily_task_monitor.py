@@ -208,10 +208,16 @@ def collect_report():
     if isinstance(article_worklist, dict):
         article_worklist = dict_values(article_worklist)
     article_report = load_json(ROOT / "data" / "articles_daily_report.json", {})
+    article_public_status = load_json(ROOT / "data" / "articles_public_status.json", {})
     article_open = len([x for x in article_worklist if isinstance(x, dict) and str(x.get("status", "todo")).lower() not in CLOSED_TASK_STATES])
-    article_updated = article_report.get("updated", "")
-    article_age_hours = article_report_age_hours(article_updated)
-    article_stale = article_age_hours is None or article_age_hours > 36
+    article_updated = article_public_status.get("report_updated_at") or article_report.get("updated", "")
+    article_tracker_run_at = article_public_status.get("tracker_run_at", "")
+    article_report_age = article_report_age_hours(article_updated)
+    article_tracker_age = article_report_age_hours(article_tracker_run_at)
+    article_stale = (
+        article_tracker_age is None or article_tracker_age > 36
+        or article_report_age is None or article_report_age > 36
+    )
 
     return {
         "task_total": len(tasks), "task_open": len(open_tasks),
@@ -228,7 +234,9 @@ def collect_report():
         "investors_active": len(active_investors), "web_leads_active": len(active_leads),
         "articles_worklist_open": article_open,
         "article_report_updated": article_updated,
-        "article_report_age_hours": article_age_hours,
+        "article_report_age_hours": article_report_age,
+        "article_tracker_run_at": article_tracker_run_at,
+        "article_tracker_age_hours": article_tracker_age,
         "article_report_stale": article_stale,
     }
 
@@ -316,7 +324,7 @@ def write_automation_status(report):
             "by_owner": report["by_owner"],
         },
         "coverage": {
-            "articles": {"records": report["papers_total"], "worklist_open": report["articles_worklist_open"], "report_updated": report["article_report_updated"], "report_age_hours": report["article_report_age_hours"], "stale": report["article_report_stale"]},
+            "articles": {"records": report["papers_total"], "worklist_open": report["articles_worklist_open"], "report_updated": report["article_report_updated"], "report_age_hours": report["article_report_age_hours"], "tracker_run_at": report["article_tracker_run_at"], "tracker_age_hours": report["article_tracker_age_hours"], "stale": report["article_report_stale"]},
             "scholarships": {"records": report["scholarships_total"], "due_30d": report["scholarships_due_30d"], "expired": report["scholarships_expired"]},
             "iran_projects": {"active": report["domestic_projects"], "expired": report["tenders_expired"]},
             "international_projects": {"active": report["international_projects"]},
@@ -358,7 +366,7 @@ def render_comment(report):
         "",
         "### پایش همه تب‌ها",
         f"- ثبت/ارسال مقاله: {report['papers_total']} رکورد مقاله؛ {report['articles_worklist_open']} مورد باز در worklist",
-        f"- تازگی گزارش مقالات: {report['article_report_updated'] or 'بدون تاریخ'} — " + ("هشدار: قدیمی/ناموجود" if report["article_report_stale"] else f"{report['article_report_age_hours']} ساعت قبل"),
+        f"- آخرین اجرای ردیاب مقالات: {report['article_tracker_run_at'] or 'ثبت‌نشده'}؛ آخرین داده گزارش: {report['article_report_updated'] or 'بدون تاریخ'} — " + ("هشدار: قدیمی/ناموجود" if report["article_report_stale"] else f"{report['article_tracker_age_hours']} ساعت از اجرا"),
         f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده؛ {report['scholarships_expired']} منقضی",
         f"- پروژه‌های ایرانی: {report['domestic_projects']} فرصت فعال؛ {report['tenders_expired']} منقضی",
         f"- پروژه‌های بین‌المللی: {report['international_projects']} فرصت فعال",
