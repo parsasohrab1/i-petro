@@ -16,6 +16,7 @@ class ManuscriptDocxInventoryTests(unittest.TestCase):
         self.assertEqual(report["extraction_success_count"], expected)
         self.assertTrue(all(x["file_exists"] for x in report["entries"]))
         self.assertTrue(all(x["gate_outcome"] == "NOT_ASSESSED" for x in report["entries"]))
+        self.assertTrue(all(isinstance(x.get("review_flags"), list) for x in report["entries"]))
 
     def test_inventory_is_explicitly_not_a_scientific_audit(self):
         report = json.loads((ROOT / "outputs/manuscript_quality_gate_docx_inventory.json").read_text(encoding="utf-8"))
