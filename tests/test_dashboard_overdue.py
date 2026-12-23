@@ -30,3 +30,10 @@ def test_overdue_view_respects_existing_module_and_task_permissions():
     assert "function overdueSourceAllowed(mod,task)" in HTML
     assert "!overdueSourceAllowed(mod,task)" in HTML
     assert "S.me.isOwner||isAdmin()||taskCan(task)" in HTML
+
+
+def test_overdue_cards_keep_task_context_and_deadline_type():
+    assert "dateLabel:dateLabel||\\\"سررسید\\\"" in HTML
+    assert "مهلت انجام تسک" in HTML
+    assert "مهلت رسمی برنامه" in HTML
+    assert "شرح و اقدام بعدی" in HTML

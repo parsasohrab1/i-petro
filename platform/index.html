@@ -686,17 +686,17 @@ function overdueSourceAllowed(mod,task){
 function overdueDeadlineView(){
   const rows=[], seen=new Set(), todayKey=today();
   const closed=new Set(["approved","applied","closed","completed","cancelled","canceled","archived","won","lost"]);
-  const add=(key,title,due,status,kind,mod,sub,owner,url,task)=>{
+  const add=(key,title,due,status,kind,mod,sub,owner,url,task,desc,dateLabel)=>{
     const d=String(due||"").slice(0,10), st=String(status||"").toLowerCase();
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>=todayKey||closed.has(st)||seen.has(key)||!overdueSourceAllowed(mod,task)) return;
-    seen.add(key); rows.push({key,title:title||"مورد بدون عنوان",due:d,status:status||"open",kind,mod:mod||"bpms",sub:sub||"tasks",owner:owner||"",url:url||"",task:task||null});
+    seen.add(key); rows.push({key,title:title||"مورد بدون عنوان",due:d,status:status||"open",kind,mod:mod||"bpms",sub:sub||"tasks",owner:owner||"",url:url||"",task:task||null,desc:desc||"",dateLabel:dateLabel||"سررسید"});
   };
   // "done" stays visible until final approval; only approved/cancelled tasks are closed.
   for(const t of (S.tasks||[])) if(t&&!t.archived&&t.status!=="approved"&&t.status!=="cancelled")
-    add("task:"+t.id,t.title,t.due,t.status,"تسک",t.source_module||(t.turkey_ref?"turkey":t.event_id?"events":"bpms"),t.source_sub||(t.turkey_item_type||(t.event_id?"all":"tasks")),t.assignee,t.turkey_item_url||t.event_url||"",t);
+    add("task:"+t.id,t.title,t.due,t.status,"تسک",t.source_module||(t.turkey_ref?"turkey":t.event_id?"events":"bpms"),t.source_sub||(t.turkey_item_type||(t.event_id?"all":"tasks")),t.assignee,t.turkey_item_url||t.event_url||"",t,t.desc||t.description||t.note||"","مهلت انجام تسک");
   // Project follow-up dates are distinct from official application deadlines.
   for(const [key,tr] of Object.entries(S.tracking||{})) if(tr&&!tr.outcome&&tr.next_date)
-    add("tracking:"+key,trackTitle(key)+(tr.next_action?" — "+tr.next_action:""),tr.next_date,"open","پیگیری پروژه","market","tracking",tr.owner,tr.url||"");
+    add("tracking:"+key,trackTitle(key)+(tr.next_action?" — "+tr.next_action:""),tr.next_date,"open","پیگیری پروژه","market","tracking",tr.owner,tr.url||"",null,tr.note||tr.next_action||"","تاریخ اقدام بعدی");
   const collections=[
     ["فرصت‌های RFP","market","iran",S.m&&S.m.tenders],
     ["درخواست‌های همکاری","market","joint",S.m&&S.m.requests],
@@ -711,15 +711,15 @@ function overdueDeadlineView(){
   ];
   for(const [label,mod,sub,list] of collections) for(const x of (Array.isArray(list)?list:[])) if(x){
     const st=x.status||x.stage||"open", due=x.deadline||x.due||x.task_due;
-    add("record:"+mod+":"+(x.id||x.key||x.title||x.name),x.title||x.name||x.opportunity||label,due,st,label,mod,sub,x.owner||x.assignee,x.url||x.source||"");
+    add("record:"+mod+":"+(x.id||x.key||x.title||x.name),x.title||x.name||x.opportunity||label,due,st,label,mod,sub,x.owner||x.assignee,x.url||x.source||"",null,x.description||x.desc||x.note||x.why||"",x.deadline?"مهلت رسمی برنامه":"مهلت انجام کار");
   }
   const turkey=(S.aiTurkey&&Object.keys(S.aiTurkey).length)?S.aiTurkey:(typeof TURKEY_DATA!=="undefined"?TURKEY_DATA:{});
   for(const [key,sub] of [["projects","projects"],["programs","programs"],["events","events"],["investors","investors"]])
     for(const x of (Array.isArray(turkey[key])?turkey[key]:[])) if(x)
-      add("turkey:"+key+":"+(x.id||x.name||x.opportunity),x.name||x.opportunity||x.title,x.deadline||x.due,x.status||"open","فرصت ترکیه","turkey",sub,x.owner,x.url||x.source||"");
+      add("turkey:"+key+":"+(x.id||x.name||x.opportunity),x.name||x.opportunity||x.title,x.deadline||x.due,x.status||"open","فرصت ترکیه","turkey",sub,x.owner,x.url||x.source||"",null,x.description||x.why||x.fit||"",x.deadline?"مهلت رسمی برنامه":"مهلت انجام کار");
   rows.sort((a,b)=>a.due.localeCompare(b.due)||a.title.localeCompare(b.title,"fa"));
   const tasks=rows.filter(x=>x.kind==="تسک"), projects=rows.length-tasks.length;
-  const card=x=>'<article class="card" style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap"><b>'+esc(x.title)+'</b><span class="pill p-bad">'+faNum(-dayDiff(x.due))+' روز از سررسید گذشته</span></div><div class="meta">'+esc(x.kind)+' · '+faDate(x.due)+' · وضعیت: '+esc(TASK_ST[x.status]||x.status)+(x.owner?' · مسئول: '+esc(memberName(x.owner)):"")+'</div>'+(x.url?'<p class="meta">'+link(x.url,"صفحه منبع / مورد")+'</p>':"")+'<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="goto" data-mod="'+esc(x.mod)+'" data-sub="'+esc(x.sub)+'">بازکردن تب اصلی</button>'+(x.task&&taskCan(x.task)?'<button class="btn sm" data-act="task-edit" data-id="'+esc(x.task.id)+'">ویرایش / تعیین نتیجه</button>':"")+'</div></article>';
+  const card=x=>'<article class="card" style="margin:8px 0"><div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap"><b>'+esc(x.title)+'</b><span class="pill p-bad">'+faNum(-dayDiff(x.due))+' روز از سررسید گذشته</span></div><div class="meta">'+esc(x.kind)+' · '+esc(x.dateLabel||'سررسید')+' '+faDate(x.due)+' · وضعیت: '+esc(TASK_ST[x.status]||x.status)+(x.owner?' · مسئول: '+esc(memberName(x.owner)):"")+'</div>'+(x.desc?'<details style="margin-top:7px"><summary class="meta">شرح و اقدام بعدی</summary><div style="white-space:pre-wrap;margin-top:5px">'+esc(x.desc)+'</div></details>':"")+(x.url?'<p class="meta">'+link(x.url,"صفحه منبع / مورد")+'</p>':"")+'<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="goto" data-mod="'+esc(x.mod)+'" data-sub="'+esc(x.sub)+'">بازکردن تب اصلی</button>'+(x.task&&taskCan(x.task)?'<button class="btn sm" data-act="task-edit" data-id="'+esc(x.task.id)+'">ویرایش / تعیین نتیجه</button>':"")+'</div></article>';
   return '<div class="banner"><b>قاعده نمایش:</b> این فهرست به‌صورت زنده از ددلاین‌های گذشته ساخته می‌شود؛ رکورد از تب اصلی حذف یا جابه‌جا نمی‌شود. تسک «انجام‌شده» تا تأیید نهایی در این فهرست می‌ماند. مهلت رسمی برنامه و مهلت داخلی انجام کار، جداگانه نمایش داده می‌شوند.</div>'+
     kpis([["کل موارد معوق",faNum(rows.length),rows.length>0],["تسک‌های باز / منتظر تأیید",faNum(tasks.length)],["پروژه‌ها و فرصت‌ها",faNum(projects)]])+
     (rows.length?rows.map(card).join(""):'<p class="empty">در حال حاضر موردی با ددلاین گذشته و وضعیت ناتمام پیدا نشد.</p>');
