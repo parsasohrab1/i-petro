@@ -148,8 +148,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install python-docx
-      - name: Generate current DOCX inventory
-        run: python scripts/build_manuscript_quality_inventory.py
+      - name: Generate current DOCX inventory and review queue
+        run: |
+          python scripts/build_manuscript_quality_inventory.py
           python scripts/build_manuscript_review_queue.py
       - name: Commit refreshed inventory and review queue
         run: |
