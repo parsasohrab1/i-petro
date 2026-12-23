@@ -103,6 +103,36 @@ def due_date(task):
         return None
 
 
+def record_date(record, *keys):
+    for key in keys:
+        raw = str(record.get(key) or "").strip()[:10]
+        if raw:
+            try:
+                return date.fromisoformat(raw)
+            except ValueError:
+                continue
+    return None
+
+
+def record_is_current(record, *date_keys):
+    """Treat records with a passed deadline/end date as inactive even if status is stale."""
+    relevant_date = record_date(record, *date_keys)
+    return relevant_date is None or relevant_date >= TODAY
+
+
+def article_report_age_hours(updated, now=None):
+    if not updated:
+        return None
+    try:
+        stamp = datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        now = now or datetime.now(timezone.utc)
+        return max(0.0, round((now - stamp.astimezone(timezone.utc)).total_seconds() / 3600, 1))
+    except (TypeError, ValueError):
+        return None
+
+
 def collect_report():
     tasks = read_tasks()
     open_tasks = [t for t in tasks if str(t.get("status", "pending")).lower() not in CLOSED_TASK_STATES]
@@ -136,8 +166,11 @@ def collect_report():
     tenders = load_json(ROOT / "data" / "tenders.json", {}).get("tenders", {})
     tender_rows = dict_values(tenders)
     active_statuses = {"new", "analysed", "partner_search", "bid_prep", "mou_negotiation", "proposal_drafting", "submitted"}
-    domestic = [x for x in tender_rows if x.get("market") == "domestic" and x.get("status", "new") in active_statuses]
-    international = [x for x in tender_rows if x.get("market", "international") == "international" and x.get("status", "new") in active_statuses]
+    domestic_all = [x for x in tender_rows if x.get("market") == "domestic"]
+    international_all = [x for x in tender_rows if x.get("market", "international") == "international"]
+    domestic = [x for x in domestic_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
+    international = [x for x in international_all if x.get("status", "new") in active_statuses and record_is_current(x, "deadline")]
+    tenders_expired = sum(1 for x in tender_rows if x.get("status") == "expired" or not record_is_current(x, "deadline"))
 
     papers = load_json(ROOT / "papers_seed.json", [])
     if isinstance(papers, dict):
@@ -145,18 +178,24 @@ def collect_report():
     paper_status = Counter(str(x.get("status") or "unset") for x in papers)
     scholarships = load_json(ROOT / "scholarships_seed.json", {}).get("scholarships", [])
     scholarship_due = []
+    scholarships_expired = 0
     for item in scholarships:
         d = due_date(item)
-        if d and TODAY <= d <= TODAY + timedelta(days=30):
+        if d and d < TODAY:
+            scholarships_expired += 1
+        elif d and TODAY <= d <= TODAY + timedelta(days=30):
             scholarship_due.append((d.isoformat(), str(item.get("id") or "scholarship")))
 
     events = load_json(ROOT / "data" / "events.json", {}).get("events", {})
     event_rows = dict_values(events)
-    active_events = [x for x in event_rows if x.get("status", "new") not in CLOSED_TASK_STATES]
+    active_events = [x for x in event_rows if x.get("status", "new") not in CLOSED_TASK_STATES and record_is_current(x, "end", "deadline", "start")]
+    events_expired = sum(1 for x in event_rows if not record_is_current(x, "end", "deadline", "start"))
     ai_comps = load_json(ROOT / "data" / "ai_competitions_seed.json", {}).get("competitions", [])
     patent_payload = load_json(ROOT / "data" / "patent_competitions_seed.json", [])
     patent_comps = patent_payload.get("competitions", []) if isinstance(patent_payload, dict) else patent_payload
-    open_comps = [x for x in ai_comps + patent_comps if x.get("status") in {"open", "upcoming", "rolling"}]
+    all_comps = ai_comps + patent_comps
+    open_comps = [x for x in all_comps if x.get("status") in {"open", "upcoming", "rolling"} and record_is_current(x, "deadline", "end")]
+    competitions_expired = sum(1 for x in all_comps if not record_is_current(x, "deadline", "end"))
 
     investors = load_json(ROOT / "data" / "investors.json", {}).get("investors", {})
     investor_rows = dict_values(investors)
@@ -170,6 +209,9 @@ def collect_report():
         article_worklist = dict_values(article_worklist)
     article_report = load_json(ROOT / "data" / "articles_daily_report.json", {})
     article_open = len([x for x in article_worklist if isinstance(x, dict) and str(x.get("status", "todo")).lower() not in CLOSED_TASK_STATES])
+    article_updated = article_report.get("updated", "")
+    article_age_hours = article_report_age_hours(article_updated)
+    article_stale = article_age_hours is None or article_age_hours > 36
 
     return {
         "task_total": len(tasks), "task_open": len(open_tasks),
@@ -177,12 +219,17 @@ def collect_report():
         "due_by_owner": dict(due_by_owner), "overdue_by_owner": dict(overdue_by_owner),
         "owner_escalations": owner_escalations,
         "domestic_projects": len(domestic), "international_projects": len(international),
+        "tenders_expired": tenders_expired,
         "papers_total": len(papers), "papers_status": dict(paper_status),
         "scholarships_total": len(scholarships), "scholarships_due_30d": len(scholarship_due),
-        "events_active": len(active_events), "competitions_active": len(open_comps),
+        "scholarships_expired": scholarships_expired,
+        "events_active": len(active_events), "events_expired": events_expired,
+        "competitions_active": len(open_comps), "competitions_expired": competitions_expired,
         "investors_active": len(active_investors), "web_leads_active": len(active_leads),
         "articles_worklist_open": article_open,
-        "article_report_updated": article_report.get("updated", ""),
+        "article_report_updated": article_updated,
+        "article_report_age_hours": article_age_hours,
+        "article_report_stale": article_stale,
     }
 
 
@@ -255,6 +302,40 @@ def ensure_owner_escalation_issue(report):
     return created.get("number")
 
 
+def write_automation_status(report):
+    """Persist a public-safe, aggregate-only health snapshot (no titles, emails, or task IDs)."""
+    status = {
+        "schema_version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "timezone": "UTC",
+        "overall": "warning" if report.get("article_report_stale") else "ok",
+        "tasks": {
+            "total": report["task_total"],
+            "open": report["task_open"],
+            "by_tab": report["by_tab"],
+            "by_owner": report["by_owner"],
+        },
+        "coverage": {
+            "articles": {"records": report["papers_total"], "worklist_open": report["articles_worklist_open"], "report_updated": report["article_report_updated"], "report_age_hours": report["article_report_age_hours"], "stale": report["article_report_stale"]},
+            "scholarships": {"records": report["scholarships_total"], "due_30d": report["scholarships_due_30d"], "expired": report["scholarships_expired"]},
+            "iran_projects": {"active": report["domestic_projects"], "expired": report["tenders_expired"]},
+            "international_projects": {"active": report["international_projects"]},
+            "events": {"active": report["events_active"], "expired": report["events_expired"]},
+            "competitions": {"active": report["competitions_active"], "expired": report["competitions_expired"]},
+            "investors": {"active": report["investors_active"]},
+            "web_design_seo": {"active": report["web_leads_active"]},
+        },
+        "notes": [
+            "Counts are derived from repository seed/data files; they do not prove external websites or portals were freshly crawled.",
+            "Raw article report and private application details are intentionally excluded from this public snapshot.",
+        ],
+    }
+    target = ROOT / "data" / "automation_status.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return status
+
+
 def render_comment(report):
     mentions = []
     if report["by_owner"].get("Parsel-Official", 0):
@@ -277,10 +358,11 @@ def render_comment(report):
         "",
         "### پایش همه تب‌ها",
         f"- ثبت/ارسال مقاله: {report['papers_total']} رکورد مقاله؛ {report['articles_worklist_open']} مورد باز در worklist",
-        f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده",
-        f"- پروژه‌های ایرانی: {report['domestic_projects']} فرصت فعال",
+        f"- تازگی گزارش مقالات: {report['article_report_updated'] or 'بدون تاریخ'} — " + ("هشدار: قدیمی/ناموجود" if report["article_report_stale"] else f"{report['article_report_age_hours']} ساعت قبل"),
+        f"- بورسیه: {report['scholarships_total']} فرصت؛ {report['scholarships_due_30d']} مهلت در ۳۰ روز آینده؛ {report['scholarships_expired']} منقضی",
+        f"- پروژه‌های ایرانی: {report['domestic_projects']} فرصت فعال؛ {report['tenders_expired']} منقضی",
         f"- پروژه‌های بین‌المللی: {report['international_projects']} فرصت فعال",
-        f"- رویدادها: {report['events_active']} مورد فعال؛ مسابقات/هکاتون‌ها: {report['competitions_active']} فراخوان فعال/آتی",
+        f"- رویدادها: {report['events_active']} مورد فعال؛ {report['events_expired']} منقضی؛ مسابقات/هکاتون‌ها: {report['competitions_active']} فراخوان فعال/آتی",
         f"- سرمایه‌گذاران/شتاب‌دهنده‌ها: {report['investors_active']} رکورد فعال",
         f"- طراحی سایت و SEO: {report['web_leads_active']} سرنخ فعال",
         "",
@@ -319,14 +401,15 @@ def main():
     if os.getenv("TASK_MONITOR_DRY_RUN") == "1":
         print(render_comment(report))
         return
+    write_automation_status(report)
     state = load_json(STATE_PATH, {})
-    owner_issue = ensure_owner_escalation_issue(report)
-    if owner_issue:
-        print(f"Owner triage task is open/updated: issue #{owner_issue}")
     today = TODAY.isoformat()
     if state.get("last_notification_date") == today:
         print("Notification already sent today; skipping duplicate GitHub comment.")
         return
+    owner_issue = ensure_owner_escalation_issue(report)
+    if owner_issue:
+        print(f"Owner triage task is open/updated: issue #{owner_issue}")
     comment = render_comment(report)
     api("POST", f"/issues/{ISSUE_NUMBER}/comments", {"body": comment})
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -337,6 +420,10 @@ def main():
             "task_open": report["task_open"],
             "by_owner": report["by_owner"],
             "by_tab": report["by_tab"],
+            "article_report_stale": report["article_report_stale"],
+            "article_report_updated": report["article_report_updated"],
+            "events_expired": report["events_expired"],
+            "tenders_expired": report["tenders_expired"],
         },
     })
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
