@@ -111,11 +111,11 @@ def extract_docx(path: Path):
             reference_paragraphs.append(value)
         else:
             main_text_paragraphs.append(value)
-    reference_text = "\\n".join(reference_paragraphs)
-    reference_entries = [part.strip() for part in re.split(r"(?m)(?=^\\s*\\[\\d+\\])", reference_text) if part.strip()]
+    reference_text = "\n".join(reference_paragraphs)
+    reference_entries = [part.strip() for part in re.split(r"(?m)(?=^\s*\[\d+\])", reference_text) if part.strip()]
     if len(reference_entries) <= 1:
         reference_entries = reference_paragraphs
-    in_text_numeric_citations = re.findall(r"\\[\\d+(?:\\s*[-,]\\s*\\d+)*\\]", "\\n".join(main_text_paragraphs))
+    in_text_numeric_citations = re.findall(r"\[\d+(?:\s*[-,]\s*\d+)*\]", "\n".join(main_text_paragraphs))
     return {
         "paragraph_count": len(paragraphs),
         "word_count_extracted": len(re.findall(r"\b\w+\b", text)),
