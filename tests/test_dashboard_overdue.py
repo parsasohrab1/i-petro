@@ -1,5 +1,3 @@
-[Reading 26 lines from start (total: 26 lines, 0 remaining)]
-
 from pathlib import Path
 
 HTML = (Path(__file__).parents[1] / "platform" / "index.html").read_text(encoding="utf-8")
