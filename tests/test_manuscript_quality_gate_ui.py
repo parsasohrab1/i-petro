@@ -11,7 +11,7 @@ class ManuscriptQualityGateUiTests(unittest.TestCase):
         self.assertIn('VIEWS["articles.quality"]', html)
         self.assertIn('/data/manuscript_quality_gate_rollout.json', html)
         self.assertIn('/data/manuscript_quality_gate_policy.json', html)
-        self.assertIn('/outputs/manuscript_quality_gate_initial_inventory_2026-12-23.json', html)
+        self.assertIn('/outputs/manuscript_quality_gate_docx_inventory.json', html)
 
     def test_rollout_is_conservative_and_only_contains_active_tasks(self):
         data = json.loads((ROOT / "data/manuscript_quality_gate_rollout.json").read_text(encoding="utf-8"))
