@@ -31,7 +31,7 @@ class ManuscriptQualityGatePriorityQueueTests(unittest.TestCase):
     def test_dashboard_loads_and_displays_all_file_review_queue(self):
         html = (ROOT / "platform/index.html").read_text(encoding="utf-8")
         self.assertIn('/data/manuscript_quality_gate_priority_queue.json', html)
-        self.assertIn('اولویت بررسی انسانی', html)
+        self.assertIn('صف ممیزی انسانی', html)
         self.assertIn('۲۱ فایل مقاله', html)
 
 if __name__ == "__main__":
