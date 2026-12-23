@@ -139,6 +139,7 @@ jobs:
                     data/articles_correction_tasks.json \
                     data/articles_google_sheet.json \
                     data/articles_product_repo_map.json \
+                    data/articles_public_status.json \
                     exports/articles \
                     docs/state.md \
                     outputs/articles_remediation_stubs || true
@@ -146,10 +147,9 @@ jobs:
             git add exports/articles \
                     data/articles_registry_rows.json \
                     data/articles_correction_tasks.json \
-                    data/articles_google_sheet.json \\
+                    data/articles_google_sheet.json \
                     data/articles_public_status.json || true
-          fi
-          git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
+          fi          git diff --cached --quiet || git commit -m "Daily articles tracker + Excel registry $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
             sleep $((i * 5))
