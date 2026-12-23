@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-23",
+  "source": "outputs/manuscript_quality_gate_docx_inventory.json",
+  "purpose": "Priority structural follow-up queue derived from DOCX heading and keyword signals; not a scientific audit.",
+  "default_gate_outcome": "NOT_ASSESSED",
+  "entries": [
+    {
+      "manuscript_id": "applied_energy_elsevier",
+      "title": "Design of Real-Time Energy Forecasting and Carbon Accounting System for Petrochemical Units Using Virtual Sample Generation",
+      "venue": "Applied Energy (Elsevier)",
+      "source_file": "outputs/article_word_files/applied_energy_elsevier__intelligent-management-sys-energy-carbon-sustainability.docx",
+      "priority": "high",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "DISCUSSION_NOT_DETECTED",
+        "LIMITATIONS_NOT_DETECTED",
+        "IN_TEXT_CITATIONS_NOT_DETECTED",
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES",
+        "NO_TABLES"
+      ],
+      "actions": [
+        "Check whether a Discussion section exists under another heading; if absent, draft only from documented results.",
+        "Add limitations grounded in the actual study design. Clearly distinguish virtual/sample-generated data from measured plant data.",
+        "Map substantive literature claims to verified in-text citations.",
+        "Confirm sample size, generation procedure, splits, controls and denominators; state explicitly if no empirical plant validation was performed.",
+        "Review whether venue-relevant figures/tables are needed; derive them only from traceable source data."
+      ]
+    },
+    {
+      "manuscript_id": "intellisys_2027_ml",
+      "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
+      "venue": "Journal of Intelligent & Robotic Systems",
+      "source_file": "outputs/article_word_files/intellisys_2027_ml__mili-multi-mode-adaptive-decision-system.docx",
+      "priority": "high",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "RESULTS_NOT_DETECTED",
+        "DISCUSSION_NOT_DETECTED",
+        "LIMITATIONS_NOT_DETECTED",
+        "IN_TEXT_CITATIONS_NOT_DETECTED",
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES",
+        "NO_TABLES"
+      ],
+      "actions": [
+        "Determine whether any results are measured simulation outputs or only design targets; label planned validation separately from achieved results.",
+        "If simulation results exist, report scenario count, baselines, metrics, uncertainty and reproducible settings; otherwise present as a design/protocol paper without invented results.",
+        "Add discussion and limitations only from documented design and tests.",
+        "Link technical claims to verified in-text citations; review whether diagrams/tables are needed to explain system modes and decision flow."
+      ]
+    },
+    {
+      "manuscript_id": "global_energy_show_2027",
+      "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
+      "venue": "Journal of Petroleum Exploration and Production Technology",
+      "source_file": "outputs/article_word_files/global_energy_show_2027__ieor.docx",
+      "priority": "high",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "DISCUSSION_NOT_DETECTED",
+        "LIMITATIONS_NOT_DETECTED",
+        "IN_TEXT_CITATIONS_NOT_DETECTED",
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES",
+        "NO_TABLES"
+      ],
+      "actions": [
+        "Confirm whether the manuscript reports executed reservoir-simulation outputs or a proposed design; separate measured results from planned work.",
+        "Document reservoir-model provenance, case count, assumptions, scenarios, constraints, baselines and uncertainty where actually available.",
+        "Add discussion and limitations only from completed simulations and verified evidence; do not imply field deployment without records.",
+        "Verify in-text citations and create plots/tables only from traceable simulation outputs."
+      ]
+    },
+    {
+      "manuscript_id": "eign_2027_gas",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "venue": "EIGN-2027 (International Natural Gas Conference)",
+      "source_file": "outputs/article_word_files/eign_2027_gas__khalij-apadana-reformer-methanol-loop-digital-twin-system.docx",
+      "priority": "high",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "DISCUSSION_NOT_DETECTED",
+        "LIMITATIONS_NOT_DETECTED",
+        "IN_TEXT_CITATIONS_NOT_DETECTED",
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES",
+        "NO_TABLES"
+      ],
+      "actions": [
+        "Check whether results are from plant/catalyst data, public datasets, simulations or generic engineering assumptions; label each evidence type precisely.",
+        "State data coverage, equipment/catalyst population, operating period, controls and validation split only where documented.",
+        "Add discussion and limitations from completed analyses; keep generic methods distinct from validated site performance.",
+        "Verify citations and ensure charts/tables are traceable to measurements or reproducible calculations."
+      ]
+    }
+  ],
+  "guardrails": [
+    "Flags are automated structure/keyword candidates, not proof of missing content or scientific defects.",
+    "No manuscript has been edited or approved by this queue.",
+    "Do not overwrite originals; create revision copies after evidence review.",
+    "No portal status or submission action is authorized."
+  ]
+}
