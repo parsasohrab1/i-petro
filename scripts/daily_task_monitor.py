@@ -332,7 +332,7 @@ def write_automation_status(report):
     }
     target = ROOT / "data" / "automation_status.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    target.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return status
 
 
