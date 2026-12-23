@@ -30,7 +30,7 @@ jobs:
       - name: Python syntax
         run: |
           python -m compileall -q agent
-          python -m py_compile scripts/daily_task_monitor.py scripts/write_articles_public_status.py
+          python -m py_compile scripts/daily_task_monitor.py scripts/write_articles_public_status.py scripts/build_manuscript_quality_inventory.py
 
       - name: Cross-tab task monitor dry run
         env:
