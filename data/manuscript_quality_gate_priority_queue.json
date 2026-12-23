@@ -42,18 +42,17 @@
       }
     },
     {
-      "manuscript_id": "intellisys_2027_ml",
-      "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
-      "venue": "Journal of Intelligent & Robotic Systems",
-      "source_file": "outputs/article_word_files/intellisys_2027_ml__mili-multi-mode-adaptive-decision-system.docx",
-      "extracted_word_count": 1384,
+      "manuscript_id": "eign_2027_gas",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "venue": "EIGN-2027 (International Natural Gas Conference)",
+      "source_file": "outputs/article_word_files/eign_2027_gas__khalij-apadana-reformer-methanol-loop-digital-twin-system.docx",
+      "extracted_word_count": 1657,
       "priority": "high",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
       "detected_flags": [
         "DISCUSSION_NOT_DETECTED",
         "LIMITATIONS_NOT_DETECTED",
-        "RESULTS_NOT_DETECTED",
         "IN_TEXT_CITATIONS_NOT_DETECTED",
         "SAMPLE_SIZE_NOT_DETECTED",
         "NO_DOI_CANDIDATES",
@@ -63,7 +62,6 @@
       "actions": [
         "Confirm whether a Discussion section exists under another heading; if absent, add an evidence-based discussion without introducing unsupported results.",
         "Confirm whether limitations are stated; if absent, document study-design, dataset, validation and external-validity limits that are actually applicable.",
-        "Determine whether completed empirical/simulation results exist. Separate achieved results from design targets and planned validation; never invent results.",
         "Manually map substantive claims to in-text citations and verify each source against its primary record.",
         "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
         "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
@@ -73,7 +71,7 @@
       "source_signals": {
         "discussion_heading_detected": false,
         "limitations_heading_detected": false,
-        "results_heading_detected": false,
+        "results_heading_detected": true,
         "sample_size_keyword_detected": false,
         "in_text_citation_pattern_count": 0
       }
@@ -114,17 +112,18 @@
       }
     },
     {
-      "manuscript_id": "eign_2027_gas",
-      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
-      "venue": "EIGN-2027 (International Natural Gas Conference)",
-      "source_file": "outputs/article_word_files/eign_2027_gas__khalij-apadana-reformer-methanol-loop-digital-twin-system.docx",
-      "extracted_word_count": 1657,
+      "manuscript_id": "intellisys_2027_ml",
+      "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
+      "venue": "Journal of Intelligent & Robotic Systems",
+      "source_file": "outputs/article_word_files/intellisys_2027_ml__mili-multi-mode-adaptive-decision-system.docx",
+      "extracted_word_count": 1384,
       "priority": "high",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
       "detected_flags": [
         "DISCUSSION_NOT_DETECTED",
         "LIMITATIONS_NOT_DETECTED",
+        "RESULTS_NOT_DETECTED",
         "IN_TEXT_CITATIONS_NOT_DETECTED",
         "SAMPLE_SIZE_NOT_DETECTED",
         "NO_DOI_CANDIDATES",
@@ -134,6 +133,7 @@
       "actions": [
         "Confirm whether a Discussion section exists under another heading; if absent, add an evidence-based discussion without introducing unsupported results.",
         "Confirm whether limitations are stated; if absent, document study-design, dataset, validation and external-validity limits that are actually applicable.",
+        "Determine whether completed empirical/simulation results exist. Separate achieved results from design targets and planned validation; never invent results.",
         "Manually map substantive claims to in-text citations and verify each source against its primary record.",
         "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
         "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
@@ -143,17 +143,17 @@
       "source_signals": {
         "discussion_heading_detected": false,
         "limitations_heading_detected": false,
-        "results_heading_detected": true,
+        "results_heading_detected": false,
         "sample_size_keyword_detected": false,
         "in_text_citation_pattern_count": 0
       }
     },
     {
-      "manuscript_id": "s_iqim",
-      "title": "Distribution-Free Uncertainty Intervals for Binding-Affinity Predictions: Global versus Mondrian Conformal Calibration on COX-2 and EGFR",
-      "venue": "IQIM 2027 – International Conference on Quantum Information and Mechanics",
-      "source_file": "outputs/article_word_files/s_iqim__hqca.docx",
-      "extracted_word_count": 2034,
+      "manuscript_id": "s_cmi",
+      "title": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
+      "venue": "Current Medical Imaging – ویژه‌شماره‌ی مدل‌های بنیادی توضیح‌پذیر و دوقلوی دیجیتال",
+      "source_file": "outputs/article_word_files/s_cmi__explainguard.docx",
+      "extracted_word_count": 2125,
       "priority": "standard",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
@@ -172,7 +172,7 @@
         "limitations_heading_detected": true,
         "results_heading_detected": true,
         "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 5
+        "in_text_citation_pattern_count": 10
       }
     },
     {
@@ -201,11 +201,11 @@
       }
     },
     {
-      "manuscript_id": "s_qip",
-      "title": "Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows",
-      "venue": "QIP 2027 – Quantum Information Processing (مسیر پوستر)",
-      "source_file": "outputs/article_word_files/s_qip__qshot.docx",
-      "extracted_word_count": 1685,
+      "manuscript_id": "s_front_nuc",
+      "title": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?",
+      "venue": "Frontiers – Research Topic: Advances in AI and Machine Learning for Nuclear Applications",
+      "source_file": "outputs/article_word_files/s_front_nuc__nuclear.docx",
+      "extracted_word_count": 1678,
       "priority": "standard",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
@@ -224,61 +224,7 @@
         "limitations_heading_detected": true,
         "results_heading_detected": true,
         "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 6
-      }
-    },
-    {
-      "manuscript_id": "s_icmhi",
-      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage under Chemical-Series Shift",
-      "venue": "ICMHI 2027 – International Conference on Medical and Health Informatics",
-      "source_file": "outputs/article_word_files/s_icmhi__ipind.docx",
-      "extracted_word_count": 1825,
-      "priority": "standard",
-      "status": "pending_manual_review",
-      "gate_outcome": "NOT_ASSESSED",
-      "detected_flags": [
-        "SAMPLE_SIZE_NOT_DETECTED",
-        "NO_DOI_CANDIDATES",
-        "NO_EMBEDDED_FIGURES"
-      ],
-      "actions": [
-        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
-        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
-        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
-      ],
-      "source_signals": {
-        "discussion_heading_detected": true,
-        "limitations_heading_detected": true,
-        "results_heading_detected": true,
-        "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 8
-      }
-    },
-    {
-      "manuscript_id": "s_isie",
-      "title": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Digital Twin: Validation on NASA IMS Bearing Failures",
-      "venue": "IEEE ISIE 2027 – 36th Symposium on Industrial Electronics",
-      "source_file": "outputs/article_word_files/s_isie__apexasset.docx",
-      "extracted_word_count": 2253,
-      "priority": "standard",
-      "status": "pending_manual_review",
-      "gate_outcome": "NOT_ASSESSED",
-      "detected_flags": [
-        "SAMPLE_SIZE_NOT_DETECTED",
-        "NO_DOI_CANDIDATES",
-        "NO_EMBEDDED_FIGURES"
-      ],
-      "actions": [
-        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
-        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
-        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
-      ],
-      "source_signals": {
-        "discussion_heading_detected": true,
-        "limitations_heading_detected": true,
-        "results_heading_detected": true,
-        "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 3
+        "in_text_citation_pattern_count": 4
       }
     },
     {
@@ -334,11 +280,11 @@
       }
     },
     {
-      "manuscript_id": "s_iqicsa",
-      "title": "QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case",
-      "venue": "IQICSA 2027 – Quantum Information, Computing, Communications, Simulation and Applications",
-      "source_file": "outputs/article_word_files/s_iqicsa__qgridpart.docx",
-      "extracted_word_count": 1822,
+      "manuscript_id": "s_icmhi",
+      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage under Chemical-Series Shift",
+      "venue": "ICMHI 2027 – International Conference on Medical and Health Informatics",
+      "source_file": "outputs/article_word_files/s_icmhi__ipind.docx",
+      "extracted_word_count": 1825,
       "priority": "standard",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
@@ -357,61 +303,7 @@
         "limitations_heading_detected": true,
         "results_heading_detected": true,
         "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 4
-      }
-    },
-    {
-      "manuscript_id": "s_mimar",
-      "title": "Monitoring Drift in Predictive Emission Models of Gas Turbines with Adaptive Conformal Intervals",
-      "venue": "MIMAR2027 – 14th IMA Conference on Modelling in Industrial Maintenance and Reliability",
-      "source_file": "outputs/article_word_files/s_mimar__gas-turbine.docx",
-      "extracted_word_count": 2387,
-      "priority": "standard",
-      "status": "pending_manual_review",
-      "gate_outcome": "NOT_ASSESSED",
-      "detected_flags": [
-        "NO_DOI_CANDIDATES",
-        "NO_EMBEDDED_FIGURES",
-        "NO_TABLES"
-      ],
-      "actions": [
-        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
-        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data.",
-        "Review whether a structured methods/results table improves transparency; create one only from documented values."
-      ],
-      "source_signals": {
-        "discussion_heading_detected": true,
-        "limitations_heading_detected": true,
-        "results_heading_detected": true,
-        "sample_size_keyword_detected": true,
-        "in_text_citation_pattern_count": 2
-      }
-    },
-    {
-      "manuscript_id": "s_jimg",
-      "title": "Population Equity of Pharmacogenomic Panels: How Many Actionable CPIC Alleles Does a European-Designed Panel Miss?",
-      "venue": "Journal of Imaging (MDPI) – ویژه‌شماره‌ی هوش مصنوعی توضیح‌پذیر در تصویربرداری پزشکی",
-      "source_file": "outputs/article_word_files/s_jimg__pgx.docx",
-      "extracted_word_count": 1577,
-      "priority": "standard",
-      "status": "pending_manual_review",
-      "gate_outcome": "NOT_ASSESSED",
-      "detected_flags": [
-        "SAMPLE_SIZE_NOT_DETECTED",
-        "NO_DOI_CANDIDATES",
-        "NO_EMBEDDED_FIGURES"
-      ],
-      "actions": [
-        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
-        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
-        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
-      ],
-      "source_signals": {
-        "discussion_heading_detected": true,
-        "limitations_heading_detected": true,
-        "results_heading_detected": true,
-        "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 2
+        "in_text_citation_pattern_count": 8
       }
     },
     {
@@ -442,38 +334,11 @@
       }
     },
     {
-      "manuscript_id": "s_cmi",
-      "title": "ExplainGuard: Faithfulness Testing of Saliency Maps on Chest X-Rays, and Why Gradient Explanations Can Be Worse than Random",
-      "venue": "Current Medical Imaging – ویژه‌شماره‌ی مدل‌های بنیادی توضیح‌پذیر و دوقلوی دیجیتال",
-      "source_file": "outputs/article_word_files/s_cmi__explainguard.docx",
-      "extracted_word_count": 2125,
-      "priority": "standard",
-      "status": "pending_manual_review",
-      "gate_outcome": "NOT_ASSESSED",
-      "detected_flags": [
-        "SAMPLE_SIZE_NOT_DETECTED",
-        "NO_DOI_CANDIDATES",
-        "NO_EMBEDDED_FIGURES"
-      ],
-      "actions": [
-        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
-        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
-        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
-      ],
-      "source_signals": {
-        "discussion_heading_detected": true,
-        "limitations_heading_detected": true,
-        "results_heading_detected": true,
-        "sample_size_keyword_detected": false,
-        "in_text_citation_pattern_count": 10
-      }
-    },
-    {
-      "manuscript_id": "s_front_nuc",
-      "title": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?",
-      "venue": "Frontiers – Research Topic: Advances in AI and Machine Learning for Nuclear Applications",
-      "source_file": "outputs/article_word_files/s_front_nuc__nuclear.docx",
-      "extracted_word_count": 1678,
+      "manuscript_id": "s_iqicsa",
+      "title": "QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case",
+      "venue": "IQICSA 2027 – Quantum Information, Computing, Communications, Simulation and Applications",
+      "source_file": "outputs/article_word_files/s_iqicsa__qgridpart.docx",
+      "extracted_word_count": 1822,
       "priority": "standard",
       "status": "pending_manual_review",
       "gate_outcome": "NOT_ASSESSED",
@@ -493,6 +358,87 @@
         "results_heading_detected": true,
         "sample_size_keyword_detected": false,
         "in_text_citation_pattern_count": 4
+      }
+    },
+    {
+      "manuscript_id": "s_iqim",
+      "title": "Distribution-Free Uncertainty Intervals for Binding-Affinity Predictions: Global versus Mondrian Conformal Calibration on COX-2 and EGFR",
+      "venue": "IQIM 2027 – International Conference on Quantum Information and Mechanics",
+      "source_file": "outputs/article_word_files/s_iqim__hqca.docx",
+      "extracted_word_count": 2034,
+      "priority": "standard",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES"
+      ],
+      "actions": [
+        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
+        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
+        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
+      ],
+      "source_signals": {
+        "discussion_heading_detected": true,
+        "limitations_heading_detected": true,
+        "results_heading_detected": true,
+        "sample_size_keyword_detected": false,
+        "in_text_citation_pattern_count": 5
+      }
+    },
+    {
+      "manuscript_id": "s_isie",
+      "title": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Digital Twin: Validation on NASA IMS Bearing Failures",
+      "venue": "IEEE ISIE 2027 – 36th Symposium on Industrial Electronics",
+      "source_file": "outputs/article_word_files/s_isie__apexasset.docx",
+      "extracted_word_count": 2253,
+      "priority": "standard",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES"
+      ],
+      "actions": [
+        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
+        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
+        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
+      ],
+      "source_signals": {
+        "discussion_heading_detected": true,
+        "limitations_heading_detected": true,
+        "results_heading_detected": true,
+        "sample_size_keyword_detected": false,
+        "in_text_citation_pattern_count": 3
+      }
+    },
+    {
+      "manuscript_id": "s_jimg",
+      "title": "Population Equity of Pharmacogenomic Panels: How Many Actionable CPIC Alleles Does a European-Designed Panel Miss?",
+      "venue": "Journal of Imaging (MDPI) – ویژه‌شماره‌ی هوش مصنوعی توضیح‌پذیر در تصویربرداری پزشکی",
+      "source_file": "outputs/article_word_files/s_jimg__pgx.docx",
+      "extracted_word_count": 1577,
+      "priority": "standard",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES"
+      ],
+      "actions": [
+        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
+        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
+        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
+      ],
+      "source_signals": {
+        "discussion_heading_detected": true,
+        "limitations_heading_detected": true,
+        "results_heading_detected": true,
+        "sample_size_keyword_detected": false,
+        "in_text_citation_pattern_count": 2
       }
     },
     {
@@ -548,6 +494,33 @@
       }
     },
     {
+      "manuscript_id": "s_mimar",
+      "title": "Monitoring Drift in Predictive Emission Models of Gas Turbines with Adaptive Conformal Intervals",
+      "venue": "MIMAR2027 – 14th IMA Conference on Modelling in Industrial Maintenance and Reliability",
+      "source_file": "outputs/article_word_files/s_mimar__gas-turbine.docx",
+      "extracted_word_count": 2387,
+      "priority": "standard",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES",
+        "NO_TABLES"
+      ],
+      "actions": [
+        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
+        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data.",
+        "Review whether a structured methods/results table improves transparency; create one only from documented values."
+      ],
+      "source_signals": {
+        "discussion_heading_detected": true,
+        "limitations_heading_detected": true,
+        "results_heading_detected": true,
+        "sample_size_keyword_detected": true,
+        "in_text_citation_pattern_count": 2
+      }
+    },
+    {
       "manuscript_id": "s_npj",
       "title": "Random Splits Overstate Wearable Activity Recognition: Per-Subject Accuracy on UCI HAR",
       "venue": "npj Digital Medicine (Nature Portfolio)",
@@ -597,6 +570,33 @@
         "results_heading_detected": true,
         "sample_size_keyword_detected": true,
         "in_text_citation_pattern_count": 3
+      }
+    },
+    {
+      "manuscript_id": "s_qip",
+      "title": "Shot-Budget Allocation for Pauli-Sum Observables: A Simulation Study of Weighted Allocation and Classical Shadows",
+      "venue": "QIP 2027 – Quantum Information Processing (مسیر پوستر)",
+      "source_file": "outputs/article_word_files/s_qip__qshot.docx",
+      "extracted_word_count": 1685,
+      "priority": "standard",
+      "status": "pending_manual_review",
+      "gate_outcome": "NOT_ASSESSED",
+      "detected_flags": [
+        "SAMPLE_SIZE_NOT_DETECTED",
+        "NO_DOI_CANDIDATES",
+        "NO_EMBEDDED_FIGURES"
+      ],
+      "actions": [
+        "Verify sample size, groups, controls, denominators and split strategy; if not applicable, explain the design rather than inventing n.",
+        "Check bibliographic metadata and DOI availability for each reference; not every valid source has a DOI.",
+        "Inspect the source folder and venue requirements; add figures only when they materially support the paper and can be traced to source data."
+      ],
+      "source_signals": {
+        "discussion_heading_detected": true,
+        "limitations_heading_detected": true,
+        "results_heading_detected": true,
+        "sample_size_keyword_detected": false,
+        "in_text_citation_pattern_count": 6
       }
     }
   ],
