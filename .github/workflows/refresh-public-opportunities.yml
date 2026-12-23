@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "15 5 * * *" # daily, after the main scan window
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_tenders.py"
 
 permissions:
   contents: write
