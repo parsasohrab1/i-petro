@@ -1509,10 +1509,10 @@
     {
       "id": "task_paper_netjournal_02660_fix_title",
       "title": "اصلاح عنوان مقاله و تکمیل ارسال NETJOURNAL-D-26-02660 به Nuclear Engineering and Technology",
-      "desc": "ارسال NETJOURNAL-D-26-02660 به Nuclear Engineering and Technology در ۱۴ دسامبر ۲۰۲۶ به نویسنده برگشت داده شد (Submissions Sent Back to Author). فیلد Article Title در سامانه به‌اشتباه متن کاور لتر را دارد نه عنوان واقعی مقاله. ورود به Editorial Manager (https://www.editorialmanager.com/netjournal/)، باز کردن ارسال برگشتی، جایگزینی عنوان سیستم با عنوان واقعی مقاله، و تکمیل ارسال.\n\n[Update Dec 19–20, 2026]: PDF approval email also received Dec 19 (1a28dc0cd5fe7fc2).",
+      "desc": "ارسال NETJOURNAL-D-26-02660 به Nuclear Engineering and Technology در ۱۴ دسامبر ۲۰۲۶ به نویسنده برگشت داده شد (Submissions Sent Back to Author). فیلد Article Title در سامانه به‌اشتباه متن کاور لتر را دارد نه عنوان واقعی مقاله. ورود به Editorial Manager (https://www.editorialmanager.com/netjournal/)، باز کردن ارسال برگشتی، جایگزینی عنوان سیستم با عنوان واقعی مقاله، و تکمیل ارسال.\n\n[Update Dec 19–20, 2026]: PDF approval email also received Dec 19 (1a28dc0cd5fe7fc2).\n\n[Update Dec 22, 2026]: Manuscript REJECTED at Nuclear Engineering and Technology (msg 1a29e0de04053099). This technical follow-up is closed; transfer/resubmit decision is a separate task.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
       "type": "task",
       "kind": "submit",
@@ -1520,7 +1520,8 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-14T04:45:00.000Z",
-      "updated": "2026-12-20T04:45:00.000Z"
+      "updated": "2026-12-23T05:00:00.000Z",
+      "status_note": "completed because NETJOURNAL-D-26-02660 was rejected Dec 22 (msg 1a29e0de04053099); title-fix/resubmit path closed — see choose_journal task"
     },
     {
       "id": "task_paper_jbi_4826_choose_journal",
@@ -2221,7 +2222,7 @@
     {
       "id": "task_paper_egyr_05442_corrections",
       "title": "اصلاحات EGYR-D-26-05442 (ایمیل سازمانی / قالب)",
-      "desc": "برگشت ۱۶ دسامبر ۲۰۲۶ (msg 1a28014b401c7e8b): ایمیل/affiliation سازمانی یا Independent Researcher؛ قالب تک‌ستونه با شماره خط؛ تأیید نویسندگان.\n\n[Update Dec 19–20, 2026]: Reminder Dec 19 (1a28ce9003bccec5).",
+      "desc": "برگشت ۱۶ دسامبر ۲۰۲۶ (msg 1a28014b401c7e8b): ایمیل/affiliation سازمانی یا Independent Researcher؛ قالب تک‌ستونه با شماره خط؛ تأیید نویسندگان.\n\n[Update Dec 19–20, 2026]: Reminder Dec 19 (1a28ce9003bccec5).\n\n[Update Dec 22, 2026]: Journal Manager reminder (msg 1a29dab9ff7c4dab): returned 16.12.2026; updated EGYR-D-26-05442 not yet received — edit and resubmit still required.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2232,12 +2233,12 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-20T04:45:00.000Z"
+      "updated": "2026-12-23T05:00:00.000Z"
     },
     {
       "id": "task_paper_egyr_05441_corrections",
       "title": "اصلاحات EGYR-D-26-05441 (ایمیل سازمانی / قالب)",
-      "desc": "برگشت ۱۶ دسامبر ۲۰۲۶ (msg 1a28012f6977d28a): تأیید نویسندگی و ایمیل سازمانی؛ قالب GFA.\n\n[Update Dec 19–20, 2026]: Reminder Dec 19 (1a28ce8ff8ee70e6).",
+      "desc": "برگشت ۱۶ دسامبر ۲۰۲۶ (msg 1a28012f6977d28a): تأیید نویسندگی و ایمیل سازمانی؛ قالب GFA.\n\n[Update Dec 19–20, 2026]: Reminder Dec 19 (1a28ce8ff8ee70e6).\n\n[Update Dec 22, 2026]: Journal Manager reminder (msg 1a29daa0e764ec85): returned 16.12.2026; updated EGYR-D-26-05441 not yet received — edit and resubmit still required.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2248,7 +2249,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-20T04:45:00.000Z"
+      "updated": "2026-12-23T05:00:00.000Z"
     },
     {
       "id": "task_paper_egyr_05440_corrections",
@@ -2717,10 +2718,10 @@
     {
       "id": "task_paper_netjournal_02660_pdf_approve",
       "title": "تأیید PDF ارسال NETJOURNAL-D-26-02660 (تشخیص حادثه PWR)",
-      "desc": "PDF ساخته‌شده برای ارسال به Nuclear Engineering and Technology در ۱۹ دسامبر ۲۰۲۶ نیاز به تأیید نویسنده دارد (msg 1a28dc0cd5fe7fc2). عنوان سیستم را هم با تسک اصلاح عنوان هم‌تراز کنید.",
+      "desc": "PDF ساخته‌شده برای ارسال به Nuclear Engineering and Technology در ۱۹ دسامبر ۲۰۲۶ نیاز به تأیید نویسنده دارد (msg 1a28dc0cd5fe7fc2). عنوان سیستم را هم با تسک اصلاح عنوان هم‌تراز کنید.\n\n[Update Dec 22, 2026]: Manuscript REJECTED at Nuclear Engineering and Technology (msg 1a29e0de04053099). This technical follow-up is closed; transfer/resubmit decision is a separate task.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
-      "status": "pending",
+      "status": "completed",
       "priority": "high",
       "type": "task",
       "kind": "submit",
@@ -2728,7 +2729,8 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-20T04:45:00.000Z",
-      "updated": "2026-12-20T04:45:00.000Z"
+      "updated": "2026-12-23T05:00:00.000Z",
+      "status_note": "completed because NETJOURNAL-D-26-02660 was rejected Dec 22 (msg 1a29e0de04053099); PDF approve superseded — see choose_journal task"
     },
     {
       "id": "task_paper_netjournal_02677_choose_journal",
@@ -3065,6 +3067,70 @@
       "due": "",
       "created": "2026-12-22T04:55:00.000Z",
       "updated": "2026-12-22T04:55:00.000Z"
+    },
+    {
+      "id": "task_paper_jclepro_43484_choose_journal",
+      "title": "Choose new journal and resubmit (or accept JCLP companion transfer): Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "desc": "مقاله‌ی JCLEPRO-D-26-43484 در ۲۳ دسامبر ۲۰۲۶ پس از ارزیابی اولیه در Journal of Cleaner Production رد شد (desk reject؛ msg 1a2a12d033c23220). پیشنهاد انتقال به ژورنال‌های gold OA همراه خانوادهٔ JCLP، به‌ویژه Cleaner Waste Systems (https://www.editorialmanager.com/CLWAS/). مهلت تأیید/رد انتقال: ۱ مه ۲۰۲۷. انتقال را Accept کنید یا Decline کرده و ژورنال جایگزین انتخاب/ارسال کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_jclepro_43484",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-23T05:00:00.000Z",
+      "updated": "2026-12-23T05:00:00.000Z"
+    },
+    {
+      "id": "task_paper_jggc_01307_choose_journal",
+      "title": "Choose new journal and resubmit: Do Screening Intervals Cross Borders? Record Consistency and Conformal Calibration of CO2 Storage Capacity in the European CO2StoP Database",
+      "desc": "مقاله‌ی JGGC-D-26-01307 در ۲۲ دسامبر ۲۰۲۶ در International Journal of Greenhouse Gas Control رد شد (کیفیت؛ Editor-in-Chief Sam Krevor؛ msg 1a29ee2333ed3828 — «does not present a scientific research study»). پیشنهاد Transfer Your Manuscript جداگانه در این بازه دیده نشد. ژورنال جدید انتخاب و ارسال مجدد کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_jggc_01307",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-23T05:00:00.000Z",
+      "updated": "2026-12-23T05:00:00.000Z"
+    },
+    {
+      "id": "task_paper_meas_26460_choose_journal",
+      "title": "Choose new journal and resubmit: Empty Conformal Sets as Out-of-Envelope Alarms on a Hydraulic Test Rig: A Matched Stable Hold-Out and a Sensor-Family Check",
+      "desc": "مقاله‌ی MEAS-D-26-26460 در ۲۲ دسامبر ۲۰۲۶ در Measurement رد شد (کیفیت؛ Editor Zhang CAO؛ msg 1a29e81386374083). پیشنهاد Transfer Your Manuscript جداگانه در این بازه دیده نشد. ژورنال جدید انتخاب و ارسال مجدد کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_measurement_registration_dec6",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-23T05:00:00.000Z",
+      "updated": "2026-12-23T05:00:00.000Z"
+    },
+    {
+      "id": "task_paper_netjournal_02660_choose_journal",
+      "title": "Choose new journal and resubmit (or decline transfer): How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "desc": "مقاله‌ی NETJOURNAL-D-26-02660 در ۲۲ دسامبر ۲۰۲۶ در Nuclear Engineering and Technology رد شد (scientific significance / novelty؛ Editor-in-Chief Man Gyun Na؛ msg 1a29e0de04053099). پیشنهاد انتقال Elsevier: https://journalfinder.elsevier.com/transfers/68074a93-8064-382d-b232-d873b7b0a411?dgcid=jf:invitation (msg 1a29e0dc455cbe87). قبل از تصمیم با مسیر موازی NED-D-26-02057 / ANUCENE از نظر ارسال تکراری تطبیق دهید. ژورنال جدید انتخاب و ارسال مجدد کنید یا انتقال را Decline کنید.",
+      "assignee": "u_3czIynzDj3Ni9EAS_R637g",
+      "assignee_name": "پارسا بابایی",
+      "status": "pending",
+      "priority": "high",
+      "type": "task",
+      "kind": "resubmit",
+      "related_record_id": "paper_netjournal_02660",
+      "related_record_type": "paper",
+      "due": "",
+      "created": "2026-12-23T05:00:00.000Z",
+      "updated": "2026-12-23T05:00:00.000Z"
     }
   ]
 }
