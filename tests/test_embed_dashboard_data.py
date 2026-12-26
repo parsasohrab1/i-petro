@@ -12,7 +12,7 @@ _spec.loader.exec_module(emb)
 def test_build_covers_every_embedded_section():
     snap = emb.build()
     for key in ("tenders", "events", "investors", "leads", "partners", "requests", "schol",
-                "calls", "products", "patents", "art_registry", "art_drafts"):
+                "calls", "products", "product_trl", "patents", "art_registry", "art_drafts"):
         assert key in snap, f"REPO_SNAPSHOT is missing '{key}'"
     assert len(snap["tenders"]) > 100                       # the Iran AI projects tab must have data
     t = next(iter(snap["tenders"].values()))
@@ -20,6 +20,8 @@ def test_build_covers_every_embedded_section():
         assert f in t
     assert len(t["description"]) <= 401                     # trim policy: 400 + ellipsis
     assert len(snap["art_registry"]["list"]) > 0
+    assert len(snap["product_trl"]["products"]) == 23
+    assert "gas_turbine" in snap["product_trl"]["products"]
 
 
 def test_payload_is_script_safe_and_parses_back():
