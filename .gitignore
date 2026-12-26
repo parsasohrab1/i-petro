@@ -7,3 +7,6 @@ data/platform_export/
 deploy/.env
 deploy/certs/
 node_modules/
+
+# Local-only research datasets and trained artifacts
+research-data/

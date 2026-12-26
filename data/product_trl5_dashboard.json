@@ -1,0 +1,647 @@
+{
+  "criterion": "TRL 5 فقط پس از آزمون در محیط مرتبط، داده‌ی قابل ردیابی، split بدون نشت، مقایسه با خط مبنا، گزارش تکرارپذیر و تأیید متخصص اعلام می‌شود. داده‌ی عمومی واقعی به‌تنهایی اثبات TRL 5 نیست.",
+  "partners_note": "داده‌های محرمانه‌ی کارفرما، سلامت و ژنومیک فقط با مجوز و مسیر دسترسی قانونی وارد می‌شوند. داده‌های محلی در research-data/ هستند و به Git عمومی ارسال نمی‌شوند.",
+  "products": {
+    "ogim": {
+      "name": "OGIM – پایش هوشمند میادین نفت و گاز",
+      "need": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot.",
+      "blocker": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot.",
+      "sources": [
+        {
+          "name": "Equinor Volve field dataset",
+          "url": "https://www.equinor.com/energy/volve-field-data-sharing",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real field subsurface/production data; validate schema, licence and relevance before using. Not a substitute for Maroon/NISOC historian data."
+        }
+      ],
+      "result": {}
+    },
+    "fidps": {
+      "name": "FIDPS / FCDD – پیشگیری از آسیب سازند",
+      "need": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot.",
+      "blocker": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot.",
+      "sources": [
+        {
+          "name": "FORCE 2020",
+          "url": "https://github.com/bolgebrygg/Force-2020-Machine-Learning-competition",
+          "real": true,
+          "fit": "indirect",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Real well/log/seismic context; no direct formation-damage ground truth."
+        },
+        {
+          "name": "SPE coreflood / formation-damage experimental datasets",
+          "url": "https://onepetro.org/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Search papers and request supplementary/coreflood measurements; licence and reuse rights vary."
+        }
+      ],
+      "result": {}
+    },
+    "ilift": {
+      "name": "IntelliLift – مدیریت هوشمند فرازآوری مصنوعی",
+      "need": "Verify raw dataset hashes and split by well/instance; customer ESP/rod-pump historian and operator validation.",
+      "blocker": "Verify raw dataset hashes and split by well/instance; customer ESP/rod-pump historian and operator validation.",
+      "sources": [
+        {
+          "name": "Petrobras 3W v2",
+          "url": "https://github.com/petrobras/3W",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "1,119 labelled real-world instances reported in existing research/s_pet_intellilift module; revalidate exact local files and licence."
+        }
+      ],
+      "result": {}
+    },
+    "apexasset": {
+      "name": "ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی",
+      "need": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation.",
+      "blocker": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation.",
+      "sources": [
+        {
+          "name": "NASA IMS bearing run-to-failure",
+          "url": "https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "Existing research/s_isie_apexasset module; four failure trajectories are a small benchmark."
+        },
+        {
+          "name": "XJTU-SY / Paderborn bearing",
+          "url": "https://github.com/PHM society",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Independent external validation and domain-shift tests."
+        }
+      ],
+      "result": {}
+    },
+    "process_twin": {
+      "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",
+      "need": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
+      "blocker": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
+      "sources": [
+        {
+          "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
+          "url": "https://www.nature.com/articles/s41597-026-08308-7",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Open real measurements from an industry-like continuous distillation mini-plant with anomaly labels."
+        },
+        {
+          "name": "Batch distillation anomaly dataset (Zenodo)",
+          "url": "https://doi.org/10.5281/zenodo.17395543",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real batch process data with process variables and multimodal annotations."
+        },
+        {
+          "name": "HDPE melt-index industrial study (ACS Omega 2026)",
+          "url": "https://doi.org/10.1021/acsomega.6c09604",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Paper reports 400 industrial records and nine process inputs; obtain supplementary/raw data and verify reuse permission."
+        }
+      ],
+      "result": {}
+    },
+    "cbm_dash": {
+      "name": "داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند",
+      "need": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "blocker": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "sources": [
+        {
+          "name": "UTK-ASL dual-platform motor vibration dataset (2026)",
+          "url": "https://github.com/UTK-ASL/Dataset_digital_twin_predictive_maintenance",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "UTK-ASL repository cloned locally under research-data/utk-asl-digital-twin; System1 21,099 usable rows; MIT licence; time-ordered within-state holdout and ExtraTrees/HGB baselines executed."
+        },
+        {
+          "name": "CWRU Bearing Data Center",
+          "url": "https://engineering.case.edu/bearingdatacenter",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Controlled bearing faults; test load/domain transfer."
+        },
+        {
+          "name": "Paderborn University Bearing Dataset",
+          "url": "https://mb.uni-paderborn.de/kat/forschung/datacenter/bearing-datacenter",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Independent bearing condition benchmark."
+        }
+      ],
+      "result": {
+        "date": "2026-12-26",
+        "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
+        "trl_claim": 4,
+        "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
+      }
+    },
+    "gas_turbine": {
+      "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی",
+      "need": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "blocker": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "sources": [
+        {
+          "name": "UCI Gas Turbine CO/NOx (ID 551)",
+          "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine."
+        },
+        {
+          "name": "UCI Micro Gas Turbine Electrical Energy (ID 994)",
+          "url": "https://archive.ics.uci.edu/dataset/994/micro+gas+turbine+electrical+energy+prediction",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "71,225 experimental rows from a 3-kW commercial microturbine; distinct asset class, supplementary dynamic-response benchmark only."
+        }
+      ],
+      "result": {
+        "date": "2026-12-26",
+        "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
+        "trl_claim": 4,
+        "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
+      }
+    },
+    "terminals": {
+      "name": "مدیریت هوشمند ترمینال‌ها و مخازن",
+      "need": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
+      "blocker": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
+      "sources": [
+        {
+          "name": "EIA petroleum stocks and movements",
+          "url": "https://www.eia.gov/petroleum/data.php",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Real aggregate inventories and flows; not tank-level telemetry or leak labels."
+        }
+      ],
+      "result": {}
+    },
+    "iems": {
+      "name": "iEMS – مدیریت انرژی، کربن و پایداری",
+      "need": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
+      "blocker": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
+      "sources": [
+        {
+          "name": "UCI Combined Cycle Power Plant",
+          "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "UCI 294 downloaded to research-data/uci-294-ccpp; 9,568 real plant observations; HistGradientBoosting R2=0.9656, RMSE=3.1587, MAE=2.2967 on 20% random holdout (no timestamp in source)."
+        },
+        {
+          "name": "UCI Gas Turbine CO/NOx",
+          "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "Emissions/performance proxy, not a complete plant energy ledger."
+        }
+      ],
+      "result": {
+        "date": "2026-12-26",
+        "metric": "UCI Combined Cycle Power Plant (9,568 real observations), 80/20 random holdout (no timestamp): HistGradientBoosting R²=0.9656, RMSE=3.1587, MAE=2.2967; ExtraTrees R²=0.9632, RMSE=3.2669, MAE=2.3522.",
+        "trl_claim": 4,
+        "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
+      }
+    },
+    "hvac": {
+      "name": "بهینه‌سازی مصرف انرژی HVAC",
+      "need": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
+      "blocker": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
+      "sources": [
+        {
+          "name": "Building Data Genome Project 2",
+          "url": "https://github.com/buds-lab/building-data-genome-project-2",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real building meter time series across multiple sites; confirm dataset licence and building metadata."
+        },
+        {
+          "name": "ASHRAE Great Energy Predictor III",
+          "url": "https://www.kaggle.com/competitions/ashrae-energy-prediction",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Real building energy meter data; Kaggle account/competition terms apply."
+        }
+      ],
+      "result": {}
+    },
+    "nuclear": {
+      "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور",
+      "need": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control.",
+      "blocker": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control.",
+      "sources": [
+        {
+          "name": "OECD/NEA reactor transient benchmarks",
+          "url": "https://www.oecd-nea.org/jcms/pl_24920/benchmarks",
+          "real": false,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Benchmark/simulation data; do not describe as real plant operating data."
+        }
+      ],
+      "result": {}
+    },
+    "neuropredict": {
+      "name": "NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون",
+      "need": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
+      "blocker": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
+      "sources": [
+        {
+          "name": "OASIS brain MRI",
+          "url": "https://www.oasis-brains.org/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Research MRI cohort; review terms and cohort suitability."
+        },
+        {
+          "name": "ADNI",
+          "url": "https://adni.loni.usc.edu/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "High-value longitudinal cohort; data use agreement and approval required."
+        },
+        {
+          "name": "PPMI",
+          "url": "https://www.ppmi-info.org/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Parkinson's cohort; application and data-use terms apply."
+        }
+      ],
+      "result": {}
+    },
+    "inescape": {
+      "name": "پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری",
+      "need": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation.",
+      "blocker": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation.",
+      "sources": [
+        {
+          "name": "TCGA-ESCA via GDC",
+          "url": "https://portal.gdc.cancer.gov/projects/TCGA-ESCA",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real tumour molecular data; clinical fields vary in access and completeness."
+        },
+        {
+          "name": "CPTAC esophageal carcinoma",
+          "url": "https://proteomics.cancer.gov/programs/cptac",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Proteogenomic research cohort; confirm data-access tier."
+        }
+      ],
+      "result": {}
+    },
+    "diagkits": {
+      "name": "تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA)",
+      "need": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation.",
+      "blocker": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation.",
+      "sources": [
+        {
+          "name": "NCBI GEO qPCR/RT-qPCR studies",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real research assay records; not equivalent to manufacturer kit QC or clinical diagnostic validation."
+        },
+        {
+          "name": "MIQE guidelines",
+          "url": "https://doi.org/10.1373/clinchem.2008.112797",
+          "real": false,
+          "fit": "indirect",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Reporting/quality framework, not a dataset."
+        }
+      ],
+      "result": {}
+    },
+    "healthdata": {
+      "name": "تحلیل کلان‌داده‌ی سلامت",
+      "need": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance.",
+      "blocker": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance.",
+      "sources": [
+        {
+          "name": "MIMIC-IV",
+          "url": "https://physionet.org/content/mimiciv/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Real deidentified EHR; required training and data-use agreement."
+        },
+        {
+          "name": "eICU Collaborative Research Database",
+          "url": "https://physionet.org/content/eicu-crd/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Real multicentre ICU data; credentialed access."
+        },
+        {
+          "name": "Synthea",
+          "url": "https://synthea.mitre.org/",
+          "real": false,
+          "fit": "indirect",
+          "license": "بررسی مجوز لازم است",
+          "status": "excluded",
+          "note": "Synthetic patients for pipeline integration only; not real-data validation."
+        }
+      ],
+      "result": {}
+    },
+    "pgx": {
+      "name": "پلتفرم ژنومیک و فارماکوژنومیک",
+      "need": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility.",
+      "blocker": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility.",
+      "sources": [
+        {
+          "name": "1000 Genomes Project",
+          "url": "https://www.internationalgenome.org/data",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real population genomic reference data; no treatment outcomes."
+        },
+        {
+          "name": "gnomAD",
+          "url": "https://gnomad.broadinstitute.org/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Population variant frequencies; review data terms."
+        },
+        {
+          "name": "CPIC guidelines",
+          "url": "https://cpicpgx.org/guidelines/",
+          "real": false,
+          "fit": "reference",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Clinical interpretation guidelines, not patient outcome data."
+        }
+      ],
+      "result": {}
+    },
+    "ipind": {
+      "name": "IPIND – طراحی هوشمند نانوحامل دارو",
+      "need": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier.",
+      "blocker": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier.",
+      "sources": [
+        {
+          "name": "Lipid Nanoparticle Database (LNPDB, 19,528 LNPs)",
+          "url": "https://lnpdb.molcube.com/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "2026 consolidated LNP structure/function database; inspect downloadable export and licence."
+        },
+        {
+          "name": "LANTERN",
+          "url": "https://github.com/AsalMehradfar/LANTERN",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "LANTERN repository cloned locally under research-data/LANTERN; 1,100 AGILE formulations. Morgan radius-2/2048-bit scaffold split: 957 train/143 test, zero shared scaffolds; ExtraTrees R2=-0.1099. CisTrans 200/200 exact overlaps AGILE and is not an external holdout."
+        }
+      ],
+      "result": {
+        "date": "2026-12-26",
+        "metric": "LANTERN AGILE (1,100 formulations): Morgan radius-2/2048-bit, scaffold split (957 train/143 test; 356 train scaffolds/89 test scaffolds; 0 shared): ExtraTrees R²=-0.1099, RMSE=3.4571, MAE=2.9451, Pearson r=0.4228. CisTrans 200/200 exact structures overlap AGILE; not an external test.",
+        "trl_claim": 4,
+        "why_not": "Baseline does not generalise adequately to held-out scaffolds; upstream PyTorch inference environment is incompatible with this Windows NumPy installation; independent wet-lab data are still required."
+      }
+    },
+    "lnp": {
+      "name": "طراحی ناقل ژن (LNP)",
+      "need": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches.",
+      "blocker": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches.",
+      "sources": [
+        {
+          "name": "LNPDB (19,528 LNPs)",
+          "url": "https://lnpdb.molcube.com/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "2026 unified LNP composition and functional data."
+        },
+        {
+          "name": "LANTERN dataset and code",
+          "url": "https://github.com/AsalMehradfar/LANTERN",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "LANTERN repository cloned locally under research-data/LANTERN; 1,100 AGILE formulations. Morgan radius-2/2048-bit scaffold split: 957 train/143 test, zero shared scaffolds; ExtraTrees R2=-0.1099. CisTrans 200/200 exact overlaps AGILE and is not an external holdout."
+        }
+      ],
+      "result": {
+        "date": "2026-12-26",
+        "metric": "LANTERN AGILE (1,100 formulations): Morgan radius-2/2048-bit, scaffold split (957 train/143 test; 356 train scaffolds/89 test scaffolds; 0 shared): ExtraTrees R²=-0.1099, RMSE=3.4571, MAE=2.9451, Pearson r=0.4228. CisTrans 200/200 exact structures overlap AGILE; not an external test.",
+        "trl_claim": 4,
+        "why_not": "Baseline does not generalise adequately to held-out scaffolds; upstream PyTorch inference environment is incompatible with this Windows NumPy installation; independent wet-lab data are still required."
+      }
+    },
+    "cart": {
+      "name": "طراحی CAR-T و پیش‌بینی ایمنی",
+      "need": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice.",
+      "blocker": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice.",
+      "sources": [
+        {
+          "name": "NCBI GEO CAR-T single-cell studies",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Select studies with clear CAR-T treatment, response labels and reuse terms."
+        },
+        {
+          "name": "ClinicalTrials.gov CAR-T studies",
+          "url": "https://clinicaltrials.gov/",
+          "real": true,
+          "fit": "reference",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Trial metadata; not patient-level outcomes dataset."
+        }
+      ],
+      "result": {}
+    },
+    "hqca": {
+      "name": "HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک",
+      "need": "Prospective or independent assay validation; quantum simulator output is not experimental validation.",
+      "blocker": "Prospective or independent assay validation; quantum simulator output is not experimental validation.",
+      "sources": [
+        {
+          "name": "ChEMBL EGFR bioactivity",
+          "url": "https://www.ebi.ac.uk/chembl/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "integrated",
+          "note": "Existing research/s_iqim_hqca module reports 3,884 real affinity records; audit target, units and duplicate compounds."
+        },
+        {
+          "name": "PubChem BioAssay",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Independent bioassay validation and assay-specific splits."
+        }
+      ],
+      "result": {}
+    },
+    "gas_grid": {
+      "name": "بهینه‌سازی عرضه و تقاضای گاز",
+      "need": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
+      "blocker": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
+      "sources": [
+        {
+          "name": "ENTSOG Transparency Platform",
+          "url": "https://transparency.entsog.eu/",
+          "real": true,
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real European gas transmission nominations, flows and capacity; terms/API conditions apply."
+        },
+        {
+          "name": "EIA Natural Gas Data",
+          "url": "https://www.eia.gov/naturalgas/data.php",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real supply/demand/storage series; aggregate rather than network-node SCADA."
+        }
+      ],
+      "result": {}
+    },
+    "dss": {
+      "name": "سامانه‌های پشتیبان تصمیم و تحول دیجیتال",
+      "need": "Choose one operational use case, collect decision/outcome labels and validate with domain owner.",
+      "blocker": "Choose one operational use case, collect decision/outcome labels and validate with domain owner.",
+      "sources": [
+        {
+          "name": "FEMA OpenFEMA datasets",
+          "url": "https://www.fema.gov/about/openfema/data-sets",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real disaster/public assistance records for crisis-management use cases; not a universal DSS dataset."
+        },
+        {
+          "name": "World Bank logistics/trade indicators",
+          "url": "https://data.worldbank.org/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real macro indicators for supply-chain scenario tests."
+        }
+      ],
+      "result": {}
+    },
+    "cellnova_adaptive": {
+      "name": "CellNova Adaptive – کالیبراسیون تطبیقی پاسخ دارویی تومور",
+      "need": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner.",
+      "blocker": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner.",
+      "sources": [
+        {
+          "name": "DepMap Public / PRISM",
+          "url": "https://depmap.org/portal/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real cancer cell-line drug-response data; not paired multicentre single-cell patient samples."
+        },
+        {
+          "name": "GDSC",
+          "url": "https://www.cancerrxgene.org/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Real cell-line drug sensitivity data; cross-platform generalisation benchmark."
+        },
+        {
+          "name": "NCBI GEO single-cell oncology datasets",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "not_downloaded",
+          "note": "Select multi-site or batch-annotated studies; paired technical/biological labels are essential."
+        }
+      ],
+      "result": {}
+    }
+  }
+}

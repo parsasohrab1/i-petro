@@ -400,3 +400,14 @@ python -m agent dashboard       # ساخت دوباره‌ی داشبورد
 - Daily digest and follow-up are recorded in [Daily Execution Monitor](https://github.com/parsasohrab1/i-petro/issues/147). Articles and scholarship work have dedicated tracking issues: [Articles](https://github.com/parsasohrab1/i-petro/issues/145) and [Scholarships](https://github.com/parsasohrab1/i-petro/issues/146).
 - The public-repository digest contains aggregate counts and task IDs only. It does not publish manuscript titles, contact details, or private notes. The monitor never submits articles/applications or makes payments.
 - Implementation details: [docs/DAILY_TASK_MONITOR.md](docs/DAILY_TASK_MONITOR.md).
+
+
+## Product portfolio TRL-5 development
+
+- Product-wide real-data acquisition, research benchmarks, maturity gates and priorities: [`docs/PRODUCT_TRL5_PROGRAM.md`](docs/PRODUCT_TRL5_PROGRAM.md)
+- Machine-readable product data/TRL backlog: [`data/product_trl5_backlog.json`](data/product_trl5_backlog.json)
+- Reproducible gas-turbine real-data model: [`research/s_gas_turbine_realdata/README.md`](research/s_gas_turbine_realdata/README.md)
+- Large raw datasets and trained model artifacts are stored locally in `research-data/` and excluded from Git.
+- CBM/Smart Plant real-data model and UTK-ASL dataset instructions: [`research/s_cbm_utk_realdata/README.md`](research/s_cbm_utk_realdata/README.md)
+- LNP/IPIND research-data model and scaffold-holdout benchmark: [`research/s_lnp_lantern_realdata/README.md`](research/s_lnp_lantern_realdata/README.md)
+- iEMS/PetroEnergy real-data soft-sensor baseline: [`research/s_energy_ccpp_realdata/README.md`](research/s_energy_ccpp_realdata/README.md)

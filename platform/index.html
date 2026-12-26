@@ -415,7 +415,13 @@ function subscribe(){
   S.db.doc("settings/article_mail").onSnapshot(d => { S.artMail = d.exists ? (d.data().map||{}) : {}; S.artMailAt = d.exists ? d.data().updated||"" : ""; render(); }, ()=>{});
   S.db.doc("settings/planner").onSnapshot(d => { S.planner = d.exists ? d.data() : {}; render(); }, ()=>{});   // {level, auto, last_run}: owner expectation level for the daily planner
   S.db.doc("settings/daily_board").onSnapshot(d => { S.daily = d.exists ? d.data() : {jobs:[]}; render(); }, ()=>{});   // one place for the standing daily refreshes
-  S.db.doc("settings/trl_data").onSnapshot(d => { S.trl = d.exists ? d.data() : {products:{}}; render(); }, ()=>{});   // real-data sources and measured results per TRL-4 product
+  S.db.doc("settings/trl_data").onSnapshot(d => {
+    const live = d.exists ? d.data() : {};
+    fetch("/data/product_trl5_dashboard.json").then(r => r.ok ? r.json() : Promise.reject()).then(seed => {
+      S.trl = {...seed, ...live, products:{...(seed.products||{}), ...(live.products||{})}};
+      render();
+    }).catch(() => { S.trl = {products:{}, ...live}; render(); });
+  }, ()=>{});   // Firestore overrides the local product evidence seed; seed supplies the initial portfolio-wide TRL backlog
   S.db.doc("settings/article_deny").onSnapshot(d => { S.artDeny = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/scholar_access").onSnapshot(d => { S.schAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});
   S.db.doc("settings/mastersci_access").onSnapshot(d => { S.mscAcc = d.exists ? d.data() : {ids:[]}; render(); }, ()=>{});

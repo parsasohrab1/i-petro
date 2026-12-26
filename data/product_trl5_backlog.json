@@ -1,0 +1,1006 @@
+{
+  "program": {
+    "title": "i-Petro Product Portfolio TRL-5 Program",
+    "created_at": "2026-12-26",
+    "target_trl": 5,
+    "portfolio_count": 23,
+    "policy": "Declared TRL values are not upgraded by this plan. A TRL-5 claim requires a relevant-environment validation report, traceable real data, baseline comparison, reproducible model version, and documented limitations. Public benchmark data alone do not prove customer-site TRL 5.",
+    "data_root": "research-data/ (local-only; excluded from Git)",
+    "evidence_root": "research/<product_module>/"
+  },
+  "products": [
+    {
+      "id": "ogim",
+      "declared_trl": 5,
+      "verified_trl": "not independently verified",
+      "priority": "P1",
+      "data_status": "customer_data_required",
+      "datasets": [
+        {
+          "name": "Equinor Volve field dataset",
+          "url": "https://www.equinor.com/energy/volve-field-data-sharing",
+          "fit": "partial",
+          "real": true,
+          "status": "to_download",
+          "note": "Real field subsurface/production data; validate schema, licence and relevance before using. Not a substitute for Maroon/NISOC historian data."
+        }
+      ],
+      "benchmark": [
+        "Petroleum field digital twins; OSDU data platform; physics-informed production forecasting"
+      ],
+      "models": [
+        "multivariate production forecasting",
+        "well/field anomaly detection",
+        "uncertainty-calibrated decline analysis"
+      ],
+      "gate": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot."
+    },
+    {
+      "id": "fidps",
+      "declared_trl": 4,
+      "verified_trl": "4 or lower pending raw formation-damage evidence",
+      "priority": "P1",
+      "data_status": "surrogate_only",
+      "datasets": [
+        {
+          "name": "FORCE 2020",
+          "url": "https://github.com/bolgebrygg/Force-2020-Machine-Learning-competition",
+          "fit": "indirect",
+          "real": true,
+          "status": "existing_surrogate",
+          "note": "Real well/log/seismic context; no direct formation-damage ground truth."
+        },
+        {
+          "name": "SPE coreflood / formation-damage experimental datasets",
+          "url": "https://onepetro.org/",
+          "fit": "direct",
+          "real": true,
+          "status": "access_required",
+          "note": "Search papers and request supplementary/coreflood measurements; licence and reuse rights vary."
+        }
+      ],
+      "benchmark": [
+        "Leakage-safe well-grouped evaluation",
+        "physics-informed permeability/skin modelling"
+      ],
+      "models": [
+        "damage-risk classification",
+        "permeability/skin change estimation",
+        "uncertainty-aware warning"
+      ],
+      "gate": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot."
+    },
+    {
+      "id": "ilift",
+      "declared_trl": 4,
+      "verified_trl": "real public benchmark integrated; field TRL5 not verified",
+      "priority": "P1",
+      "data_status": "real_data_existing",
+      "datasets": [
+        {
+          "name": "Petrobras 3W v2",
+          "url": "https://github.com/petrobras/3W",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "1,119 labelled real-world instances reported in existing research/s_pet_intellilift module; revalidate exact local files and licence."
+        }
+      ],
+      "benchmark": [
+        "Petrobras 3W; PHM benchmarks; cross-well and cross-operating-condition validation"
+      ],
+      "models": [
+        "multiclass failure-mode detection",
+        "well-specific anomaly detection",
+        "cost-aware alarm triage"
+      ],
+      "gate": "Verify raw dataset hashes and split by well/instance; customer ESP/rod-pump historian and operator validation."
+    },
+    {
+      "id": "apexasset",
+      "declared_trl": 3,
+      "verified_trl": "public bearing benchmark integrated; asset-level TRL5 not verified",
+      "priority": "P1",
+      "data_status": "real_data_existing",
+      "datasets": [
+        {
+          "name": "NASA IMS bearing run-to-failure",
+          "url": "https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "Existing research/s_isie_apexasset module; four failure trajectories are a small benchmark."
+        },
+        {
+          "name": "XJTU-SY / Paderborn bearing",
+          "url": "https://github.com/PHM society",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Independent external validation and domain-shift tests."
+        }
+      ],
+      "benchmark": [
+        "NASA IMS; XJTU-SY; Paderborn; PHMForge/PDMBench"
+      ],
+      "models": [
+        "survival/RUL models",
+        "conformal prediction intervals",
+        "cross-bearing transfer and drift detection"
+      ],
+      "gate": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation."
+    },
+    {
+      "id": "process_twin",
+      "declared_trl": 4,
+      "verified_trl": "4 pending target-process historian validation",
+      "priority": "P1",
+      "data_status": "public_real_process_benchmarks_identified",
+      "datasets": [
+        {
+          "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
+          "url": "https://www.nature.com/articles/s41597-026-08308-7",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Open real measurements from an industry-like continuous distillation mini-plant with anomaly labels."
+        },
+        {
+          "name": "Batch distillation anomaly dataset (Zenodo)",
+          "url": "https://doi.org/10.5281/zenodo.17395543",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Real batch process data with process variables and multimodal annotations."
+        },
+        {
+          "name": "HDPE melt-index industrial study (ACS Omega 2026)",
+          "url": "https://doi.org/10.1021/acsomega.6c09604",
+          "fit": "direct",
+          "real": true,
+          "status": "paper_data_review",
+          "note": "Paper reports 400 industrial records and nine process inputs; obtain supplementary/raw data and verify reuse permission."
+        }
+      ],
+      "benchmark": [
+        "Tennessee Eastman Process for simulation-only comparisons",
+        "2026 continuous/batch distillation datasets",
+        "industrial polymer MFI soft-sensor literature"
+      ],
+      "models": [
+        "time-delay-aware soft sensors",
+        "hybrid ODE/ML digital twin",
+        "Bayesian optimisation with safe constraints",
+        "catalyst ageing / operating-time index"
+      ],
+      "gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations."
+    },
+    {
+      "id": "cbm_dash",
+      "declared_trl": 4,
+      "verified_trl": "real benchmark downloaded and modelled; customer-site TRL5 not verified",
+      "priority": "P1",
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "UTK-ASL dual-platform motor vibration dataset (2026)",
+          "url": "https://github.com/UTK-ASL/Dataset_digital_twin_predictive_maintenance",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "UTK-ASL repository cloned locally under research-data/utk-asl-digital-twin; System1 21,099 usable rows; MIT licence; time-ordered within-state holdout and ExtraTrees/HGB baselines executed."
+        },
+        {
+          "name": "CWRU Bearing Data Center",
+          "url": "https://engineering.case.edu/bearingdatacenter",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Controlled bearing faults; test load/domain transfer."
+        },
+        {
+          "name": "Paderborn University Bearing Dataset",
+          "url": "https://mb.uni-paderborn.de/kat/forschung/datacenter/bearing-datacenter",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Independent bearing condition benchmark."
+        }
+      ],
+      "benchmark": [
+        "UTK-ASL cross-platform twin",
+        "PHME 2026 leakage-safe cross-domain fault diagnosis"
+      ],
+      "models": [
+        "vibration feature pipeline",
+        "domain adaptation",
+        "anomaly detection",
+        "explainable maintenance prioritisation"
+      ],
+      "gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance."
+    },
+    {
+      "id": "gas_turbine",
+      "declared_trl": 4,
+      "verified_trl": "two real datasets downloaded and baselines run; customer-site TRL5 not verified",
+      "priority": "P1",
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "UCI Gas Turbine CO/NOx (ID 551)",
+          "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine."
+        },
+        {
+          "name": "UCI Micro Gas Turbine Electrical Energy (ID 994)",
+          "url": "https://archive.ics.uci.edu/dataset/994/micro+gas+turbine+electrical+energy+prediction",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "71,225 experimental rows from a 3-kW commercial microturbine; distinct asset class, supplementary dynamic-response benchmark only."
+        }
+      ],
+      "benchmark": [
+        "UCI 551 temporal holdout",
+        "UCI 994 step-response experiments",
+        "NASA C-MAPSS only as a separate simulated degradation benchmark"
+      ],
+      "models": [
+        "TEY/CO/NOx soft sensors",
+        "drift-aware recalibration",
+        "transient lag-aware power model",
+        "future RUL only after failure-history data"
+      ],
+      "gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL."
+    },
+    {
+      "id": "terminals",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 requires evidence audit",
+      "priority": "P2",
+      "data_status": "external_context_only",
+      "datasets": [
+        {
+          "name": "EIA petroleum stocks and movements",
+          "url": "https://www.eia.gov/petroleum/data.php",
+          "fit": "partial",
+          "real": true,
+          "status": "access_required",
+          "note": "Real aggregate inventories and flows; not tank-level telemetry or leak labels."
+        }
+      ],
+      "benchmark": [
+        "EIA public petroleum inventory",
+        "API MPMS tank gauging and inventory reconciliation"
+      ],
+      "models": [
+        "mass-balance reconciliation",
+        "inventory anomaly detection",
+        "leak/balance residual detection"
+      ],
+      "gate": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off."
+    },
+    {
+      "id": "iems",
+      "declared_trl": 5,
+      "verified_trl": "real CCPP benchmark downloaded and modelled; customer-site energy verification not established",
+      "priority": "P2",
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "UCI Combined Cycle Power Plant",
+          "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "UCI 294 downloaded to research-data/uci-294-ccpp; 9,568 real plant observations; HistGradientBoosting R2=0.9656, RMSE=3.1587, MAE=2.2967 on 20% random holdout (no timestamp in source)."
+        },
+        {
+          "name": "UCI Gas Turbine CO/NOx",
+          "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "Emissions/performance proxy, not a complete plant energy ledger."
+        }
+      ],
+      "benchmark": [
+        "ISO 50001 EnPI",
+        "IPMVP baseline and measurement/verification",
+        "industrial energy digital twins"
+      ],
+      "models": [
+        "energy baseline and forecasting",
+        "carbon factor accounting",
+        "safe constrained optimisation"
+      ],
+      "gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings."
+    },
+    {
+      "id": "hvac",
+      "declared_trl": 3,
+      "verified_trl": "3 pending building data integration",
+      "priority": "P2",
+      "data_status": "public_dataset_to_download",
+      "datasets": [
+        {
+          "name": "Building Data Genome Project 2",
+          "url": "https://github.com/buds-lab/building-data-genome-project-2",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Real building meter time series across multiple sites; confirm dataset licence and building metadata."
+        },
+        {
+          "name": "ASHRAE Great Energy Predictor III",
+          "url": "https://www.kaggle.com/competitions/ashrae-energy-prediction",
+          "fit": "direct",
+          "real": true,
+          "status": "access_required",
+          "note": "Real building energy meter data; Kaggle account/competition terms apply."
+        }
+      ],
+      "benchmark": [
+        "BDG2 multi-building generalisation",
+        "ASHRAE energy prediction"
+      ],
+      "models": [
+        "load forecasting",
+        "weather-normalised baseline",
+        "occupancy-aware control",
+        "safe MPC"
+      ],
+      "gate": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints."
+    },
+    {
+      "id": "nuclear",
+      "declared_trl": 3,
+      "verified_trl": "3; simulator/operational data access required",
+      "priority": "P2",
+      "data_status": "no_open_operational_dataset_confirmed",
+      "datasets": [
+        {
+          "name": "OECD/NEA reactor transient benchmarks",
+          "url": "https://www.oecd-nea.org/jcms/pl_24920/benchmarks",
+          "fit": "partial",
+          "real": false,
+          "status": "access_review",
+          "note": "Benchmark/simulation data; do not describe as real plant operating data."
+        }
+      ],
+      "benchmark": [
+        "OECD/NEA benchmarks",
+        "IAEA research reactor and safety benchmark reports"
+      ],
+      "models": [
+        "physics-informed state estimation",
+        "uncertainty-aware transient detection",
+        "human-in-the-loop alarm support"
+      ],
+      "gate": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control."
+    },
+    {
+      "id": "neuropredict",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 not independently verified; clinical validation pending",
+      "priority": "P2",
+      "data_status": "public_and_controlled_cohorts",
+      "datasets": [
+        {
+          "name": "OASIS brain MRI",
+          "url": "https://www.oasis-brains.org/",
+          "fit": "direct",
+          "real": true,
+          "status": "access_review",
+          "note": "Research MRI cohort; review terms and cohort suitability."
+        },
+        {
+          "name": "ADNI",
+          "url": "https://adni.loni.usc.edu/",
+          "fit": "direct",
+          "real": true,
+          "status": "application_required",
+          "note": "High-value longitudinal cohort; data use agreement and approval required."
+        },
+        {
+          "name": "PPMI",
+          "url": "https://www.ppmi-info.org/",
+          "fit": "direct",
+          "real": true,
+          "status": "application_required",
+          "note": "Parkinson's cohort; application and data-use terms apply."
+        }
+      ],
+      "benchmark": [
+        "ADNI/OASIS external validation",
+        "calibration and subgroup performance"
+      ],
+      "models": [
+        "multimodal fusion with missing-modality handling",
+        "calibrated risk prediction",
+        "OOD detection"
+      ],
+      "gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner."
+    },
+    {
+      "id": "inescape",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 not independently verified; clinical evidence audit pending",
+      "priority": "P2",
+      "data_status": "public_research_data",
+      "datasets": [
+        {
+          "name": "TCGA-ESCA via GDC",
+          "url": "https://portal.gdc.cancer.gov/projects/TCGA-ESCA",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Real tumour molecular data; clinical fields vary in access and completeness."
+        },
+        {
+          "name": "CPTAC esophageal carcinoma",
+          "url": "https://proteomics.cancer.gov/programs/cptac",
+          "fit": "direct",
+          "real": true,
+          "status": "access_review",
+          "note": "Proteogenomic research cohort; confirm data-access tier."
+        }
+      ],
+      "benchmark": [
+        "TCGA-ESCA/CPTAC external cohort validation",
+        "TRIPOD-AI reporting and calibration"
+      ],
+      "models": [
+        "survival analysis",
+        "multimodal risk model",
+        "calibration and decision-curve analysis"
+      ],
+      "gate": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation."
+    },
+    {
+      "id": "diagkits",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 not independently verified; kit/lot-specific validation required",
+      "priority": "P2",
+      "data_status": "assay_data_required",
+      "datasets": [
+        {
+          "name": "NCBI GEO qPCR/RT-qPCR studies",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_download",
+          "note": "Real research assay records; not equivalent to manufacturer kit QC or clinical diagnostic validation."
+        },
+        {
+          "name": "MIQE guidelines",
+          "url": "https://doi.org/10.1373/clinchem.2008.112797",
+          "fit": "benchmark",
+          "real": false,
+          "status": "reference",
+          "note": "Reporting/quality framework, not a dataset."
+        }
+      ],
+      "benchmark": [
+        "MIQE",
+        "CLSI EP05/EP07/EP17 method evaluation"
+      ],
+      "models": [
+        "amplification-curve QC",
+        "Ct extraction with uncertainty",
+        "lot/batch drift detection"
+      ],
+      "gate": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation."
+    },
+    {
+      "id": "healthdata",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 on synthetic data is not evidence of real clinical integration",
+      "priority": "P2",
+      "data_status": "controlled_access_required",
+      "datasets": [
+        {
+          "name": "MIMIC-IV",
+          "url": "https://physionet.org/content/mimiciv/",
+          "fit": "direct",
+          "real": true,
+          "status": "credentialed_access",
+          "note": "Real deidentified EHR; required training and data-use agreement."
+        },
+        {
+          "name": "eICU Collaborative Research Database",
+          "url": "https://physionet.org/content/eicu-crd/",
+          "fit": "direct",
+          "real": true,
+          "status": "credentialed_access",
+          "note": "Real multicentre ICU data; credentialed access."
+        },
+        {
+          "name": "Synthea",
+          "url": "https://synthea.mitre.org/",
+          "fit": "integration_only",
+          "real": false,
+          "status": "available_synthetic",
+          "note": "Synthetic patients for pipeline integration only; not real-data validation."
+        }
+      ],
+      "benchmark": [
+        "HL7 FHIR interoperability",
+        "MIMIC/eICU reproducibility",
+        "OMOP common data model"
+      ],
+      "models": [
+        "clinical event extraction",
+        "data quality and drift",
+        "risk stratification with calibration"
+      ],
+      "gate": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance."
+    },
+    {
+      "id": "pgx",
+      "declared_trl": 4,
+      "verified_trl": "4 pending real genotype-to-outcome validation",
+      "priority": "P2",
+      "data_status": "reference_genomics_available",
+      "datasets": [
+        {
+          "name": "1000 Genomes Project",
+          "url": "https://www.internationalgenome.org/data",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Real population genomic reference data; no treatment outcomes."
+        },
+        {
+          "name": "gnomAD",
+          "url": "https://gnomad.broadinstitute.org/",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Population variant frequencies; review data terms."
+        },
+        {
+          "name": "CPIC guidelines",
+          "url": "https://cpicpgx.org/guidelines/",
+          "fit": "reference",
+          "real": false,
+          "status": "reference",
+          "note": "Clinical interpretation guidelines, not patient outcome data."
+        }
+      ],
+      "benchmark": [
+        "CPIC/PharmGKB allele and phenotype translation",
+        "1000 Genomes/gnomAD population coverage"
+      ],
+      "models": [
+        "variant QC and annotation",
+        "pharmacogene diplotype calling",
+        "guideline rule engine"
+      ],
+      "gate": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility."
+    },
+    {
+      "id": "ipind",
+      "declared_trl": 4,
+      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
+      "priority": "P2",
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "Lipid Nanoparticle Database (LNPDB, 19,528 LNPs)",
+          "url": "https://lnpdb.molcube.com/",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "2026 consolidated LNP structure/function database; inspect downloadable export and licence."
+        },
+        {
+          "name": "LANTERN",
+          "url": "https://github.com/AsalMehradfar/LANTERN",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "LANTERN repository cloned locally under research-data/LANTERN; 1,100 AGILE formulations. Morgan radius-2/2048-bit scaffold split: 957 train/143 test, zero shared scaffolds; ExtraTrees R2=-0.1099. CisTrans 200/200 exact overlaps AGILE and is not an external holdout."
+        }
+      ],
+      "benchmark": [
+        "LNPDB 2026",
+        "LANTERN 2026 machine-learning benchmark"
+      ],
+      "models": [
+        "GNN/descriptor multi-task prediction",
+        "Pareto candidate ranking",
+        "applicability-domain and uncertainty"
+      ],
+      "gate": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier."
+    },
+    {
+      "id": "lnp",
+      "declared_trl": 4,
+      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
+      "priority": "P2",
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "LNPDB (19,528 LNPs)",
+          "url": "https://lnpdb.molcube.com/",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "2026 unified LNP composition and functional data."
+        },
+        {
+          "name": "LANTERN dataset and code",
+          "url": "https://github.com/AsalMehradfar/LANTERN",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "LANTERN repository cloned locally under research-data/LANTERN; 1,100 AGILE formulations. Morgan radius-2/2048-bit scaffold split: 957 train/143 test, zero shared scaffolds; ExtraTrees R2=-0.1099. CisTrans 200/200 exact overlaps AGILE and is not an external holdout."
+        }
+      ],
+      "benchmark": [
+        "LNPDB 2026",
+        "LANTERN benchmark"
+      ],
+      "models": [
+        "structure-function models",
+        "uncertainty-aware formulation ranking",
+        "multi-objective optimisation"
+      ],
+      "gate": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches."
+    },
+    {
+      "id": "cart",
+      "declared_trl": 4,
+      "verified_trl": "4 pending independent CAR-T cohort and lab validation",
+      "priority": "P2",
+      "data_status": "public_research_cohorts_identified",
+      "datasets": [
+        {
+          "name": "NCBI GEO CAR-T single-cell studies",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_select",
+          "note": "Select studies with clear CAR-T treatment, response labels and reuse terms."
+        },
+        {
+          "name": "ClinicalTrials.gov CAR-T studies",
+          "url": "https://clinicaltrials.gov/",
+          "fit": "reference",
+          "real": true,
+          "status": "to_select",
+          "note": "Trial metadata; not patient-level outcomes dataset."
+        }
+      ],
+      "benchmark": [
+        "Single-cell atlas and response-prediction studies",
+        "FDA/ASTCT toxicity grading definitions"
+      ],
+      "models": [
+        "single-cell response modelling",
+        "CRS/ICANS risk calibration",
+        "survival and external cohort analysis"
+      ],
+      "gate": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice."
+    },
+    {
+      "id": "hqca",
+      "declared_trl": 4,
+      "verified_trl": "real assay benchmark integrated; prospective drug-discovery validation pending",
+      "priority": "P2",
+      "data_status": "real_data_existing",
+      "datasets": [
+        {
+          "name": "ChEMBL EGFR bioactivity",
+          "url": "https://www.ebi.ac.uk/chembl/",
+          "fit": "direct",
+          "real": true,
+          "status": "integrated",
+          "note": "Existing research/s_iqim_hqca module reports 3,884 real affinity records; audit target, units and duplicate compounds."
+        },
+        {
+          "name": "PubChem BioAssay",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Independent bioassay validation and assay-specific splits."
+        }
+      ],
+      "benchmark": [
+        "ChEMBL/PubChem",
+        "scaffold split and applicability domain"
+      ],
+      "models": [
+        "classical fingerprint baseline",
+        "GNN/quantum feature comparison",
+        "scaffold-split affinity regression"
+      ],
+      "gate": "Prospective or independent assay validation; quantum simulator output is not experimental validation."
+    },
+    {
+      "id": "gas_grid",
+      "declared_trl": 3,
+      "verified_trl": "3 pending operator SCADA and network validation",
+      "priority": "P2",
+      "data_status": "open_network_data_identified",
+      "datasets": [
+        {
+          "name": "ENTSOG Transparency Platform",
+          "url": "https://transparency.entsog.eu/",
+          "fit": "direct",
+          "real": true,
+          "status": "to_download",
+          "note": "Real European gas transmission nominations, flows and capacity; terms/API conditions apply."
+        },
+        {
+          "name": "EIA Natural Gas Data",
+          "url": "https://www.eia.gov/naturalgas/data.php",
+          "fit": "partial",
+          "real": true,
+          "status": "to_download",
+          "note": "Real supply/demand/storage series; aggregate rather than network-node SCADA."
+        }
+      ],
+      "benchmark": [
+        "ENTSOG network flows",
+        "EIA storage and demand",
+        "gas network optimisation literature"
+      ],
+      "models": [
+        "demand forecasting",
+        "network-constrained optimisation",
+        "scenario and stress testing"
+      ],
+      "gate": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation."
+    },
+    {
+      "id": "dss",
+      "declared_trl": 4,
+      "verified_trl": "4; application-specific field validation required",
+      "priority": "P3",
+      "data_status": "use_case_specific",
+      "datasets": [
+        {
+          "name": "FEMA OpenFEMA datasets",
+          "url": "https://www.fema.gov/about/openfema/data-sets",
+          "fit": "partial",
+          "real": true,
+          "status": "to_select",
+          "note": "Real disaster/public assistance records for crisis-management use cases; not a universal DSS dataset."
+        },
+        {
+          "name": "World Bank logistics/trade indicators",
+          "url": "https://data.worldbank.org/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_select",
+          "note": "Real macro indicators for supply-chain scenario tests."
+        }
+      ],
+      "benchmark": [
+        "FEMA open data",
+        "World Bank logistics indicators",
+        "OR-Tools optimisation benchmarks"
+      ],
+      "models": [
+        "scenario optimisation",
+        "multi-criteria decision support",
+        "explainable recommendation and audit trail"
+      ],
+      "gate": "Choose one operational use case, collect decision/outcome labels and validate with domain owner."
+    },
+    {
+      "id": "cellnova_adaptive",
+      "declared_trl": 2,
+      "verified_trl": "2; concept and architecture only",
+      "priority": "P1",
+      "data_status": "public_drug_response_and_single_cell_data_to_acquire",
+      "datasets": [
+        {
+          "name": "DepMap Public / PRISM",
+          "url": "https://depmap.org/portal/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_download",
+          "note": "Real cancer cell-line drug-response data; not paired multicentre single-cell patient samples."
+        },
+        {
+          "name": "GDSC",
+          "url": "https://www.cancerrxgene.org/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_download",
+          "note": "Real cell-line drug sensitivity data; cross-platform generalisation benchmark."
+        },
+        {
+          "name": "NCBI GEO single-cell oncology datasets",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/",
+          "fit": "partial",
+          "real": true,
+          "status": "to_select",
+          "note": "Select multi-site or batch-annotated studies; paired technical/biological labels are essential."
+        }
+      ],
+      "benchmark": [
+        "DepMap/PRISM",
+        "GDSC",
+        "scRNA-seq batch correction benchmarks; preserve biological signal and avoid overcorrection"
+      ],
+      "models": [
+        "technical-vs-biological drift decomposition",
+        "few-shot site calibration",
+        "conformal/OOD abstention",
+        "biological-signal preservation metrics"
+      ],
+      "gate": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner."
+    }
+  ],
+  "portfolio_extensions": [
+    {
+      "id": "petro_energy",
+      "name": "PetroEnergy",
+      "declared_trl": 4,
+      "data_status": "downloaded_and_modelled",
+      "datasets": [
+        {
+          "name": "UCI Combined Cycle Power Plant",
+          "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "UCI 294 downloaded and baseline trained; useful real combined-cycle performance proxy only, not a refinery energy accounting dataset."
+        }
+      ],
+      "gate": "Actual furnace fuel, flue gas, steam and production meters from one unit."
+    },
+    {
+      "id": "petromind360",
+      "name": "PetroMind 360",
+      "declared_trl": "MVP / module-dependent",
+      "data_status": "module_specific",
+      "datasets": [
+        {
+          "name": "Tennessee Eastman Process",
+          "url": "https://www.kaggle.com/datasets/averkij/tennessee-eastman-process-simulation-dataset",
+          "fit": "simulation_benchmark",
+          "real": false,
+          "status": "reference",
+          "note": "Simulation benchmark only; each of nine modules needs a distinct real dataset."
+        }
+      ],
+      "gate": "Separate evidence per module; do not assign one overall TRL5 from a single module."
+    },
+    {
+      "id": "steelmind_ai",
+      "name": "SteelMind AI",
+      "declared_trl": 4,
+      "data_status": "real_steel_plant_data_required",
+      "datasets": [
+        {
+          "name": "UCI AI4I 2020 Predictive Maintenance",
+          "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+          "fit": "partial",
+          "real": false,
+          "status": "benchmark_only",
+          "note": "Synthetic industrial sensor benchmark; not real steel-plant data."
+        }
+      ],
+      "gate": "Real mill historian, vibration, maintenance and production-quality data."
+    },
+    {
+      "id": "i_drill",
+      "name": "i-Drill",
+      "declared_trl": "module-dependent",
+      "data_status": "well_data_required",
+      "datasets": [
+        {
+          "name": "FORCE 2020",
+          "url": "https://github.com/bolgebrygg/Force-2020-Machine-Learning-competition",
+          "fit": "partial",
+          "real": true,
+          "status": "existing_surrogate",
+          "note": "Real well logs/seismic; not complete drilling operations or bit/BHA failure labels."
+        }
+      ],
+      "gate": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation."
+    }
+  ],
+  "global_benchmarks": [
+    {
+      "title": "Cross-domain digital twin predictive maintenance dataset",
+      "year": 2026,
+      "url": "https://github.com/UTK-ASL/Dataset_digital_twin_predictive_maintenance",
+      "relevance": [
+        "gas_turbine",
+        "cbm_dash",
+        "apexasset"
+      ],
+      "finding": "Real motor vibration/temperature, fault types and two monitoring platforms; supports cross-platform validation."
+    },
+    {
+      "title": "Time series with and without anomalies from a continuous distillation plant",
+      "year": 2026,
+      "url": "https://www.nature.com/articles/s41597-026-08308-7",
+      "relevance": [
+        "process_twin",
+        "petromind360"
+      ],
+      "finding": "Open real mini-plant time series with anomalies; fills a gap beyond simulation-only TEP."
+    },
+    {
+      "title": "Batch distillation data for ML anomaly detection",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.17395543",
+      "relevance": [
+        "process_twin",
+        "cbm_dash"
+      ],
+      "finding": "Real batch process measurements with multimodal context and annotations."
+    },
+    {
+      "title": "Knowledge-guided ML with operating time index for industrial acetylene hydrogenation",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.fuproc.2026.108592",
+      "relevance": [
+        "process_twin"
+      ],
+      "finding": "Five years of plant data; operating-time index improved selectivity modelling and Bayesian optimisation for regeneration scheduling."
+    },
+    {
+      "title": "Lipid Nanoparticle Database",
+      "year": 2026,
+      "url": "https://www.nature.com/articles/s41467-026-68818-1",
+      "relevance": [
+        "ipind",
+        "lnp",
+        "cellnova_adaptive"
+      ],
+      "finding": "LNPDB consolidates 19,528 LNPs with standardised composition and function descriptors."
+    },
+    {
+      "title": "LANTERN ML benchmark for LNP transfection efficiency",
+      "year": 2026,
+      "url": "https://www.nature.com/articles/s44488-026-00007-x",
+      "relevance": [
+        "ipind",
+        "lnp"
+      ],
+      "finding": "Public dataset and code available; use scaffold/composition-aware validation and avoid random formulation leakage."
+    },
+    {
+      "title": "Leakage-safe reproducible vibration fault diagnosis benchmark",
+      "year": 2026,
+      "url": "https://doi.org/10.36001/phme.2026.v9i1.4924",
+      "relevance": [
+        "cbm_dash",
+        "apexasset"
+      ],
+      "finding": "Highlights that window-level splits inflate performance; evaluate across bearing identities and acquisition domains."
+    },
+    {
+      "title": "Small-sample HDPE melt-index prediction with delay compensation and transfer learning",
+      "year": 2026,
+      "url": "https://doi.org/10.1021/acsomega.6c09604",
+      "relevance": [
+        "process_twin"
+      ],
+      "finding": "Industrial HDPE data; time-delay compensation and pretrain-then-finetune; chronological holdout performance drops materially, so chronological validation is mandatory."
+    },
+    {
+      "title": "AgentTwin: multi-agent TEP supervisory scheduling with solver-backed safety shield",
+      "year": 2026,
+      "url": "https://doi.org/10.1016/j.jprocont.2026.103735",
+      "relevance": [
+        "process_twin",
+        "petromind360",
+        "dss"
+      ],
+      "finding": "Multi-agent supervisory scheduling with optimisation-based safety filter and auditable interventions."
+    }
+  ]
+}
