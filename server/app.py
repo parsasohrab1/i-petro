@@ -22,6 +22,16 @@ from . import agents, alerts, audit, db, rules, sample, security
 
 ROOT = Path(__file__).resolve().parent
 PAGE = Path(os.environ.get("PLATFORM_HTML", ROOT.parent / "platform" / "index.html"))
+DATA_DIR = ROOT.parent / "data"
+DASHBOARD_DATA_ACCESS = {
+    "articles_export/article_registry.json": "articles",
+    "articles_gmail_decision_audit_2026-12-17.json": "articles",
+    "articles_email_status.json": "articles",
+    "articles_worklist.json": "articles",
+    "articles_correction_tasks.json": "articles",
+    "article_drafts.json": "articles",
+    "ai_in_turkey.json": "market",
+}
 GUIDE_PDF = ROOT.parent / "docs" / "ipetro" / "iPetro-User-Guide.pdf"
 COOKIE = "ppt_session"
 SESSION_DAYS = int(os.environ.get("SESSION_DAYS", "14"))
@@ -659,6 +669,28 @@ def healthz():
     with db.pool().connection() as c:
         c.execute("SELECT 1")
     return {"ok": True}
+
+
+@app.get("/data/{filename:path}")
+def dashboard_data(filename: str, user=Depends(current_user)):
+    """Serve only the JSON snapshots explicitly consumed by the dashboard, behind tab access."""
+    module = DASHBOARD_DATA_ACCESS.get(filename.replace("\\\\", "/"))
+    if module is None:
+        raise HTTPException(404, "dashboard data not found")
+    if user["role"] not in ("owner", "admin") and user["id"] not in user.get("tab_access", {}).get(module, []):
+        raise HTTPException(403, "forbidden")
+    rel = Path(filename)
+    if rel.is_absolute() or ".." in rel.parts:
+        raise HTTPException(404, "dashboard data not found")
+    base = DATA_DIR.resolve()
+    target = (base / rel).resolve()
+    if base not in target.parents or not target.is_file():
+        raise HTTPException(404, "dashboard data not found")
+    return FileResponse(
+        target,
+        media_type="application/json",
+        headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @app.get("/login", response_class=HTMLResponse)
