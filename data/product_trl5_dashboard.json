@@ -90,17 +90,17 @@
     },
     "process_twin": {
       "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",
-      "need": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
-      "blocker": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
+      "need": "Improve anomaly discrimination using temporal and process-engineering features, then validate on target-unit historian and laboratory quality labels.",
+      "blocker": "External mini-plant benchmark is integrated, but macro ROC-AUC 0.535 and F1 0.126 are insufficient for operational alarms; Scenario C recall is zero. Target-unit historian, lab labels, chronological campaign holdout and operator review are still required.",
       "sources": [
         {
           "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
           "url": "https://www.nature.com/articles/s41597-026-08308-7",
           "real": true,
           "fit": "direct",
-          "license": "بررسی مجوز لازم است",
-          "status": "not_downloaded",
-          "note": "Open real measurements from an industry-like continuous distillation mini-plant with anomaly labels."
+          "license": "CC BY 4.0",
+          "status": "downloaded_verified_evaluated_locally",
+          "note": "28 experiments / three scenarios / approximately 630 hours. Local archive SHA-256 8076e5cec0c1137ab0902c305a2603a4c4ec672308db563ff9749a9b9a7a34ec. Raw archive is excluded from Git; reproducible runner and summary metrics are versioned."
         },
         {
           "name": "Batch distillation anomaly dataset (Zenodo)",
@@ -121,7 +121,32 @@
           "note": "Paper reports 400 industrial records and nine process inputs; obtain supplementary/raw data and verify reuse permission."
         }
       ],
-      "result": {}
+      "result": {
+        "dataset": "TUM continuous distillation mini-plant; 16 held-out anomalous experiments across 3 scenarios",
+        "split": "Leave-one-operating-point-out; no random row split",
+        "supervised_model": "StandardScaler + class-balanced SGDClassifier",
+        "supervised_macro": {
+          "roc_auc": 0.5351,
+          "average_precision": 0.4492,
+          "f1": 0.126,
+          "recall": 0.1202,
+          "false_alarm_rate": 0.0925
+        },
+        "isolation_forest_macro": {
+          "roc_auc": 0.5888,
+          "f1": 0.0965,
+          "recall": 0.1347,
+          "false_alarm_rate": 0.0987
+        },
+        "robust_z_macro": {
+          "roc_auc": 0.5808,
+          "f1": 0.0595,
+          "recall": 0.0504,
+          "false_alarm_rate": 0.0528
+        },
+        "tests": "3 passed",
+        "readiness": "External benchmark only; not ready for operational alarms or TRL 5"
+      }
     },
     "cbm_dash": {
       "name": "داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند",

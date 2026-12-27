@@ -135,15 +135,15 @@
       "declared_trl": 4,
       "verified_trl": "4 pending target-process historian validation",
       "priority": "P1",
-      "data_status": "public_real_process_benchmarks_identified",
+      "data_status": "real_mini_plant_dataset_downloaded_and_benchmarked",
       "datasets": [
         {
           "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
           "url": "https://www.nature.com/articles/s41597-026-08308-7",
           "fit": "direct",
           "real": true,
-          "status": "to_download",
-          "note": "Open real measurements from an industry-like continuous distillation mini-plant with anomaly labels."
+          "status": "downloaded_verified_evaluated_locally",
+          "note": "28 experiments across three scenarios and approximately 630 operating hours. Local archive SHA-256: 8076e5cec0c1137ab0902c305a2603a4c4ec672308db563ff9749a9b9a7a34ec. Raw data and fitted models remain local/ignored; benchmark outputs and reproducible runner are versioned."
         },
         {
           "name": "Batch distillation anomaly dataset (Zenodo)",
@@ -173,7 +173,36 @@
         "Bayesian optimisation with safe constraints",
         "catalyst ageing / operating-time index"
       ],
-      "gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations."
+      "gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
+      "benchmark_results": {
+        "evaluation": "16 anomalous experiments held out by operating point; no random row split",
+        "supervised_model": "StandardScaler + class-balanced SGDClassifier; threshold chosen from group-held-out OOF training folds with 10% false-alarm ceiling",
+        "macro_metrics": {
+          "roc_auc": 0.5351,
+          "average_precision": 0.4492,
+          "f1": 0.126,
+          "recall": 0.1202,
+          "false_alarm_rate": 0.0925
+        },
+        "comparators": {
+          "isolation_forest": {
+            "roc_auc": 0.5888,
+            "f1": 0.0965,
+            "recall": 0.1347,
+            "false_alarm_rate": 0.0987
+          },
+          "robust_z": {
+            "roc_auc": 0.5808,
+            "f1": 0.0595,
+            "recall": 0.0504,
+            "false_alarm_rate": 0.0528
+          }
+        },
+        "scenario_caution": "Scenario C recall was zero; model not suitable for operational alarm use.",
+        "tests": "3 unit tests passed; Python compilation passed",
+        "status": "external benchmark only; customer target-unit validation remains outstanding"
+      },
+      "next_gate": "Improve fault discrimination with time-window/lag features and class/operating-point-specific validation; then validate chronologically on customer historian and laboratory quality labels with operator-approved alerts."
     },
     {
       "id": "cbm_dash",
