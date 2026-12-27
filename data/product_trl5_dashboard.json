@@ -56,8 +56,8 @@
           "real": true,
           "fit": "direct",
           "license": "بررسی مجوز لازم است",
-          "status": "integrated",
-          "note": "1,119 labelled real-world instances reported in existing research/s_pet_intellilift module; revalidate exact local files and licence."
+          "status": "not_downloaded",
+          "note": "Public v2 dataset is CC BY 4.0, but its local Parquet files are not present. Full repository dataset is about 1.74 GB; download attempts failed on unstable GitHub transfer. Do not mark integrated or train until all expected files and hashes are verified."
         }
       ],
       "result": {}

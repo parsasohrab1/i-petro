@@ -73,17 +73,17 @@
     {
       "id": "ilift",
       "declared_trl": 4,
-      "verified_trl": "real public benchmark integrated; field TRL5 not verified",
+      "verified_trl": "public dataset identified; local copy not materialized; model not retrained",
       "priority": "P1",
-      "data_status": "real_data_existing",
+      "data_status": "download_pending",
       "datasets": [
         {
           "name": "Petrobras 3W v2",
           "url": "https://github.com/petrobras/3W",
           "fit": "direct",
           "real": true,
-          "status": "integrated",
-          "note": "1,119 labelled real-world instances reported in existing research/s_pet_intellilift module; revalidate exact local files and licence."
+          "status": "to_download",
+          "note": "Public v2 dataset is CC BY 4.0, but its local Parquet files are not present. Full repository dataset is about 1.74 GB; download attempts failed on unstable GitHub transfer. Do not mark integrated or train until all expected files and hashes are verified."
         }
       ],
       "benchmark": [
