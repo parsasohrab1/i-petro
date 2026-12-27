@@ -49,6 +49,7 @@
       "name": "IntelliLift – مدیریت هوشمند فرازآوری مصنوعی",
       "need": "Cross-well detection of undesirable well events, early warning with acceptable lead time and false-alarm cost, and reliable event-type triage across offshore production wells; ESP/rod-pump-specific validation remains separate.",
       "blocker": "Full public real cohort now integrated: 1119 files, 40 wells, 27 channels and 160701 sampled labelled rows. ExtraTrees binary detector AP=0.694, ROC-AUC=0.685; at threshold 0.70 precision=74.7%, recall=21.4%, row FPR=7.1%, normal-instance FAR=13.1%. 30-minute warning AP=0.021 (positive prevalence 1.5%) and event-type macro-F1=33.8%; several classes remain poorly detected. No ESP/rod-pump/customer historian or chronological field trial; not approved for operations or TRL 5.",
+      "alarm_episode_layer": {"implemented": true, "activation": "2 consecutive samples >= 0.70", "clear": "2 consecutive samples < 0.50", "sampling_seconds": 180, "episode_tracking": true, "tests": "12 IntelliLift tests pass", "evaluation_status": "unit-tested; independent held-out-well false-alarm and missed-event evaluation pending", "operational_approval": false},
       "sources": [
         {
           "name": "Petrobras 3W Dataset 2.0.0 — full verified real cohort",
