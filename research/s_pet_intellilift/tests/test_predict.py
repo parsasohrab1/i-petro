@@ -44,3 +44,34 @@ def test_event_type_classifier_runs_only_on_review_required_rows():
     assert out.loc[WARMUP_SAMPLES+2, "predicted_event_type"] == 4
     assert out.loc[WARMUP_SAMPLES+1, "predicted_event_type"] is pd.NA or pd.isna(out.loc[WARMUP_SAMPLES+1, "predicted_event_type"])
     assert out.loc[:WARMUP_SAMPLES-1, "predicted_event_type"].isna().all()
+
+
+from research.s_pet_intellilift.predict import apply_alarm_persistence
+
+
+def test_alarm_persistence_uses_dwell_time_and_hysteresis():
+    scores = pd.DataFrame({
+        "event_probability": [np.nan, 0.8, 0.2, 0.75, 0.82, 0.6, 0.4, 0.3, 0.9, 0.91],
+        "status": ["warmup", "review_required", "normal", "review_required",
+                   "review_required", "watch", "normal", "normal",
+                   "review_required", "review_required"],
+    })
+    out = apply_alarm_persistence(scores, alarm_threshold=0.7, clear_threshold=0.5,
+                                  activate_samples=2, clear_samples=2)
+    assert out["alarm_transition"].tolist() == [
+        "none", "none", "none", "none", "raised", "none", "none", "cleared",
+        "none", "raised"
+    ]
+    assert out["alarm_state"].tolist() == [
+        "warmup", "inactive", "inactive", "inactive", "active", "active",
+        "active", "inactive", "inactive", "active"
+    ]
+    assert out["alarm_episode_id"].iloc[4] == 1
+    assert out["alarm_episode_id"].iloc[9] == 2
+
+
+def test_alarm_persistence_rejects_invalid_hysteresis():
+    scores = pd.DataFrame({"event_probability": [0.8], "status": ["review_required"]})
+    import pytest
+    with pytest.raises(ValueError):
+        apply_alarm_persistence(scores, alarm_threshold=0.5, clear_threshold=0.6)

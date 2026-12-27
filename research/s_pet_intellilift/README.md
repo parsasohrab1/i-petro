@@ -99,3 +99,16 @@ The 3W Dataset 2.0.0 paper describes the data sources, labels, 27 variables, ins
     python -m research.s_pet_intellilift.train_early_warning
     python -m research.s_pet_intellilift.train_event_type
     python -m pytest -q research/s_pet_intellilift/tests
+
+
+## Alarm episode layer (research-only)
+
+The offline inference path now adds a configurable persistence and hysteresis layer on top of point-level model probabilities. By default, an alarm episode is raised after 2 consecutive samples at or above 0.70 and cleared after 2 consecutive samples below 0.50. At the dataset's 180-second sampling interval, each dwell period is 6 minutes. The output includes `alarm_state`, `alarm_transition`, and `alarm_episode_id`; thresholds and dwell counts can be changed through CLI arguments.
+
+Example:
+
+```powershell
+python -m research.s_pet_intellilift.predict "<path-to-WELL-parquet>" --activate-samples 2 --clear-samples 2 --alarm-threshold 0.70 --clear-threshold 0.50 --output research-data/intellilift/inference_output.csv
+```
+
+This layer is a noise-control mechanism, not evidence that the underlying detector is operationally acceptable. It has unit-test coverage for activation, clearing, episode numbering, and invalid hysteresis settings. The persistence settings have **not** yet been selected through an independent held-out-well operational-cost evaluation; do not use them for live alarms or automatic control.
