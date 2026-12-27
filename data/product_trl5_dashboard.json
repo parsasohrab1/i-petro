@@ -64,29 +64,177 @@
     },
     "apexasset": {
       "name": "ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی",
-      "need": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation.",
-      "blocker": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation.",
+      "need": "A reliable, calibrated RUL horizon and low-false-alarm early warning across bearing types and operating conditions, validated on target-asset vibration data.",
+      "blocker": "Independent benchmark now covers 33 physical bearings, but leave-one-bearing-out HI point RUL overestimates on 81.9% of points and is worse than the constant-life baseline. The 90% lower bound collapses to zero. RMS-ratio 1.2 produces 60.6% false-alarm bearings; threshold 2.0 with all-axis policy still has 30.3% false alarms and only 33.3% detection. Raw target-asset vibration and operating context are absent.",
       "sources": [
         {
           "name": "NASA IMS bearing run-to-failure",
           "url": "https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/",
           "real": true,
           "fit": "direct",
-          "license": "بررسی مجوز لازم است",
-          "status": "integrated",
-          "note": "Existing research/s_isie_apexasset module; four failure trajectories are a small benchmark."
+          "license": "Derived features from MIT-licensed source repository; original NASA data provider terms apply",
+          "status": "feature_table_integrated_raw_signals_not_downloaded",
+          "note": "Four documented failure trajectories are included in the 33-bearing cross-dataset evaluation; raw vibration waveforms are not present."
         },
         {
-          "name": "XJTU-SY / Paderborn bearing",
-          "url": "https://github.com/PHM society",
+          "name": "XJTU-SY + FEMTO/PRONOSTIA derived feature tables",
+          "url": "https://github.com/bhavjeetsinghh/bearing-early-warning-transfer",
           "real": true,
           "fit": "direct",
-          "license": "بررسی مجوز لازم است",
-          "status": "not_downloaded",
-          "note": "Independent external validation and domain-shift tests."
+          "license": "MIT for repository code; original datasets remain under provider terms",
+          "status": "downloaded_verified_evaluated_locally",
+          "note": "12 XJTU-SY and 17 FEMTO bearings evaluated; 3 short XJTU bearings excluded. Feature tables only; pinned commit and SHA-256 manifest recorded."
         }
       ],
-      "result": {}
+      "result": {
+        "transfer_benchmark": {
+          "evaluable_bearings": {
+            "xjtu": 12,
+            "femto": 17,
+            "ims": 4
+          },
+          "series_axes": 62,
+          "leave_one_bearing_out": {
+            "constant_life": {
+              "unsafe_all": 0.8181818181818182,
+              "unsafe_final": 0.8181818181818182,
+              "false_alert": 0.050315089711422074,
+              "mae_h": 56.15456201555449,
+              "rmse_h": 60.47963944727046,
+              "mean_overestimate_h": 27.755995931537598,
+              "mean_underestimate_h": 28.3985660840169,
+              "mean_predicted_rul_h": 30.73504536349953,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 0.18181818181818182,
+              "lower_bound_gap_h": 0.0
+            },
+            "lower_bound": {
+              "unsafe_all": 0.0,
+              "unsafe_final": 0.0,
+              "false_alert": 0.050315089711422074,
+              "mae_h": 31.377615515978828,
+              "rmse_h": 36.25769552140011,
+              "mean_overestimate_h": 0.0,
+              "mean_underestimate_h": 31.377615515978828,
+              "mean_predicted_rul_h": 0.0,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 1.0,
+              "lower_bound_gap_h": 49.15550849236298
+            },
+            "point": {
+              "unsafe_all": 0.8193001607360061,
+              "unsafe_final": 0.8288368248568229,
+              "false_alert": 0.048594640948988584,
+              "mae_h": 67.22611760664492,
+              "rmse_h": 76.07967255143782,
+              "mean_overestimate_h": 42.50200529151454,
+              "mean_underestimate_h": 24.72411231513039,
+              "mean_predicted_rul_h": 49.15550849236298,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 0.18069983926399397,
+              "lower_bound_gap_h": 0.0
+            }
+          },
+          "leave_one_dataset_out": {
+            "constant_life": {
+              "unsafe_all": 0.6666666666666666,
+              "unsafe_final": 0.6666666666666666,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 150.51032134349757,
+              "rmse_h": 187.89306212846293,
+              "mean_overestimate_h": 32.153689008364104,
+              "mean_underestimate_h": 118.35663233513345,
+              "mean_predicted_rul_h": 37.996207762742614,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 0.3333333333333333,
+              "lower_bound_gap_h": 0.0
+            },
+            "lower_bound": {
+              "unsafe_all": 0.0,
+              "unsafe_final": 0.0,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 124.06332012085556,
+              "rmse_h": 161.6177457325501,
+              "mean_overestimate_h": 0.0,
+              "mean_underestimate_h": 124.06332012085556,
+              "mean_predicted_rul_h": 0.13583096865640906,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 1.0,
+              "lower_bound_gap_h": 92.40003871939699
+            },
+            "point": {
+              "unsafe_all": 0.6388279097363212,
+              "unsafe_final": 0.6489021207327107,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 201.362059035697,
+              "rmse_h": 250.32398975192461,
+              "mean_overestimate_h": 84.84938881711923,
+              "mean_underestimate_h": 116.51267021857778,
+              "mean_predicted_rul_h": 92.53586968805341,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 0.36117209026367875,
+              "lower_bound_gap_h": 0.0
+            }
+          },
+          "early_warning_thresholds": [
+            {
+              "threshold_ratio": 1.2,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.5454545454545454,
+              "miss_rate": 0.12121212121212122,
+              "mean_lead_time_h_detected": 3.2462121212121278
+            },
+            {
+              "threshold_ratio": 1.2,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.6060606060606061,
+              "miss_rate": 0.06060606060606061,
+              "mean_lead_time_h_detected": 3.234090909090916
+            },
+            {
+              "threshold_ratio": 1.5,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.42424242424242425,
+              "false_alarm_rate": 0.3939393939393939,
+              "miss_rate": 0.18181818181818182,
+              "mean_lead_time_h_detected": 1.772321428571427
+            },
+            {
+              "threshold_ratio": 1.5,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.36363636363636365,
+              "false_alarm_rate": 0.5151515151515151,
+              "miss_rate": 0.12121212121212122,
+              "mean_lead_time_h_detected": 1.7880787037037014
+            },
+            {
+              "threshold_ratio": 2.0,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.30303030303030304,
+              "miss_rate": 0.36363636363636365,
+              "mean_lead_time_h_detected": 1.2141414141414277
+            },
+            {
+              "threshold_ratio": 2.0,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.36363636363636365,
+              "false_alarm_rate": 0.42424242424242425,
+              "miss_rate": 0.21212121212121213,
+              "mean_lead_time_h_detected": 1.5585648148148277
+            }
+          ],
+          "readiness": "Research benchmark only; current models fail the operational transfer gate and do not support TRL 5."
+        }
+      }
     },
     "process_twin": {
       "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",

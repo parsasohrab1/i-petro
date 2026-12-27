@@ -101,34 +101,37 @@
       "declared_trl": 3,
       "verified_trl": "public bearing benchmark integrated; asset-level TRL5 not verified",
       "priority": "P1",
-      "data_status": "real_data_existing",
+      "data_status": "NASA_IMS_XJTU_FEMTO_feature_tables_integrated_33_evaluable_bearings",
       "datasets": [
         {
           "name": "NASA IMS bearing run-to-failure",
           "url": "https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/",
           "fit": "direct",
           "real": true,
-          "status": "integrated",
-          "note": "Existing research/s_isie_apexasset module; four failure trajectories are a small benchmark."
+          "status": "feature_table_integrated_raw_signals_not_downloaded",
+          "note": "Four documented IMS failure trajectories are loaded from derived per-snapshot feature tables; raw vibration files are not present locally."
         },
         {
-          "name": "XJTU-SY / Paderborn bearing",
-          "url": "https://github.com/PHM society",
+          "name": "XJTU-SY + FEMTO/PRONOSTIA derived feature tables",
+          "url": "https://github.com/bhavjeetsinghh/bearing-early-warning-transfer",
           "fit": "direct",
           "real": true,
-          "status": "to_download",
-          "note": "Independent external validation and domain-shift tests."
+          "status": "downloaded_verified_evaluated_locally",
+          "note": "12 XJTU-SY and 17 FEMTO bearings passed the 120-snapshot filter; 3 short XJTU-SY trajectories excluded. Derived feature tables only; original dataset terms remain applicable."
         }
       ],
       "benchmark": [
-        "NASA IMS; XJTU-SY; Paderborn; PHMForge/PDMBench"
+        "NASA IMS",
+        "XJTU-SY",
+        "FEMTO/PRONOSTIA"
       ],
       "models": [
         "survival/RUL models",
         "conformal prediction intervals",
-        "cross-bearing transfer and drift detection"
+        "cross-bearing and cross-dataset transfer",
+        "sustained RMS-ratio early-warning rules"
       ],
-      "gate": "Independent run-to-failure datasets plus target-asset pilot, calibrated uncertainty and maintenance workflow validation."
+      "gate": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation."
     },
     {
       "id": "process_twin",

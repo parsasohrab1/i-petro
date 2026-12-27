@@ -1,0 +1,5452 @@
+{
+  "product": "ApexAsset / bearing RUL and conservative warning",
+  "source": {
+    "repository": "https://github.com/bhavjeetsinghh/bearing-early-warning-transfer",
+    "license": "MIT for code; original NASA IMS, XJTU-SY and FEMTO datasets remain under provider terms",
+    "data_type": "derived time-domain feature tables, not raw vibration signals",
+    "datasets": [
+      "NASA IMS",
+      "XJTU-SY",
+      "FEMTO/PRONOSTIA"
+    ],
+    "evaluable_bearings": {
+      "xjtu": 12,
+      "femto": 17,
+      "ims": 4
+    },
+    "series_axes": 62
+  },
+  "protocol": {
+    "run_in_discarded": "snapshots 1-10",
+    "baseline": "snapshots 11-60; per-axis median RMS, no failure labels used for baseline",
+    "monitoring": "snapshot 61 onward",
+    "alarm_persistence": "at least 1% of the monitored series (minimum 3 consecutive snapshots)",
+    "invalid_tail": "trim trailing snapshots only when all axes are below 10% of their axis median RMS",
+    "time_units": {
+      "ims": "operating hours with long pauses collapsed",
+      "xjtu": "1 snapshot/minute",
+      "femto": "1 snapshot/10 seconds"
+    },
+    "outer_validation": "leave-one-physical-bearing-out; all axes from a held-out bearing stay outside training",
+    "transfer_validation": "leave-one-dataset-out across NASA IMS, XJTU-SY and FEMTO",
+    "uncertainty": "one-sided overestimation quantile calibrated with inner GroupKFold on training bearings only"
+  },
+  "lobo_summary": {
+    "constant_life": {
+      "unsafe_all": 0.8181818181818182,
+      "unsafe_final": 0.8181818181818182,
+      "false_alert": 0.050315089711422074,
+      "mae_h": 56.15456201555449,
+      "rmse_h": 60.47963944727046,
+      "mean_overestimate_h": 27.755995931537598,
+      "mean_underestimate_h": 28.3985660840169,
+      "mean_predicted_rul_h": 30.73504536349953,
+      "mean_true_rul_h": 31.377615515978828,
+      "coverage": 0.18181818181818182,
+      "lower_bound_gap_h": 0.0
+    },
+    "lower_bound": {
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.050315089711422074,
+      "mae_h": 31.377615515978828,
+      "rmse_h": 36.25769552140011,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 31.377615515978828,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 31.377615515978828,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 49.15550849236298
+    },
+    "point": {
+      "unsafe_all": 0.8193001607360061,
+      "unsafe_final": 0.8288368248568229,
+      "false_alert": 0.048594640948988584,
+      "mae_h": 67.22611760664492,
+      "rmse_h": 76.07967255143782,
+      "mean_overestimate_h": 42.50200529151454,
+      "mean_underestimate_h": 24.72411231513039,
+      "mean_predicted_rul_h": 49.15550849236298,
+      "mean_true_rul_h": 31.377615515978828,
+      "coverage": 0.18069983926399397,
+      "lower_bound_gap_h": 0.0
+    }
+  },
+  "lodo_summary": {
+    "constant_life": {
+      "unsafe_all": 0.6666666666666666,
+      "unsafe_final": 0.6666666666666666,
+      "false_alert": 0.20155243116578792,
+      "mae_h": 150.51032134349757,
+      "rmse_h": 187.89306212846293,
+      "mean_overestimate_h": 32.153689008364104,
+      "mean_underestimate_h": 118.35663233513345,
+      "mean_predicted_rul_h": 37.996207762742614,
+      "mean_true_rul_h": 124.19915108951199,
+      "coverage": 0.3333333333333333,
+      "lower_bound_gap_h": 0.0
+    },
+    "lower_bound": {
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.20155243116578792,
+      "mae_h": 124.06332012085556,
+      "rmse_h": 161.6177457325501,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 124.06332012085556,
+      "mean_predicted_rul_h": 0.13583096865640906,
+      "mean_true_rul_h": 124.19915108951199,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 92.40003871939699
+    },
+    "point": {
+      "unsafe_all": 0.6388279097363212,
+      "unsafe_final": 0.6489021207327107,
+      "false_alert": 0.20155243116578792,
+      "mae_h": 201.362059035697,
+      "rmse_h": 250.32398975192461,
+      "mean_overestimate_h": 84.84938881711923,
+      "mean_underestimate_h": 116.51267021857778,
+      "mean_predicted_rul_h": 92.53586968805341,
+      "mean_true_rul_h": 124.19915108951199,
+      "coverage": 0.36117209026367875,
+      "lower_bound_gap_h": 0.0
+    }
+  },
+  "early_warning": {
+    "thresholds": [
+      {
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "n_bearings": 33,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.5454545454545454,
+        "miss_rate": 0.12121212121212122,
+        "mean_lead_time_h_detected": 3.2462121212121278
+      },
+      {
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "n_bearings": 33,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.6060606060606061,
+        "miss_rate": 0.06060606060606061,
+        "mean_lead_time_h_detected": 3.234090909090916
+      },
+      {
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "n_bearings": 33,
+        "detection_rate": 0.42424242424242425,
+        "false_alarm_rate": 0.3939393939393939,
+        "miss_rate": 0.18181818181818182,
+        "mean_lead_time_h_detected": 1.772321428571427
+      },
+      {
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "n_bearings": 33,
+        "detection_rate": 0.36363636363636365,
+        "false_alarm_rate": 0.5151515151515151,
+        "miss_rate": 0.12121212121212122,
+        "mean_lead_time_h_detected": 1.7880787037037014
+      },
+      {
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "n_bearings": 33,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.30303030303030304,
+        "miss_rate": 0.36363636363636365,
+        "mean_lead_time_h_detected": 1.2141414141414277
+      },
+      {
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "n_bearings": 33,
+        "detection_rate": 0.36363636363636365,
+        "false_alarm_rate": 0.42424242424242425,
+        "miss_rate": 0.21212121212121213,
+        "mean_lead_time_h_detected": 1.5585648148148277
+      }
+    ],
+    "by_dataset": [
+      {
+        "dataset": "femto",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "n_bearings": 17,
+        "detection_rate": 0.35294117647058826,
+        "false_alarm_rate": 0.4117647058823529,
+        "miss_rate": 0.23529411764705882
+      },
+      {
+        "dataset": "femto",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "n_bearings": 17,
+        "detection_rate": 0.35294117647058826,
+        "false_alarm_rate": 0.5294117647058824,
+        "miss_rate": 0.11764705882352941
+      },
+      {
+        "dataset": "femto",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "n_bearings": 17,
+        "detection_rate": 0.4117647058823529,
+        "false_alarm_rate": 0.29411764705882354,
+        "miss_rate": 0.29411764705882354
+      },
+      {
+        "dataset": "femto",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "n_bearings": 17,
+        "detection_rate": 0.35294117647058826,
+        "false_alarm_rate": 0.47058823529411764,
+        "miss_rate": 0.17647058823529413
+      },
+      {
+        "dataset": "femto",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "n_bearings": 17,
+        "detection_rate": 0.35294117647058826,
+        "false_alarm_rate": 0.17647058823529413,
+        "miss_rate": 0.47058823529411764
+      },
+      {
+        "dataset": "femto",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "n_bearings": 17,
+        "detection_rate": 0.35294117647058826,
+        "false_alarm_rate": 0.4117647058823529,
+        "miss_rate": 0.23529411764705882
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "n_bearings": 4,
+        "detection_rate": 0.25,
+        "false_alarm_rate": 0.75,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "n_bearings": 4,
+        "detection_rate": 0.25,
+        "false_alarm_rate": 0.75,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "n_bearings": 4,
+        "detection_rate": 0.5,
+        "false_alarm_rate": 0.5,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "n_bearings": 4,
+        "detection_rate": 0.5,
+        "false_alarm_rate": 0.5,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "n_bearings": 4,
+        "detection_rate": 0.25,
+        "false_alarm_rate": 0.25,
+        "miss_rate": 0.5
+      },
+      {
+        "dataset": "ims",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "n_bearings": 4,
+        "detection_rate": 0.25,
+        "false_alarm_rate": 0.25,
+        "miss_rate": 0.5
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "n_bearings": 12,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.6666666666666666,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "n_bearings": 12,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.6666666666666666,
+        "miss_rate": 0.0
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "n_bearings": 12,
+        "detection_rate": 0.4166666666666667,
+        "false_alarm_rate": 0.5,
+        "miss_rate": 0.08333333333333333
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "n_bearings": 12,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.5833333333333334,
+        "miss_rate": 0.08333333333333333
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "n_bearings": 12,
+        "detection_rate": 0.3333333333333333,
+        "false_alarm_rate": 0.5,
+        "miss_rate": 0.16666666666666666
+      },
+      {
+        "dataset": "xjtu",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "n_bearings": 12,
+        "detection_rate": 0.4166666666666667,
+        "false_alarm_rate": 0.5,
+        "miss_rate": 0.08333333333333333
+      }
+    ],
+    "events": [
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.3833333333333333,
+        "life_h": 2.05,
+        "lead_time_h": 0.6666666666666665,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.3333333333333333,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 1.3,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.55,
+        "life_h": 2.033333333333333,
+        "lead_time_h": 0.48333333333333317,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 7.733333333333333,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.4500000000000002,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 2.316666666666667,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 6.566666666666666,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 2.183333333333333,
+        "life_h": 5.65,
+        "lead_time_h": 3.4666666666666672,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 40.1,
+        "life_h": 42.3,
+        "lead_time_h": 2.1999999999999957,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 20.983333333333334,
+        "life_h": 41.6,
+        "lead_time_h": 20.616666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.866666666666666,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.3166666666666673,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 23.983333333333334,
+        "life_h": 25.25,
+        "lead_time_h": 1.2666666666666657,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 3.95,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 2.647222222222222,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 3.0722222222222224,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8944444444444444,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.777777777777778,
+        "life_h": 6.841666666666667,
+        "lead_time_h": 0.0638888888888891,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.7972222222222225,
+        "life_h": 6.8,
+        "lead_time_h": 0.002777777777777324,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.2,
+        "life_h": 6.275,
+        "lead_time_h": 0.07500000000000018,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.3111111111111111,
+        "life_h": 5.430555555555555,
+        "lead_time_h": 5.1194444444444445,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.26666666666666666,
+        "life_h": 6.419444444444444,
+        "lead_time_h": 6.152777777777778,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.23333333333333334,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.9722222222222221,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.252777777777778,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 2.533333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.4527777777777778,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 1.9666666666666666,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.425,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 2.1055555555555556,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.5611111111111111,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.652777777777778,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.3972222222222221,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": 0.03333333333333344,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.0472222222222225,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": 0.5,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 26.96361111111111,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 318.3019444444445,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 26.96361111111111,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 318.3019444444445,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 104.0,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 59.83333333333334,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1022.7180555555556,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 30.666666666666742,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.4333333333333333,
+        "life_h": 2.05,
+        "lead_time_h": 0.6166666666666665,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.3666666666666667,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 1.2666666666666666,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.55,
+        "life_h": 2.033333333333333,
+        "lead_time_h": 0.48333333333333317,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.75,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.43333333333333357,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.9166666666666665,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 5.966666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.5833333333333335,
+        "life_h": 5.65,
+        "lead_time_h": 3.066666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 40.15,
+        "life_h": 42.3,
+        "lead_time_h": 2.1499999999999986,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 33.06666666666667,
+        "life_h": 41.6,
+        "lead_time_h": 8.533333333333331,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 5.866666666666666,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.3166666666666673,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 24.0,
+        "life_h": 25.25,
+        "lead_time_h": 1.25,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 4.819444444444445,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 1.7777777777777777,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 3.077777777777778,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8888888888888888,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.841666666666667,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.8,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 6.216666666666667,
+        "life_h": 6.275,
+        "lead_time_h": 0.05833333333333357,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.7833333333333333,
+        "life_h": 5.430555555555555,
+        "lead_time_h": 4.647222222222222,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.31666666666666665,
+        "life_h": 6.419444444444444,
+        "lead_time_h": 6.102777777777778,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.9305555555555556,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.2749999999999999,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.091666666666667,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 0.6944444444444446,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.3333333333333335,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 0.0861111111111108,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.5805555555555556,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 1.9499999999999997,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.6972222222222222,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.5166666666666668,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.4,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": 0.03055555555555567,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 4.525,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": 0.022222222222222143,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 26.96361111111111,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 318.3019444444445,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 26.96361111111111,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 318.3019444444445,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 104.0,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 59.83333333333334,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 1.2,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1022.7180555555556,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 30.666666666666742,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.45,
+        "life_h": 2.05,
+        "lead_time_h": 0.5999999999999999,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.6333333333333333,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 1.0,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 2.033333333333333,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 7.766666666666667,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.41666666666666696,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.733333333333333,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 4.1499999999999995,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 2.716666666666667,
+        "life_h": 5.65,
+        "lead_time_h": 2.9333333333333336,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 40.45,
+        "life_h": 42.3,
+        "lead_time_h": 1.8499999999999943,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 32.983333333333334,
+        "life_h": 41.6,
+        "lead_time_h": 8.616666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.883333333333334,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.2999999999999998,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 24.016666666666666,
+        "life_h": 25.25,
+        "lead_time_h": 1.2333333333333343,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.3694444444444445,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 2.227777777777778,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 3.0805555555555557,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8861111111111111,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.786111111111111,
+        "life_h": 6.841666666666667,
+        "lead_time_h": 0.05555555555555536,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 6.8,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.222222222222222,
+        "life_h": 6.275,
+        "lead_time_h": 0.052777777777778034,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.7916666666666666,
+        "life_h": 5.430555555555555,
+        "lead_time_h": 4.638888888888888,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.4527777777777778,
+        "life_h": 6.419444444444444,
+        "lead_time_h": 5.966666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.9083333333333333,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.29722222222222217,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.9527777777777775,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 1.833333333333334,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 2.338888888888889,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 0.08055555555555527,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.45,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 2.0805555555555553,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.6027777777777777,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.6111111111111112,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.3972222222222221,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": 0.03333333333333344,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.055555555555555,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": 0.49166666666666714,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 343.82250000000005,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 1.4430555555555316,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 269.41083333333336,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 75.85472222222222,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 119.5,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 44.33333333333334,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1037.8847222222223,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 15.5,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.4666666666666666,
+        "life_h": 2.05,
+        "lead_time_h": 0.5833333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.6833333333333333,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 0.95,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 2.033333333333333,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.766666666666667,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.41666666666666696,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.05,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 5.45,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 3.4333333333333327,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.9,
+        "life_h": 5.65,
+        "lead_time_h": 2.7500000000000004,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 40.68333333333333,
+        "life_h": 42.3,
+        "lead_time_h": 1.6166666666666671,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 38.166666666666664,
+        "life_h": 41.6,
+        "lead_time_h": 3.433333333333337,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 5.9,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.2833333333333332,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 24.033333333333335,
+        "life_h": 25.25,
+        "lead_time_h": 1.216666666666665,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 4.819444444444445,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 1.7777777777777777,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 3.0805555555555557,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8861111111111111,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.841666666666667,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.8,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 6.222222222222222,
+        "life_h": 6.275,
+        "lead_time_h": 0.052777777777778034,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.8111111111111111,
+        "life_h": 5.430555555555555,
+        "lead_time_h": 4.6194444444444445,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.419444444444444,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.9694444444444444,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.23611111111111105,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.111111111111111,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 0.6750000000000007,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.338888888888889,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 0.08055555555555527,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.4722222222222223,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 0.058333333333333126,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 0.85,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.363888888888889,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.4027777777777777,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": 0.0277777777777779,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 4.538888888888889,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": 0.008333333333333748,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 343.82250000000005,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 1.4430555555555316,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 269.41083333333336,
+        "life_h": 345.2655555555556,
+        "lead_time_h": 75.85472222222222,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 119.5,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 44.33333333333334,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 1.5,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1037.8847222222223,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 15.5,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.4666666666666666,
+        "life_h": 2.05,
+        "lead_time_h": 0.5833333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.1,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.583333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.8833333333333333,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 0.75,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 2.033333333333333,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 7.766666666666667,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.41666666666666696,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.1166666666666667,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.5666666666666664,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.5,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 3.383333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 3.0,
+        "life_h": 5.65,
+        "lead_time_h": 2.6500000000000004,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 40.75,
+        "life_h": 42.3,
+        "lead_time_h": 1.5499999999999972,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 37.516666666666666,
+        "life_h": 41.6,
+        "lead_time_h": 4.083333333333336,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 5.9,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.2833333333333332,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 24.333333333333332,
+        "life_h": 25.25,
+        "lead_time_h": 0.9166666666666679,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.8277777777777775,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 1.7694444444444448,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 3.0805555555555557,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8861111111111111,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 6.841666666666667,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 6.8,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.225,
+        "life_h": 6.275,
+        "lead_time_h": 0.05000000000000071,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.7972222222222223,
+        "life_h": 5.430555555555555,
+        "lead_time_h": 4.633333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.7833333333333333,
+        "life_h": 6.419444444444444,
+        "lead_time_h": 5.636111111111111,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.9444444444444444,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.26111111111111107,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 6.838888888888889,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 0.9472222222222229,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 2.338888888888889,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 0.08055555555555527,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.48333333333333334,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 2.047222222222222,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 0.6861111111111111,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.527777777777778,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1.4027777777777777,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": 0.0277777777777779,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 4.533333333333333,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": 0.013888888888889284,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 345.2655555555556,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": null,
+        "life_h": 345.2655555555556,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 119.66666666666667,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 44.16666666666667,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "any_axis",
+        "alarm_time_h": 1043.0513888888888,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 10.333333333333485,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.4666666666666666,
+        "life_h": 2.05,
+        "lead_time_h": 0.5833333333333333,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.1166666666666667,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.5666666666666664,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.9666666666666666,
+        "life_h": 2.6333333333333333,
+        "lead_time_h": 0.6666666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 2.033333333333333,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.766666666666667,
+        "life_h": 8.183333333333334,
+        "lead_time_h": 0.41666666666666696,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.2,
+        "life_h": 2.683333333333333,
+        "lead_time_h": 1.4833333333333332,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 5.616666666666666,
+        "life_h": 8.883333333333333,
+        "lead_time_h": 3.2666666666666666,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 3.2,
+        "life_h": 5.65,
+        "lead_time_h": 2.45,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 41.233333333333334,
+        "life_h": 42.3,
+        "lead_time_h": 1.0666666666666629,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 41.6,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 5.9,
+        "life_h": 6.183333333333334,
+        "lead_time_h": 0.2833333333333332,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "xjtu",
+        "bearing_group": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 24.333333333333332,
+        "life_h": 25.25,
+        "lead_time_h": 0.9166666666666679,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          15,
+          15
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 4.941666666666666,
+        "life_h": 6.597222222222222,
+        "lead_time_h": 1.655555555555556,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 3.0805555555555557,
+        "life_h": 3.966666666666667,
+        "lead_time_h": 0.8861111111111111,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          14,
+          14
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.841666666666667,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          25,
+          25
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.8,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          24,
+          24
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 6.225,
+        "life_h": 6.275,
+        "lead_time_h": 0.05000000000000071,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          22,
+          22
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 5.430555555555555,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          19,
+          19
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 2.0861111111111112,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 6.419444444444444,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          23,
+          23
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.9472222222222222,
+        "life_h": 1.9472222222222222,
+        "lead_time_h": 0.0,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          7,
+          7
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 0.6388888888888888,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          3,
+          3
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.0527777777777778,
+        "life_h": 1.2055555555555555,
+        "lead_time_h": 0.15277777777777768,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          4,
+          4
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 7.730555555555555,
+        "life_h": 7.786111111111111,
+        "lead_time_h": 0.055555555555556246,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          28,
+          28
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing1_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.3444444444444446,
+        "life_h": 2.4194444444444443,
+        "lead_time_h": 0.07499999999999973,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 2.525,
+        "life_h": 2.5305555555555554,
+        "lead_time_h": 0.005555555555555536,
+        "status": "detected",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          9,
+          9
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing2_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1.1722222222222223,
+        "life_h": 2.213888888888889,
+        "lead_time_h": 1.0416666666666667,
+        "status": "false_alarm",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          8,
+          8
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 1.4305555555555556,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          5,
+          5
+        ]
+      },
+      {
+        "dataset": "femto",
+        "bearing_group": "('femto', 'Learning_set', 'Bearing3_2')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 4.5472222222222225,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 2,
+        "persistence_snapshots": [
+          16,
+          16
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 345.2655555555556,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T1', 'B4')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": null,
+        "life_h": 345.2655555555556,
+        "lead_time_h": null,
+        "status": "miss",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          21
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T2', 'B1')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 119.66666666666667,
+        "life_h": 163.83333333333334,
+        "lead_time_h": 44.16666666666667,
+        "status": "false_alarm",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          10
+        ]
+      },
+      {
+        "dataset": "ims",
+        "bearing_group": "('ims', 'T3', 'B3')",
+        "threshold_ratio": 2.0,
+        "axis_policy": "all_axes",
+        "alarm_time_h": 1043.0513888888888,
+        "life_h": 1053.3847222222223,
+        "lead_time_h": 10.333333333333485,
+        "status": "detected",
+        "n_axes": 1,
+        "persistence_snapshots": [
+          63
+        ]
+      }
+    ],
+    "evaluation_only_healthy_boundary": 0.85
+  },
+  "leave_one_bearing_out": [
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+      "life_h": 6.597222222222222,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.427777777777778,
+      "mae_h": 32.2876712962963,
+      "rmse_h": 32.2876712962963,
+      "mean_overestimate_h": 32.2876712962963,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.50156018518519,
+      "mean_true_rul_h": 3.2138888888888886,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4630,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+      "life_h": 6.597222222222222,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9263498920086393,
+      "unsafe_final": 0.9263498920086393,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.6555555555555554,
+      "mae_h": 45.218937208467494,
+      "rmse_h": 55.66649892331898,
+      "mean_overestimate_h": 45.182022273988856,
+      "mean_underestimate_h": 0.03691493447864029,
+      "mean_predicted_rul_h": 48.35899622839911,
+      "mean_true_rul_h": 3.2138888888888886,
+      "coverage": 0.0736501079913607,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4630,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_3')",
+      "life_h": 6.597222222222222,
+      "method": "lower_bound",
+      "q_hours": 121.38420549471681,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.427777777777778,
+      "mae_h": 3.2138888888888886,
+      "rmse_h": 3.7114801463221125,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.2138888888888886,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.2138888888888886,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 48.35899622839911,
+      "n_points": 4630,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+      "life_h": 3.966666666666667,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 3.7972222222222225,
+      "mae_h": 35.00591203703703,
+      "rmse_h": 35.005912037037035,
+      "mean_overestimate_h": 35.00591203703703,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 36.904523148148144,
+      "mean_true_rul_h": 1.8986111111111112,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2736,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+      "life_h": 3.966666666666667,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.8015350877192983,
+      "unsafe_final": 0.8015350877192983,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.927777777777778,
+      "mae_h": 54.203159004767805,
+      "rmse_h": 62.77033160502947,
+      "mean_overestimate_h": 54.13970491724644,
+      "mean_underestimate_h": 0.06345408752137059,
+      "mean_predicted_rul_h": 55.974861940836185,
+      "mean_true_rul_h": 1.8986111111111112,
+      "coverage": 0.19846491228070176,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2736,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_4')",
+      "life_h": 3.966666666666667,
+      "method": "lower_bound",
+      "q_hours": 120.94253882805013,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 3.7972222222222225,
+      "mae_h": 1.8986111111111112,
+      "rmse_h": 2.192728173204282,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 1.8986111111111112,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 1.8986111111111112,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 55.974861940836185,
+      "n_points": 2736,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+      "life_h": 6.841666666666667,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.6722222222222225,
+      "mae_h": 32.0350787037037,
+      "rmse_h": 32.035078703703704,
+      "mean_overestimate_h": 32.0350787037037,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.37118981481482,
+      "mean_true_rul_h": 3.3361111111111117,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4806,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+      "life_h": 6.841666666666667,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.033333333333333215,
+      "mae_h": 74.20545179861247,
+      "rmse_h": 75.29111255117395,
+      "mean_overestimate_h": 74.20545179861247,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 77.5415629097236,
+      "mean_true_rul_h": 3.3361111111111117,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4806,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_5')",
+      "life_h": 6.841666666666667,
+      "method": "lower_bound",
+      "q_hours": 132.84755940771026,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.6722222222222225,
+      "mae_h": 3.3361111111111117,
+      "rmse_h": 3.852610212917328,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.3361111111111117,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.3361111111111117,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 77.5415629097236,
+      "n_points": 4806,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+      "life_h": 6.8,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.6305555555555555,
+      "mae_h": 32.078134259259265,
+      "rmse_h": 32.07813425925926,
+      "mean_overestimate_h": 32.078134259259265,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.39341203703704,
+      "mean_true_rul_h": 3.3152777777777778,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4776,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+      "life_h": 6.8,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.2444444444444445,
+      "mae_h": 77.6103054954411,
+      "rmse_h": 78.41245467331858,
+      "mean_overestimate_h": 77.6103054954411,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 80.92558327321889,
+      "mean_true_rul_h": 3.3152777777777778,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4776,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_6')",
+      "life_h": 6.8,
+      "method": "lower_bound",
+      "q_hours": 135.50652052831043,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.6305555555555555,
+      "mae_h": 3.3152777777777778,
+      "rmse_h": 3.8285539515700053,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.3152777777777778,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.3152777777777778,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 80.92558327321889,
+      "n_points": 4776,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+      "life_h": 6.275,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.105555555555556,
+      "mae_h": 32.620634259259255,
+      "rmse_h": 32.620634259259255,
+      "mean_overestimate_h": 32.620634259259255,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.67341203703704,
+      "mean_true_rul_h": 3.052777777777778,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4398,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+      "life_h": 6.275,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.11666666666666714,
+      "mae_h": 70.61039893873071,
+      "rmse_h": 71.842387846071,
+      "mean_overestimate_h": 70.61039893873071,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 73.6631767165085,
+      "mean_true_rul_h": 3.052777777777778,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4398,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing1_7')",
+      "life_h": 6.275,
+      "method": "lower_bound",
+      "q_hours": 135.85374275053266,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.105555555555556,
+      "mae_h": 3.052777777777778,
+      "rmse_h": 3.5254450584404666,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.052777777777778,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.052777777777778,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 73.6631767165085,
+      "n_points": 4398,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+      "life_h": 5.430555555555555,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 5.261111111111111,
+      "mae_h": 33.493226851851844,
+      "rmse_h": 33.49322685185185,
+      "mean_overestimate_h": 33.493226851851844,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 36.123782407407404,
+      "mean_true_rul_h": 2.6305555555555555,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 3790,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+      "life_h": 5.430555555555555,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9754617414248021,
+      "unsafe_final": 0.9754617414248021,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 5.141666666666667,
+      "mae_h": 70.54982840303317,
+      "rmse_h": 72.80273187626153,
+      "mean_overestimate_h": 70.48047985299986,
+      "mean_underestimate_h": 0.06934855003331185,
+      "mean_predicted_rul_h": 73.04168685852208,
+      "mean_true_rul_h": 2.6305555555555555,
+      "coverage": 0.02453825857519789,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 3790,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_3')",
+      "life_h": 5.430555555555555,
+      "method": "lower_bound",
+      "q_hours": 134.652346124268,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 5.261111111111111,
+      "mae_h": 2.6305555555555555,
+      "rmse_h": 3.03790482746592,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 2.6305555555555555,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 2.6305555555555555,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 73.04168685852208,
+      "n_points": 3790,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+      "life_h": 2.0861111111111112,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.9166666666666667,
+      "mae_h": 36.94915277777778,
+      "rmse_h": 36.94915277777777,
+      "mean_overestimate_h": 36.94915277777778,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.90748611111111,
+      "mean_true_rul_h": 0.9583333333333336,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1382,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+      "life_h": 2.0861111111111112,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.0,
+      "mae_h": 68.85109640712044,
+      "rmse_h": 69.6813544955493,
+      "mean_overestimate_h": 68.85109640712044,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 69.80942974045378,
+      "mean_true_rul_h": 0.9583333333333336,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1382,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_4')",
+      "life_h": 2.0861111111111112,
+      "method": "lower_bound",
+      "q_hours": 135.05762390204583,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.9166666666666667,
+      "mae_h": 0.9583333333333336,
+      "rmse_h": 1.1069888810263857,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.9583333333333336,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.9583333333333336,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 69.80942974045378,
+      "n_points": 1382,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+      "life_h": 6.419444444444444,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.25,
+      "mae_h": 32.471375,
+      "rmse_h": 32.471375,
+      "mean_overestimate_h": 32.471375,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.596374999999995,
+      "mean_true_rul_h": 3.125,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4502,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+      "life_h": 6.419444444444444,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9737894269213683,
+      "unsafe_final": 0.9737894269213683,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.155555555555555,
+      "mae_h": 48.078801324328786,
+      "rmse_h": 55.62370395321959,
+      "mean_overestimate_h": 48.04776737961407,
+      "mean_underestimate_h": 0.031033944714708595,
+      "mean_predicted_rul_h": 51.14173343489936,
+      "mean_true_rul_h": 3.125,
+      "coverage": 0.02621057307863172,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4502,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_5')",
+      "life_h": 6.419444444444444,
+      "method": "lower_bound",
+      "q_hours": 142.414714025744,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.25,
+      "mae_h": 3.125,
+      "rmse_h": 3.6088400978502566,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.125,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.125,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 51.14173343489936,
+      "n_points": 4502,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+      "life_h": 1.9472222222222222,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.7777777777777777,
+      "mae_h": 37.09267129629631,
+      "rmse_h": 37.092671296296295,
+      "mean_overestimate_h": 37.09267129629631,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.98156018518519,
+      "mean_true_rul_h": 0.888888888888889,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1282,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+      "life_h": 1.9472222222222222,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.016666666666666607,
+      "mae_h": 72.51449528749693,
+      "rmse_h": 73.29200975677738,
+      "mean_overestimate_h": 72.51449528749693,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 73.40338417638581,
+      "mean_true_rul_h": 0.888888888888889,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1282,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_6')",
+      "life_h": 1.9472222222222222,
+      "method": "lower_bound",
+      "q_hours": 136.14791292505473,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.7777777777777777,
+      "mae_h": 0.888888888888889,
+      "rmse_h": 1.0268013379687042,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.888888888888889,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.888888888888889,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 73.40338417638581,
+      "n_points": 1282,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+      "life_h": 0.6388888888888888,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.4694444444444444,
+      "mae_h": 38.444615740740744,
+      "rmse_h": 38.444615740740744,
+      "mean_overestimate_h": 38.444615740740744,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 38.67933796296296,
+      "mean_true_rul_h": 0.2347222222222222,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 340,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+      "life_h": 0.6388888888888888,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.0,
+      "mae_h": 73.17909436201997,
+      "rmse_h": 73.50982991530685,
+      "mean_overestimate_h": 73.17909436201997,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 73.41381658424218,
+      "mean_true_rul_h": 0.2347222222222222,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 340,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing2_7')",
+      "life_h": 0.6388888888888888,
+      "method": "lower_bound",
+      "q_hours": 131.6041895146346,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.4694444444444444,
+      "mae_h": 0.2347222222222222,
+      "rmse_h": 0.2714345179428442,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.2347222222222222,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.2347222222222222,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 73.41381658424218,
+      "n_points": 340,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+      "life_h": 1.2055555555555555,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.036111111111111,
+      "mae_h": 37.85906018518518,
+      "rmse_h": 37.859060185185186,
+      "mean_overestimate_h": 37.85906018518518,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 38.37711574074074,
+      "mean_true_rul_h": 0.5180555555555555,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 748,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+      "life_h": 1.2055555555555555,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.2777777777777777,
+      "mae_h": 43.80279710997964,
+      "rmse_h": 53.11931743367594,
+      "mean_overestimate_h": 43.80279710997964,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 44.3208526655352,
+      "mean_true_rul_h": 0.5180555555555555,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 748,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Full_Test_Set', 'Bearing3_3')",
+      "life_h": 1.2055555555555555,
+      "method": "lower_bound",
+      "q_hours": 131.41140165581817,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.036111111111111,
+      "mae_h": 0.5180555555555555,
+      "rmse_h": 0.5985998323247838,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.5180555555555555,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.5180555555555555,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 44.3208526655352,
+      "n_points": 748,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_1')",
+      "life_h": 7.786111111111111,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.616666666666667,
+      "mae_h": 31.059152777777786,
+      "rmse_h": 31.059152777777776,
+      "mean_overestimate_h": 31.059152777777786,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 34.86748611111112,
+      "mean_true_rul_h": 3.808333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 5486,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_1')",
+      "life_h": 7.786111111111111,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.5694444444444446,
+      "mae_h": 57.571362450328294,
+      "rmse_h": 63.82437122507617,
+      "mean_overestimate_h": 57.571362450328294,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 61.37969578366164,
+      "mean_true_rul_h": 3.808333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 5486,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_1')",
+      "life_h": 7.786111111111111,
+      "method": "lower_bound",
+      "q_hours": 131.56140165581817,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.616666666666667,
+      "mae_h": 3.808333333333333,
+      "rmse_h": 4.397885469738642,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.808333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.808333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 61.37969578366164,
+      "n_points": 5486,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_2')",
+      "life_h": 2.4194444444444443,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.25,
+      "mae_h": 36.60470833333335,
+      "rmse_h": 36.604708333333335,
+      "mean_overestimate_h": 36.60470833333335,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.729708333333335,
+      "mean_true_rul_h": 1.1249999999999998,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_2')",
+      "life_h": 2.4194444444444443,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.10277777777777741,
+      "mae_h": 65.94196984396883,
+      "rmse_h": 68.8595666169857,
+      "mean_overestimate_h": 65.94196984396883,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 67.06696984396885,
+      "mean_true_rul_h": 1.1249999999999998,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing1_2')",
+      "life_h": 2.4194444444444443,
+      "method": "lower_bound",
+      "q_hours": 120.72235821988001,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.25,
+      "mae_h": 1.1249999999999998,
+      "rmse_h": 1.2994389815095846,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 1.1249999999999998,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 1.1249999999999998,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 67.06696984396885,
+      "n_points": 1622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_1')",
+      "life_h": 2.5305555555555554,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.361111111111111,
+      "mae_h": 36.48989351851852,
+      "rmse_h": 36.48989351851852,
+      "mean_overestimate_h": 36.48989351851852,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.67044907407408,
+      "mean_true_rul_h": 1.1805555555555554,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1702,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_1')",
+      "life_h": 2.5305555555555554,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.8848413631022327,
+      "unsafe_final": 0.8848413631022327,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.9166666666666665,
+      "mae_h": 26.037861111597806,
+      "rmse_h": 38.37996447340167,
+      "mean_overestimate_h": 25.98413979238399,
+      "mean_underestimate_h": 0.05372131921381752,
+      "mean_predicted_rul_h": 27.11097402872572,
+      "mean_true_rul_h": 1.1805555555555554,
+      "coverage": 0.11515863689776733,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1702,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_1')",
+      "life_h": 2.5305555555555554,
+      "method": "lower_bound",
+      "q_hours": 121.11958044210222,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.361111111111111,
+      "mae_h": 1.1805555555555554,
+      "rmse_h": 1.3635890143294642,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 1.1805555555555554,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 1.1805555555555554,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 27.11097402872572,
+      "n_points": 1702,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_2')",
+      "life_h": 2.213888888888889,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.0444444444444447,
+      "mae_h": 36.81711574074074,
+      "rmse_h": 36.81711574074074,
+      "mean_overestimate_h": 36.81711574074074,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.839337962962965,
+      "mean_true_rul_h": 1.0222222222222221,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1474,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_2')",
+      "life_h": 2.213888888888889,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.8955223880597015,
+      "unsafe_final": 0.8955223880597015,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.5111111111111113,
+      "mae_h": 18.578260915663684,
+      "rmse_h": 33.55879641027983,
+      "mean_overestimate_h": 18.563220888093777,
+      "mean_underestimate_h": 0.015040027569906213,
+      "mean_predicted_rul_h": 19.570403082746093,
+      "mean_true_rul_h": 1.0222222222222221,
+      "coverage": 0.1044776119402985,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 1474,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing2_2')",
+      "life_h": 2.213888888888889,
+      "method": "lower_bound",
+      "q_hours": 121.49745458836846,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.0444444444444447,
+      "mae_h": 1.0222222222222221,
+      "rmse_h": 1.1807614199592558,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 1.0222222222222221,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 1.0222222222222221,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 19.570403082746093,
+      "n_points": 1474,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_1')",
+      "life_h": 1.4305555555555556,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.261111111111111,
+      "mae_h": 37.626560185185205,
+      "rmse_h": 37.626560185185184,
+      "mean_overestimate_h": 37.626560185185205,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 38.257115740740744,
+      "mean_true_rul_h": 0.6305555555555555,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 910,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_1')",
+      "life_h": 1.4305555555555556,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.04166666666666674,
+      "mae_h": 64.78759610392333,
+      "rmse_h": 66.6379183671396,
+      "mean_overestimate_h": 64.78759610392333,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 65.41815165947888,
+      "mean_true_rul_h": 0.6305555555555555,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 910,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_1')",
+      "life_h": 1.4305555555555556,
+      "method": "lower_bound",
+      "q_hours": 122.68820276834643,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.261111111111111,
+      "mae_h": 0.6305555555555555,
+      "rmse_h": 0.7285036668353788,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.6305555555555555,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.6305555555555555,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 65.41815165947888,
+      "n_points": 910,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_2')",
+      "life_h": 4.5472222222222225,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 4.377777777777778,
+      "mae_h": 34.406004629629635,
+      "rmse_h": 34.40600462962963,
+      "mean_overestimate_h": 34.406004629629635,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 36.59489351851852,
+      "mean_true_rul_h": 2.1888888888888896,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 3154,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_2')",
+      "life_h": 4.5472222222222225,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.06111111111111178,
+      "mae_h": 73.16870529639442,
+      "rmse_h": 74.74216110472675,
+      "mean_overestimate_h": 73.16870529639442,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 75.35759418528332,
+      "mean_true_rul_h": 2.1888888888888896,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 3154,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('femto', 'Learning_set', 'Bearing3_2')",
+      "life_h": 4.5472222222222225,
+      "method": "lower_bound",
+      "q_hours": 122.10486943501309,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 4.377777777777778,
+      "mae_h": 2.1888888888888896,
+      "rmse_h": 2.5279120843440817,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 2.1888888888888896,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 2.1888888888888896,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 75.35759418528332,
+      "n_points": 3154,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B3')",
+      "life_h": 345.2655555555556,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.4222328244274809,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 166.3547292483558,
+      "rmse_h": 191.95145939947275,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 166.3547292483558,
+      "mean_predicted_rul_h": 1.011962068438104,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B3')",
+      "life_h": 345.2655555555556,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.032919847328244274,
+      "unsafe_final": 0.23711340206185566,
+      "false_alert": 0.375,
+      "first_alert_true_rul": 322.46861111111116,
+      "mae_h": 135.80498438616115,
+      "rmse_h": 163.27720226367046,
+      "mean_overestimate_h": 0.10797009311695911,
+      "mean_underestimate_h": 135.69701429304422,
+      "mean_predicted_rul_h": 31.77764711686664,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 0.9670801526717557,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B3')",
+      "life_h": 345.2655555555556,
+      "method": "lower_bound",
+      "q_hours": 122.65211608597795,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.4222328244274809,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 167.3666913167939,
+      "rmse_h": 193.63806618181354,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 167.3666913167939,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 31.77764711686664,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B4')",
+      "life_h": 345.2655555555556,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.4222328244274809,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 166.3547292483558,
+      "rmse_h": 191.95145939947275,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 166.3547292483558,
+      "mean_predicted_rul_h": 1.011962068438104,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B4')",
+      "life_h": 345.2655555555556,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.011927480916030535,
+      "unsafe_final": 0.0859106529209622,
+      "false_alert": 0.4126908396946565,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 146.0617401493902,
+      "rmse_h": 169.86278461725206,
+      "mean_overestimate_h": 0.02525451992567205,
+      "mean_underestimate_h": 146.03648562946452,
+      "mean_predicted_rul_h": 21.355460207255067,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 0.9880725190839694,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T1', 'B4')",
+      "life_h": 345.2655555555556,
+      "method": "lower_bound",
+      "q_hours": 122.74280245836255,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.4222328244274809,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 167.3666913167939,
+      "rmse_h": 193.63806618181354,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 167.3666913167939,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 167.3666913167939,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 21.355460207255067,
+      "n_points": 2096,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T2', 'B1')",
+      "life_h": 163.83333333333334,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 153.83333333333334,
+      "mae_h": 74.74522185654357,
+      "rmse_h": 85.43381650168025,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 74.74522185654357,
+      "mean_predicted_rul_h": 2.17144481012309,
+      "mean_true_rul_h": 76.91666666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 924,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T2', 'B1')",
+      "life_h": 163.83333333333334,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.007575757575757576,
+      "unsafe_final": 0.024305555555555556,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 55.000000000000014,
+      "mae_h": 29.70290581652144,
+      "rmse_h": 36.516406812100335,
+      "mean_overestimate_h": 0.0030957651272985787,
+      "mean_underestimate_h": 29.699810051394138,
+      "mean_predicted_rul_h": 47.21995238039984,
+      "mean_true_rul_h": 76.91666666666667,
+      "coverage": 0.9924242424242424,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 924,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T2', 'B1')",
+      "life_h": 163.83333333333334,
+      "method": "lower_bound",
+      "q_hours": 122.69280245836255,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 153.83333333333334,
+      "mae_h": 76.91666666666667,
+      "rmse_h": 88.83976941454559,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 76.91666666666667,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 76.91666666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 47.21995238039984,
+      "n_points": 924,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T3', 'B3')",
+      "life_h": 1053.3847222222223,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.8159323116219668,
+      "first_alert_true_rul": 1043.4680555555556,
+      "mae_h": 521.654993683366,
+      "rmse_h": 602.3575598910935,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 521.654993683366,
+      "mean_predicted_rul_h": 0.06182459923650805,
+      "mean_true_rul_h": 521.7168182826025,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 6264,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T3', 'B3')",
+      "life_h": 1053.3847222222223,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.0009578544061302681,
+      "unsafe_final": 0.020761245674740483,
+      "false_alert": 0.8159323116219668,
+      "first_alert_true_rul": 1043.4680555555556,
+      "mae_h": 503.14502975856624,
+      "rmse_h": 586.0806088990133,
+      "mean_overestimate_h": 0.0004014637574867867,
+      "mean_underestimate_h": 503.14462829480874,
+      "mean_predicted_rul_h": 18.572591451551332,
+      "mean_true_rul_h": 521.7168182826025,
+      "coverage": 0.9990421455938697,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 6264,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('ims', 'T3', 'B3')",
+      "life_h": 1053.3847222222223,
+      "method": "lower_bound",
+      "q_hours": 22.10241680452333,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.8159323116219668,
+      "first_alert_true_rul": 1043.4680555555556,
+      "mae_h": 521.7168182826025,
+      "rmse_h": 602.4638807790158,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 521.7168182826025,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 521.7168182826025,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 18.572591451551332,
+      "n_points": 6264,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+      "life_h": 2.05,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.0333333333333332,
+      "mae_h": 36.986467592592604,
+      "rmse_h": 36.9864675925926,
+      "mean_overestimate_h": 36.986467592592604,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.503134259259255,
+      "mean_true_rul_h": 0.5166666666666664,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 126,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+      "life_h": 2.05,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.6666666666666665,
+      "mae_h": 20.11309161324747,
+      "rmse_h": 31.977625099176255,
+      "mean_overestimate_h": 20.11309161324747,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 20.629758279914142,
+      "mean_true_rul_h": 0.5166666666666664,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 126,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_1')",
+      "life_h": 2.05,
+      "method": "lower_bound",
+      "q_hours": 110.11028788721282,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.0333333333333332,
+      "mae_h": 0.5166666666666664,
+      "rmse_h": 0.5989960736902171,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.5166666666666664,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.5166666666666664,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 20.629758279914142,
+      "n_points": 126,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+      "life_h": 2.683333333333333,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 36.332023148148146,
+      "rmse_h": 36.33202314814815,
+      "mean_overestimate_h": 36.332023148148146,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.16535648148149,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+      "life_h": 2.683333333333333,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.6435643564356436,
+      "unsafe_final": 0.6435643564356436,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 0.6760937198040778,
+      "rmse_h": 1.693338506896011,
+      "mean_overestimate_h": 0.5820270316864785,
+      "mean_underestimate_h": 0.09406668811759926,
+      "mean_predicted_rul_h": 1.3212936769022123,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 0.3564356435643564,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_2')",
+      "life_h": 2.683333333333333,
+      "method": "lower_bound",
+      "q_hours": 110.11306566499059,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 0.8333333333333333,
+      "rmse_h": 0.9646530752325186,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.8333333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 1.3212936769022123,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+      "life_h": 2.6333333333333333,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6166666666666667,
+      "mae_h": 36.383689814814815,
+      "rmse_h": 36.383689814814815,
+      "mean_overestimate_h": 36.383689814814815,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.19202314814815,
+      "mean_true_rul_h": 0.8083333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 196,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+      "life_h": 2.6333333333333333,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.2666666666666666,
+      "mae_h": 14.986278904435418,
+      "rmse_h": 26.41437682692914,
+      "mean_overestimate_h": 14.986278904435418,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 15.794612237768751,
+      "mean_true_rul_h": 0.8083333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 196,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_3')",
+      "life_h": 2.6333333333333333,
+      "method": "lower_bound",
+      "q_hours": 110.10834344276839,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6166666666666667,
+      "mae_h": 0.8083333333333333,
+      "rmse_h": 0.9357854692419862,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.8083333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.8083333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 15.794612237768751,
+      "n_points": 196,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+      "life_h": 2.033333333333333,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.0166666666666666,
+      "mae_h": 37.00368981481481,
+      "rmse_h": 37.00368981481482,
+      "mean_overestimate_h": 37.00368981481481,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.512023148148145,
+      "mean_true_rul_h": 0.5083333333333332,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 124,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+      "life_h": 2.033333333333333,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.4166666666666665,
+      "mae_h": 50.70385002224515,
+      "rmse_h": 51.56720140233638,
+      "mean_overestimate_h": 50.70385002224515,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 51.21218335557849,
+      "mean_true_rul_h": 0.5083333333333332,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 124,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '35Hz12kN', 'Bearing1_4')",
+      "life_h": 2.033333333333333,
+      "method": "lower_bound",
+      "q_hours": 110.0751386239416,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.0166666666666666,
+      "mae_h": 0.5083333333333332,
+      "rmse_h": 0.5893734903362307,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.5083333333333332,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.5083333333333332,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 51.21218335557849,
+      "n_points": 124,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+      "life_h": 8.183333333333334,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.166666666666667,
+      "mae_h": 30.648689814814816,
+      "rmse_h": 30.648689814814812,
+      "mean_overestimate_h": 30.648689814814816,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 34.23202314814815,
+      "mean_true_rul_h": 3.583333333333334,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 862,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+      "life_h": 8.183333333333334,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.5166666666666666,
+      "mae_h": 67.4238386590772,
+      "rmse_h": 69.93287543140553,
+      "mean_overestimate_h": 67.4238386590772,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 71.00717199241053,
+      "mean_true_rul_h": 3.583333333333334,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 862,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_1')",
+      "life_h": 8.183333333333334,
+      "method": "lower_bound",
+      "q_hours": 113.17000244959152,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.166666666666667,
+      "mae_h": 3.583333333333334,
+      "rmse_h": 4.140081856410303,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.583333333333334,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.583333333333334,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 71.00717199241053,
+      "n_points": 862,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+      "life_h": 2.683333333333333,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 36.332023148148146,
+      "rmse_h": 36.33202314814815,
+      "mean_overestimate_h": 36.332023148148146,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.16535648148149,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+      "life_h": 2.683333333333333,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.6435643564356436,
+      "unsafe_final": 0.6435643564356436,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 0.7064147542070706,
+      "rmse_h": 1.5680338026084992,
+      "mean_overestimate_h": 0.6359691827719339,
+      "mean_underestimate_h": 0.07044557143513659,
+      "mean_predicted_rul_h": 1.3988569446701307,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 0.3564356435643564,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_2')",
+      "life_h": 2.683333333333333,
+      "method": "lower_bound",
+      "q_hours": 113.2977802273693,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.6666666666666665,
+      "mae_h": 0.8333333333333333,
+      "rmse_h": 0.9646530752325186,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 0.8333333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 0.8333333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 1.3988569446701307,
+      "n_points": 202,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+      "life_h": 8.883333333333333,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.866666666666666,
+      "mae_h": 29.925356481481472,
+      "rmse_h": 29.925356481481483,
+      "mean_overestimate_h": 29.925356481481472,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 33.85868981481482,
+      "mean_true_rul_h": 3.933333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 946,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+      "life_h": 8.883333333333333,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.6490486257928119,
+      "unsafe_final": 0.6490486257928119,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.633333333333333,
+      "mae_h": 16.83443947960529,
+      "rmse_h": 27.34856297364668,
+      "mean_overestimate_h": 16.39091664215973,
+      "mean_underestimate_h": 0.4435228374455634,
+      "mean_predicted_rul_h": 19.880727138047494,
+      "mean_true_rul_h": 3.933333333333333,
+      "coverage": 0.35095137420718814,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 946,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_3')",
+      "life_h": 8.883333333333333,
+      "method": "lower_bound",
+      "q_hours": 113.44658610727062,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 7.866666666666666,
+      "mae_h": 3.933333333333333,
+      "rmse_h": 4.5442271070007045,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.933333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 3.933333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 19.880727138047494,
+      "n_points": 946,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+      "life_h": 5.65,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 4.633333333333334,
+      "mae_h": 33.26646759259259,
+      "rmse_h": 33.26646759259259,
+      "mean_overestimate_h": 33.26646759259259,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.58313425925925,
+      "mean_true_rul_h": 2.3166666666666673,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 558,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+      "life_h": 5.65,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.7043010752688172,
+      "unsafe_final": 0.7043010752688172,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 3.483333333333334,
+      "mae_h": 21.591720307653652,
+      "rmse_h": 37.103905674029065,
+      "mean_overestimate_h": 21.401663498881724,
+      "mean_underestimate_h": 0.1900568087719274,
+      "mean_predicted_rul_h": 23.528273356776467,
+      "mean_true_rul_h": 2.3166666666666673,
+      "coverage": 0.2956989247311828,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 558,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '37.5Hz11kN', 'Bearing2_5')",
+      "life_h": 5.65,
+      "method": "lower_bound",
+      "q_hours": 113.84588899366635,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 4.633333333333334,
+      "mae_h": 2.3166666666666673,
+      "rmse_h": 2.6774607926720977,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 2.3166666666666673,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 2.3166666666666673,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 23.528273356776467,
+      "n_points": 558,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+      "life_h": 42.3,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 41.28333333333333,
+      "mae_h": 4.347515400337785,
+      "rmse_h": 4.430241721623316,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 4.347515400337785,
+      "mean_predicted_rul_h": 16.29415126632888,
+      "mean_true_rul_h": 20.64166666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4956,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+      "life_h": 42.3,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9913236481033091,
+      "unsafe_final": 0.9913236481033091,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.483333333333327,
+      "mae_h": 48.324820802182174,
+      "rmse_h": 50.9722397810183,
+      "mean_overestimate_h": 48.3235014727175,
+      "mean_underestimate_h": 0.0013193294646716668,
+      "mean_predicted_rul_h": 68.9638488099195,
+      "mean_true_rul_h": 20.64166666666667,
+      "coverage": 0.00867635189669088,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4956,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_1')",
+      "life_h": 42.3,
+      "method": "lower_bound",
+      "q_hours": 114.06616677144413,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 41.28333333333333,
+      "mae_h": 20.64166666666667,
+      "rmse_h": 23.837349117780754,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 20.64166666666667,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 20.64166666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 68.9638488099195,
+      "n_points": 4956,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+      "life_h": 41.6,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 40.583333333333336,
+      "mae_h": 3.6954913355987373,
+      "rmse_h": 3.755699105841973,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 3.6954913355987373,
+      "mean_predicted_rul_h": 16.596175331067933,
+      "mean_true_rul_h": 20.29166666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4872,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+      "life_h": 41.6,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.8949096880131363,
+      "unsafe_final": 0.8949096880131363,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 20.96666666666667,
+      "mae_h": 32.11915874947754,
+      "rmse_h": 37.99645056941619,
+      "mean_overestimate_h": 31.87032827257754,
+      "mean_underestimate_h": 0.24883047690000507,
+      "mean_predicted_rul_h": 51.913164462344206,
+      "mean_true_rul_h": 20.29166666666667,
+      "coverage": 0.10509031198686371,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 4872,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_2')",
+      "life_h": 41.6,
+      "method": "lower_bound",
+      "q_hours": 110.998461060723,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 40.583333333333336,
+      "mae_h": 20.29166666666667,
+      "rmse_h": 23.433203927254514,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 20.29166666666667,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 20.29166666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 51.913164462344206,
+      "n_points": 4872,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+      "life_h": 6.183333333333334,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 5.166666666666667,
+      "mae_h": 32.71535648148148,
+      "rmse_h": 32.71535648148148,
+      "mean_overestimate_h": 32.71535648148148,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 35.298689814814814,
+      "mean_true_rul_h": 2.583333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+      "life_h": 6.183333333333334,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.35000000000000053,
+      "mae_h": 68.10810931747744,
+      "rmse_h": 70.62301898254903,
+      "mean_overestimate_h": 68.10810931747744,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 70.69144265081079,
+      "mean_true_rul_h": 2.583333333333333,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_3')",
+      "life_h": 6.183333333333334,
+      "method": "lower_bound",
+      "q_hours": 107.25417387031194,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 5.166666666666667,
+      "mae_h": 2.583333333333333,
+      "rmse_h": 2.985381047705636,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 2.583333333333333,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 2.583333333333333,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 70.69144265081079,
+      "n_points": 622,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+      "life_h": 25.25,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 24.233333333333334,
+      "mae_h": 13.013134259259264,
+      "rmse_h": 13.01313425925926,
+      "mean_overestimate_h": 13.013134259259264,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 25.12980092592593,
+      "mean_true_rul_h": 12.116666666666667,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2910,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+      "life_h": 25.25,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9993127147766323,
+      "unsafe_final": 0.9993127147766323,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.4833333333333343,
+      "mae_h": 57.24928351735621,
+      "rmse_h": 59.680051328088446,
+      "mean_overestimate_h": 57.24926996243164,
+      "mean_underestimate_h": 1.3554924575606383e-05,
+      "mean_predicted_rul_h": 69.36592307417372,
+      "mean_true_rul_h": 12.116666666666667,
+      "coverage": 0.0006872852233676976,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 2910,
+      "n_bearings": 1
+    },
+    {
+      "held_out": "('xjtu', '40Hz10kN', 'Bearing3_4')",
+      "life_h": 25.25,
+      "method": "lower_bound",
+      "q_hours": 107.48667387031196,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 24.233333333333334,
+      "mae_h": 12.116666666666667,
+      "rmse_h": 13.993526942708055,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 12.116666666666667,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 12.116666666666667,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 69.36592307417372,
+      "n_points": 2910,
+      "n_bearings": 1
+    }
+  ],
+  "leave_one_dataset_out": [
+    {
+      "held_out": "femto",
+      "life_h": 7.786111111111111,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.0,
+      "mae_h": 73.40740307919152,
+      "rmse_h": 73.43338300577814,
+      "mean_overestimate_h": 73.40740307919152,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 76.0478334840402,
+      "mean_true_rul_h": 2.6404304048486873,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 47738,
+      "n_bearings": 17
+    },
+    {
+      "held_out": "femto",
+      "life_h": 7.786111111111111,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9801416062675437,
+      "unsafe_final": 0.9801416062675437,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.6555555555555554,
+      "mae_h": 203.9789966493568,
+      "rmse_h": 234.9649216942116,
+      "mean_overestimate_h": 203.96864605504484,
+      "mean_underestimate_h": 0.010350594311956236,
+      "mean_predicted_rul_h": 206.5987258655815,
+      "mean_true_rul_h": 2.6404304048486873,
+      "coverage": 0.019858393732456323,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 47738,
+      "n_bearings": 17
+    },
+    {
+      "held_out": "femto",
+      "life_h": 7.786111111111111,
+      "method": "lower_bound",
+      "q_hours": 332.6695952251099,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 6.427777777777778,
+      "mae_h": 2.6404304048486873,
+      "rmse_h": 3.251140223711708,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 2.6404304048486873,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 2.6404304048486873,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 206.5987258655815,
+      "n_points": 47738,
+      "n_bearings": 17
+    },
+    {
+      "held_out": "ims",
+      "life_h": 1053.3847222222223,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.6046572934973637,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 355.0698970054004,
+      "rmse_h": 462.86205714558747,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 355.0698970054004,
+      "mean_predicted_rul_h": 0.0009571002430829107,
+      "mean_true_rul_h": 355.0708541056435,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 11380,
+      "n_bearings": 4
+    },
+    {
+      "held_out": "ims",
+      "life_h": 1053.3847222222223,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.003427065026362039,
+      "unsafe_final": 0.03364969801553063,
+      "false_alert": 0.6046572934973637,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 349.44263933005976,
+      "rmse_h": 457.9350430773355,
+      "mean_overestimate_h": 0.0030730384785706668,
+      "mean_underestimate_h": 349.43956629158123,
+      "mean_predicted_rul_h": 5.6343608525408,
+      "mean_true_rul_h": 355.0708541056435,
+      "coverage": 0.996572934973638,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 11380,
+      "n_bearings": 4
+    },
+    {
+      "held_out": "ims",
+      "life_h": 1053.3847222222223,
+      "method": "lower_bound",
+      "q_hours": 6.161643945043109,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.6046572934973637,
+      "first_alert_true_rul": 338.96861111111116,
+      "mae_h": 354.6633611996742,
+      "rmse_h": 462.4097519681529,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 354.6633611996742,
+      "mean_predicted_rul_h": 0.4074929059692272,
+      "mean_true_rul_h": 355.0708541056435,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 5.226867946571572,
+      "n_points": 11380,
+      "n_bearings": 4
+    },
+    {
+      "held_out": "xjtu",
+      "life_h": 42.3,
+      "method": "constant_life",
+      "q_hours": NaN,
+      "unsafe_all": 1.0,
+      "unsafe_final": 1.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 2.333333333333334,
+      "mae_h": 23.05366394590079,
+      "rmse_h": 27.38374623402321,
+      "mean_overestimate_h": 23.05366394590079,
+      "mean_underestimate_h": 0.0,
+      "mean_predicted_rul_h": 37.93983270394455,
+      "mean_true_rul_h": 14.886168758043757,
+      "coverage": 0.0,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 16576,
+      "n_bearings": 12
+    },
+    {
+      "held_out": "xjtu",
+      "life_h": 42.3,
+      "method": "point",
+      "q_hours": NaN,
+      "unsafe_all": 0.9329150579150579,
+      "unsafe_final": 0.9329150579150579,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 0.6666666666666665,
+      "mae_h": 50.66454112767444,
+      "rmse_h": 58.072004484226795,
+      "mean_overestimate_h": 50.57644735783429,
+      "mean_underestimate_h": 0.08809376984014822,
+      "mean_predicted_rul_h": 65.37452234603789,
+      "mean_true_rul_h": 14.886168758043757,
+      "coverage": 0.06708494208494209,
+      "lower_bound_gap_h": 0.0,
+      "n_points": 16576,
+      "n_bearings": 12
+    },
+    {
+      "held_out": "xjtu",
+      "life_h": 42.3,
+      "method": "lower_bound",
+      "q_hours": 118.54570393374719,
+      "unsafe_all": 0.0,
+      "unsafe_final": 0.0,
+      "false_alert": 0.0,
+      "first_alert_true_rul": 1.0333333333333332,
+      "mae_h": 14.886168758043757,
+      "rmse_h": 19.192345005785686,
+      "mean_overestimate_h": 0.0,
+      "mean_underestimate_h": 14.886168758043757,
+      "mean_predicted_rul_h": 0.0,
+      "mean_true_rul_h": 14.886168758043757,
+      "coverage": 1.0,
+      "lower_bound_gap_h": 65.37452234603789,
+      "n_points": 16576,
+      "n_bearings": 12
+    }
+  ],
+  "readiness": "external run-to-failure feature benchmark only; not raw-signal validation or customer-site TRL 5"
+}

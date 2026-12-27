@@ -6,6 +6,8 @@ from sklearn.isotonic import IsotonicRegression
 
 def health_index(d, base_frac=0.1, window=15):
     """Smoothed log RMS relative to the early-life level (label-free: uses no failure information)."""
+    if "hi" in d.columns:
+        return pd.to_numeric(d["hi"], errors="coerce").fillna(0.0).to_numpy(dtype=float)
     n = max(int(len(d) * base_frac), 5)
     base = d.rms.iloc[:n].median()
     hi = np.log(d.rms / base)

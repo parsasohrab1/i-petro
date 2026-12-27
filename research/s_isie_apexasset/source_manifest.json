@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/bhavjeetsinghh/bearing-early-warning-transfer",
+  "commit": "85b244f6e39668836a9bd1f601b5ff2cd1f439d9",
+  "repository_license": "MIT",
+  "data_license_note": "Original NASA IMS, XJTU-SY and FEMTO/PRONOSTIA data remain subject to their providers terms; only derived time-domain feature tables are used locally and are not redistributed.",
+  "data_type": "derived per-snapshot features, not raw vibration signals",
+  "files": [
+    {
+      "name": "test1.csv",
+      "size_bytes": 2407866,
+      "sha256": "97d53d3b62890966d353e6df1d1031338efd503ff7b0709c1110abb3664c37b7"
+    },
+    {
+      "name": "test2.csv",
+      "size_bytes": 550635,
+      "sha256": "6c7193382a114eed17f8dbba019422e083ef9e35a6a68767e68a64d8909d34f5"
+    },
+    {
+      "name": "test3.csv",
+      "size_bytes": 3544806,
+      "sha256": "e8665ed23b8cbc5063d0160e770a5523900367e738800a08fe18db577c90c2f3"
+    },
+    {
+      "name": "xjtu_features.csv",
+      "size_bytes": 2743163,
+      "sha256": "d62b2f2cd69779436441dd994d692aa6e6409e6e0e12c2c6cdb92e4ebbb703ea"
+    },
+    {
+      "name": "femto_features.csv",
+      "size_bytes": 7981492,
+      "sha256": "8dac4aaa4f598bbc2a349cfb6e906b93d378726e9aa6dfcb2e6b263882f04dbf"
+    }
+  ]
+}
