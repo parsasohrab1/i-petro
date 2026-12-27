@@ -157,7 +157,7 @@
         }
       ],
       "result": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
         "trl_claim": 4,
         "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
@@ -188,7 +188,7 @@
         }
       ],
       "result": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
         "trl_claim": 4,
         "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
@@ -236,7 +236,7 @@
         }
       ],
       "result": {
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "metric": "UCI Combined Cycle Power Plant (9,568 real observations), 80/20 random holdout (no timestamp): HistGradientBoosting R²=0.9656, RMSE=3.1587, MAE=2.2967; ExtraTrees R²=0.9632, RMSE=3.2669, MAE=2.3522.",
         "trl_claim": 4,
         "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
