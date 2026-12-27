@@ -1,15 +1,101 @@
-# IntelliLift – conformal alarm thresholds on the real Petrobras 3W data (private research notes)
+# IntelliLift — full-cohort Petrobras 3W v2.0.0 benchmark
 
-Data: Petrobras 3W v2.0.0 (github.com/petrobras/3W, CC BY 4.0), real instances only (`WELL-*.parquet`): 1119 instances from 40 wells,
-594 normal (class 0) and 525 faults (classes 1–9: 4, 22, 32, 343, 11, 6, 36, 14, 57). Sensors: P-PDG, P-TPT, T-TPT, P-MON-CKP, T-JUS-CKP, P-JUS-CKGL, QGL, 1-min sampling.
+## Data provenance and placement
 
-Method: reference = first 30 min of each instance (labelled normal); statistic = max over sensors of robust |z| (rolling median 5 min);
-threshold = conformal quantile (alpha = 0.1) of per-instance maxima over normal calibration instances; **wells are split** (half calibration, half test), 20 random splits.
-Baselines: fixed thresholds z = 5, 10, 20 (no calibration). Run: `python -m research.s_pet_intellilift.run <dataset dir>`. Tests use synthetic series only.
+- Source: https://github.com/petrobras/3W
+- Pinned upstream commit: ecf94f62529355e07c358bac51edea903ebaa694
+- Dataset version: 2.0.0 (confirmed by upstream dataset.ini).
+- Licence: CC BY 4.0; attribute Petrobras.
+- Full real cohort downloaded locally: 1,119/1,119 Parquet files, 515,965,508 bytes, 40 physical well IDs.
+- Every local file matches its pinned upstream Git blob. Per-file SHA-256, Git blob IDs and status are recorded in full_dataset_manifest.json.
+- Local raw data: research-data/intellilift/petrobras-3w-v2.0.0/dataset (Git-ignored; not committed).
+- Simulated and hand-drawn cohorts are intentionally excluded from the reported real-data benchmark.
+- The previous 114-file subset manifest remains as historical provenance only; it is no longer the training cohort.
 
-## Results (alpha = 0.1)
-- False-alarm rate on held-out normal instances: **0.147 mean, SD 0.171**, 5–95 % range 0.009–0.551 over splits; above 0.10 in 50 % of splits. Fixed z = 5/10/20: 0.195 / 0.103 / 0.067.
-  The instance-level guarantee does not carry over to new wells: instances of one well are not exchangeable with instances of others.
-- Alarm from the labelled onset on (conformal threshold), share of held-out fault instances: class 1 0.35, 2 0.96, 3 0.47, 4 (n≈171) **0.09**, 5 0.74, 6 0.21, 7 0.42, 8 0.87, 9 0.61.
-- Alarms *before* the labelled onset occur in 4–86 % of fault instances; the pre-onset part is labelled normal, so these cannot be separated from false alarms and are not counted as early warning.
-- Weak point: class 4 (largest, 343 instances) is almost invisible to these 7 sensors.
+## Dataset scope and labels
+
+The full real cohort contains 594 normal instances and 525 event instances. All nine event types are represented:
+- Class 0: normal.
+- Classes 1–9: steady-state undesirable events.
+- Labels 101–109: transient conditions for events 1–9.
+- Unknown labels are excluded from supervised fitting.
+- The operational state label is not used as a model input.
+
+The 27 process channels cover choke openings, valve states, pressures, temperatures, service-pump and gas-lift flow rates. The dataset paper describes real records sourced from Petrobras PIMS/AVEVA PI environments, with linear interpolation to a nominal 1 Hz. It also notes that frozen/missing values are not preprocessed and that tag mappings and original PIMS units were not independently verified. The dataset represents satellite-type offshore production wells and can include natural and artificial lift operation; it is not an ESP/rod-pump failure benchmark.
+
+## Feature pipeline and validation
+
+- Source sampling: one row every 180 seconds (3 minutes).
+- First 30 minutes: unsupervised per-instance baseline warm-up; excluded from scoring.
+- 27 sensor channels; 219 trailing-only features, including levels, robust baseline deviations, deltas, rolling statistics, missingness and engineered process relationships.
+- Broad physical-range checks use the 3W variable definitions; invalid values are marked missing.
+- Binary event detection: 5-fold GroupKFold by physical well; all 40 wells are represented and no well appears in both train and test within a fold.
+- Event-type classification: 5-fold GroupKFold by physical well on labelled event rows (33 wells).
+- 30-minute early warning: only pre-onset observations are included; 5-fold GroupKFold by physical well (34 eligible wells).
+- This is retrospective cross-well validation, not a sealed independent test or chronological customer-site trial.
+
+## Full-cohort results — binary event detection
+
+HistGradientBoosting and ExtraTrees were compared. ExtraTrees was selected by cross-well Average Precision.
+
+| Model | Average Precision | ROC-AUC |
+|---|---:|---:|
+| ExtraTrees (selected) | 0.6935 | 0.6853 |
+| HistGradientBoosting | 0.6216 | 0.6045 |
+
+Selected ExtraTrees threshold trade-offs:
+- Threshold 0.50: precision 61.1%, recall 72.2%, F1 66.2%, row-level false-positive rate 44.9%; 60.4% of normal instances have at least one alert.
+- Threshold 0.70: precision 74.7%, recall 21.4%, F1 33.3%, row-level false-positive rate 7.1%; 13.1% of normal instances have at least one alert.
+- Threshold 0.90: precision 92.0%, recall 12.4%, F1 21.8%, row-level false-positive rate 1.1%.
+
+The threshold trade-off is material: high precision requires sacrificing most event recall. Event-level recall at threshold 0.70 is highly class-dependent: class 2 = 86.4%, class 8 = 71.4%, class 4 = 24.2%, class 7 = 2.8%, class 9 = 1.8%; classes 1, 3 and 6 were not detected in the held-out-well predictions at this threshold. The detector is research-only.
+
+## 30-minute early-warning model
+
+Target: an undesirable event onset within the next 30 minutes, with post-onset rows excluded.
+- Evaluation rows: 69,904; positive rows: 1,041 (1.49% prevalence); 107 event instances and 594 normal instances.
+- Average Precision: 0.0206; ROC-AUC: 0.5513.
+- At threshold 0.70: precision 2.43%, recall 17.0%, row-level false-positive rate 10.3%; event-instance detection 20.6%, normal-instance false-alarm rate 16.0%.
+
+This model is only marginally better than the low event prevalence baseline and is not suitable for operational warning.
+
+## Post-onset event-type classifier
+
+The model classifies the event type only after an event-labelled observation is present; it is not an early-warning model.
+- 482 event instances, 79,407 labelled event rows, all nine classes, 33 wells.
+- 5-fold GroupKFold by physical well.
+- Accuracy 54.7%; macro-F1 33.8%; weighted-F1 57.4%; balanced accuracy 46.7%; top-2 accuracy 78.4%.
+- Per-class recall: class 1 = 19.2%, 2 = 78.8%, 3 = 0%, 4 = 2.1%, 5 = 69.2%, 6 = 0%, 7 = 51.2%, 8 = 100.0%, 9 = 99.7%.
+
+The classifier is unreliable for several important classes (especially 3, 4 and 6). It may only be used as a research triage aid after a binary review flag; it must not determine an autonomous operating response.
+
+## Inference and model artifacts
+
+Local-only model artifacts:
+- research-data/intellilift/intellilift_event_model.joblib
+- research-data/intellilift/intellilift_early_warning_model.joblib
+- research-data/intellilift/intellilift_event_type_model.joblib
+
+Example offline inference:
+    python -m research.s_pet_intellilift.predict "<path-to-WELL-parquet>" --event-type-model research-data/intellilift/intellilift_event_type_model.joblib --output research-data/intellilift/inference_output.csv
+
+The event-type model is applied only to rows classified as review_required. Inference is non-actuating and outputs watch/review states only. Smoke tests on one event and one normal instance passed; they are not validation evidence.
+
+## External benchmark context
+
+The 3W Dataset 2.0.0 paper describes the data sources, labels, 27 variables, instance types and important provenance limitations. A separate public held-out-well protocol reports a large gap between random splits and whole-well splits (macro-F1 0.991 vs 0.295 on its development experiment), illustrating why row-random evaluation is unsafe. Its results are self-evaluated and not peer-reviewed, and its metrics are not directly comparable to this run.
+
+## Readiness and next gate
+
+- Declared product TRL remains 4; independently verified TRL 5 is not established.
+- The public 3W benchmark covers offshore production/gas-lift process behaviour; it does not establish ESP or rod-pump-specific failure prediction.
+- Binary detection still has a severe recall/false-alarm trade-off; the 30-minute forecast and some event classes fail the acceptance gate.
+- No live control, autonomous intervention or production alarm use is approved.
+- Next gate: use a pre-registered chronological/held-out-well test not reused during development, obtain target-asset historian and lift-system context (ESP/rod-pump/gas-lift), measure alarm cost with operators, then run a monitored customer pilot.
+
+## Reproduce
+
+    python -m research.s_pet_intellilift.train research-data/intellilift/petrobras-3w-v2.0.0/dataset
+    python -m research.s_pet_intellilift.train_early_warning
+    python -m research.s_pet_intellilift.train_event_type
+    python -m pytest -q research/s_pet_intellilift/tests

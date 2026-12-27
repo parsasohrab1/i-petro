@@ -1,0 +1,972 @@
+{
+  "dataset": {
+    "path": "research-data/intellilift/petrobras-3w-v2.0.0/dataset",
+    "files": 1119,
+    "wells": 40,
+    "sampled_known_rows": 160701,
+    "normal_rows": 81294,
+    "event_rows": 79407,
+    "event_prevalence": 0.49412884798476675,
+    "instance_classes": {
+      "0": 594,
+      "1": 4,
+      "2": 22,
+      "3": 32,
+      "4": 343,
+      "5": 11,
+      "6": 6,
+      "7": 36,
+      "8": 14,
+      "9": 57
+    },
+    "sampling": "one row every 3 minutes from source 1 Hz; first 30 minutes are baseline warm-up and excluded; unknown labels excluded",
+    "baseline_eligible_instances": 1119,
+    "baseline_ineligible_instances": 0,
+    "features": 219,
+    "sensor_channels": [
+      "ABER-CKGL",
+      "ABER-CKP",
+      "ESTADO-DHSV",
+      "ESTADO-M1",
+      "ESTADO-M2",
+      "ESTADO-PXO",
+      "ESTADO-SDV-GL",
+      "ESTADO-SDV-P",
+      "ESTADO-W1",
+      "ESTADO-W2",
+      "ESTADO-XO",
+      "P-ANULAR",
+      "P-JUS-BS",
+      "P-JUS-CKGL",
+      "P-JUS-CKP",
+      "P-MON-CKGL",
+      "P-MON-CKP",
+      "P-MON-SDV-P",
+      "P-PDG",
+      "PT-P",
+      "P-TPT",
+      "QBS",
+      "QGL",
+      "T-JUS-CKP",
+      "T-MON-CKP",
+      "T-PDG",
+      "T-TPT"
+    ]
+  },
+  "validation": {
+    "scheme": "5-fold GroupKFold by physical well; no well appears in both train and test",
+    "folds": [
+      {
+        "model": "extra_trees",
+        "fold": 1,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00041"
+        ],
+        "test_wells": [
+          "WELL-00002",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00025",
+          "WELL-00035",
+          "WELL-00042"
+        ],
+        "train_rows": 128606,
+        "test_rows": 32095
+      },
+      {
+        "model": "extra_trees",
+        "fold": 2,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00008",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00021",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00022",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00040"
+        ],
+        "train_rows": 128570,
+        "test_rows": 32131
+      },
+      {
+        "model": "extra_trees",
+        "fold": 3,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00012",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00011",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00024",
+          "WELL-00028",
+          "WELL-00032"
+        ],
+        "train_rows": 128592,
+        "test_rows": 32109
+      },
+      {
+        "model": "extra_trees",
+        "fold": 4,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00003",
+          "WELL-00006",
+          "WELL-00012",
+          "WELL-00026",
+          "WELL-00031",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00041"
+        ],
+        "train_rows": 128584,
+        "test_rows": 32117
+      },
+      {
+        "model": "extra_trees",
+        "fold": 5,
+        "train_wells": [
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00022",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00001",
+          "WELL-00008",
+          "WELL-00021",
+          "WELL-00023",
+          "WELL-00027",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00039"
+        ],
+        "train_rows": 128452,
+        "test_rows": 32249
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "fold": 1,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00041"
+        ],
+        "test_wells": [
+          "WELL-00002",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00025",
+          "WELL-00035",
+          "WELL-00042"
+        ],
+        "train_rows": 128606,
+        "test_rows": 32095
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "fold": 2,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00008",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00021",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00022",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00040"
+        ],
+        "train_rows": 128570,
+        "test_rows": 32131
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "fold": 3,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00012",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00011",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00024",
+          "WELL-00028",
+          "WELL-00032"
+        ],
+        "train_rows": 128592,
+        "test_rows": 32109
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "fold": 4,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00007",
+          "WELL-00008",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00032",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00035",
+          "WELL-00039",
+          "WELL-00040",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00003",
+          "WELL-00006",
+          "WELL-00012",
+          "WELL-00026",
+          "WELL-00031",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00041"
+        ],
+        "train_rows": 128584,
+        "test_rows": 32117
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "fold": 5,
+        "train_wells": [
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00022",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00035",
+          "WELL-00036",
+          "WELL-00037",
+          "WELL-00038",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00001",
+          "WELL-00008",
+          "WELL-00021",
+          "WELL-00023",
+          "WELL-00027",
+          "WELL-00033",
+          "WELL-00034",
+          "WELL-00039"
+        ],
+        "train_rows": 128452,
+        "test_rows": 32249
+      }
+    ]
+  },
+  "models": {
+    "extra_trees": {
+      "average_precision": 0.6935291187700869,
+      "roc_auc": 0.6852859930057318,
+      "threshold_metrics": [
+        {
+          "threshold": 0.3,
+          "precision": 0.5370635394811799,
+          "recall": 0.9735413754454897,
+          "f1": 0.6922439769150522,
+          "balanced_accuracy": 0.5769249426493077,
+          "specificity": 0.1803085098531257,
+          "false_positive_rate": 0.8196914901468743,
+          "tp": 77306,
+          "fp": 66636,
+          "tn": 14658,
+          "fn": 2101
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.6110282047455604,
+          "recall": 0.7218884984950948,
+          "f1": 0.6618481592878461,
+          "balanced_accuracy": 0.6365057913047718,
+          "specificity": 0.5511230841144488,
+          "false_positive_rate": 0.44887691588555123,
+          "tp": 57323,
+          "fp": 36491,
+          "tn": 44803,
+          "fn": 22084
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.7473753569075335,
+          "recall": 0.2142632261639402,
+          "f1": 0.3330462357593078,
+          "balanced_accuracy": 0.5717599989407051,
+          "specificity": 0.9292567717174699,
+          "false_positive_rate": 0.07074322828253007,
+          "tp": 17014,
+          "fp": 5751,
+          "tn": 75543,
+          "fn": 62393
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.9196436943272386,
+          "recall": 0.12351555908169305,
+          "f1": 0.21778133049116263,
+          "balanced_accuracy": 0.5564867878317413,
+          "specificity": 0.9894580165817896,
+          "false_positive_rate": 0.010541983418210447,
+          "tp": 9808,
+          "fp": 857,
+          "tn": 80437,
+          "fn": 69599
+        }
+      ],
+      "event_level_by_threshold": {
+        "0.5": {
+          "threshold": 0.5,
+          "by_instance_class": {
+            "1": {
+              "instances": 4,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.25,
+              "possible_pre_onset_alert_rate": 0.25
+            },
+            "2": {
+              "instances": 22,
+              "detected_after_onset": 22,
+              "possible_pre_onset_alert": 19,
+              "detection_rate_after_onset": 1.0,
+              "possible_pre_onset_alert_rate": 0.8636363636363636
+            },
+            "3": {
+              "instances": 32,
+              "detected_after_onset": 8,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.25,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "4": {
+              "instances": 343,
+              "detected_after_onset": 180,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.5247813411078717,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "5": {
+              "instances": 11,
+              "detected_after_onset": 6,
+              "possible_pre_onset_alert": 6,
+              "detection_rate_after_onset": 0.5454545454545454,
+              "possible_pre_onset_alert_rate": 0.5454545454545454
+            },
+            "6": {
+              "instances": 6,
+              "detected_after_onset": 3,
+              "possible_pre_onset_alert": 3,
+              "detection_rate_after_onset": 0.5,
+              "possible_pre_onset_alert_rate": 0.5
+            },
+            "7": {
+              "instances": 36,
+              "detected_after_onset": 33,
+              "possible_pre_onset_alert": 32,
+              "detection_rate_after_onset": 0.9166666666666666,
+              "possible_pre_onset_alert_rate": 0.8888888888888888
+            },
+            "8": {
+              "instances": 14,
+              "detected_after_onset": 13,
+              "possible_pre_onset_alert": 7,
+              "detection_rate_after_onset": 0.9285714285714286,
+              "possible_pre_onset_alert_rate": 0.5
+            },
+            "9": {
+              "instances": 57,
+              "detected_after_onset": 3,
+              "possible_pre_onset_alert": 2,
+              "detection_rate_after_onset": 0.05263157894736842,
+              "possible_pre_onset_alert_rate": 0.03508771929824561
+            }
+          },
+          "normal_instance_false_alarm_rate": 0.6043771043771043,
+          "normal_instances": 594
+        },
+        "0.7": {
+          "threshold": 0.7,
+          "by_instance_class": {
+            "1": {
+              "instances": 4,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.0,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "2": {
+              "instances": 22,
+              "detected_after_onset": 19,
+              "possible_pre_onset_alert": 3,
+              "detection_rate_after_onset": 0.8636363636363636,
+              "possible_pre_onset_alert_rate": 0.13636363636363635
+            },
+            "3": {
+              "instances": 32,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.0,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "4": {
+              "instances": 343,
+              "detected_after_onset": 83,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.24198250728862974,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "5": {
+              "instances": 11,
+              "detected_after_onset": 6,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.5454545454545454,
+              "possible_pre_onset_alert_rate": 0.45454545454545453
+            },
+            "6": {
+              "instances": 6,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.0,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "7": {
+              "instances": 36,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.027777777777777776,
+              "possible_pre_onset_alert_rate": 0.027777777777777776
+            },
+            "8": {
+              "instances": 14,
+              "detected_after_onset": 10,
+              "possible_pre_onset_alert": 2,
+              "detection_rate_after_onset": 0.7142857142857143,
+              "possible_pre_onset_alert_rate": 0.14285714285714285
+            },
+            "9": {
+              "instances": 57,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.017543859649122806,
+              "possible_pre_onset_alert_rate": 0.017543859649122806
+            }
+          },
+          "normal_instance_false_alarm_rate": 0.13131313131313133,
+          "normal_instances": 594
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "average_precision": 0.6216097861146815,
+      "roc_auc": 0.6045209310913597,
+      "threshold_metrics": [
+        {
+          "threshold": 0.3,
+          "precision": 0.5581711921010599,
+          "recall": 0.3872832369942196,
+          "f1": 0.4572834806658588,
+          "balanced_accuracy": 0.5439196217937861,
+          "specificity": 0.7005560065933525,
+          "false_positive_rate": 0.29944399340664746,
+          "tp": 30753,
+          "fp": 24343,
+          "tn": 56951,
+          "fn": 48654
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.5899082761371031,
+          "recall": 0.3539360509778735,
+          "f1": 0.44242424242424244,
+          "balanced_accuracy": 0.5567992553459988,
+          "specificity": 0.759662459714124,
+          "false_positive_rate": 0.24033754028587595,
+          "tp": 28105,
+          "fp": 19538,
+          "tn": 61756,
+          "fn": 51302
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.651751349854631,
+          "recall": 0.2964222297782311,
+          "f1": 0.40750679524246464,
+          "balanced_accuracy": 0.5708560825374045,
+          "specificity": 0.8452899352965778,
+          "false_positive_rate": 0.15471006470342213,
+          "tp": 23538,
+          "fp": 12577,
+          "tn": 68717,
+          "fn": 55869
+        },
+        {
+          "threshold": 0.9,
+          "precision": 0.6764842988515489,
+          "recall": 0.2010276172125883,
+          "f1": 0.3099491281891965,
+          "balanced_accuracy": 0.5535607739419892,
+          "specificity": 0.9060939306713902,
+          "false_positive_rate": 0.09390606932860973,
+          "tp": 15963,
+          "fp": 7634,
+          "tn": 73660,
+          "fn": 63444
+        }
+      ],
+      "event_level_by_threshold": {
+        "0.5": {
+          "threshold": 0.5,
+          "by_instance_class": {
+            "1": {
+              "instances": 4,
+              "detected_after_onset": 2,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.5,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "2": {
+              "instances": 22,
+              "detected_after_onset": 22,
+              "possible_pre_onset_alert": 4,
+              "detection_rate_after_onset": 1.0,
+              "possible_pre_onset_alert_rate": 0.18181818181818182
+            },
+            "3": {
+              "instances": 32,
+              "detected_after_onset": 10,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.3125,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "4": {
+              "instances": 343,
+              "detected_after_onset": 144,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.4198250728862974,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "5": {
+              "instances": 11,
+              "detected_after_onset": 7,
+              "possible_pre_onset_alert": 6,
+              "detection_rate_after_onset": 0.6363636363636364,
+              "possible_pre_onset_alert_rate": 0.5454545454545454
+            },
+            "6": {
+              "instances": 6,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.16666666666666666,
+              "possible_pre_onset_alert_rate": 0.16666666666666666
+            },
+            "7": {
+              "instances": 36,
+              "detected_after_onset": 7,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.19444444444444445,
+              "possible_pre_onset_alert_rate": 0.1388888888888889
+            },
+            "8": {
+              "instances": 14,
+              "detected_after_onset": 12,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.8571428571428571,
+              "possible_pre_onset_alert_rate": 0.35714285714285715
+            },
+            "9": {
+              "instances": 57,
+              "detected_after_onset": 7,
+              "possible_pre_onset_alert": 2,
+              "detection_rate_after_onset": 0.12280701754385964,
+              "possible_pre_onset_alert_rate": 0.03508771929824561
+            }
+          },
+          "normal_instance_false_alarm_rate": 0.36363636363636365,
+          "normal_instances": 594
+        },
+        "0.7": {
+          "threshold": 0.7,
+          "by_instance_class": {
+            "1": {
+              "instances": 4,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.0,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "2": {
+              "instances": 22,
+              "detected_after_onset": 22,
+              "possible_pre_onset_alert": 4,
+              "detection_rate_after_onset": 1.0,
+              "possible_pre_onset_alert_rate": 0.18181818181818182
+            },
+            "3": {
+              "instances": 32,
+              "detected_after_onset": 8,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.25,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "4": {
+              "instances": 343,
+              "detected_after_onset": 102,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.29737609329446063,
+              "possible_pre_onset_alert_rate": 0.0
+            },
+            "5": {
+              "instances": 11,
+              "detected_after_onset": 7,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.6363636363636364,
+              "possible_pre_onset_alert_rate": 0.45454545454545453
+            },
+            "6": {
+              "instances": 6,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.16666666666666666,
+              "possible_pre_onset_alert_rate": 0.16666666666666666
+            },
+            "7": {
+              "instances": 36,
+              "detected_after_onset": 5,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.1388888888888889,
+              "possible_pre_onset_alert_rate": 0.1388888888888889
+            },
+            "8": {
+              "instances": 14,
+              "detected_after_onset": 10,
+              "possible_pre_onset_alert": 3,
+              "detection_rate_after_onset": 0.7142857142857143,
+              "possible_pre_onset_alert_rate": 0.21428571428571427
+            },
+            "9": {
+              "instances": 57,
+              "detected_after_onset": 6,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.10526315789473684,
+              "possible_pre_onset_alert_rate": 0.017543859649122806
+            }
+          },
+          "normal_instance_false_alarm_rate": 0.25757575757575757,
+          "normal_instances": 594
+        }
+      }
+    }
+  },
+  "selected_model": "extra_trees",
+  "limitations": [
+    "This run uses all 1,119 real WELL instances; simulated and hand-drawn cohorts are kept separate.",
+    "The 3W benchmark covers offshore production/gas-lift process behaviour; it does not validate ESP or rod-pump-specific failure modes.",
+    "Pre-onset rows are labelled normal; a pre-onset alert is a candidate warning, not a confirmed true positive.",
+    "The first 30 minutes are unsupervised baseline warm-up and excluded from scoring.",
+    "Retrospective cross-well validation is not a substitute for chronological customer-site validation."
+  ],
+  "model_artifact": "research-data/intellilift/intellilift_event_model.joblib"
+}

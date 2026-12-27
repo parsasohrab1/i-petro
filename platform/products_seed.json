@@ -74,7 +74,7 @@
       "tech_frontend": "داشبورد وب",
       "tech_protocols": "Modbus / OPC-UA",
       "tech_infra": "Docker",
-      "algorithms": "پیش‌بینی خرابی پمپ ESP و میله‌ای، بهینه‌سازی نقطه‌ی کار",
+      "algorithms": "تشخیص رخداد با ExtraTrees و ویژگی‌های ۲۷ کانال Petrobras 3W؛ مدل مقایسه‌ای HistGradientBoosting؛ پیش‌بینی ۳۰ دقیقه قبل از رخداد و طبقه‌بندی ۹ کلاسه پس از شروع رخداد (هر دو پژوهشی و فاقد تأیید عملیاتی).",
       "equipment": [
         {
           "item": "کنترلر VSD پمپ ESP با خروجی Modbus",

@@ -1,0 +1,503 @@
+{
+  "dataset": "Petrobras 3W Dataset 2.0.0",
+  "scope": {
+    "event_instances": 482,
+    "event_rows": 79407,
+    "event_types_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "wells": 33,
+    "sampling": "one row every 3 minutes from source 1 Hz; transient and steady labelled event rows only"
+  },
+  "validation": {
+    "scheme": "5-fold GroupKFold by physical well",
+    "folds": [
+      {
+        "fold": 1,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00037",
+          "WELL-00040",
+          "WELL-00041"
+        ],
+        "test_wells": [
+          "WELL-00009",
+          "WELL-00016",
+          "WELL-00022",
+          "WELL-00029",
+          "WELL-00042"
+        ],
+        "train_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "test_classes": [
+          2,
+          5,
+          7,
+          8,
+          9
+        ],
+        "train_rows": 63550,
+        "test_rows": 15857
+      },
+      {
+        "fold": 2,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00007",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00024",
+          "WELL-00028",
+          "WELL-00032",
+          "WELL-00037"
+        ],
+        "train_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "test_classes": [
+          2,
+          4,
+          7,
+          8,
+          9
+        ],
+        "train_rows": 63537,
+        "test_rows": 15870
+      },
+      {
+        "fold": 3,
+        "train_wells": [
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00024",
+          "WELL-00026",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00037",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00001",
+          "WELL-00011",
+          "WELL-00015",
+          "WELL-00020",
+          "WELL-00023",
+          "WELL-00025",
+          "WELL-00030",
+          "WELL-00040"
+        ],
+        "train_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "test_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "train_rows": 63541,
+        "test_rows": 15866
+      },
+      {
+        "fold": 4,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00014",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00020",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00027",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00032",
+          "WELL-00037",
+          "WELL-00040",
+          "WELL-00041",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00006",
+          "WELL-00010",
+          "WELL-00019",
+          "WELL-00021",
+          "WELL-00026",
+          "WELL-00031"
+        ],
+        "train_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "test_classes": [
+          1,
+          2,
+          4,
+          7,
+          8
+        ],
+        "train_rows": 63466,
+        "test_rows": 15941
+      },
+      {
+        "fold": 5,
+        "train_wells": [
+          "WELL-00001",
+          "WELL-00006",
+          "WELL-00007",
+          "WELL-00009",
+          "WELL-00010",
+          "WELL-00011",
+          "WELL-00012",
+          "WELL-00013",
+          "WELL-00015",
+          "WELL-00016",
+          "WELL-00019",
+          "WELL-00020",
+          "WELL-00021",
+          "WELL-00022",
+          "WELL-00023",
+          "WELL-00024",
+          "WELL-00025",
+          "WELL-00026",
+          "WELL-00028",
+          "WELL-00029",
+          "WELL-00030",
+          "WELL-00031",
+          "WELL-00032",
+          "WELL-00037",
+          "WELL-00040",
+          "WELL-00042"
+        ],
+        "test_wells": [
+          "WELL-00002",
+          "WELL-00003",
+          "WELL-00004",
+          "WELL-00005",
+          "WELL-00014",
+          "WELL-00027",
+          "WELL-00041"
+        ],
+        "train_classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "test_classes": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9
+        ],
+        "train_rows": 63534,
+        "test_rows": 15873
+      }
+    ],
+    "oof_rows": 79407,
+    "rows_without_oof": 0
+  },
+  "metrics": {
+    "accuracy": 0.5473195058370169,
+    "macro_f1": 0.33802053719916,
+    "weighted_f1": 0.5744338000956444,
+    "balanced_accuracy": 0.46687442447780725,
+    "top2_accuracy": 0.7839359250443916,
+    "per_class": {
+      "1": {
+        "support_rows": 417,
+        "support_wells": 3,
+        "recall": 0.19184652278177458
+      },
+      "2": {
+        "support_rows": 614,
+        "support_wells": 7,
+        "recall": 0.7882736156351792
+      },
+      "3": {
+        "support_rows": 3174,
+        "support_wells": 2,
+        "recall": 0.0
+      },
+      "4": {
+        "support_rows": 13737,
+        "support_wells": 7,
+        "recall": 0.020601295770546698
+      },
+      "5": {
+        "support_rows": 1852,
+        "support_wells": 3,
+        "recall": 0.6916846652267818
+      },
+      "6": {
+        "support_rows": 110,
+        "support_wells": 2,
+        "recall": 0.0
+      },
+      "7": {
+        "support_rows": 37229,
+        "support_wells": 6,
+        "recall": 0.5120470600875662
+      },
+      "8": {
+        "support_rows": 21091,
+        "support_wells": 9,
+        "recall": 0.9999525864112655
+      },
+      "9": {
+        "support_rows": 1183,
+        "support_wells": 7,
+        "recall": 0.9974640743871513
+      }
+    },
+    "confusion_matrix": [
+      [
+        80,
+        53,
+        0,
+        33,
+        0,
+        245,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        484,
+        0,
+        12,
+        0,
+        0,
+        118,
+        0,
+        0
+      ],
+      [
+        1,
+        201,
+        0,
+        88,
+        1721,
+        66,
+        13,
+        0,
+        1084
+      ],
+      [
+        82,
+        4839,
+        329,
+        283,
+        125,
+        805,
+        6671,
+        0,
+        603
+      ],
+      [
+        0,
+        370,
+        34,
+        7,
+        1281,
+        0,
+        4,
+        0,
+        156
+      ],
+      [
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0
+      ],
+      [
+        149,
+        1008,
+        78,
+        16693,
+        0,
+        229,
+        19063,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        21090,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1180
+      ]
+    ],
+    "confusion_labels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "limitations": [
+    "Rows from the same physical well are grouped into one fold.",
+    "The model predicts event type only after an event-labelled row is present; this is not an early-warning model.",
+    "Classes absent from a training fold cannot be predicted in that fold.",
+    "Retrospective public-data benchmark only; not approved for autonomous intervention."
+  ]
+}

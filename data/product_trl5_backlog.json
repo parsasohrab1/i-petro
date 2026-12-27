@@ -73,28 +73,35 @@
     {
       "id": "ilift",
       "declared_trl": 4,
-      "verified_trl": "public dataset identified; local copy not materialized; model not retrained",
+      "verified_trl": "Full public 3W real-cohort research benchmark completed; TRL 4 remains unverified in a customer-relevant environment; no ESP/rod-pump/customer-site validation.",
       "priority": "P1",
-      "data_status": "download_pending",
+      "data_status": "full_1119_real_instances_verified_and_three_models_trained_customer_validation_pending",
       "datasets": [
         {
-          "name": "Petrobras 3W v2",
+          "name": "Petrobras 3W Dataset 2.0.0 \u2014 full verified real-instance cohort",
           "url": "https://github.com/petrobras/3W",
           "fit": "direct",
           "real": true,
-          "status": "to_download",
-          "note": "Public v2 dataset is CC BY 4.0, but its local Parquet files are not present. Full repository dataset is about 1.74 GB; download attempts failed on unstable GitHub transfer. Do not mark integrated or train until all expected files and hashes are verified."
+          "license": "CC BY 4.0",
+          "status": "1119_of_1119_real_instances_verified_and_evaluated",
+          "note": "1119 real Parquet instances (515965508 bytes) match upstream Git blobs at commit ecf94f62529355e07c358bac51edea903ebaa694; 40 physical wells; all nine event classes represented. Full SHA-256 and Git blob manifest: research/s_pet_intellilift/full_dataset_manifest.json. Raw files remain local-only."
         }
       ],
       "benchmark": [
-        "Petrobras 3W; PHM benchmarks; cross-well and cross-operating-condition validation"
+        "Petrobras 3W Dataset 2.0.0 full real cohort (1,119 instances; 40 physical wells)",
+        "5-fold GroupKFold by physical well for binary event detection, early warning and event-type classification",
+        "row-level and instance-level false-alarm analysis",
+        "30-minute pre-onset forecasting benchmark",
+        "external held-out-well protocol review; chronological customer-site validation still required"
       ],
       "models": [
-        "multiclass failure-mode detection",
-        "well-specific anomaly detection",
-        "cost-aware alarm triage"
+        "ExtraTrees binary event detector (selected by cross-well Average Precision)",
+        "HistGradientBoosting comparison baseline",
+        "HistGradientBoosting 30-minute pre-onset warning model (fails operational acceptance gate)",
+        "HistGradientBoosting post-onset 9-class event-type classifier",
+        "219 trailing-only features from 27 process channels"
       ],
-      "gate": "Verify raw dataset hashes and split by well/instance; customer ESP/rod-pump historian and operator validation."
+      "gate": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met."
     },
     {
       "id": "apexasset",
