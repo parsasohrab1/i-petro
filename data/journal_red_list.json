@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "policy": "blocked",
   "items": [
     {
@@ -26,6 +26,33 @@
       "scope_note": "The journal's official scope focuses on geoenergy and sustainable hydrocarbon production, including CCUS, geothermal, hydrogen, underground gas storage, AI/ML in the energy industry, and sustainable hydrocarbon exploration and production.",
       "source_url": "https://www.sciencedirect.com/journal/geoenergy-science-and-engineering/publish/guide-for-authors",
       "added_by_user": true
+    },
+    {
+      "journal": "Journal of Building Engineering",
+      "aliases": [
+        "Journal of Building Engineering (JBE)",
+        "JBE"
+      ],
+      "publisher": "Elsevier",
+      "status": "RED",
+      "scope": "product_specific",
+      "scope_label_fa": "محدود به همین مقاله/محصول؛ ممنوعیت سراسری برای سایر مقالات نیست",
+      "blocked_manuscript_ids": [
+        "ENB-D-26-10731"
+      ],
+      "product_title": "How much HVAC electricity in small public buildings falls outside opening hours? A seven-month measurement study with schedule-based upper bounds",
+      "decision": "Do not recommend, shortlist, assign, or submit this journal for the specified HVAC manuscript/product. This is a manuscript-specific exclusion, not a journal-wide ban.",
+      "reason_fa": "به درخواست مالک، به دلیل رد قبلی همین محصول/مقاله در این مجله، Journal of Building Engineering فقط برای این مقاله در فهرست قرمز قرار گرفت. برای سایر محصولات ممنوعیت ایجاد نمی‌کند.",
+      "evidence": [
+        {
+          "manuscript_id": "JBE-D-26-24025",
+          "title": "How much HVAC electricity in small public buildings falls outside opening hours?",
+          "date": "2026-12-26",
+          "outcome": "Rejected; the editor stated that scientific novelty was lacking and the journal would not reconsider the declined manuscript."
+        }
+      ],
+      "added_by_user": true,
+      "added_at": "2026-12-27"
     }
   ]
 }
