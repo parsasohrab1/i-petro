@@ -90,8 +90,8 @@
     },
     "process_twin": {
       "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",
-      "need": "Improve anomaly discrimination using temporal and process-engineering features, then validate on target-unit historian and laboratory quality labels.",
-      "blocker": "External mini-plant benchmark is integrated, but macro ROC-AUC 0.535 and F1 0.126 are insufficient for operational alarms; Scenario C recall is zero. Target-unit historian, lab labels, chronological campaign holdout and operator review are still required.",
+      "need": "Improve cross-mixture fault discrimination and reduce false alarms, then validate on target-unit historian and laboratory quality labels.",
+      "blocker": "Batch-distillation uncertainty-aware model reduces false alarms to 11.0% (from 20.5% process-only) but F1 falls to 0.305 and recall to 0.253. Binary ethanol/propan-2-ol holdout remains poor (F1 0.013; FAR 18.1%). Continuous-distillation benchmark is weak. No customer historian, lab labels, campaign holdout or operator validation yet.",
       "sources": [
         {
           "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
@@ -104,12 +104,12 @@
         },
         {
           "name": "Batch distillation anomaly dataset (Zenodo)",
-          "url": "https://doi.org/10.5281/zenodo.17395543",
+          "url": "https://zenodo.org/records/19520510",
           "real": true,
           "fit": "direct",
-          "license": "بررسی مجوز لازم است",
-          "status": "not_downloaded",
-          "note": "Real batch process data with process variables and multimodal annotations."
+          "license": "CC BY 4.0",
+          "status": "downloaded_verified_evaluated_locally",
+          "note": "Version 1.1.0; 119 experiments, 3 mixtures, 50 operating-point groups, 695,006 original rows. Eight selected process/metadata archives (162,875,157 bytes) downloaded and MD5-verified; audio/image excluded; raw data local-only."
         },
         {
           "name": "HDPE melt-index industrial study (ACS Omega 2026)",
@@ -144,8 +144,70 @@
           "recall": 0.0504,
           "false_alarm_rate": 0.0528
         },
-        "tests": "3 passed",
-        "readiness": "External benchmark only; not ready for operational alarms or TRL 5"
+        "tests": "6 unit tests passed; Python compilation passed",
+        "readiness": "External benchmark only; not ready for operational alarms or TRL 5",
+        "batch_distillation": {
+          "dataset": "Zenodo 19520510 v1.1.0; 119 experiments, 3 mixtures, 50 operating-point groups",
+          "split": "Leave-one-mixture-out; 5-second sampling; process + sensor-uncertainty features; no held-out-mixture rows in training",
+          "selected_research_candidate": "uncertainty_aware",
+          "uncertainty_aware_macro": {
+            "accuracy": 0.7894333526829268,
+            "balanced_accuracy": 0.5714585000527496,
+            "precision": 0.40136177351372027,
+            "recall": 0.253372685305663,
+            "f1": 0.30513936681820475,
+            "false_alarm_rate": 0.11045568520016381,
+            "specificity": 0.8895443147998362,
+            "roc_auc": 0.6340135227853063,
+            "average_precision": 0.3609873296999444
+          },
+          "process_only_macro": {
+            "accuracy": 0.7303279989413619,
+            "balanced_accuracy": 0.6101974151453884,
+            "precision": 0.36181598212350297,
+            "recall": 0.42582832790323016,
+            "f1": 0.3545052087822895,
+            "false_alarm_rate": 0.20543349761245341,
+            "specificity": 0.7945665023875467,
+            "roc_auc": 0.6539064324188734,
+            "average_precision": 0.3599497066829013
+          },
+          "linear_sgd_baseline": {
+            "accuracy": 0.7971961956609177,
+            "balanced_accuracy": 0.5150018233570587,
+            "precision": 0.40308641208862844,
+            "recall": 0.09521270284036738,
+            "f1": 0.10961825514949734,
+            "false_alarm_rate": 0.06520905612625022,
+            "specificity": 0.9347909438737498,
+            "roc_auc": 0.5194046806135129,
+            "average_precision": 0.25238427277198516
+          },
+          "robust_z_baseline": {
+            "accuracy": 0.8120562290184328,
+            "balanced_accuracy": 0.502437117755782,
+            "precision": 0.08627033307513556,
+            "recall": 0.033370786516853934,
+            "f1": 0.048125742681214216,
+            "false_alarm_rate": 0.028496551005289823,
+            "specificity": 0.9715034489947102,
+            "roc_auc": 0.5802486118912534,
+            "average_precision": 0.23793270830071003
+          },
+          "feature_importance_consensus": {
+            "repeated_high_importance_features": [
+              "PDI702",
+              "±ΔPDI702",
+              "PDI702__mean10",
+              "±ΔPDI702__mean10",
+              "T701",
+              "H701"
+            ],
+            "note": "PDI702 and its uncertainty channel appear near the top in all three leave-one-mixture-out folds; importance is predictive association, not causal evidence."
+          },
+          "tradeoff": "Uncertainty features reduce false alarms by 46% but lower recall and F1; binary-mixture transfer remains unacceptable.",
+          "readiness": "External lab-scale benchmark only; not ready for operational alarm use or TRL 5"
+        }
       }
     },
     "cbm_dash": {

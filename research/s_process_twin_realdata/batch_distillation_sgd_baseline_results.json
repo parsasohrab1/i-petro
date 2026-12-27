@@ -1,0 +1,244 @@
+{
+  "product": "Process Twin / batch-distillation anomaly detection",
+  "dataset": {
+    "record": "10.5281/zenodo.19520510",
+    "version": "1.1.0",
+    "license": "CC BY 4.0",
+    "experiments": 119,
+    "mixtures": [
+      "batch_dist_binary_ethanol+propan-2-ol",
+      "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "batch_dist_ternary_butan-1-ol+propan-2-ol+water"
+    ],
+    "operating_point_groups": 50,
+    "original_rows": 695006,
+    "sampled_rows": 139044,
+    "modalities": [
+      "sensor time series",
+      "actuator time series",
+      "anomaly labels",
+      "sensor uncertainty archive downloaded and verified",
+      "ambient/mixture/plant/operation metadata downloaded and verified"
+    ],
+    "downloaded_data_bytes": 162875157,
+    "note": "Audio and image modalities were intentionally not downloaded; they account for most of the full multi-modal archive."
+  },
+  "method": {
+    "split": "leave-one-mixture-out; no experiment or time point from held-out mixture appears in training",
+    "features": "31 raw sensor/actuator channels plus first differences and causal 10-second rolling means",
+    "sample_stride_seconds": 5,
+    "cap_per_experiment_class": 50,
+    "model": "StandardScaler + class-balanced SGDClassifier",
+    "threshold": "grouped out-of-fold training threshold: maximize recall subject to 10% false-alarm ceiling",
+    "baseline": "99th percentile robust max-|z| score fitted on training-normal rows",
+    "caveat": "Laboratory batch plant external benchmark; not target-site validation or proof of operational readiness.",
+    "note": "Initial linear SGD benchmark retained for comparison; poor recall and ROC-AUC mean it is not operationally suitable."
+  },
+  "macro_sgd_classifier": {
+    "accuracy": 0.7971961956609177,
+    "balanced_accuracy": 0.5150018233570587,
+    "precision": 0.40308641208862844,
+    "recall": 0.09521270284036738,
+    "f1": 0.10961825514949734,
+    "false_alarm_rate": 0.06520905612625022,
+    "specificity": 0.9347909438737498,
+    "roc_auc": 0.5194046806135129,
+    "average_precision": 0.25238427277198516
+  },
+  "macro_robust_z_baseline": {
+    "accuracy": 0.8119988778947809,
+    "balanced_accuracy": 0.5029781697166315,
+    "precision": 0.08810780248774973,
+    "recall": 0.0350187265917603,
+    "f1": 0.05011792452830188,
+    "false_alarm_rate": 0.029062387158497408,
+    "specificity": 0.9709376128415026,
+    "roc_auc": 0.5852369242536192,
+    "average_precision": 0.23981392311415115
+  },
+  "folds": [
+    {
+      "held_out_mixture": "batch_dist_binary_ethanol+propan-2-ol",
+      "n_train_experiments": 115,
+      "n_test_experiments": 4,
+      "n_train_rows": 9125,
+      "n_test_rows": 2837,
+      "n_features": 93,
+      "threshold": 0.9832955410963088,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 9125,
+        "oof_false_alarm_rate": 0.09964938180476103,
+        "oof_recall": 0.19185105234754452,
+        "oof_precision": 0.5683453237410072,
+        "oof_f1": 0.2868670566875126,
+        "target_false_alarm_rate": 0.1
+      },
+      "sgd_classifier": {
+        "n_rows": 2837,
+        "n_anomaly_rows": 112,
+        "anomaly_prevalence": 0.03947832217130772,
+        "accuracy": 0.9457173070144519,
+        "balanced_accuracy": 0.49229357798165135,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.015412844036697248,
+        "specificity": 0.9845871559633027,
+        "confusion_matrix": {
+          "tn": 2683,
+          "fp": 42,
+          "fn": 112,
+          "tp": 0
+        },
+        "roc_auc": 0.3875163826998689,
+        "average_precision": 0.029336359263990187
+      },
+      "robust_z_baseline_threshold": 1063.829787234049,
+      "robust_z_baseline": {
+        "n_rows": 2837,
+        "n_anomaly_rows": 112,
+        "anomaly_prevalence": 0.03947832217130772,
+        "accuracy": 0.9605216778286922,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 2725,
+          "fp": 0,
+          "fn": 112,
+          "tp": 0
+        },
+        "roc_auc": 0.36303243774574045,
+        "average_precision": 0.028922135061249448
+      },
+      "model_artifact": "batchdist_leaveout_1.joblib"
+    },
+    {
+      "held_out_mixture": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "n_train_experiments": 95,
+      "n_test_experiments": 24,
+      "n_train_rows": 7455,
+      "n_test_rows": 19964,
+      "n_features": 93,
+      "threshold": 0.999877539287605,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 7455,
+        "oof_false_alarm_rate": 0.09979633401221996,
+        "oof_recall": 0.172266139657444,
+        "oof_precision": 0.5425311203319502,
+        "oof_f1": 0.2615,
+        "target_false_alarm_rate": 0.1
+      },
+      "sgd_classifier": {
+        "n_rows": 19964,
+        "n_anomaly_rows": 5027,
+        "anomaly_prevalence": 0.2518032458425165,
+        "accuracy": 0.7539070326587858,
+        "balanced_accuracy": 0.5121966273333746,
+        "precision": 0.9071428571428571,
+        "recall": 0.025263576685896162,
+        "f1": 0.04915811883104316,
+        "false_alarm_rate": 0.0008703220191470844,
+        "specificity": 0.999129677980853,
+        "confusion_matrix": {
+          "tn": 14924,
+          "fp": 13,
+          "fn": 4900,
+          "tp": 127
+        },
+        "roc_auc": 0.5820913721856984,
+        "average_precision": 0.4387274905763573
+      },
+      "robust_z_baseline_threshold": 851.0638297872313,
+      "robust_z_baseline": {
+        "n_rows": 19964,
+        "n_anomaly_rows": 5027,
+        "anomaly_prevalence": 0.2518032458425165,
+        "accuracy": 0.7481967541574834,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 14937,
+          "fp": 0,
+          "fn": 5027,
+          "tp": 0
+        },
+        "roc_auc": 0.715532249571934,
+        "average_precision": 0.37229117914477433
+      },
+      "model_artifact": "batchdist_leaveout_2.joblib"
+    },
+    {
+      "held_out_mixture": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "n_train_experiments": 28,
+      "n_test_experiments": 91,
+      "n_train_rows": 2238,
+      "n_test_rows": 116243,
+      "n_features": 93,
+      "threshold": 0.9999999973661209,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 2238,
+        "oof_false_alarm_rate": 0.09928571428571428,
+        "oof_recall": 0.3353221957040573,
+        "oof_precision": 0.669047619047619,
+        "oof_f1": 0.4467408585055644,
+        "target_false_alarm_rate": 0.1
+      },
+      "sgd_classifier": {
+        "n_rows": 116243,
+        "n_anomaly_rows": 26700,
+        "anomaly_prevalence": 0.22969125022582004,
+        "accuracy": 0.6919642473095154,
+        "balanced_accuracy": 0.5405152647561499,
+        "precision": 0.30211637912302813,
+        "recall": 0.260374531835206,
+        "f1": 0.27969664661744886,
+        "false_alarm_rate": 0.17934400232290632,
+        "specificity": 0.8206559976770937,
+        "confusion_matrix": {
+          "tn": 73484,
+          "fp": 16059,
+          "fn": 19748,
+          "tp": 6952
+        },
+        "roc_auc": 0.5886062869549713,
+        "average_precision": 0.28908896847560805
+      },
+      "robust_z_baseline_threshold": 146.75772357723574,
+      "robust_z_baseline": {
+        "n_rows": 116243,
+        "n_anomaly_rows": 26700,
+        "anomaly_prevalence": 0.22969125022582004,
+        "accuracy": 0.7272782016981668,
+        "balanced_accuracy": 0.5089345091498944,
+        "precision": 0.26432340746324917,
+        "recall": 0.1050561797752809,
+        "f1": 0.15035377358490565,
+        "false_alarm_rate": 0.08718716147549223,
+        "specificity": 0.9128128385245078,
+        "confusion_matrix": {
+          "tn": 81736,
+          "fp": 7807,
+          "fn": 23895,
+          "tp": 2805
+        },
+        "roc_auc": 0.6771460854431832,
+        "average_precision": 0.3182284551364296
+      },
+      "model_artifact": "batchdist_leaveout_3.joblib"
+    }
+  ]
+}

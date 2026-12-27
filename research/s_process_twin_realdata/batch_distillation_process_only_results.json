@@ -1,0 +1,429 @@
+{
+  "product": "Process Twin / batch-distillation anomaly detection",
+  "dataset": {
+    "record": "10.5281/zenodo.19520510",
+    "version": "1.1.0",
+    "license": "CC BY 4.0",
+    "experiments": 119,
+    "mixtures": [
+      "batch_dist_binary_ethanol+propan-2-ol",
+      "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "batch_dist_ternary_butan-1-ol+propan-2-ol+water"
+    ],
+    "operating_point_groups": 50,
+    "original_rows": 695006,
+    "sampled_rows": 139044,
+    "modalities": [
+      "sensor time series",
+      "actuator time series",
+      "anomaly labels",
+      "sensor uncertainty archive downloaded and verified",
+      "ambient/mixture/plant/operation metadata downloaded and verified"
+    ],
+    "downloaded_data_bytes": 162875157,
+    "note": "Audio and image modalities were intentionally not downloaded; they account for most of the full multi-modal archive."
+  },
+  "method": {
+    "split": "leave-one-mixture-out; no experiment or time point from held-out mixture appears in training",
+    "features": "31 sensor/actuator channels plus first differences and causal 10-second rolling means; uncertainty channels not yet included",
+    "sample_stride_seconds": 5,
+    "cap_per_experiment_class": 50,
+    "model": "ExtraTreesClassifier with class-balanced trees",
+    "threshold": "grouped out-of-fold training threshold: maximize recall subject to 10% false-alarm ceiling",
+    "baseline": "99th percentile robust max-|z| score fitted on training-normal rows",
+    "caveat": "Laboratory batch plant external benchmark; not target-site validation or proof of operational readiness."
+  },
+  "macro_extra_trees_classifier": {
+    "accuracy": 0.7303279989413619,
+    "balanced_accuracy": 0.6101974151453884,
+    "precision": 0.36181598212350297,
+    "recall": 0.42582832790323016,
+    "f1": 0.3545052087822895,
+    "false_alarm_rate": 0.20543349761245341,
+    "specificity": 0.7945665023875467,
+    "roc_auc": 0.6539064324188734,
+    "average_precision": 0.3599497066829013
+  },
+  "macro_robust_z_baseline": {
+    "accuracy": 0.8119988778947809,
+    "balanced_accuracy": 0.5029781697166315,
+    "precision": 0.08810780248774973,
+    "recall": 0.0350187265917603,
+    "f1": 0.05011792452830188,
+    "false_alarm_rate": 0.029062387158497408,
+    "specificity": 0.9709376128415026,
+    "roc_auc": 0.5852369242536192,
+    "average_precision": 0.23981392311415115
+  },
+  "folds": [
+    {
+      "held_out_mixture": "batch_dist_binary_ethanol+propan-2-ol",
+      "n_train_experiments": 115,
+      "n_test_experiments": 4,
+      "n_train_rows": 9125,
+      "n_test_rows": 2837,
+      "n_features": 93,
+      "threshold": 0.6867465234530528,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 9125,
+        "oof_false_alarm_rate": 0.09983391769699207,
+        "oof_recall": 0.2717215326497571,
+        "oof_precision": 0.650516795865633,
+        "oof_f1": 0.38332698896079176,
+        "target_false_alarm_rate": 0.1
+      },
+      "extra_trees_classifier": {
+        "n_rows": 2837,
+        "n_anomaly_rows": 112,
+        "anomaly_prevalence": 0.03947832217130772,
+        "accuracy": 0.6679591117377511,
+        "balanced_accuracy": 0.4975344036697248,
+        "precision": 0.03888888888888889,
+        "recall": 0.3125,
+        "f1": 0.0691699604743083,
+        "false_alarm_rate": 0.3174311926605505,
+        "specificity": 0.6825688073394496,
+        "confusion_matrix": {
+          "tn": 1860,
+          "fp": 865,
+          "fn": 77,
+          "tp": 35
+        },
+        "roc_auc": 0.47947247706422025,
+        "average_precision": 0.03575520492970419
+      },
+      "robust_z_baseline_threshold": 1063.829787234049,
+      "robust_z_baseline": {
+        "n_rows": 2837,
+        "n_anomaly_rows": 112,
+        "anomaly_prevalence": 0.03947832217130772,
+        "accuracy": 0.9605216778286922,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 2725,
+          "fp": 0,
+          "fn": 112,
+          "tp": 0
+        },
+        "roc_auc": 0.36303243774574045,
+        "average_precision": 0.028922135061249448
+      },
+      "model_artifact": "batchdist_leaveout_1.joblib",
+      "top_features": [
+        {
+          "feature": "PDI702",
+          "importance": 0.08544606707306583
+        },
+        {
+          "feature": "PDI702__mean10",
+          "importance": 0.06718432648598935
+        },
+        {
+          "feature": "T701__diff1",
+          "importance": 0.03936973738990827
+        },
+        {
+          "feature": "H702__mean10",
+          "importance": 0.023467606522789078
+        },
+        {
+          "feature": "H704",
+          "importance": 0.0231993105381807
+        },
+        {
+          "feature": "H701__mean10",
+          "importance": 0.022138741999820123
+        },
+        {
+          "feature": "T701",
+          "importance": 0.02034883908495828
+        },
+        {
+          "feature": "H701",
+          "importance": 0.020272812050599814
+        },
+        {
+          "feature": "T705",
+          "importance": 0.02019186733313962
+        },
+        {
+          "feature": "H702",
+          "importance": 0.020065735745110672
+        },
+        {
+          "feature": "PY23__mean10",
+          "importance": 0.01898031297628553
+        },
+        {
+          "feature": "H704__diff1",
+          "importance": 0.01875092720882563
+        },
+        {
+          "feature": "T701__mean10",
+          "importance": 0.017879786603127043
+        },
+        {
+          "feature": "H706__diff1",
+          "importance": 0.01690315744530912
+        },
+        {
+          "feature": "PY23",
+          "importance": 0.016559248626513867
+        }
+      ]
+    },
+    {
+      "held_out_mixture": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "n_train_experiments": 95,
+      "n_test_experiments": 24,
+      "n_train_rows": 7455,
+      "n_test_rows": 19964,
+      "n_features": 93,
+      "threshold": 0.65323338684012,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 7455,
+        "oof_false_alarm_rate": 0.09979633401221996,
+        "oof_recall": 0.24967061923583664,
+        "oof_precision": 0.6321934945788157,
+        "oof_f1": 0.35796930342384886,
+        "target_false_alarm_rate": 0.1
+      },
+      "extra_trees_classifier": {
+        "n_rows": 19964,
+        "n_anomaly_rows": 5027,
+        "anomaly_prevalence": 0.2518032458425165,
+        "accuracy": 0.8042977359246644,
+        "balanced_accuracy": 0.7030571367717359,
+        "precision": 0.6436634171369934,
+        "recall": 0.4991048338969564,
+        "f1": 0.5622408963585435,
+        "false_alarm_rate": 0.09299056035348463,
+        "specificity": 0.9070094396465154,
+        "confusion_matrix": {
+          "tn": 13548,
+          "fp": 1389,
+          "fn": 2518,
+          "tp": 2509
+        },
+        "roc_auc": 0.811169653743255,
+        "average_precision": 0.6735832523760694
+      },
+      "robust_z_baseline_threshold": 851.0638297872313,
+      "robust_z_baseline": {
+        "n_rows": 19964,
+        "n_anomaly_rows": 5027,
+        "anomaly_prevalence": 0.2518032458425165,
+        "accuracy": 0.7481967541574834,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "specificity": 1.0,
+        "confusion_matrix": {
+          "tn": 14937,
+          "fp": 0,
+          "fn": 5027,
+          "tp": 0
+        },
+        "roc_auc": 0.715532249571934,
+        "average_precision": 0.37229117914477433
+      },
+      "model_artifact": "batchdist_leaveout_2.joblib",
+      "top_features": [
+        {
+          "feature": "PDI702",
+          "importance": 0.051731532011157044
+        },
+        {
+          "feature": "PDI702__mean10",
+          "importance": 0.04255545134069692
+        },
+        {
+          "feature": "T701__diff1",
+          "importance": 0.031819006975231004
+        },
+        {
+          "feature": "T705",
+          "importance": 0.02443313800296345
+        },
+        {
+          "feature": "T706",
+          "importance": 0.02415159819035377
+        },
+        {
+          "feature": "FYI702__mean10",
+          "importance": 0.022897913633622702
+        },
+        {
+          "feature": "FYI702",
+          "importance": 0.020431759005723492
+        },
+        {
+          "feature": "T712__mean10",
+          "importance": 0.019790419120813408
+        },
+        {
+          "feature": "PY23",
+          "importance": 0.019565788043448773
+        },
+        {
+          "feature": "T711",
+          "importance": 0.01931174864900654
+        },
+        {
+          "feature": "PDI701",
+          "importance": 0.019267209230874726
+        },
+        {
+          "feature": "PY23__mean10",
+          "importance": 0.01903326465705179
+        },
+        {
+          "feature": "TV1__mean10",
+          "importance": 0.019018615720889708
+        },
+        {
+          "feature": "T706__mean10",
+          "importance": 0.018984768480095195
+        },
+        {
+          "feature": "H701__mean10",
+          "importance": 0.018942929165623703
+        }
+      ]
+    },
+    {
+      "held_out_mixture": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "n_train_experiments": 28,
+      "n_test_experiments": 91,
+      "n_train_rows": 2238,
+      "n_test_rows": 116243,
+      "n_features": 93,
+      "threshold": 0.5583416928052475,
+      "threshold_selection": {
+        "selection": "max_recall_subject_to_oof_false_alarm_le_10pct",
+        "folds": 2,
+        "oof_rows": 2238,
+        "oof_false_alarm_rate": 0.09857142857142857,
+        "oof_recall": 0.4045346062052506,
+        "oof_precision": 0.710691823899371,
+        "oof_f1": 0.5155893536121673,
+        "target_false_alarm_rate": 0.1
+      },
+      "extra_trees_classifier": {
+        "n_rows": 116243,
+        "n_anomaly_rows": 26700,
+        "anomaly_prevalence": 0.22969125022582004,
+        "accuracy": 0.7187271491616699,
+        "balanced_accuracy": 0.6300007049947045,
+        "precision": 0.40289564034462655,
+        "recall": 0.46588014981273407,
+        "f1": 0.4321047695140167,
+        "false_alarm_rate": 0.2058787398233251,
+        "specificity": 0.794121260176675,
+        "confusion_matrix": {
+          "tn": 71108,
+          "fp": 18435,
+          "fn": 14261,
+          "tp": 12439
+        },
+        "roc_auc": 0.6710771664491452,
+        "average_precision": 0.37051066274293026
+      },
+      "robust_z_baseline_threshold": 146.75772357723574,
+      "robust_z_baseline": {
+        "n_rows": 116243,
+        "n_anomaly_rows": 26700,
+        "anomaly_prevalence": 0.22969125022582004,
+        "accuracy": 0.7272782016981668,
+        "balanced_accuracy": 0.5089345091498944,
+        "precision": 0.26432340746324917,
+        "recall": 0.1050561797752809,
+        "f1": 0.15035377358490565,
+        "false_alarm_rate": 0.08718716147549223,
+        "specificity": 0.9128128385245078,
+        "confusion_matrix": {
+          "tn": 81736,
+          "fp": 7807,
+          "fn": 23895,
+          "tp": 2805
+        },
+        "roc_auc": 0.6771460854431832,
+        "average_precision": 0.3182284551364296
+      },
+      "model_artifact": "batchdist_leaveout_3.joblib",
+      "top_features": [
+        {
+          "feature": "H704",
+          "importance": 0.04470515504424716
+        },
+        {
+          "feature": "PDI702",
+          "importance": 0.04134594720874043
+        },
+        {
+          "feature": "H702__mean10",
+          "importance": 0.03918736247591352
+        },
+        {
+          "feature": "PDI702__mean10",
+          "importance": 0.038736625859429843
+        },
+        {
+          "feature": "H704__mean10",
+          "importance": 0.03572251560099514
+        },
+        {
+          "feature": "H702",
+          "importance": 0.029383914828813834
+        },
+        {
+          "feature": "P701",
+          "importance": 0.021513048580792764
+        },
+        {
+          "feature": "T701__mean10",
+          "importance": 0.02115541823899493
+        },
+        {
+          "feature": "T709",
+          "importance": 0.021154479430745932
+        },
+        {
+          "feature": "FT703__mean10",
+          "importance": 0.020640689880745
+        },
+        {
+          "feature": "PY23__mean10",
+          "importance": 0.020092287166609362
+        },
+        {
+          "feature": "PY23",
+          "importance": 0.02002631694772669
+        },
+        {
+          "feature": "T701__diff1",
+          "importance": 0.019614785832308492
+        },
+        {
+          "feature": "T701",
+          "importance": 0.01920804978450738
+        },
+        {
+          "feature": "H706__mean10",
+          "importance": 0.01891553559977031
+        }
+      ]
+    }
+  ]
+}
