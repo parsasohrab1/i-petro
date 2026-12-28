@@ -1,0 +1,46 @@
+"""Portfolio article audit: coverage, no duplicate proposals, and truthful TRL evidence."""
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+def read(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+class PortfolioCoverageTest(unittest.TestCase):
+    def test_coverage_matches_catalogue_plus_extensions(self):
+        seed = read("platform/products_seed.json")
+        backlog = read("data/product_trl5_backlog.json")
+        rows = read("data/product_article_coverage.json")["products"]
+        required = {p["id"] for p in seed["products"] + backlog["portfolio_extensions"]}
+        self.assertEqual(len(rows), len(required))
+        self.assertEqual({p["id"] for p in rows}, required)
+        self.assertNotIn("i-petro", required)
+        for row in rows:
+            self.assertEqual(row["trl_target"], 5)
+            self.assertFalse(row["trl5_verified_this_audit"])
+            self.assertTrue(row["trl_gate"])
+            if row["article_state"] in ("submitted", "abstract_only"):
+                self.assertTrue(row["record_ids"])
+                self.assertNotIn("proposal", row)
+            if "proposal" in row:
+                self.assertIn(row["article_state"], ("no_verified_record", "related_only"))
+                self.assertFalse(row["proposal"]["auto_submit"])
+                self.assertEqual(row["proposal"]["status"], "proposed_not_submitted")
+                self.assertTrue(row["proposal"]["gate"])
+    def test_measured_benchmarks_remain_unverified_trl5(self):
+        dash = read("data/product_trl5_dashboard.json")["products"]
+        coverage = read("data/product_article_coverage.json")["products"]
+        self.assertEqual(set(dash), {x["id"] for x in coverage})
+        for key in ("hvac", "gas_grid"):
+            self.assertTrue(dash[key]["result"]["metric"])
+            self.assertNotEqual(dash[key]["result"]["trl_claim"], 5)
+            self.assertTrue(dash[key]["result"]["evidence_url"])
+    def test_dashboard_links_to_proposals(self):
+        html = (ROOT / "platform/index.html").read_text(encoding="utf-8")
+        self.assertIn('VIEWS["articles.coverage"]', html)
+        self.assertIn('return portfolioArticlePanel(false)+', html)
+        self.assertIn('"portfolio_article_coverage"', html)
+
+if __name__ == "__main__":
+    unittest.main()

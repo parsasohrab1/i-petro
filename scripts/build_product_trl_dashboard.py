@@ -25,10 +25,13 @@ status_map = {
     "reference": "unverified",
     "integrated": "integrated",
     "downloaded": "downloaded",
+    "1119_of_1119_real_instances_verified_and_evaluated": "integrated",
+    "downloaded_verified_evaluated_locally": "integrated",
+    "feature_table_integrated_raw_signals_not_downloaded": "integrated",
     "failed": "failed",
 }
 fit_map = {"simulation_benchmark": "indirect", "integration_only": "indirect", "benchmark": "indirect"}
-for p in src["products"]:
+for p in src["products"] + src.get("portfolio_extensions", []):
     sources = []
     for d in p.get("datasets", []):
         sources.append({
@@ -67,8 +70,12 @@ for p in src["products"]:
             "trl_claim": 4,
             "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
         }
+    if p.get("benchmark_result"):
+        result = p["benchmark_result"]
     out["products"][p["id"]] = {
-        "name": names.get(p["id"], p["id"]), "need": p.get("gate", ""),
+        "name": names.get(p["id"], p.get("name", p["id"])), "need": p.get("gate", ""),
+        "declared_trl": p.get("declared_trl"),
+        "verified_trl": p.get("verified_trl", "Not independently verified"),
         "blocker": p.get("gate", ""),
         "sources": sources,
         "result": result

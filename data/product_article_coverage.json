@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-28",
+  "scope_note": "۲۳ محصول کاتالوگ نسخه‌شده + چهار بسته توسعه مستقل. خود i-Petro محصول مشمول TRL نیست. وضعیت زنده و محصولات افزوده‌شده محلی، به علت آفلاین بودن میزبان، مستقلاً بررسی نشده‌اند.",
+  "article_registry_updated": "2026-12-28T14:00+00:00",
+  "article_registry_count": 174,
+  "source_note": "رجیستری ۱۷۴ ردیفی، ایمیل‌های هدفمند برای OGIM/NeuroPredict/CAR-T/SteelMind، PR 152 i-Drill. ثبت/سابقه ارسال به معنی پذیرش یا فعال بودن نیست. موارد فاقد پیوند قطعی، پیشنهاد مشروط هستند؛ از ارسال و تکرار خودکار جلوگیری شود.",
+  "products": [
+    {
+      "id": "ogim",
+      "name": "OGIM – پایش هوشمند میادین نفت و گاز",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/OGIM---NISOC",
+      "article_state": "submitted",
+      "record_ids": [
+        "ogpi1-00190010",
+        "ogpi1-00190011"
+      ],
+      "next_action": "ثبت دو مقاله کنفرانسی در ایمیل تأیید شد؛ پذیرش هنوز تأیید نشده است.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "customer_data_required",
+      "prior_evidence": "not independently verified",
+      "trl_gate": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot."
+    },
+    {
+      "id": "fidps",
+      "name": "FIDPS / FCDD – پیشگیری از آسیب سازند",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/FIDPS---Intelligent-Formation-Integrity-damage-prevention-system-",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47917",
+        "s_iai"
+      ],
+      "next_action": "مقاله زون‌بندی موجود؛ نسبت به آسیب سازند، داده برچسب‌دار مستقیم لازم است.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "surrogate_only",
+      "prior_evidence": "4 or lower pending raw formation-damage evidence",
+      "trl_gate": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot."
+    },
+    {
+      "id": "ilift",
+      "name": "IntelliLift – مدیریت هوشمند فرازآوری مصنوعی",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/i-lift---AI-Powered-Artificial-Lift-Management-Dashboard",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47914",
+        "GEOEN47720",
+        "s_pet"
+      ],
+      "next_action": "پیگیری پرونده موجود و اصلاح علمی؛ ارسال تکراری ممنوع.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "full_1119_real_instances_verified_and_three_models_trained_customer_validation_pending",
+      "prior_evidence": "Full public 3W real-cohort research benchmark completed; TRL 4 remains unverified in a customer-relevant environment; no ESP/rod-pump/customer-site validation.",
+      "trl_gate": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met."
+    },
+    {
+      "id": "apexasset",
+      "name": "ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/-ApexAsset-AI",
+      "article_state": "submitted",
+      "record_ids": [
+        "AIIM-D-26-08566",
+        "MSSP26-9853",
+        "s_isie"
+      ],
+      "next_action": "پرونده قبلی و اصلاح علمی موجود؛ بررسی مقصد فعلی و انتقال پیش از ارسال مجدد.",
+      "trl_declared": 3,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "NASA_IMS_XJTU_FEMTO_feature_tables_integrated_33_evaluable_bearings",
+      "prior_evidence": "public bearing benchmark integrated; asset-level TRL5 not verified",
+      "trl_gate": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation."
+    },
+    {
+      "id": "process_twin",
+      "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/inno-Khalij-AryaSasol-MultiGrade-PE-Transition-Optimization-System-",
+      "article_state": "submitted",
+      "record_ids": [
+        "POTE-D-26-01482",
+        "s_ps"
+      ],
+      "next_action": "پیشنهاد انتقال موجود؛ داده mini-plant جانشین آزمون پلی‌اتیلن صنعتی نیست.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "two_real_mini_plant_datasets_downloaded_and_benchmarked",
+      "prior_evidence": "4 pending target-process historian validation",
+      "trl_gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations."
+    },
+    {
+      "id": "cbm_dash",
+      "name": "داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft",
+      "article_state": "no_verified_record",
+      "record_ids": [],
+      "next_action": "مقاله‌های RESS درباره پمپ/باتری مرتبط‌اند ولی پیوند قطعی به این محصول احراز نشد. بررسی عدم هم‌پوشانی پیش از ثبت.",
+      "proposal": {
+        "title": "Cross-Platform Condition Monitoring of Rotating Machinery: A Leakage-Aware Evaluation on Real Industrial Sensor Streams",
+        "question": "آیا مدل تشخیص وضعیت پس از جداسازی دارایی و پلتفرم اندازه‌گیری تعمیم می‌یابد؟",
+        "method": "UTK-ASL + داده مستقل CWRU/Paderborn؛ asset-wise holdout، baseline، Macro-F1، false alarms، عدم قطعیت.",
+        "gate": "دریافت و هم‌ترازی داده مستقل، ارزیابی بین دارایی، بررسی نوآوری و عدم هم‌پوشانی با مقالات RESS.",
+        "status": "proposed_not_submitted",
+        "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
+        "auto_submit": false
+      },
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "real benchmark downloaded and modelled; customer-site TRL5 not verified",
+      "trl_gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance."
+    },
+    {
+      "id": "gas_turbine",
+      "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/digital-twine-gas-turbine",
+      "article_state": "submitted",
+      "record_ids": [
+        "JFUE-D-26-16563",
+        "ENB-D-26-10855",
+        "s_mimar"
+      ],
+      "next_action": "مقاله آلایندگی/پایش موجود؛ رفع ضعف تعمیم NOx و تعیین وضعیت دقیق مقصد.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "two real datasets downloaded and baselines run; customer-site TRL5 not verified",
+      "trl_gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL."
+    },
+    {
+      "id": "terminals",
+      "name": "مدیریت هوشمند ترمینال‌ها و مخازن",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "article_state": "submitted",
+      "record_ids": [
+        "EGYR-D-26-05441",
+        "JPSE-D-26-00829"
+      ],
+      "next_action": "اصلاح همان پرونده؛ داده عملیاتی واقعی مخزن لازم است.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "external_context_only",
+      "prior_evidence": "declared TRL5 requires evidence audit",
+      "trl_gate": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off."
+    },
+    {
+      "id": "iems",
+      "name": "iEMS – مدیریت انرژی، کربن و پایداری",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
+      "article_state": "submitted",
+      "record_ids": [
+        "JCLEPRO-D-26-42982",
+        "applied_energy_elsevier"
+      ],
+      "next_action": "مقاله انرژی/کربن قبلاً ثبت/رد شده؛ پیگیری بسته ارتقایافته با داده صنعتی.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "real CCPP benchmark downloaded and modelled; customer-site energy verification not established",
+      "trl_gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings."
+    },
+    {
+      "id": "hvac",
+      "name": "بهینه‌سازی مصرف انرژی HVAC",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/inno-HVAC-efficiency-10-",
+      "article_state": "submitted",
+      "record_ids": [
+        "ENB-D-26-10852",
+        "CONENGPRAC-D-26-04646",
+        "BAE-D-26-11187"
+      ],
+      "next_action": "مقاله موجود؛ JBE برای همین مقاله ممنوع است. نتیجه benchmark تازه پیش از انتخاب مجله بررسی شود.",
+      "trl_declared": 3,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "new_derived_real_meter_benchmark",
+      "prior_evidence": "3 pending building data integration",
+      "trl_gate": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
+      "new_evidence": "1 فایل روزانه مشتق‌شده از کنتور واقعی، 4 مدل آموزش‌یافته، آزمون زمانی Nov–Dec 2025",
+      "evidence_url": "https://github.com/parsasohrab1/inno-HVAC-efficiency-10-/tree/1590ce19c8e3b406bcbb77c3d1bf1c4c53930b0d/research/portfolio_hvac"
+    },
+    {
+      "id": "nuclear",
+      "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/Digital-twin---nuc---reac",
+      "article_state": "submitted",
+      "record_ids": [
+        "ANUCENE-D-26-02277",
+        "ADVEI-D-26-14006",
+        "s_front_nuc"
+      ],
+      "next_action": "پرونده PWR موجود؛ داده شبیه‌سازی را عملیاتی واقعی معرفی نکنید.",
+      "trl_declared": 3,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "no_open_operational_dataset_confirmed",
+      "prior_evidence": "3; simulator/operational data access required",
+      "trl_gate": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control."
+    },
+    {
+      "id": "neuropredict",
+      "name": "NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai",
+      "article_state": "submitted",
+      "record_ids": [
+        "NEURI-D-26-00422",
+        "p_gs"
+      ],
+      "next_action": "رد مقاله Neuroscience Informatics در ایمیل تأیید شد؛ بازخوانی نظر داور و رفع نقص قبل از انتخاب مقصد.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "public_and_controlled_cohorts",
+      "prior_evidence": "declared TRL5 not independently verified; clinical validation pending",
+      "trl_gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner."
+    },
+    {
+      "id": "inescape",
+      "name": "پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/Intelligent-software-for-diagnosing-and-treating-esophageal-cancer",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47919"
+      ],
+      "next_action": "رجیستری مقاله INEsCape موجود؛ مدل‌ها و اعتبارسنجی cohort مستقل لازم است.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "public_research_data",
+      "prior_evidence": "declared TRL5 not independently verified; clinical evidence audit pending",
+      "trl_gate": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation."
+    },
+    {
+      "id": "diagkits",
+      "name": "تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA)",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/barekat-Diagnostic-Kits",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47921",
+        "p_ioch"
+      ],
+      "next_action": "رجیستری qPCR موجود؛ شواهد خام lot و QC برای ادعای بالینی لازم است.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "assay_data_required",
+      "prior_evidence": "declared TRL5 not independently verified; kit/lot-specific validation required",
+      "trl_gate": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation."
+    },
+    {
+      "id": "healthdata",
+      "name": "تحلیل کلان‌داده‌ی سلامت",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/BAREKAT-Big-Data-Analytics-in-Health",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47915",
+        "p_healthinfo"
+      ],
+      "next_action": "مقاله سلامت موجود؛ تطبیق کاربری/ژورنال و داده مجاز واقعی.",
+      "trl_declared": 5,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "controlled_access_required",
+      "prior_evidence": "declared TRL5 on synthetic data is not evidence of real clinical integration",
+      "trl_gate": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance."
+    },
+    {
+      "id": "pgx",
+      "name": "پلتفرم ژنومیک و فارماکوژنومیک",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/barekat-Genomics",
+      "article_state": "submitted",
+      "record_ids": [
+        "USER-REG-BAREKAT-GENOMICS-2026-12-12",
+        "CR-METHODS-D-26-00833"
+      ],
+      "next_action": "ثبت در رجیستری؛ پیگیری پرونده و عدم ارسال موازی.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "reference_genomics_available",
+      "prior_evidence": "4 pending real genotype-to-outcome validation",
+      "trl_gate": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility."
+    },
+    {
+      "id": "ipind",
+      "name": "IPIND – طراحی هوشمند نانوحامل دارو",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/N---Barekat---IPIND---Intelligent-Platform-for-Integrated-Nanocarrier-Design",
+      "article_state": "submitted",
+      "record_ids": [
+        "ADVEI-D-26-14005",
+        "JMADE-D-26-08860",
+        "s_icmhi"
+      ],
+      "next_action": "مقاله IPIND موجود؛ تعمیم بین scaffold و اعتبارسنجی آزمایشگاهی لازم.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
+      "trl_gate": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier."
+    },
+    {
+      "id": "lnp",
+      "name": "طراحی ناقل ژن (LNP)",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/barekat-gen-therapy",
+      "article_state": "submitted",
+      "record_ids": [
+        "GEOEN47922",
+        "COREL-D-26-07813"
+      ],
+      "next_action": "مقاله LNP موجود؛ تفکیک طرح و داده از IPIND و اعتبارسنجی مستقل.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
+      "trl_gate": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches."
+    },
+    {
+      "id": "cart",
+      "name": "طراحی CAR-T و پیش‌بینی ایمنی",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/barekat-Advanced-Cell-Therapy-Products",
+      "article_state": "abstract_only",
+      "record_ids": [
+        "ISCT 2027: 4620070",
+        "p_isct"
+      ],
+      "next_action": "ثبت چکیده ISCT در ایمیل تأیید شد؛ تأیید PDF SoftwareX وجود دارد ولی ارسال کامل قطعی نیست. همان مقاله را تکمیل و وضعیت را کنترل کنید؛ پیشنهاد جدید تکراری ایجاد نشود.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "public_research_cohorts_identified",
+      "prior_evidence": "4 pending independent CAR-T cohort and lab validation",
+      "trl_gate": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice."
+    },
+    {
+      "id": "hqca",
+      "name": "HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/HQCA-Hybrid-Quantum-Classical-Drug-Discovery",
+      "article_state": "submitted",
+      "record_ids": [
+        "CIBM-D-26-07889",
+        "JMGM-D-26-03651",
+        "s_iqim"
+      ],
+      "next_action": "پرونده قبلی موجود؛ اصلاح بر اساس ارزیابی واقعی bioactivity و کنترل مقصد.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "real_data_existing",
+      "prior_evidence": "real assay benchmark integrated; prospective drug-discovery validation pending",
+      "trl_gate": "Prospective or independent assay validation; quantum simulator output is not experimental validation."
+    },
+    {
+      "id": "gas_grid",
+      "name": "بهینه‌سازی عرضه و تقاضای گاز",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/Gas-supply-and-demand-optimization-software-system",
+      "article_state": "submitted",
+      "record_ids": [
+        "APEN-D-26-31176",
+        "JGSE-D-26-02603"
+      ],
+      "next_action": "مقاله موجود؛ وضعیت اخیر رجیستری و تصمیم قبلی ممکن است متعارض باشد؛ تا تطبیق پورتال ارسال جدید نکنید.",
+      "trl_declared": 3,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "new_hash_verified_real_flow_benchmark",
+      "prior_evidence": "3 pending operator SCADA and network validation",
+      "trl_gate": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
+      "new_evidence": "12 فایل ENTSOG، 4,144,376 بایت، 6 مدل آموزش‌یافته، 2025 holdout",
+      "evidence_url": "https://github.com/parsasohrab1/Gas-supply-and-demand-optimization-software-system/tree/525d9ddf5c2d820fcbf69fa8e1c7f35a04d24db4/research/portfolio_gas_grid"
+    },
+    {
+      "id": "dss",
+      "name": "سامانه‌های پشتیبان تصمیم و تحول دیجیتال",
+      "scope": "catalogue",
+      "repo": "https://github.com/parsasohrab1/khalij-Digital-Transformation-and-Value-Chain-Integration-System",
+      "article_state": "no_verified_record",
+      "record_ids": [],
+      "next_action": "رکورد قطعی مستقل یافت نشد. حوزه تصمیم و مشتری را قبل از انتخاب دیتاست تثبیت کنید.",
+      "proposal": {
+        "title": "Uncertainty-Aware Decision Support for Industrial Operations: A Reproducible Evaluation of Ranking Stability and Operational Constraints",
+        "question": "پایداری رتبه تصمیم در مواجهه با تغییر داده و قیود واقعی چقدر است؟",
+        "method": "یک use-case عملیاتی، داده دارای مجوز، replay زمان‌دار، مقایسه rule-based و optimization baseline، regret و نقض قیود.",
+        "gate": "تعریف هدف/قیود و دریافت داده واقعی عملیات؛ آزمون مستقل و کارشناس حوزه.",
+        "status": "proposed_not_submitted",
+        "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
+        "auto_submit": false
+      },
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "use_case_specific",
+      "prior_evidence": "4; application-specific field validation required",
+      "trl_gate": "Choose one operational use case, collect decision/outcome labels and validate with domain owner."
+    },
+    {
+      "id": "cellnova_adaptive",
+      "name": "CellNova Adaptive – کالیبراسیون تطبیقی پاسخ دارویی تومور",
+      "scope": "catalogue",
+      "repo": "",
+      "article_state": "no_verified_record",
+      "record_ids": [],
+      "next_action": "اسکافلد محصول هنوز کامل نیست؛ هیچ نتیجه بالینی یا مقاله ثبت‌شده قطعی احراز نشد.",
+      "proposal": {
+        "title": "Adaptive Calibration of Drug-Response Predictions under Cell-Line and Dataset Shift: A Real-Data Benchmark",
+        "question": "کالیبراسیون مدل در مواجهه با رده سلولی و مطالعه جدید چقدر پایدار است؟",
+        "method": "DepMap/PRISM/GDSC پس از کنترل مجوز و هم‌پوشانی، split بر اساس study و cell line؛ baseline، calibration، RMSE و coverage.",
+        "gate": "پیاده‌سازی اول، دریافت داده مجاز و تعریف outcome؛ اعتبارسنجی مستقل. ادعای درمان یا پاسخ بالینی ممنوع بدون شواهد.",
+        "status": "proposed_not_submitted",
+        "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
+        "auto_submit": false
+      },
+      "trl_declared": 2,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "public_drug_response_and_single_cell_data_to_acquire",
+      "prior_evidence": "2; concept and architecture only",
+      "trl_gate": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner."
+    },
+    {
+      "id": "petro_energy",
+      "name": "PetroEnergy",
+      "scope": "extension",
+      "repo": "",
+      "article_state": "related_only",
+      "record_ids": [
+        "JCLEPRO-D-26-42982"
+      ],
+      "next_action": "مقاله نزدیک iEMS وجود دارد؛ انتساب مستقل به PetroEnergy احراز نشده. ابتدا مرزبندی با همان پرونده.",
+      "proposal": {
+        "title": "Meter-Level Energy Balance Reconciliation and Forecast Error under Process-Regime Shift: An Industrial Validation Protocol",
+        "question": "آیا تراز و پیش‌بینی انرژی در تغییر رژیم عملیاتی پایدار است؟",
+        "method": "داده واقعی کنتور/خوراک/بخار؛ سنجش تراز، baseline و validation زمانی مستقل.",
+        "gate": "فقط در صورت تمایز داده/سؤال از iEMS؛ دریافت داده واحد واقعی، تعیین scope و عدم ارسال تکراری.",
+        "status": "proposed_not_submitted",
+        "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
+        "auto_submit": false
+      },
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "downloaded_and_modelled",
+      "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
+      "trl_gate": "Actual furnace fuel, flue gas, steam and production meters from one unit."
+    },
+    {
+      "id": "petromind360",
+      "name": "PetroMind 360",
+      "scope": "extension",
+      "repo": "",
+      "article_state": "no_verified_record",
+      "record_ids": [],
+      "next_action": "پرونده ماژول‌های مشابه وجود دارد ولی ثبت مستقل برای محصول ۹ ماژوله احراز نشد.",
+      "proposal": {
+        "title": "Evidence-Gated Industrial Digital Twin Integration: Module-Level Validation and Fault-Aware Operational Replay",
+        "question": "چه مقدار ارزش و قابلیت اعتماد از ترکیب ماژول‌های واقعی حاصل می‌شود؟",
+        "method": "ماژول مشخص و داده واقعی مستقل؛ baseline standalone، replay، کیفیت اتصال، false alarms و زمان پاسخ.",
+        "gate": "اعتبارسنجی مستقل هر ماژول، داده صنعتی واقعی و جلوگیری از ادعای بلوغ کل سامانه بر اساس یک ماژول.",
+        "status": "proposed_not_submitted",
+        "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
+        "auto_submit": false
+      },
+      "trl_declared": "MVP / module-dependent",
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "module_specific",
+      "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
+      "trl_gate": "Separate evidence per module; do not assign one overall TRL5 from a single module."
+    },
+    {
+      "id": "steelmind_ai",
+      "name": "SteelMind AI",
+      "scope": "extension",
+      "repo": "",
+      "article_state": "submitted",
+      "record_ids": [
+        "APEN-D-26-33173"
+      ],
+      "next_action": "ثبت و تصمیم رد Applied Energy در ایمیل بررسی شد. مقاله کربن/انرژی فولاد موجود؛ انتساب مستقیم به ریپو محصول باید تکمیل شود.",
+      "trl_declared": 4,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "real_steel_plant_data_required",
+      "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
+      "trl_gate": "Real mill historian, vibration, maintenance and production-quality data."
+    },
+    {
+      "id": "i_drill",
+      "name": "i-Drill",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/i-drill",
+      "article_state": "submitted",
+      "record_ids": [
+        "EGY-D-26-31148",
+        "i-drill PR #152"
+      ],
+      "next_action": "ارجاع به رد Energy و PR باز اعتبارسنجی USROP/FORGE وجود دارد؛ پیشنهاد Geoenergy در PR با فهرست قرمز فعلی ناسازگار است؛ ارسال نشود.",
+      "trl_declared": "module-dependent",
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "well_data_required",
+      "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
+      "trl_gate": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation."
+    }
+  ]
+}

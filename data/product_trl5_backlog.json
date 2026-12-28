@@ -6,7 +6,9 @@
     "portfolio_count": 23,
     "policy": "Declared TRL values are not upgraded by this plan. A TRL-5 claim requires a relevant-environment validation report, traceable real data, baseline comparison, reproducible model version, and documented limitations. Public benchmark data alone do not prove customer-site TRL 5.",
     "data_root": "research-data/ (local-only; excluded from Git)",
-    "evidence_root": "research/<product_module>/"
+    "evidence_root": "research/<product_module>/",
+    "portfolio_extension_count": 4,
+    "audit_date": "2026-12-28"
   },
   "products": [
     {
@@ -78,7 +80,7 @@
       "data_status": "full_1119_real_instances_verified_and_three_models_trained_customer_validation_pending",
       "datasets": [
         {
-          "name": "Petrobras 3W Dataset 2.0.0 \u2014 full verified real-instance cohort",
+          "name": "Petrobras 3W Dataset 2.0.0 — full verified real-instance cohort",
           "url": "https://github.com/petrobras/3W",
           "fit": "direct",
           "real": true,
@@ -320,7 +322,7 @@
                   "importance": 0.05439907220940397
                 },
                 {
-                  "feature": "\u00b1\u0394PDI702",
+                  "feature": "±ΔPDI702",
                   "importance": 0.04490477269425174
                 },
                 {
@@ -328,11 +330,11 @@
                   "importance": 0.04247204475026669
                 },
                 {
-                  "feature": "\u00b1\u0394PDI702__mean10",
+                  "feature": "±ΔPDI702__mean10",
                   "importance": 0.038278442841328135
                 },
                 {
-                  "feature": "\u00b1\u0394T701__diff1",
+                  "feature": "±ΔT701__diff1",
                   "importance": 0.022369325789572816
                 },
                 {
@@ -364,11 +366,11 @@
                   "importance": 0.012310604149891437
                 },
                 {
-                  "feature": "\u00b1\u0394T701__mean10",
+                  "feature": "±ΔT701__mean10",
                   "importance": 0.012163900924569242
                 },
                 {
-                  "feature": "\u00b1\u0394T712__mean10",
+                  "feature": "±ΔT712__mean10",
                   "importance": 0.01208355403251306
                 },
                 {
@@ -429,11 +431,11 @@
                   "importance": 0.029775113760487363
                 },
                 {
-                  "feature": "\u00b1\u0394PDI702__mean10",
+                  "feature": "±ΔPDI702__mean10",
                   "importance": 0.024008874454634444
                 },
                 {
-                  "feature": "\u00b1\u0394PDI702",
+                  "feature": "±ΔPDI702",
                   "importance": 0.022315336838414426
                 },
                 {
@@ -441,11 +443,11 @@
                   "importance": 0.018321925164954723
                 },
                 {
-                  "feature": "\u00b1\u0394T705__mean10",
+                  "feature": "±ΔT705__mean10",
                   "importance": 0.018158814463208158
                 },
                 {
-                  "feature": "\u00b1\u0394T701__diff1",
+                  "feature": "±ΔT701__diff1",
                   "importance": 0.015436050674231684
                 },
                 {
@@ -461,19 +463,19 @@
                   "importance": 0.013686759719716779
                 },
                 {
-                  "feature": "\u00b1\u0394FYI702",
+                  "feature": "±ΔFYI702",
                   "importance": 0.013071431713088638
                 },
                 {
-                  "feature": "\u00b1\u0394T709__mean10",
+                  "feature": "±ΔT709__mean10",
                   "importance": 0.01283558266417971
                 },
                 {
-                  "feature": "\u00b1\u0394T706",
+                  "feature": "±ΔT706",
                   "importance": 0.012763101555469752
                 },
                 {
-                  "feature": "\u00b1\u0394T705",
+                  "feature": "±ΔT705",
                   "importance": 0.01276226906182336
                 },
                 {
@@ -526,11 +528,11 @@
               },
               "top_features": [
                 {
-                  "feature": "\u00b1\u0394PDI702__mean10",
+                  "feature": "±ΔPDI702__mean10",
                   "importance": 0.035447154863088505
                 },
                 {
-                  "feature": "\u00b1\u0394PDI702",
+                  "feature": "±ΔPDI702",
                   "importance": 0.03290376488068839
                 },
                 {
@@ -574,7 +576,7 @@
                   "importance": 0.01611524195266891
                 },
                 {
-                  "feature": "\u00b1\u0394T701__diff1",
+                  "feature": "±ΔT701__diff1",
                   "importance": 0.015441039903512028
                 },
                 {
@@ -591,9 +593,9 @@
           "feature_importance_consensus": {
             "repeated_high_importance_features": [
               "PDI702",
-              "\u00b1\u0394PDI702",
+              "±ΔPDI702",
               "PDI702__mean10",
-              "\u00b1\u0394PDI702__mean10",
+              "±ΔPDI702__mean10",
               "T701",
               "H701"
             ],
@@ -753,10 +755,19 @@
     {
       "id": "hvac",
       "declared_trl": 3,
-      "verified_trl": "3 pending building data integration",
+      "verified_trl": "Derived meter data benchmark only; declared TRL3 unchanged; raw re-aggregation and relevant-environment validation pending.",
       "priority": "P2",
-      "data_status": "public_dataset_to_download",
+      "data_status": "real_derived_meter_daily_data_retrieved_and_models_trained_2026_12_28",
       "datasets": [
+        {
+          "name": "Fornes measured HVAC meters – derived daily kWh",
+          "url": "https://github.com/parsasohrab1/articles-products-dev/tree/main/hvac-opening-hours",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "license": "Source: CC BY 4.0 Zenodo records; no data republished",
+          "note": "Archived daily derived series recovered; SHA-256 bc2901b4195277e7d134ee881ddc087c4f70302b71920cf70732b830c80c5365. Four models fitted; raw meter files not re-downloaded on this run."
+        },
         {
           "name": "Building Data Genome Project 2",
           "url": "https://github.com/buds-lab/building-data-genome-project-2",
@@ -784,7 +795,14 @@
         "occupancy-aware control",
         "safe MPC"
       ],
-      "gate": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints."
+      "gate": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "فایل daily_kwh.csv مشتق از کنتور واقعی Zenodo 23099351/23099489 بازیابی و هش ثبت شد. چهار مدل Ridge/HGB برای دو ساختمان؛ آزمون زمانی Nov–Dec 2025 به ترتیب 17/61 روز. انتخاب validation: lag1؛ MAE نهایی 3.949/2.784 kWh؛ Ridge 3.140/2.191 kWh (مقایسه پس از آزمون، نه انتخاب). داده خام متر در این اجرا مجدداً دریافت نشد.",
+        "trl_claim": 3,
+        "why_not": "داده مشتق‌شده دو ساختمان و روزهای آزمون محدود؛ بازتولید از داده خام، آزمون مستقل ساختمان، BMS، آسایش و اندازه‌گیری صرفه‌جویی واقعی لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-HVAC-efficiency-10-/tree/1590ce19c8e3b406bcbb77c3d1bf1c4c53930b0d/research/portfolio_hvac"
+      }
     },
     {
       "id": "nuclear",
@@ -1156,17 +1174,17 @@
     {
       "id": "gas_grid",
       "declared_trl": 3,
-      "verified_trl": "3 pending operator SCADA and network validation",
+      "verified_trl": "Offline benchmark completed; declared TRL3 unchanged; no independently verified relevant-environment TRL5.",
       "priority": "P2",
-      "data_status": "open_network_data_identified",
+      "data_status": "real_entsog_raw_hash_verified_and_models_trained_2026_12_28",
       "datasets": [
         {
           "name": "ENTSOG Transparency Platform",
           "url": "https://transparency.entsog.eu/",
           "fit": "direct",
           "real": true,
-          "status": "to_download",
-          "note": "Real European gas transmission nominations, flows and capacity; terms/API conditions apply."
+          "status": "integrated",
+          "note": "12 archived original ENTSOG daily physical-flow JSON files (3 zones, 2022–2025) retrieved from authorized article archive; SHA-256 and size matched all source-manifest entries; 6 models saved in isolated workspace research-data/portfolio-gas-grid/model_outputs. Operator environment and redistribution terms remain pending."
         },
         {
           "name": "EIA Natural Gas Data",
@@ -1187,7 +1205,14 @@
         "network-constrained optimisation",
         "scenario and stress testing"
       ],
-      "gate": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation."
+      "gate": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "12 فایل خام ENTSOG، 4,144,376 بایت، SHA-256 همه مطابق manifest؛ 6 مدل Ridge/HGB برای NL_L، BE_H و IT. مدل Ridge با validation انتخاب شد؛ آزمون 2025: MAE به ترتیب 52.570، 30.732 و 67.234 GWh/day در برابر lag2: 56.343، 32.328 و 96.935؛ پوشش حاشیه تجربی 95% به ترتیب 96.99%، 92.22% و 93.70%. ورودی جریان تا d-2، بدون دمای آینده.",
+        "trl_claim": 3,
+        "why_not": "پیش‌بینی آفلاین جریان تجمیعی؛ بایگانی نسخه نهایی جریان، زمان واقعی انتشار را بازنمایی نمی‌کند. SCADA، توپولوژی، فشار/linepack و آزمون محیط مرتبط نیاز است.",
+        "evidence_url": "https://github.com/parsasohrab1/Gas-supply-and-demand-optimization-software-system/tree/525d9ddf5c2d820fcbf69fa8e1c7f35a04d24db4/research/portfolio_gas_grid"
+      }
     },
     {
       "id": "dss",
