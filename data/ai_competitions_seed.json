@@ -1,7 +1,7 @@
 {
   "_meta": {
     "title_fa": "مسابقات و هکاتون‌های هوش مصنوعی جهان",
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-28",
     "description": "Curated global AI competitions and hackathons. Open calls are prioritized; dates, prizes and eligibility are not guaranteed until confirmed on the organizer's own rules.",
     "status_policy": "open = accepting submissions/registration according to current listing; upcoming = event date known but registration/deadline not confirmed; rolling = no fixed deadline; verify = unclear; closed = historical."
   },
@@ -502,6 +502,108 @@
       "source_url": "https://aifirstsummits.com/hackathons",
       "source_name": "AI First Summits (organizer-linked calendar)",
       "date_note": "Date listed 7 Sep 2027; verify organizer's next-edition details."
+    },
+    {
+      "id": "agenthon-2027",
+      "name": "Agenthon",
+      "organizer": "Agenthon",
+      "country": "Iran / Online",
+      "city": "Online",
+      "format": "online",
+      "kind": "AI Agent Hackathon",
+      "topics": [
+        "AI agents",
+        "Software",
+        "Automation"
+      ],
+      "deadline": "",
+      "event_start": "",
+      "event_end": "",
+      "status": "verify",
+      "prize": "Confirm current organizer rules",
+      "eligibility": "Bootcamp آزاد و رایگان؛ ثبت‌نام هکاتون جداگانه، تیم و مهلت قطعی را مجدداً بررسی کنید.",
+      "fit": "کاربرد عامل‌های هوشمند، تحلیل داده و اتوماسیون سازمانی؛ فقط مسیرهای مدنی.",
+      "fit_score": 3,
+      "official_url": "https://agenthon.ir",
+      "source_url": "https://t.me/s/agenthon",
+      "source_name": "Agenthon official channel",
+      "date_note": "تاریخ‌های قبلی لغو؛ تاریخ ۲۳ بهمن قطعی نیست. هشت جلسه ضبط‌شده رایگان؛ Plus اختیاری."
+    },
+    {
+      "id": "techolympics-2027",
+      "name": "TechOlympics 2027 (4th edition)",
+      "organizer": "TechOlympics",
+      "country": "Iran",
+      "city": "Iran",
+      "format": "unknown",
+      "kind": "Technology Olympics",
+      "topics": [
+        "AI",
+        "Programming",
+        "IoT"
+      ],
+      "deadline": "",
+      "event_start": "2027-11-02",
+      "event_end": "2027-11-05",
+      "status": "upcoming",
+      "prize": "TBA",
+      "eligibility": "پیش‌ثبت‌نام باز؛ مهلت و صلاحیت نهایی رشته‌ها در قوانین دوره چهارم بررسی شود.",
+      "fit": "هوش مصنوعی صنعتی، برنامه‌نویسی و اینترنت اشیاء مدنی.",
+      "fit_score": 3,
+      "official_url": "https://panel.olympics.tech/f/id/1013",
+      "source_url": "https://olympics.tech",
+      "source_name": "TechOlympics official website",
+      "date_note": "۱۱ تا ۱۴ آبان ۱۴۰۶؛ تاریخ پیش‌ثبت‌نام با مهلت نهایی مسابقه یکسان نیست."
+    },
+    {
+      "id": "iran-fira-open-2027",
+      "name": "Iran FIRA Open 2027",
+      "organizer": "FIRA / AVIS Engine",
+      "country": "Iran / International",
+      "city": "Iran",
+      "format": "in-person",
+      "kind": "Innovation / GenAI Competition",
+      "topics": [
+        "Innovation & Business Pro",
+        "GenAI marketing Pro"
+      ],
+      "deadline": "2027-01-10",
+      "event_start": "",
+      "event_end": "",
+      "status": "open",
+      "prize": "Verify organizer rules",
+      "eligibility": "موعد مدارک اولیه ۱۰ ژانویه، shortlist ۱۸ ژانویه؛ مشخصات و مدارک تیم، تأیید و هزینه بررسی شود.",
+      "fit": "فقط لیگ Innovation & Business Pro و GenAI marketing Pro؛ نوآوری تجاری و کاربرد مدنی.",
+      "fit_score": 3,
+      "official_url": "https://events.avisengine.com/events/iran-fira-open-2027-competition",
+      "source_url": "https://events.avisengine.com/events/iran-fira-open-2027-competition",
+      "source_name": "FIRA official registration",
+      "date_note": "موعد مدارک اولیه ۱۰ ژانویه، shortlist ۱۸ ژانویه. تاریخ برگزاری در منابع رسمی متعارض (۱۳–۱۶ یا ۱۶–۲۰ آوریل)؛ زمان نهایی استعلام شود."
+    },
+    {
+      "id": "iranopen-itai-2027",
+      "name": "IranOpen RoboCup 2027 — ITAI (adult)",
+      "organizer": "IranOpen RoboCup",
+      "country": "Iran / International",
+      "city": "Tehran Mosalla",
+      "format": "in-person",
+      "kind": "Civilian AI competition",
+      "topics": [
+        "Artificial Intelligence",
+        "ITAI"
+      ],
+      "deadline": "2027-02-04",
+      "event_start": "",
+      "event_end": "",
+      "status": "open",
+      "prize": "Confirm organizer rules",
+      "eligibility": "مسیر ITAI بزرگسال؛ گزارش فنی تا ۱۵ بهمن ۱۴۰۵ (۴ فوریه)، بررسی تا ۲۳ بهمن، پرداخت تا ۳۰ بهمن. مقررات فنی دوره جدید و هزینه اختصاصی ITAI تأیید شود.",
+      "fit": "فقط کاربردهای مدنی هوش مصنوعی؛ ابتدا شرایط دقیق لیگ و تیم بررسی شود.",
+      "fit_score": 3,
+      "official_url": "https://iranopenrobocup.ir/leagues/artificial-intelligence",
+      "source_url": "https://iranopenrobocup.ir/Schedule-fa",
+      "source_name": "IranOpen RoboCup official schedule",
+      "date_note": "۱۸–۲۰ فروردین ۱۴۰۶ در مصلای تهران؛ هزینه عمومی تیم بزرگسال ۶۰/۸۴ میلیون ریال و عضو ۴۰/۵۶ میلیون ریال، هزینه اختصاصی ITAI هنوز تأیید نشده."
     }
   ]
 }

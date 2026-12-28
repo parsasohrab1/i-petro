@@ -45,6 +45,10 @@ def build():
     return {
         "tenders": tenders,
         "events": _load("data/events.json", "events", {}),
+        "ai_competitions": _load("data/ai_competitions_seed.json", "competitions", []),
+        "competition_statuses": _load("data/ai_competitions_seed.json", "statuses", {}),
+        "opportunity_tasks": [t for t in (_load("tasks_seed.json", "tasks", []) or [])
+                              if t.get("opportunity_batch") == "20261228"],
         "investors": investors,
         "leads": _load("data/leads.json", "leads", {}),
         "partners": _load("data/partners.json", "companies", {}),

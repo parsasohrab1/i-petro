@@ -2113,6 +2113,79 @@
    "visible": true,
    "status": "applied",
    "status0": "applied"
+  },
+  "galway-hardiman-2027": {
+   "id": "galway-hardiman-2027",
+   "name": "Hardiman PhD Scholarships 2027",
+   "country": "ایرلند",
+   "region": "europe",
+   "uni": "University of Galway",
+   "city": "گالوی",
+   "levels": [
+    "phd"
+   ],
+   "field": "پژوهش دکتری؛ انتخاب پروژه و استاد مرتبط",
+   "support": "رقابتی؛ میزان حمایت و شرایط بین‌المللی مطابق فراخوان رسمی بررسی شود",
+   "deadline": "2027-01-08",
+   "deadline_note": "اعلام علاقه EOI تا ۸ ژانویه ساعت ۱۷؛ فرم‌ها به استاد تا ۲ فوریه ساعت ۱۷؛ ثبت استاد در CRIS تا ۵ فوریه ساعت ۱۷ (ایرلند). تمام‌وقت، نداشتن PhD قبلی یا ثبت‌شده، دو معرف مستقیم؛ درخواست بورسیه رایگان ولی هزینه درخواست دوره جدا. احراز استاد، مدارک و زبان پیش از اقدام.",
+   "url": "https://www.universityofgalway.ie/hardiman-scholarships/",
+   "source": "https://www.universityofgalway.ie/hardiman-scholarships/",
+   "ai_relevant": true,
+   "origin": "seed",
+   "visible": true,
+   "status0": "todo",
+   "eligibility_pending": true,
+   "ielts": null,
+   "status": "todo"
+  },
+  "glasgow-mvls-epsrc-2027": {
+   "id": "glasgow-mvls-epsrc-2027",
+   "name": "MVLS/EPSRC Doctoral Training 2027",
+   "country": "بریتانیا",
+   "region": "uk",
+   "uni": "University of Glasgow",
+   "city": "گلاسگو",
+   "levels": [
+    "phd"
+   ],
+   "field": "پروژه‌های دکتری علوم پزشکی، مهندسی و حوزه‌های محاسباتی",
+   "support": "حمایت رقابتی مطابق پروژه و شرایط متقاضی؛ پوشش بین‌المللی احراز شود",
+   "deadline": "2027-01-08",
+   "deadline_note": "۸ ژانویه ۲۳:۴۵ بریتانیا؛ مدرک first/2:1 در علوم و فناوری مرتبط، فرم recruitment، گذرنامه، معرف؛ مدرک زبان بعداً قابل ارائه است. هزینه ویزا و NHS متقاضی بین‌المللی حدود ۵–۶ هزار پوند. پروژه، استاد و شرایط حمایت نیازمند احراز.",
+   "url": "https://www.gla.ac.uk/postgraduate/doctoraltraining/mvls-epsrc/howtoapply/",
+   "source": "https://www.gla.ac.uk/postgraduate/doctoraltraining/mvls-epsrc/howtoapply/",
+   "ai_relevant": true,
+   "origin": "seed",
+   "visible": true,
+   "status0": "todo",
+   "eligibility_pending": true,
+   "ielts": null,
+   "status": "todo"
+  },
+  "dalhousie-bader-2027-verify": {
+   "id": "dalhousie-bader-2027-verify",
+   "name": "Bader Scholarship — cycle verification pending",
+   "country": "کانادا",
+   "region": "other",
+   "uni": "Dalhousie University",
+   "city": "هلیفکس",
+   "levels": [
+    "master",
+    "phd"
+   ],
+   "field": "پژوهش تحصیلات تکمیلی؛ برنامه واجد شرایط باید بررسی شود",
+   "support": "شرایط و میزان حمایت دوره جاری تأیید نشده",
+   "deadline": "",
+   "deadline_note": "مهلت دوره جدید تأیید نشده؛ پورتال قدیمی ۲۰۲۵/۲۶. باید برای برنامه تحصیلات تکمیلی درخواست داده شده باشد؛ معدل دو سال اخیر بیشتر از ۳٫۷ از ۴٫۳. همه معیارهای دوره جاری احراز شود.",
+   "url": "https://www.dal.ca/faculty/gradstudies/finance-your-studies/scholarships-bursaries/bader-scholarship.html",
+   "source": "https://www.dal.ca/faculty/gradstudies/finance-your-studies/scholarships-bursaries/bader-scholarship.html",
+   "ai_relevant": true,
+   "origin": "seed",
+   "visible": true,
+   "status0": "todo",
+   "eligibility_pending": true,
+   "ielts": null,
+   "status": "todo"
   }
  },
  "updated": "2026-12-09"
