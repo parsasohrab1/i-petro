@@ -20,7 +20,7 @@ def env(tmp_path_factory):
     db.close()
     db.init_schema()
     with db.pool().connection() as c:
-        c.execute("TRUNCATE users, sessions, docs, assets, audit, agent_tokens CASCADE")
+        c.execute("TRUNCATE users, sessions, docs, assets, audit, agent_tokens, user_invitations CASCADE")
     for uid, role in (("boss", "owner"), ("adm", "admin"), ("ann", "member"), ("bob", "member")):
         from server import security
         with db.pool().connection() as c:
@@ -320,3 +320,37 @@ def test_owner_creates_member_account(env):
     me = new.get("/api/me").json()
     assert me["id"] == r.json()["id"]
     assert me["role"] == "member" and not me["skipRegister"]
+
+def test_owner_invitation_email_and_one_time_activation(env, monkeypatch):
+    from fastapi.testclient import TestClient
+    from server.app import app
+    from server import alerts, db
+    boss, ann = (client_as(env, u) for u in ("boss", "ann"))
+    visitor = TestClient(app)
+    email = "invited@example.test"
+    sent = []
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://ipetro.example.test")
+    monkeypatch.setattr(alerts, "send_invitation", lambda to, link: sent.append((to, link)) or "sent")
+    assert visitor.post("/api/users/invite", json={"email": email}, headers=H).status_code == 401
+    assert ann.post("/api/users/invite", json={"email": email}, headers=H).status_code == 403
+    assert boss.post("/api/users/invite", json={"email": email}).status_code == 403
+    assert boss.post("/api/users/invite", json={"email":"ann@x.io"}, headers=H).status_code == 409
+    r = boss.post("/api/users/invite", json={"email": email}, headers=H)
+    assert r.status_code == 200 and r.json()["delivery"] == "sent"
+    link = r.json()["link"]
+    assert sent == [(email, link)] and link.startswith("https://ipetro.example.test/invite#")
+    token = link.split("#")[1]
+    assert visitor.get("/invite").status_code == 200
+    assert visitor.post("/api/users/accept-invite", json={"token":token,"name":"Invited Person","password":"short"},headers=H).status_code == 400
+    data = {"token":token,"name":"Invited Person","password":"test-password-12"}
+    with db.pool().connection() as c:
+        stored = c.execute("SELECT token_hash FROM user_invitations WHERE email=%s",(email,)).fetchone()[0]
+        assert stored != token
+    assert visitor.post("/api/users/accept-invite", json=data, headers=H).status_code == 200
+    assert visitor.post("/api/users/accept-invite", json=data, headers=H).status_code == 410
+    assert visitor.post("/api/login", json={"email":email,"password":data["password"]},headers=H).status_code == 200
+    assert visitor.get("/api/me").json()["role"] == "member"
+    assert boss.get("/api/me").json()["isOwner"]
+    monkeypatch.delenv("PUBLIC_BASE_URL")
+    manual=boss.post("/api/users/invite",json={"email":"manual@example.test"},headers=H).json()
+    assert manual["delivery"] == "public_url_required" and manual["link"].startswith("/invite#")

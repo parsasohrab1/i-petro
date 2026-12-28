@@ -52,3 +52,11 @@ CREATE TABLE IF NOT EXISTS agent_tokens (
   expires     timestamptz NOT NULL,
   revoked     boolean NOT NULL DEFAULT false
 );
+
+-- Owner invitations: one active invitation per email, only the token hash is stored.
+CREATE TABLE IF NOT EXISTS user_invitations (
+  email text PRIMARY KEY,
+  token_hash text UNIQUE NOT NULL,
+  expires timestamptz NOT NULL,
+  created_by text NOT NULL
+);

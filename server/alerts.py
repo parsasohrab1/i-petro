@@ -5,6 +5,7 @@ Optional: a channel with missing settings is skipped. The dashboard shows the sa
 import logging
 import os
 import smtplib
+import ssl
 import threading
 import urllib.parse
 import urllib.request
@@ -50,6 +51,31 @@ def _email(subject, text):
             s.send_message(msg)
     except Exception as exc:
         log.warning("E-mail alert failed: %s", exc)
+
+
+def send_invitation(to, link):
+    """Send to the invited person, not to the notification mailbox."""
+    host, user, pwd = (os.environ.get(k) for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"))
+    if not (host and user and pwd):
+        return "not_configured"
+    try:
+        msg = EmailMessage()
+        msg["From"], msg["To"], msg["Subject"] = user, to, "دعوت به سامانه i-Petro"
+        msg.set_content("برای ساخت حساب خود در i-Petro، لینک زیر را باز کنید و نام و رمز عبور خود را ثبت کنید. اعتبار لینک ۷۲ ساعت است.\n\n" + link)
+        port = int(os.environ.get("SMTP_PORT") or 465)
+        if port == 465:
+            with smtplib.SMTP_SSL(host, port, timeout=15, context=ssl.create_default_context()) as smtp:
+                smtp.login(user, pwd)
+                smtp.send_message(msg)
+        else:
+            with smtplib.SMTP(host, port, timeout=15) as smtp:
+                smtp.starttls(context=ssl.create_default_context())
+                smtp.login(user, pwd)
+                smtp.send_message(msg)
+        return "sent"
+    except Exception as exc:
+        log.warning("Invitation email failed: %s", type(exc).__name__)
+        return "failed"
 
 
 def _send(subject, text):

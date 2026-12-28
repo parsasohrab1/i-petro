@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوت به iPetro</title>
+<style>
+  :root { --bg:#f6f4f2; --card:#fff; --ink:#1d1a19; --line:#d9d3cf; --signal:#d12a1f; --muted:#615b59; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161413; --card:#211e1d; --ink:#f1ece9; --line:#3a3533; --muted:#a49d9a; } }
+  * { box-sizing: border-box }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; padding:16px }
+  form { width:100%; max-width:360px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px }
+  h1 { margin:0 0 4px; font-size:22px } p { margin:0 0 16px; color:var(--muted); font-size:14px }
+  label { display:block; font-size:13px; margin:12px 0 4px }
+  input { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font-size:15px }
+  button { width:100%; margin-top:16px; padding:11px; border:0; border-radius:8px; background:var(--signal); color:#fff; font-size:15px; cursor:pointer }
+  button:disabled { opacity:.6 } #err { color:var(--signal); font-size:13px; min-height:18px; margin-top:10px }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>پیوستن به i-Petro</h1><p>نام و رمز عبور خود را برای فعال‌سازی حساب وارد کنید.</p>
+  <label for="n">نام و نام خانوادگی</label><input id="n" autocomplete="name" minlength="2" maxlength="80" required>
+  <label for="p">رمز عبور (حداقل ۱۰ کاراکتر)</label><input id="p" type="password" dir="ltr" autocomplete="new-password" minlength="10" maxlength="256" required>
+  <button id="b">فعال‌سازی حساب</button><div id="err" role="alert"></div>
+  <p><a href="/login">بازگشت به ورود</a></p>
+</form>
+<script>
+const token=location.hash.slice(1);
+history.replaceState(null,"",location.pathname);
+const err=document.getElementById("err"), btn=document.getElementById("b");
+if(!token){err.textContent="لینک دعوت معتبر نیست.";btn.disabled=true;}
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();btn.disabled=true;err.textContent="";
+  try{
+    const r=await fetch("/api/users/accept-invite",{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify({token,name:document.getElementById("n").value,password:document.getElementById("p").value})});
+    if(r.ok){location.replace("/login");return;}
+    err.textContent=r.status===410?"لینک منقضی یا استفاده شده است؛ از مالک دعوت جدید بخواهید.":r.status===409?"این ایمیل قبلاً حساب دارد.":"اطلاعات را بررسی کنید.";
+  }catch(e){err.textContent="ارتباط با سرور برقرار نشد.";}
+  btn.disabled=false;
+});
+</script></body></html>

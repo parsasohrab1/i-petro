@@ -2841,6 +2841,25 @@ D --> E[ثبت شماره در سیستم کارفرما]
 E --> F[جلسه‌ی پیرو و اقدام بعدی]</pre></div>
 <div class="card"><h3>فرایند روزانه‌ی هر عضو</h3><pre class="mermaid">flowchart LR
 A[ثبت ورود] --> B[انجام تسک‌ها] --> C[ثبت خروج] --> D[گزارش عملکرد] --> E[نمره‌ی Claude]</pre></div></div>`;
+function ownerInviteUser(){
+  if(!S.me.isOwner) return;
+  openForm({title:"دعوت کاربر با ایمیل",fields:[{k:"email",label:"آدرس ایمیل کاربر",type:"email",dir:"ltr"}],onSave:async v=>{
+    if(!v.email){toast("ایمیل کاربر را وارد کنید.");return false;}
+    try{
+      const r=await fetch("/api/users/invite",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify(v)});
+      if(!r.ok){toast(r.status===409?"این ایمیل قبلاً ثبت شده است.":r.status===403?"ورود امن مالک لازم است.":"ایجاد دعوت‌نامه انجام نشد.");return false;}
+      const result=await r.json();
+      if(result.delivery==="sent"){toast("دعوت‌نامه برای ایمیل کاربر ارسال شد.");return true;}
+      const link=new URL(result.link,location.origin).href;
+      const note=result.delivery==="public_url_required"?"آدرس عمومی سرور تنظیم نشده است؛ لینک محلی برای افراد خارج از این سیستم قابل استفاده نیست.":"ارسال خودکار انجام نشد؛ دعوت‌نامه را دستی ارسال کنید.";
+      const mail="mailto:"+encodeURIComponent(v.email)+"?subject="+encodeURIComponent("دعوت به i-Petro")+"&body="+encodeURIComponent("برای فعال‌سازی حساب تا ۷۲ ساعت این لینک را باز کنید: "+link);
+      const drawer=$("#drawer");
+      drawer.innerHTML=`<h3>دعوت‌نامه آماده شد</h3><p class="note">${esc(note)}</p><input id="inviteLink" readonly dir="ltr" value="${esc(link)}"><div class="row"><button type="button" class="btn" id="copyInvite">کپی لینک</button><a class="btn ghost" href="${esc(mail)}">ارسال با ایمیل</a><button type="button" class="btn ghost" data-act="close">بستن</button></div>`;
+      $("#copyInvite").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("لینک کپی شد.");}catch(e){$("#inviteLink").select();toast("با Ctrl+C لینک را کپی کنید.");}};
+      return false;
+    }catch(e){toast("ارتباط با سرور برقرار نشد.");return false;}
+  }});
+}
 function ownerAddUser(){
   if(!S.me.isOwner) return;
   openForm({title:"افزودن کاربر جدید",fields:[
@@ -2858,7 +2877,7 @@ function ownerAddUser(){
 }
 VIEWS["bpms.members"] = () => {
   const me=myMember();
-  return `<div class="toolbar">${!S.me.isOwner?`<button class="btn" data-act="register">${me?"ویرایش مشخصات من":"ثبت‌نام در سامانه"}</button>`:""}${S.me.isOwner?`<button class="btn" data-act="owner-add-user">افزودن کاربر جدید</button>`:""}${isAdmin()?`<button class="btn ghost" data-act="company">مشخصات شرکت، لوگو و امضای مدیرعامل</button>`:""}</div>
+  return `<div class="toolbar">${!S.me.isOwner?`<button class="btn" data-act="register">${me?"ویرایش مشخصات من":"ثبت‌نام در سامانه"}</button>`:""}${S.me.isOwner?`<button class="btn" data-act="owner-add-user">افزودن کاربر جدید</button><button class="btn ghost" data-act="owner-invite-user">دعوت کاربر با ایمیل</button>`:""}${isAdmin()?`<button class="btn ghost" data-act="company">مشخصات شرکت، لوگو و امضای مدیرعامل</button>`:""}</div>
    <p class="note">هر عضو با حساب خود وارد می‌شود و مشخصات خودش را تکمیل می‌کند. تصویر امضا برای امضای الکترونیک نامه‌ها استفاده می‌شود. برای اعلان موبایل، شناسه‌ی چت تلگرام را وارد کنید.</p>`+
    table(["نام","نقش","تیم","نوع همکاری","روزهای حضور","امضا"], S.members.map(m=>`<tr>${td("نام",esc(m.full_name),"t")}${td("نقش",esc(ROLES[m.role]||"—"))}${td("تیم",esc(TEAMS[m.team]||"—"))}${td("نوع",esc(STAFF[m.staff_type]||"—"))}${td("روزها",esc((m.office_days||[]).map(d=>(WEEKDAYS.find(w=>w[0]===d)||[])[1]).join("، ")))}${td("امضا",m.signature_asset?`<img src="${esc(blobUrl(m.signature_asset))}" alt="امضا" style="max-height:34px">`:'<span class="meta">ثبت نشده</span>')}</tr>`),"هنوز عضوی ثبت‌نام نکرده است.");
 };
@@ -7124,6 +7143,7 @@ document.addEventListener("click", async e => {
     case "iq-reload": loadMind(); toast("در حال به‌روزرسانی نتایج…"); break;
     case "register": registerForm(); break;
     case "owner-add-user": ownerAddUser(); break;
+    case "owner-invite-user": ownerInviteUser(); break;
     case "print-sheet": printSheet(b.dataset.sel); break;
     case "cv-docx": await downloadCv(); break;
     case "sup-cv": await downloadSupCv(b.dataset.id,Number(b.dataset.j)); break;

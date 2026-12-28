@@ -219,6 +219,79 @@ async def create_account(request: Request, user=Depends(current_user)):
     return {"id": uid, "name": name, "email": email}
 
 
+@app.post("/api/users/invite")
+async def invite_account(request: Request, user=Depends(current_user)):
+    csrf(request)
+    if user["role"] != "owner" or OPEN_ACCESS:
+        raise HTTPException(403, "authenticated owner required")
+    try:
+        body = await request.json()
+        email = body.get("email", "").strip().lower()
+    except Exception:
+        raise HTTPException(400, "invalid email")
+    if len(email) > 254 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        raise HTTPException(400, "invalid email")
+    token = security.new_token()
+    with db.pool().connection() as c:
+        if c.execute("SELECT 1 FROM users WHERE lower(email) = %s", (email,)).fetchone():
+            raise HTTPException(409, "email already registered")
+        c.execute("INSERT INTO user_invitations (email, token_hash, expires, created_by) "
+                  "VALUES (%s, %s, now() + interval '72 hours', %s) ON CONFLICT (email) DO UPDATE SET "
+                  "token_hash=EXCLUDED.token_hash, expires=EXCLUDED.expires, created_by=EXCLUDED.created_by",
+                  (email, security.token_hash(token), user["id"]))
+        audit.record(c, user["id"], "invite_user", None, audit.client_ip(request))
+    # The token lives in the URL fragment so the web server never logs it.
+    path = "/invite#" + token
+    base = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
+    from urllib.parse import urlsplit
+    try:
+        url = urlsplit(base)
+        public = (url.scheme == "https" and url.hostname and url.hostname not in ("localhost", "127.0.0.1", "::1")
+                  and not url.username and not url.password and not url.path and not url.query and not url.fragment)
+    except ValueError:
+        public = False
+    link = base + path if public else path
+    delivery = await asyncio.to_thread(alerts.send_invitation, email, link) if public else "public_url_required"
+    return {"delivery": delivery, "link": link, "expires_hours": 72}
+
+
+@app.get("/invite", response_class=HTMLResponse)
+def invitation_page():
+    return HTMLResponse((ROOT / "invite.html").read_text(encoding="utf-8"),
+                        headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+
+@app.post("/api/users/accept-invite")
+async def accept_invitation(request: Request):
+    csrf(request)
+    if OPEN_ACCESS:
+        raise HTTPException(404, "not available")
+    try:
+        body = await request.json()
+        token, name, password = (body.get(k, "") for k in ("token", "name", "password"))
+        if not all(isinstance(v, str) for v in (token, name, password)):
+            raise ValueError
+    except Exception:
+        raise HTTPException(400, "invalid invitation")
+    name = " ".join(name.split())
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}", token) or not (2 <= len(name) <= 80 and 10 <= len(password) <= 256):
+        raise HTTPException(400, "invalid invitation details")
+    uid = "u_" + secrets.token_hex(8)
+    with db.pool().connection() as c:
+        row = c.execute("SELECT email FROM user_invitations WHERE token_hash=%s AND expires>now() FOR UPDATE",
+                        (security.token_hash(token),)).fetchone()
+        if not row:
+            raise HTTPException(410, "expired or invalid invitation")
+        created = c.execute("INSERT INTO users (id,email,name,pw_hash,role) VALUES (%s,%s,%s,%s,'member') "
+                            "ON CONFLICT (email) DO NOTHING RETURNING id",
+                            (uid, row[0], name, security.hash_password(password))).fetchone()
+        if not created:
+            raise HTTPException(409, "email already registered")
+        c.execute("DELETE FROM user_invitations WHERE token_hash=%s", (security.token_hash(token),))
+        audit.record(c, uid, "accept_invite", None, audit.client_ip(request))
+    return {"ok": True}
+
+
 def _people():
     with db.pool().connection() as c:
         return c.execute(
