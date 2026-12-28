@@ -546,7 +546,7 @@ function paintBrand(){
 }
 
 // ------------------------------------------------------------------ drawer forms
-function openForm({title, fields, values={}, onSave, extra="", required=false}){
+function openForm({title, fields, values={}, onSave, extra="", required=false, submitLabel="ذخیره"}){
   const f = fields.map(fd => {
     const v = values[fd.k] ?? fd.value ?? "";
     const id = "f_"+fd.k;
@@ -559,7 +559,7 @@ function openForm({title, fields, values={}, onSave, extra="", required=false}){
     return `${fd.head?`<h3 style="margin:16px 0 6px;border-top:1px solid var(--line);padding-top:10px">${esc(fd.head)}</h3>`:""}<div class="field"><label for="${id}">${esc(fd.label)}</label>${ctl}${fd.hint?`<span class="meta">${esc(fd.hint)}</span>`:""}</div>`;
   }).join("");
   $("#layer").innerHTML = `<div class="scrim"${required?"":' data-act="close-scrim"'}><form class="drawer" id="drawer"><h3>${esc(title)}</h3>${extra}${f}
-    <div class="row"><button class="btn" type="submit">${required?"ثبت‌نام و ورود به سامانه":"ذخیره"}</button>${required?"":'<button class="btn ghost" type="button" data-act="close">انصراف</button>'}</div></form></div>`;
+    <div class="row"><button class="btn" type="submit">${required?"ثبت‌نام و ورود به سامانه":esc(submitLabel)}</button>${required?"":'<button class="btn ghost" type="button" data-act="close">انصراف</button>'}</div></form></div>`;
   $("#drawer").addEventListener("submit", async ev => {
     ev.preventDefault();
     const out = {};
@@ -2843,7 +2843,7 @@ E --> F[جلسه‌ی پیرو و اقدام بعدی]</pre></div>
 A[ثبت ورود] --> B[انجام تسک‌ها] --> C[ثبت خروج] --> D[گزارش عملکرد] --> E[نمره‌ی Claude]</pre></div></div>`;
 function ownerInviteUser(){
   if(!S.me.isOwner) return;
-  openForm({title:"دعوت کاربر با ایمیل",fields:[{k:"email",label:"آدرس ایمیل کاربر",type:"email",dir:"ltr"}],onSave:async v=>{
+  openForm({title:"دعوت کاربر با ایمیل",submitLabel:"ارسال دعوت‌نامه",fields:[{k:"email",label:"آدرس ایمیل کاربر",type:"email",dir:"ltr"}],onSave:async v=>{
     if(!v.email){toast("ایمیل کاربر را وارد کنید.");return false;}
     try{
       const r=await fetch("/api/users/invite",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify(v)});
@@ -2851,7 +2851,7 @@ function ownerInviteUser(){
       const result=await r.json();
       if(result.delivery==="sent"){toast("دعوت‌نامه برای ایمیل کاربر ارسال شد.");return true;}
       const link=new URL(result.link,location.origin).href;
-      const note=result.delivery==="public_url_required"?"آدرس عمومی سرور تنظیم نشده است؛ لینک محلی برای افراد خارج از این سیستم قابل استفاده نیست.":"ارسال خودکار انجام نشد؛ دعوت‌نامه را دستی ارسال کنید.";
+      const note=result.delivery==="public_url_required"?"ایمیل ارسال نشد: آدرس HTTPS عمومی سامانه تنظیم نشده است. لینک محلی از بیرون سیستم قابل استفاده نیست.":result.delivery==="not_configured"?"ایمیل ارسال نشد: تنظیمات حساب فرستنده (SMTP) کامل نیست.":"ایمیل ارسال نشد: ارتباط یا احراز هویت SMTP ناموفق بود. دعوت‌نامه را دستی ارسال کنید.";
       const mail="mailto:"+encodeURIComponent(v.email)+"?subject="+encodeURIComponent("دعوت به i-Petro")+"&body="+encodeURIComponent("برای فعال‌سازی حساب تا ۷۲ ساعت این لینک را باز کنید: "+link);
       const drawer=$("#drawer");
       drawer.innerHTML=`<h3>دعوت‌نامه آماده شد</h3><p class="note">${esc(note)}</p><input id="inviteLink" readonly dir="ltr" value="${esc(link)}"><div class="row"><button type="button" class="btn" id="copyInvite">کپی لینک</button><a class="btn ghost" href="${esc(mail)}">ارسال با ایمیل</a><button type="button" class="btn ghost" data-act="close">بستن</button></div>`;

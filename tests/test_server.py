@@ -354,3 +354,100 @@ def test_owner_invitation_email_and_one_time_activation(env, monkeypatch):
     monkeypatch.delenv("PUBLIC_BASE_URL")
     manual=boss.post("/api/users/invite",json={"email":"manual@example.test"},headers=H).json()
     assert manual["delivery"] == "public_url_required" and manual["link"].startswith("/invite#")
+
+def test_invitation_over_real_starttls_smtp(env, monkeypatch, tmp_path):
+    """Exercise the actual SMTP transport with a sandbox-only encrypted mail receiver."""
+    import shutil
+    import socketserver
+    import ssl
+    import subprocess
+    import threading
+    from email import policy
+    from email.parser import BytesParser
+
+    openssl = shutil.which("openssl")
+    if not openssl and os.name == "nt":
+        candidate = r"C:\Program Files\Git\usr\bin\openssl.exe"
+        if os.path.isfile(candidate):
+            openssl = candidate
+    if not openssl:
+        pytest.skip("openssl required for disposable TLS certificate")
+    cert, key = tmp_path / "cert.pem", tmp_path / "key.pem"
+    subprocess.run([openssl, "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                    "-keyout", str(key), "-out", str(cert), "-days", "1",
+                    "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost"],
+                   check=True, capture_output=True)
+    tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    tls.load_cert_chain(cert, key)
+    received = []
+    class Receiver(socketserver.BaseRequestHandler):
+        def handle(self):
+            conn = self.request
+            stream = conn.makefile("rb")
+            def say(data):
+                conn.sendall(data + b"\r\n")
+            secure = False
+            say(b"220 sandbox SMTP")
+            try:
+                while True:
+                    line = stream.readline()
+                    if not line:
+                        break
+                    cmd = line.strip().upper()
+                    if cmd.startswith(b"EHLO"):
+                        say(b"250-localhost")
+                        say(b"250 AUTH PLAIN" if secure else b"250 STARTTLS")
+                    elif cmd == b"STARTTLS":
+                        say(b"220 Ready")
+                        stream.close()
+                        conn = tls.wrap_socket(conn, server_side=True)
+                        stream = conn.makefile("rb")
+                        secure = True
+                    elif cmd.startswith(b"AUTH PLAIN") and secure:
+                        say(b"235 Authenticated")
+                    elif cmd.startswith(b"MAIL FROM") or cmd.startswith(b"RCPT TO"):
+                        say(b"250 OK")
+                    elif cmd == b"DATA":
+                        say(b"354 End with dot")
+                        parts = []
+                        while True:
+                            part = stream.readline()
+                            if part in (b".\r\n", b""):
+                                break
+                            parts.append(part[1:] if part.startswith(b"..") else part)
+                        received.append((secure, BytesParser(policy=policy.default).parsebytes(b"".join(parts))))
+                        say(b"250 Message accepted")
+                    elif cmd == b"QUIT":
+                        say(b"221 Bye")
+                        break
+                    else:
+                        say(b"250 OK")
+            finally:
+                stream.close()
+                conn.close()
+
+    with socketserver.TCPServer(("127.0.0.1", 0), Receiver) as sink:
+        worker = threading.Thread(target=sink.serve_forever, daemon=True)
+        worker.start()
+        try:
+            monkeypatch.setenv("SSL_CERT_FILE", str(cert))
+            monkeypatch.setenv("SMTP_HOST", "localhost")
+            monkeypatch.setenv("SMTP_PORT", str(sink.server_address[1]))
+            monkeypatch.setenv("SMTP_USER", "sender@example.test")
+            monkeypatch.setenv("SMTP_PASSWORD", "sandbox-only-password")
+            monkeypatch.setenv("PUBLIC_BASE_URL", "https://ipetro.example.test")
+            boss = client_as(env, "boss")
+            r = boss.post("/api/users/invite", json={"email":"smtp-receiver@example.test"}, headers=H)
+            assert r.status_code == 200 and r.json()["delivery"] == "sent", r.text
+            assert len(received) == 1
+            secure, message = received[0]
+            assert secure and message["To"] == "smtp-receiver@example.test"
+            assert message["From"] == "sender@example.test"
+            assert r.json()["link"] in message.get_body().get_content()
+            from fastapi.testclient import TestClient
+            from server.app import app
+            token=r.json()["link"].split("#")[1]
+            assert TestClient(app).post("/api/users/accept-invite",json={"token":token,"name":"Sandbox Person","password":"test-password-12"},headers=H).status_code == 200
+        finally:
+            sink.shutdown()
+            worker.join(timeout=3)
