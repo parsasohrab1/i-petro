@@ -843,12 +843,17 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft.",
+      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft. | آزمون واقعی چهار سایت انجام شد؛ مدل ساده intercept برتری میانگین دارد. Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-ClinCal",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "TRL4 ceiling; clinical relevant-environment validation absent. https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+      "data_status": "واقعی",
+      "data_evidence": "920 real records, four held-out cohorts, four trained model artifacts; Brier 20 labels: unchanged 0.16768, intercept 0.13320, shrunk 0.14606; 50 labels: 0.16744/0.12903/0.13401. Seven tests passed incl. four directly executed existing test functions. No general superiority/TRL5."
     },
     {
       "reg": "CIBM-D-26-08576",
@@ -1347,6 +1352,61 @@
       "repo_url": "",
       "deadline": "",
       "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "ADVEI-D-26-13970",
+      "date": "2026-12-08",
+      "class": "rejected_journal_fit",
+      "title": "Decision AEI GridGuard",
+      "journal": "IEEE Access",
+      "reason": "عدم تناسب حوزه؛ سردبیر چارچوب را نوآورانه دانسته ولی بینش مهندسی لازم روشن نیست.",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "repo_url": "",
+      "source": "verified full historical publisher decision"
+    },
+    {
+      "reg": "ENGEOS-D-26-00436",
+      "date": "2026-11-06",
+      "class": "rejected_journal_fit",
+      "title": "Decision Energy Geoscience rejected",
+      "journal": "Computers and Geosciences (active)",
+      "reason": "محتوا و جذابیت علمی در حد اولویت نشریه نبوده؛ عدم دلیل فنی جزئی.",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "source": "verified full historical publisher decision"
+    },
+    {
+      "reg": "ENB-D-26-10504",
+      "date": "2026-11-29",
+      "class": "rejected_quality",
+      "title": "Gmail decision = rejected (ENB-D-26-10504)",
+      "journal": "Energy Reports (active EGYR-D-26-05442)",
+      "reason": "کیفیت علمی ناکافی؛ دلیل جزئی اعلام نشده است.",
+      "action": "ارزیابی داده واقعی تفکیک زمانی/مکانی، مقایسه علمی و اعتبارسنجی پیش از ارسال مجدد.",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "source": "verified full historical publisher decision"
+    },
+    {
+      "reg": "EGY-D-26-28952",
+      "date": "2026-11-29",
+      "class": "rejected_journal_fit",
+      "title": "Out of Scope due to rebranding / Energy decision",
+      "journal": "Gas Science and Engineering (active)",
+      "reason": "موضوع پیش‌بینی کوتاه‌مدت از نظر حوزه برای Energy بیش از حد خاص است.",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
+      "source": "verified full historical publisher decision"
+    },
+    {
+      "reg": "COREL-D-26-07813",
+      "date": "2026-12-16",
+      "class": "rejected_journal_fit",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
+      "journal": "Journal of Controlled Release",
+      "reason": "اولویت سردبیری مرورهای دارای نوآوری و عمق؛ نامه دلیل اختصاصی واحد تعیین نکرده است.",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "repo_url": "",
+      "source": "verified full historical publisher decision"
     }
   ],
   "caution": [
@@ -1398,6 +1458,28 @@
       "deadline": "2026-12-30",
       "status": "awaiting_response",
       "required_action": "Editorial office asked to identify exact prior ASCE manuscript. Do not approve/resubmit until exclusive host and prior ID are verified."
+    },
+    {
+      "id": "legacy-rebuild-conflicts-2026-12-28",
+      "type": "source_reconciliation",
+      "date": "2026-12-28",
+      "status": "open",
+      "records": [
+        "CMPB-D-26-10836",
+        "hydroguard-hydraulic-diagnosis",
+        "BIB-26-3308",
+        "EPSR-D-26-12747",
+        "APEN-D-26-31176",
+        "97649",
+        "97653",
+        "97690",
+        "hydrogate-streamflow-gating",
+        "IJEPES-LoadRecal",
+        "GEOEN47914",
+        "APEN-D-26-30105 · APEN-D-26-30617",
+        "APEN-D-26-30105"
+      ],
+      "required_action": "تطبیق منابع قدیمی/پرتال لازم است؛ وضعیت قطعی جدید از بازسازی به تنهایی استنباط نشود."
     }
   ],
   "unassigned_records": [

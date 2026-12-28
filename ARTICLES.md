@@ -80,3 +80,5 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - [Article master audit](https://github.com/parsasohrab1/articles-products-dev/blob/e7a8dac66deb8ca6d98ccfb6fe8450567fd7cc87/audits/editorial-audit-2026-12-28.md). Source summary and operational tasks in `data/articles_editorial_audit_2026-12-28.json`.
 - WRENG-8097: clarification request sent; awaiting exact earlier ASCE record, no resubmission/withdrawal.
 - iEMS steel and ControlTune measured dryer benchmark verified with chronologically separated test sets, with explicit TRL4 ceiling. No TRL5 declaration; relevant-environment validation still required.
+
+- Additional [ClinCal four-site real-data experiment](https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc). Three products now have fresh measured training/evaluation evidence. Five older decisions reconciled; 13 legacy record conflicts flagged in the audit. Master [supplement](https://github.com/parsasohrab1/articles-products-dev/commit/93596c1cf5e82cff169f3cfda58c6b5f34188ad3).

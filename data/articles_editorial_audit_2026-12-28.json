@@ -4,7 +4,24 @@
     "recent_metadata": 342,
     "retrospective_decision_results": 291,
     "full_bodies_primary": 57,
-    "overlap_note": "Search scopes overlap; neither all-time nor exhaustive all publishers. Two current receipt checks included; no acceptance implied."
+    "overlap_note": "Search scopes overlap; neither all-time nor exhaustive all publishers. Two current receipt checks included; no acceptance implied.",
+    "additional_full_historical_bodies": 5,
+    "rebuild_conflicts_pending": [
+      "CMPB-D-26-10836",
+      "hydroguard-hydraulic-diagnosis",
+      "BIB-26-3308",
+      "EPSR-D-26-12747",
+      "APEN-D-26-31176",
+      "97649",
+      "97653",
+      "97690",
+      "hydrogate-streamflow-gating",
+      "IJEPES-LoadRecal",
+      "GEOEN47914",
+      "APEN-D-26-30105 · APEN-D-26-30617",
+      "APEN-D-26-30105"
+    ],
+    "rebuild_conflicts_note": "Legacy source conflicts were observed during offline registry rebuild. Five were reconciled using full older decision letters; 13 remain for exact source/portal reconciliation; do not infer fresh active or rejected status from the rebuild alone. Proposed different hosts/drafts are not submitted manuscripts."
   },
   "email_action": {
     "manuscript": "WRENG-8097",
@@ -769,6 +786,71 @@
       "due": "",
       "source": "publisher receipt",
       "audit_key": "jhi-hai-sentinel-2026-12-26"
+    },
+    {
+      "reg": "ADVEI-D-26-13970",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "reason": "عدم تناسب حوزه؛ سردبیر چارچوب را نوآورانه دانسته ولی بینش مهندسی لازم روشن نیست.",
+      "title": "Decision AEI GridGuard",
+      "journal": "IEEE Access",
+      "repo": "",
+      "due": "",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "source": "historical publisher decision full body",
+      "audit_key": "ADVEI-D-26-13970"
+    },
+    {
+      "reg": "ENGEOS-D-26-00436",
+      "date": "2026-11-06",
+      "kind": "scope",
+      "reason": "محتوا و جذابیت علمی در حد اولویت نشریه نبوده؛ عدم دلیل فنی جزئی.",
+      "title": "Decision Energy Geoscience rejected",
+      "journal": "Computers and Geosciences (active)",
+      "repo": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "due": "",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "source": "historical publisher decision full body",
+      "audit_key": "ENGEOS-D-26-00436"
+    },
+    {
+      "reg": "ENB-D-26-10504",
+      "date": "2026-11-29",
+      "kind": "technical",
+      "reason": "کیفیت علمی ناکافی؛ دلیل جزئی اعلام نشده است.",
+      "title": "Gmail decision = rejected (ENB-D-26-10504)",
+      "journal": "Energy Reports (active EGYR-D-26-05442)",
+      "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+      "due": "",
+      "action": "ارزیابی داده واقعی تفکیک زمانی/مکانی، مقایسه علمی و اعتبارسنجی پیش از ارسال مجدد.",
+      "source": "historical publisher decision full body",
+      "audit_key": "ENB-D-26-10504"
+    },
+    {
+      "reg": "EGY-D-26-28952",
+      "date": "2026-11-29",
+      "kind": "scope",
+      "reason": "موضوع پیش‌بینی کوتاه‌مدت از نظر حوزه برای Energy بیش از حد خاص است.",
+      "title": "Out of Scope due to rebranding / Energy decision",
+      "journal": "Gas Science and Engineering (active)",
+      "repo": "https://github.com/parsasohrab1/articles-manuscripts",
+      "due": "",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "source": "historical publisher decision full body",
+      "audit_key": "EGY-D-26-28952"
+    },
+    {
+      "reg": "COREL-D-26-07813",
+      "date": "2026-12-16",
+      "kind": "scope",
+      "reason": "اولویت سردبیری مرورهای دارای نوآوری و عمق؛ نامه دلیل اختصاصی واحد تعیین نکرده است.",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics…",
+      "journal": "Journal of Controlled Release",
+      "repo": "",
+      "due": "",
+      "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
+      "source": "historical publisher decision full body",
+      "audit_key": "COREL-D-26-07813"
     }
   ],
   "validated_products": [
@@ -819,6 +901,76 @@
       "tests": "5 targeted + 2 smoke passed",
       "verified_trl_ceiling": 4,
       "gap": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim."
+    },
+    {
+      "product": "ClinCal",
+      "repo": "https://github.com/parsasohrab1/articles-ClinCal",
+      "branch": "main",
+      "commit": "f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+      "data": {
+        "source": "UCI Heart Disease (four processed sites)",
+        "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+        "doi": "10.24432/C52P4X",
+        "rows": 920,
+        "license": "CC BY 4.0",
+        "provenance": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
+      },
+      "metrics": {
+        "macro_brier_20": {
+          "none": {
+            "brier": 0.16767710389380483,
+            "log_loss": 0.5135393965701114,
+            "auc": 0.7989356980080107
+          },
+          "intercept": {
+            "brier": 0.13319899221522205,
+            "log_loss": 0.42823102246580175,
+            "auc": 0.7989356980080107
+          },
+          "platt": {
+            "brier": 0.1416521810607965,
+            "log_loss": 0.5538810518119842,
+            "auc": 0.7617863286166894
+          },
+          "shrunk": {
+            "brier": 0.14606328591257095,
+            "log_loss": 0.46069089101378613,
+            "auc": 0.7989356980080107
+          }
+        },
+        "macro_brier_50": {
+          "none": {
+            "brier": 0.16743752355369995,
+            "log_loss": 0.5127787312328453,
+            "auc": 0.7905997447483193
+          },
+          "intercept": {
+            "brier": 0.12903212537810588,
+            "log_loss": 0.41997893842799083,
+            "auc": 0.7905997447483193
+          },
+          "platt": {
+            "brier": 0.12977678052952868,
+            "log_loss": 0.43079974279525113,
+            "auc": 0.7785693665958953
+          },
+          "shrunk": {
+            "brier": 0.13401325696309754,
+            "log_loss": 0.42947803526003275,
+            "auc": 0.7905997447483193
+          }
+        },
+        "site_counts": {
+          "cleveland": 303,
+          "hungarian": 294,
+          "switzerland": 123,
+          "va": 200
+        },
+        "repetitions_attempted": 100
+      },
+      "tests": "3 unittest tests and 4 existing test functions passed directly; four trained artifacts reloaded. pytest unavailable.",
+      "verified_trl_ceiling": 4,
+      "gap": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority."
     }
   ]
 }

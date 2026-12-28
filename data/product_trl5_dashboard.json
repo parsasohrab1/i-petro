@@ -1683,6 +1683,93 @@
           "note": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
         }
       ]
+    },
+    "clincal": {
+      "name": "ClinCal — clinical calibration research",
+      "verified_trl": "TRL4 ceiling; TRL5 not verified",
+      "blocker": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "need": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "cross_site_benchmark": {
+        "product": "ClinCal",
+        "repo": "https://github.com/parsasohrab1/articles-ClinCal",
+        "branch": "main",
+        "commit": "f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+        "data": {
+          "source": "UCI Heart Disease (four processed sites)",
+          "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+          "doi": "10.24432/C52P4X",
+          "rows": 920,
+          "license": "CC BY 4.0",
+          "provenance": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
+        },
+        "metrics": {
+          "macro_brier_20": {
+            "none": {
+              "brier": 0.16767710389380483,
+              "log_loss": 0.5135393965701114,
+              "auc": 0.7989356980080107
+            },
+            "intercept": {
+              "brier": 0.13319899221522205,
+              "log_loss": 0.42823102246580175,
+              "auc": 0.7989356980080107
+            },
+            "platt": {
+              "brier": 0.1416521810607965,
+              "log_loss": 0.5538810518119842,
+              "auc": 0.7617863286166894
+            },
+            "shrunk": {
+              "brier": 0.14606328591257095,
+              "log_loss": 0.46069089101378613,
+              "auc": 0.7989356980080107
+            }
+          },
+          "macro_brier_50": {
+            "none": {
+              "brier": 0.16743752355369995,
+              "log_loss": 0.5127787312328453,
+              "auc": 0.7905997447483193
+            },
+            "intercept": {
+              "brier": 0.12903212537810588,
+              "log_loss": 0.41997893842799083,
+              "auc": 0.7905997447483193
+            },
+            "platt": {
+              "brier": 0.12977678052952868,
+              "log_loss": 0.43079974279525113,
+              "auc": 0.7785693665958953
+            },
+            "shrunk": {
+              "brier": 0.13401325696309754,
+              "log_loss": 0.42947803526003275,
+              "auc": 0.7905997447483193
+            }
+          },
+          "site_counts": {
+            "cleveland": 303,
+            "hungarian": 294,
+            "switzerland": 123,
+            "va": 200
+          },
+          "repetitions_attempted": 100
+        },
+        "tests": "3 unittest tests and 4 existing test functions passed directly; four trained artifacts reloaded. pytest unavailable.",
+        "verified_trl_ceiling": 4,
+        "gap": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+        "date": "2026-12-28"
+      },
+      "sources": [
+        {
+          "name": "UCI Heart Disease (four processed sites)",
+          "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+          "fit": "partial",
+          "real": true,
+          "status": "downloaded_trained_tested",
+          "note": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
+        }
+      ]
     }
   }
 }
