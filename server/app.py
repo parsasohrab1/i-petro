@@ -186,6 +186,21 @@ def me(user=Depends(current_user)):
             "skipRegister": skip}
 
 
+@app.get("/api/users")
+def owner_accounts(user=Depends(current_user)):
+    if user["role"] != "owner" or OPEN_ACCESS:
+        raise HTTPException(403, "authenticated owner required")
+    with db.pool().connection() as c:
+        rows = c.execute("SELECT u.id, u.name, u.email, u.role, u.active, "
+                         "EXISTS(SELECT 1 FROM docs WHERE path='members/' || u.id) "
+                         "FROM users u WHERE u.id <> 'u_guest' ORDER BY u.created").fetchall()
+        pending = c.execute("SELECT email, expires FROM user_invitations "
+                            "WHERE expires>now() ORDER BY expires DESC").fetchall()
+    return {"accounts": [{"id": i, "name": n, "email": e, "role": r, "active": a, "profile_complete": p}
+                         for i,n,e,r,a,p in rows],
+            "invitations": [{"email":e,"expires":x.isoformat()} for e,x in pending]}
+
+
 @app.post("/api/users")
 async def create_account(request: Request, user=Depends(current_user)):
     """Create a login account without replacing the owner's session."""

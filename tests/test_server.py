@@ -451,3 +451,13 @@ def test_invitation_over_real_starttls_smtp(env, monkeypatch, tmp_path):
         finally:
             sink.shutdown()
             worker.join(timeout=3)
+
+def test_owner_account_directory(env):
+    boss, ann = client_as(env, "boss"), client_as(env, "ann")
+    assert ann.get("/api/users").status_code == 403
+    new = {"name":"Directory Member","email":"directory-member@example.test","password":"test-password-12"}
+    assert boss.post("/api/users", json=new, headers=H).status_code == 200
+    data=boss.get("/api/users").json()
+    acct=next(a for a in data["accounts"] if a["email"]==new["email"])
+    assert acct["active"] and acct["role"]=="member" and not acct["profile_complete"]
+    assert "pw_hash" not in acct and "password" not in acct

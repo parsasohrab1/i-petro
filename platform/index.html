@@ -2841,6 +2841,25 @@ D --> E[ثبت شماره در سیستم کارفرما]
 E --> F[جلسه‌ی پیرو و اقدام بعدی]</pre></div>
 <div class="card"><h3>فرایند روزانه‌ی هر عضو</h3><pre class="mermaid">flowchart LR
 A[ثبت ورود] --> B[انجام تسک‌ها] --> C[ثبت خروج] --> D[گزارش عملکرد] --> E[نمره‌ی Claude]</pre></div></div>`;
+let ownerAccountCache=null, ownerAccountLoading=false;
+function ownerAccountTable(){
+  if(!ownerAccountCache) return '<p class="note">در حال دریافت حساب‌های ورود…</p>';
+  if(ownerAccountCache.error) return '<p class="note">دریافت حساب‌های ورود انجام نشد؛ ورود مالک و اتصال را بررسی کنید.</p>';
+  const accounts=ownerAccountCache.accounts||[], invites=ownerAccountCache.invitations||[];
+  return table(["نام","ایمیل ورود","نقش","وضعیت حساب","پروفایل"],accounts.map(a=>`<tr>${td("نام",esc(a.name),"t")}${td("ایمیل ورود",esc(a.email))}${td("نقش",a.role==="owner"?"مالک":a.role==="admin"?"مدیر":"عضو")}${td("وضعیت حساب",a.active?"فعال":"غیرفعال")}${td("پروفایل",a.role==="owner"?"بدون نیاز به تکمیل":a.profile_complete?"ثبت شده":"در انتظار تکمیل")}</tr>`),"حسابی وجود ندارد.")+
+   '<h3>دعوت‌نامه‌های در انتظار فعال‌سازی</h3>'+table(["ایمیل","مهلت اعتبار"],invites.map(a=>`<tr>${td("ایمیل",esc(a.email),"t")}${td("مهلت اعتبار",esc(new Date(a.expires).toLocaleString("fa-IR")))}</tr>`),"دعوت‌نامه فعالی وجود ندارد.");
+}
+async function ownerRefreshAccounts(){
+  if(!S.me.isOwner||ownerAccountLoading) return;
+  ownerAccountLoading=true;
+  try{
+    const r=await fetch("/api/users",{credentials:"same-origin"});
+    if(!r.ok) throw new Error("status "+r.status);
+    ownerAccountCache=await r.json();
+  }catch(e){ownerAccountCache={error:true};}
+  finally{ownerAccountLoading=false;}
+  const target=$("#ownerAccounts"); if(target) target.innerHTML=ownerAccountTable();
+}
 function ownerInviteUser(){
   if(!S.me.isOwner) return;
   openForm({title:"دعوت کاربر با ایمیل",submitLabel:"ارسال دعوت‌نامه",fields:[{k:"email",label:"آدرس ایمیل کاربر",type:"email",dir:"ltr"}],onSave:async v=>{
@@ -2849,6 +2868,7 @@ function ownerInviteUser(){
       const r=await fetch("/api/users/invite",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify(v)});
       if(!r.ok){toast(r.status===409?"این ایمیل قبلاً ثبت شده است.":r.status===403?"ورود امن مالک لازم است.":"ایجاد دعوت‌نامه انجام نشد.");return false;}
       const result=await r.json();
+      ownerRefreshAccounts();
       if(result.delivery==="sent"){toast("دعوت‌نامه برای ایمیل کاربر ارسال شد.");return true;}
       const link=new URL(result.link,location.origin).href;
       const note=result.delivery==="public_url_required"?"ایمیل ارسال نشد: آدرس HTTPS عمومی سامانه تنظیم نشده است. لینک محلی از بیرون سیستم قابل استفاده نیست.":result.delivery==="not_configured"?"ایمیل ارسال نشد: تنظیمات حساب فرستنده (SMTP) کامل نیست.":"ایمیل ارسال نشد: ارتباط یا احراز هویت SMTP ناموفق بود. دعوت‌نامه را دستی ارسال کنید.";
@@ -2871,14 +2891,16 @@ function ownerAddUser(){
     try{
       const r=await fetch("/api/users",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify(v)});
       if(!r.ok){toast(r.status===409?"این ایمیل قبلاً ثبت شده است.":r.status===403?"افزودن کاربر فقط با ورود امن مالک امکان‌پذیر است.":"ایجاد حساب انجام نشد؛ اطلاعات را بررسی کنید.");return false;}
-      toast("حساب کاربر ایجاد شد؛ کاربر پس از ورود مشخصات خود را تکمیل می‌کند.");return true;
+      ownerRefreshAccounts();toast("حساب کاربر ایجاد شد؛ کاربر پس از ورود مشخصات خود را تکمیل می‌کند.");return true;
     }catch(e){toast("ارتباط با سرور برقرار نشد.");return false;}
   }});
 }
 VIEWS["bpms.members"] = () => {
   const me=myMember();
+  if(S.me.isOwner&&!ownerAccountCache&&!ownerAccountLoading) queueMicrotask(ownerRefreshAccounts);
   return `<div class="toolbar">${!S.me.isOwner?`<button class="btn" data-act="register">${me?"ویرایش مشخصات من":"ثبت‌نام در سامانه"}</button>`:""}${S.me.isOwner?`<button class="btn" data-act="owner-add-user">افزودن کاربر جدید</button><button class="btn ghost" data-act="owner-invite-user">دعوت کاربر با ایمیل</button>`:""}${isAdmin()?`<button class="btn ghost" data-act="company">مشخصات شرکت، لوگو و امضای مدیرعامل</button>`:""}</div>
    <p class="note">هر عضو با حساب خود وارد می‌شود و مشخصات خودش را تکمیل می‌کند. تصویر امضا برای امضای الکترونیک نامه‌ها استفاده می‌شود. برای اعلان موبایل، شناسه‌ی چت تلگرام را وارد کنید.</p>`+
+   (S.me.isOwner?`<h3>حساب‌های ورود کاربران</h3><div class="toolbar"><button class="btn sm ghost" data-act="owner-refresh-accounts">به‌روزرسانی فهرست</button></div><div id="ownerAccounts">${ownerAccountTable()}</div><h3>پروفایل اعضا</h3>`:"")+
    table(["نام","نقش","تیم","نوع همکاری","روزهای حضور","امضا"], S.members.map(m=>`<tr>${td("نام",esc(m.full_name),"t")}${td("نقش",esc(ROLES[m.role]||"—"))}${td("تیم",esc(TEAMS[m.team]||"—"))}${td("نوع",esc(STAFF[m.staff_type]||"—"))}${td("روزها",esc((m.office_days||[]).map(d=>(WEEKDAYS.find(w=>w[0]===d)||[])[1]).join("، ")))}${td("امضا",m.signature_asset?`<img src="${esc(blobUrl(m.signature_asset))}" alt="امضا" style="max-height:34px">`:'<span class="meta">ثبت نشده</span>')}</tr>`),"هنوز عضوی ثبت‌نام نکرده است.");
 };
 
@@ -7144,6 +7166,7 @@ document.addEventListener("click", async e => {
     case "register": registerForm(); break;
     case "owner-add-user": ownerAddUser(); break;
     case "owner-invite-user": ownerInviteUser(); break;
+    case "owner-refresh-accounts": ownerRefreshAccounts(); break;
     case "print-sheet": printSheet(b.dataset.sel); break;
     case "cv-docx": await downloadCv(); break;
     case "sup-cv": await downloadSupCv(b.dataset.id,Number(b.dataset.j)); break;
