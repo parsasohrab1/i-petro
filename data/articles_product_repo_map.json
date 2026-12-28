@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "rule": "Map rejected/remediated article product folders to github.com/parsasohrab1 product repos. Prefer article_registry.repo_url; never invent private credentials.",
   "owner": "parsasohrab1",
   "manuscripts_repo": "https://github.com/parsasohrab1/articles-manuscripts",
@@ -106,9 +106,11 @@
       "registry_id": "s_ps"
     },
     "intelligent-management-sys-energy-carbon-sustainability-": {
-      "repo_url": "https://github.com/parsasohrab1/intelligent-management-sys-energy-carbon-sustainability-",
+      "repo_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
       "product_name": "Intelligent Energy, Carbon and Sustainability Management System (iEMS)",
-      "registry_id": "applied_energy_elsevier"
+      "registry_id": "applied_energy_elsevier",
+      "srs_repo": "https://github.com/parsasohrab1/intelligent-management-sys-energy-carbon-sustainability-",
+      "implementation_commit": "c7eaddc950cb559561b63bf89440f31704de5056"
     },
     "Mili-Multi-Mode-Adaptive-Decision-System": {
       "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
@@ -124,6 +126,12 @@
       "repo_url": "https://github.com/parsasohrab1/-Khalij-Apadana-Reformer-Methanol-Loop-Digital-Twin-System-",
       "product_name": "Reformer Tube Creep Life and Methanol Catalyst Degradation Prediction System (Generic Methods)",
       "registry_id": "eign_2027_gas"
+    },
+    "controltune": {
+      "repo_url": "https://github.com/parsasohrab1/articles-ControlTune",
+      "product_name": "ControlTune",
+      "branch": "trl5-mature",
+      "implementation_commit": "c1403f692d54d80a21d128b621d376d89e43be9f"
     }
   },
   "by_folder": {
@@ -329,6 +337,10 @@
       "host": "Cell Reports Methods",
       "reg": "CR-METHODS-D-26-00833",
       "guessed": true
+    },
+    "controltune-upload": {
+      "repo_url": "https://github.com/parsasohrab1/articles-ControlTune",
+      "product_name": "ControlTune"
     }
   },
   "notes": [

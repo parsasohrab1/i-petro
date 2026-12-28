@@ -74,3 +74,9 @@ AI agent rebuilt journal-ready packs for: `adwr-streamflow` → Journal of Hydro
 - Code repo `inno-medical-triage`: added `docs/paper/PAPER_MANUSCRIPT.md` + `docs/paper/figures/` (same-day commit).
 - Numbers re-reproduced from `validate` (v0.4.0, commit 0ad4223); figures computed from actual outputs; JIMH-era traces removed; TRL-4 synthetic-only scope kept.
 - Dual-submission guard: smart-triage already registered as `IJMEDI-D-26-07707` (2026-12-12, `registered_do_not_resubmit`). Resolve that registration (continue review or withdraw) before any Submit at Intelligence-Based Medicine. Pack status stays `pack_ready`.
+
+
+### 2026-12-28 verified editorial audit and development evidence
+- [Article master audit](https://github.com/parsasohrab1/articles-products-dev/blob/e7a8dac66deb8ca6d98ccfb6fe8450567fd7cc87/audits/editorial-audit-2026-12-28.md). Source summary and operational tasks in `data/articles_editorial_audit_2026-12-28.json`.
+- WRENG-8097: clarification request sent; awaiting exact earlier ASCE record, no resubmission/withdrawal.
+- iEMS steel and ControlTune measured dryer benchmark verified with chronologically separated test sets, with explicit TRL4 ceiling. No TRL5 declaration; relevant-environment validation still required.

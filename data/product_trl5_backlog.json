@@ -8,7 +8,21 @@
     "data_root": "research-data/ (local-only; excluded from Git)",
     "evidence_root": "research/<product_module>/",
     "portfolio_extension_count": 4,
-    "audit_date": "2026-12-28"
+    "audit_date": "2026-12-28",
+    "latest_verified_benchmarks": [
+      {
+        "product": "iEMS Steel",
+        "commit": "c7eaddc950cb559561b63bf89440f31704de5056",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "Relevant facility independent validation, carbon measurements and real-world operator/integration evidence."
+      },
+      {
+        "product": "ControlTune",
+        "commit": "c1403f692d54d80a21d128b621d376d89e43be9f",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim."
+      }
+    ]
   },
   "products": [
     {

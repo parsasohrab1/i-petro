@@ -1039,7 +1039,7 @@
     "iems": {
       "name": "iEMS – مدیریت انرژی، کربن و پایداری",
       "need": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
-      "blocker": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
+      "blocker": "Relevant facility independent validation, carbon measurements and real-world operator/integration evidence.",
       "sources": [
         {
           "name": "UCI Combined Cycle Power Plant",
@@ -1058,6 +1058,14 @@
           "license": "بررسی مجوز لازم است",
           "status": "integrated",
           "note": "Emissions/performance proxy, not a complete plant energy ledger."
+        },
+        {
+          "name": "UCI Steel Industry Energy Consumption",
+          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+          "real": true,
+          "fit": "partial",
+          "status": "downloaded_trained_tested",
+          "note": "Real observed steel consumption; original archive checked in."
         }
       ],
       "result": {
@@ -1067,7 +1075,33 @@
         "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
       },
       "declared_trl": 5,
-      "verified_trl": "real CCPP benchmark downloaded and modelled; customer-site energy verification not established"
+      "verified_trl": "TRL4 ceiling — measured public/lab benchmark, TRL5 not verified",
+      "steel_benchmark": {
+        "product": "iEMS Steel",
+        "repo": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
+        "commit": "c7eaddc950cb559561b63bf89440f31704de5056",
+        "data": {
+          "source": "UCI Steel Industry Energy Consumption",
+          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+          "doi": "10.24432/C52G8C",
+          "rows": 35040,
+          "license": "CC BY 4.0",
+          "provenance": "Real observed steel consumption; original archive checked in."
+        },
+        "metrics": {
+          "test_origins": 5852,
+          "mae": 17.1636,
+          "baseline_mae": 31.814,
+          "mae_improvement_pct": 46.05,
+          "rmse": 33.2208,
+          "baseline_rmse": 66.4259,
+          "test_90_interval_coverage_pct": 92.04
+        },
+        "tests": "5 passed",
+        "verified_trl_ceiling": 4,
+        "gap": "Relevant facility independent validation, carbon measurements and real-world operator/integration evidence.",
+        "date": "2026-12-28"
+      }
     },
     "hvac": {
       "name": "بهینه‌سازی مصرف انرژی HVAC",
@@ -1609,6 +1643,46 @@
         }
       ],
       "result": {}
+    },
+    "controltune": {
+      "name": "ControlTune",
+      "verified_trl": "TRL4 ceiling — measured public/lab benchmark, TRL5 not verified",
+      "blocker": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "need": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "measured_dryer_benchmark": {
+        "product": "ControlTune",
+        "repo": "https://github.com/parsasohrab1/articles-ControlTune",
+        "branch": "trl5-mature",
+        "commit": "c1403f692d54d80a21d128b621d376d89e43be9f",
+        "data": {
+          "source": "KU Leuven DaISy laboratory dryer",
+          "rows": 1000,
+          "provenance": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
+        },
+        "metrics": {
+          "test_predictions": 191,
+          "arx_order": 8,
+          "delay": 2,
+          "rmse": 0.0376176,
+          "baseline_rmse": 0.2060187,
+          "rmse_improvement_pct": 81.74,
+          "free_run_rmse": 0.0990019
+        },
+        "tests": "5 targeted + 2 smoke passed",
+        "verified_trl_ceiling": 4,
+        "gap": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+        "date": "2026-12-28"
+      },
+      "sources": [
+        {
+          "name": "KU Leuven DaISy laboratory dryer",
+          "url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+          "real": true,
+          "fit": "partial",
+          "status": "downloaded_trained_tested",
+          "note": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
+        }
+      ]
     }
   }
 }

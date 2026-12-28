@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-28",
-  "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
+  "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread. Supplemental audit 18–28 December (57 primary full message bodies, receipt checks, no all-time completeness).",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
     "editorial_manager_search_result_estimate": 201,
@@ -25,7 +25,7 @@
       "reason": "Editor declined before external peer review. The submission was primarily a brief software-architecture description built from established technologies. Evaluation was limited to two passing unit tests and did not demonstrate end-to-end interoperability, data integrity, system performance, usability, or implementation in a healthcare setting. The editor also found no sufficiently novel technical or methodological contribution and insufficient original research findings.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
-      "action": "Do not accept the transfer invitation or submit elsewhere yet. The same exact title was acknowledged by Journal of Petroleum Science and Engineering as GEOEN47915 on 2026-12-12, before this IJMI submission was received on 2026-12-14. Reconcile whether these are genuinely distinct manuscripts and confirm the active record / exclusivity before any further submission.",
+      "action": "Do not accept the transfer invitation or submit elsewhere yet. The same exact title was acknowledged by Journal of Petroleum Science and Engineering as GEOEN47915 on 2026-12-12, before this IJMI submission was received on 2026-12-14. Reconcile whether these are genuinely distinct manuscripts and confirm the active record / exclusivity before any further submission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تست FHIR/interoperability، صحت داده، کارایی و کاربری محیط واقعی، مسیر بدون APC.",
       "gmail_decision_thread_id": "1a286fe6bc6a898a",
       "gmail_transfer_thread_id": "1a286fdad536ad0c",
       "related_record": {
@@ -34,7 +34,10 @@
         "acknowledgement_date": "2026-12-12",
         "same_title": true,
         "status_at_last_verified_registry": "registered_and_awaiting_review"
-      }
+      },
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "HEENG-7366",
@@ -327,7 +330,7 @@
       "class": "returned_for_author_corrections",
       "reason": "New correction requests Yes for prior ASCE submission and exact prior declined manuscript number. Earlier requirements remain applicable unless portal confirms completion: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
       "transfer": false,
-      "action": "Identify correct prior ASCE record and verify final materials. Keep duplicate-route hold until exclusive destination determined; prior reminder deadline 2026-12-30. Earlier checklist: Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission.",
+      "action": "Identify correct prior ASCE record and verify final materials. Keep duplicate-route hold until exclusive destination determined; prior reminder deadline 2026-12-30. Earlier checklist: Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission. | پاسخ Yes و شماره قطعی قبلی پس از تأیید؛ بررسی HEENG-7366/7369 و HYDROL91215؛ منع ارسال همزمان. ایمیل درخواست شماره و ژورنال قبلی در ۲۸ دسامبر ارسال شد؛ منتظر پاسخ.",
       "gmail_decision_thread_id": "1a278c927afe11c3",
       "gmail_reminder_thread_id": "1a27d78abff2e019",
       "related_records": [
@@ -337,7 +340,9 @@
       ],
       "decision_is_rejection": false,
       "transfer_recommendation_accepted": false,
-      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow"
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "deadline": "2026-12-30",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "BAE-D-26-11187",
@@ -476,19 +481,21 @@
     },
     {
       "reg": "WRENG-8084",
-      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
       "journal": "Journal of Water Resources Planning and Management (ASCE)",
       "date": "2026-12-28",
       "class": "returned_for_author_corrections",
       "reason": "New correction requests matching manuscript and portal Data Availability Statement. Earlier requirements remain applicable unless portal confirms completion: Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
       "transfer": false,
-      "action": "Open same record, verify actual manuscript statement, match portal selection without inventing access claims, rebuild and inspect PDF; confirm author metadata. No final approval without checks. Earlier checklist: Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record.",
+      "action": "Open same record, verify actual manuscript statement, match portal selection without inventing access claims, rebuild and inspect PDF; confirm author metadata. No final approval without checks. Earlier checklist: Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record. | تطبیق متن و فیلد، بررسی همپوشانی WRENG-8096/LeakGraph و IMU/CMPB؛ ورود امن پرتال لازم است.",
       "gmail_decision_thread_id": "1a2609d08181ad68",
       "gmail_reminder_thread_id": "1a287c9cfea0fb02",
       "reminder_date": "2026-12-18",
       "deadline": "2026-12-25",
       "decision_is_rejection": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "ENVSOFT-D-26-04512",
@@ -678,15 +685,18 @@
       "date": "2026-12-28",
       "class": "rejected_novelty",
       "reason": "Insufficient scientific contribution in process systems/control; established techniques on known processes not sufficient. Submission title contains reconstruction boilerplate.",
-      "action": "Offline measured-data benchmark now trained and tested; complete independent loops and closed-loop comparisons before rebuilding pack. Correct title metadata; no unchanged resubmission.",
+      "action": "Offline measured-data benchmark now trained and tested; complete independent loops and closed-loop comparisons before rebuilding pack. Correct title metadata; no unchanged resubmission. | اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است. عنوان و متادیتا پاک‌سازی شود.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-ControlTune",
-      "data_status": "real data: offline training completed",
-      "data_evidence": "DaISy 97-002; 4,000 measurements; 4 tests passed",
-      "trl_confidence": "unverified",
-      "trl_evidence": "TRL 5 unverified: needs relevant-environment and closed-loop evidence",
-      "product_commit": "25c3c77b7b1d1d15fef0d814134e5ec58ae19e31"
+      "data_status": "هر دو",
+      "data_evidence": "DaISy dryer: 1,000 measured lab samples; 191 test origins; RMSE 0.0376176 vs 0.2060187; 7 tests passed. Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "TRL4 ceiling; no independent relevant-environment validation. https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+      "product_commit": "25c3c77b7b1d1d15fef0d814134e5ec58ae19e31",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4
     },
     {
       "reg": "ANUCENE-D-26-02409",
@@ -695,9 +705,12 @@
       "date": "2026-12-28",
       "class": "rejected_unspecified",
       "reason": "New final rejection supersedes editor assignment the same day. No specific comments.",
-      "action": "Review prior decision ANUCENE-D-26-02335 and check record overlap; no resubmission until scope and scientific limitations addressed.",
+      "action": "Review prior decision ANUCENE-D-26-02335 and check record overlap; no resubmission until scope and scientific limitations addressed. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "IJMEDI-D-26-07925",
@@ -706,9 +719,12 @@
       "date": "2026-12-28",
       "class": "rejected_unspecified",
       "reason": "Rejected by editorial decision without a specific scientific rationale.",
-      "action": "Assess scientific evidence and fit; check whether proposed subscription destination is unique before any transfer. Remove target-journal text from title metadata.",
+      "action": "Assess scientific evidence and fit; check whether proposed subscription destination is unique before any transfer. Remove target-journal text from title metadata. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. عنوان/نام ژورنال مقصد در متادیتا کنترل شود.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "IJMEDI-D-26-07922",
@@ -717,9 +733,12 @@
       "date": "2026-12-28",
       "class": "rejected_unspecified",
       "reason": "Rejected without a specific scientific rationale.",
-      "action": "Review full record and novelty; no automatic transfer.",
+      "action": "Review full record and novelty; no automatic transfer. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "IJMEDI-D-26-07808",
@@ -728,9 +747,12 @@
       "date": "2026-12-28",
       "class": "rejected_unspecified",
       "reason": "Rejected without a specific scientific rationale.",
-      "action": "Review full record and evidence; no automatic transfer.",
+      "action": "Review full record and evidence; no automatic transfer. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "IJMEDI-D-26-07110",
@@ -739,9 +761,12 @@
       "date": "2026-12-28",
       "class": "rejected_unspecified",
       "reason": "Rejected without a specific scientific rationale.",
-      "action": "Review novelty and external validation; no automatic transfer.",
+      "action": "Review novelty and external validation; no automatic transfer. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "GEOEN48038",
@@ -762,10 +787,12 @@
       "date": "2026-12-27",
       "class": "rejected_novelty",
       "reason": "Within scope but rejected for insufficient novelty.",
-      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet.",
+      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
-      "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard"
+      "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "CMPB-D-26-10842",
@@ -774,10 +801,12 @@
       "date": "2026-12-27",
       "class": "rejected_novelty",
       "reason": "Within scope but rejected for insufficient novelty.",
-      "action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission.",
+      "action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
-      "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-"
+      "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "CBAC-D-26-10266",
@@ -786,9 +815,12 @@
       "date": "2026-12-26",
       "class": "rejected_quality",
       "reason": "Insufficient scientific significance; no detailed reviewer comments.",
-      "action": "Review existing JMGM transferred but incomplete route; strengthen contribution and evidence before approval.",
+      "action": "Review existing JMGM transferred but incomplete route; strengthen contribution and evidence before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک component واقعی؛ JMGM پیش‌نویس انتقال تکمیل نشده.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/N---Barekat---IPIND---Intelligent-Platform-for-Integrated-Nanocarrier-Design",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "CIBM-D-26-08742",
@@ -797,9 +829,12 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "BSPC transfer requires author action. Strengthen patient-level external validation and actual device evidence, check uniqueness, then complete destination.",
+      "action": "BSPC transfer requires author action. Strengthen patient-level external validation and actual device evidence, check uniqueness, then complete destination. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک بیمار/مرکز، اعتبارسنجی خارجی حقیقی و تست سخت‌افزار؛ BSPC draft.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "CIBM-D-26-08629",
@@ -808,9 +843,12 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval.",
+      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-ClinCal",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "CIBM-D-26-08576",
@@ -819,9 +857,12 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "IMU transfer is incomplete but journal is red-listed; do not approve there. Upgrade real-data validation; select eligible subscription venue after checking duplicate routes.",
+      "action": "IMU transfer is incomplete but journal is red-listed; do not approve there. Upgrade real-data validation; select eligible subscription venue after checking duplicate routes. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده طولی بیمار با مجوز و ارزیابی خارج از نمونه؛ IMU ممنوع.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-telecare",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JFUE-D-26-16932",
@@ -830,9 +871,12 @@
       "date": "2026-12-24",
       "class": "rejected_quality",
       "reason": "Overall manuscript below journal standard; revised version will not be considered by this journal.",
-      "action": "Do not resubmit to Fuel for this record; obtain measured field evidence and validate model assumptions before retargeting.",
+      "action": "Do not resubmit to Fuel for this record; obtain measured field evidence and validate model assumptions before retargeting. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده مخزنی واقعی، اعتبارسنجی مستقل؛ Fuel را برای همین نسخه تکرار نکن.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/iEOR",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JFUE-D-26-16563",
@@ -841,9 +885,12 @@
       "date": "2026-12-24",
       "class": "rejected_quality_integrity_hold",
       "reason": "Quality below journal standard; editor flagged potential ethics concerns without details.",
-      "action": "HOLD all resubmissions until concerns are clarified, provenance and overlap are independently audited, and any issues resolved. No assumption of misconduct.",
+      "action": "HOLD all resubmissions until concerns are clarified, provenance and overlap are independently audited, and any issues resolved. No assumption of misconduct. | توقف ارسال و بررسی دستی صحت علمی، داده و مستندات قبل از هر بازنویسی.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "APEN-D-26-33173",
@@ -852,9 +899,17 @@
       "date": "2026-12-23",
       "class": "rejected_novelty",
       "reason": "Editorial priority rejection; comments identify insufficiently justified novelty/originality/significance.",
-      "action": "Improve scientific design and external industrial validation; rebuild pack only when results are measured.",
+      "action": "Improve scientific design and external industrial validation; rebuild pack only when results are measured. | اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است. سنجش کربن و تصمیم‌گیری در کارخانه واقعی هنوز انجام نشده.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "TRL4 ceiling; no independent relevant-environment validation. https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/c7eaddc950cb559561b63bf89440f31704de5056",
+      "data_status": "واقعی",
+      "data_evidence": "UCI Steel: 35,040 measured records; chronological 5,852 test origins; MAE 17.1636 vs 31.8140; 5 tests passed. Relevant facility independent validation, carbon measurements and real-world operator/integration evidence."
     },
     {
       "reg": "ANUCENE-D-26-02335",
@@ -863,9 +918,12 @@
       "date": "2026-12-23",
       "class": "rejected_quality_scope",
       "reason": "Editor cited unclear scope connection and low quality.",
-      "action": "Reconcile same-title later rejection and scientific scope; no new submission until evaluated.",
+      "action": "Reconcile same-title later rejection and scientific scope; no new submission until evaluated. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. محدود به غربال علمی، بدون ادعای کاربری عملیاتی.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JCLEPRO-D-26-43484",
@@ -874,9 +932,12 @@
       "date": "2026-12-23",
       "class": "rejected_journal_fit",
       "reason": "Declined and Cleaner Waste Systems transfer offered; no specific technical defect in notice.",
-      "action": "Waste Management author-correction notice supersedes any assumption of complete submission; reconcile parallel venue and avoid fee-bearing transfer without explicit choice.",
+      "action": "Waste Management author-correction notice supersedes any assumption of complete submission; reconcile parallel venue and avoid fee-bearing transfer without explicit choice. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. Waste Management برگشتی و Cleaner Waste Systems پیش‌نویس؛ بررسی تداخل.",
       "transfer": true,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-waste",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JRESS-D-26-10569",
@@ -885,10 +946,13 @@
       "date": "2026-12-24",
       "class": "rejected_journal_fit",
       "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
-      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
       "transfer": false,
       "transfer_recommendation_accepted": false,
-      "supersedes_alias": "RESS-returned-2026-12-17-1"
+      "supersedes_alias": "RESS-returned-2026-12-17-1",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JRESS-D-26-10570",
@@ -897,10 +961,13 @@
       "date": "2026-12-24",
       "class": "rejected_journal_fit",
       "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
-      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
       "transfer": false,
       "transfer_recommendation_accepted": false,
-      "supersedes_alias": "RESS-returned-2026-12-17-2"
+      "supersedes_alias": "RESS-returned-2026-12-17-2",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     },
     {
       "reg": "JRESS-D-26-10855",
@@ -909,9 +976,377 @@
       "date": "2026-12-24",
       "class": "rejected_journal_fit",
       "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
-      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
       "transfer": false,
-      "transfer_recommendation_accepted": false
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "AIIM-D-26-08798",
+      "title": "Smart Triage: a rule-based Emergency Severity Index decision-support and short-horizon arrival-forecasting laboratory prototype evaluated on synthetic emergency department data",
+      "journal": "Artificial Intelligence in Medicine",
+      "date": "2026-12-22",
+      "class": "rejected_quality",
+      "reason": "نوآوری روش‌شناختی/نظری ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02660",
+      "title": "Ad Hoc withdraw emailed",
+      "journal": "Nuclear Engineering and Technology",
+      "date": "2026-12-22",
+      "class": "rejected_quality",
+      "reason": "اهمیت علمی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تحلیل علمی محدود به شبیه‌سازی؛ بدون ادعای محیط واقعی.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "NED-D-26-02057",
+      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "journal": "Nuclear Engineering and Design",
+      "date": "2026-12-21",
+      "class": "rejected_quality",
+      "reason": "عمق علمی و ارتباط با مسئله راکتور کافی نیست.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. مقاله پیش از انتقال نیازمند بازبینی علمی است؛ انتقال تکمیل نشده.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "IJMEDI-D-26-07924",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-21",
+      "class": "rejected_journal_fit",
+      "reason": "عدم تناسب حوزه.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. شماره هم‌عنوان 07921 را بررسی کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "JPROCONT-D-26-01403",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "journal": "Journal of Process Control",
+      "date": "2026-12-21",
+      "class": "rejected_quality",
+      "reason": "اهمیت علمی ناکافی؛ PID معمول و ارزیابی محدود.",
+      "action": "اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است.",
+      "repo_url": "https://github.com/parsasohrab1/articles-ControlTune",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "TRL4 ceiling; no independent relevant-environment validation. https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+      "data_status": "هر دو",
+      "data_evidence": "DaISy dryer: 1,000 measured lab samples; 191 test origins; RMSE 0.0376176 vs 0.2060187; 7 tests passed. Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim."
+    },
+    {
+      "reg": "COMNET-D-26-10915",
+      "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "journal": "Computer Networks",
+      "date": "2026-12-21",
+      "class": "rejected_quality",
+      "reason": "نتایج زودهنگام و ارزش علمی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. JPDC-D-26-02860 دارای تأیید سردبیر است؛ ارسال جدید ممنوع.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "NEURI-D-26-00422",
+      "title": "NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment",
+      "journal": "Neuroscience Informatics",
+      "date": "2026-12-21",
+      "class": "rejected_unspecified",
+      "reason": "رد داوران؛ متن جزئیات در پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "IJMEDI-D-26-07921",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-21",
+      "class": "rejected_journal_fit",
+      "reason": "عدم تناسب حوزه.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. شماره هم‌عنوان 07924 را بررسی کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "MEAS-D-26-26460",
+      "title": "Empty Sets as Out-of-Envelope Alarms: Conformal Diagnosis of Hydraulic Components on a Public Test Rig — and Why Coverage Fails Under Operating-State Shift",
+      "journal": "Measurement",
+      "date": "2026-12-22",
+      "class": "rejected_quality",
+      "reason": "کیفیت علمی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. متادیتای عنوان را پاک‌سازی کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "AIIM-D-26-08566",
+      "title": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data",
+      "journal": "Artificial Intelligence In Medicine",
+      "date": "2026-12-21",
+      "class": "rejected_quality",
+      "reason": "نوآوری روش‌شناختی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده خرابی واقعی مستقل در تجهیز؛ انتقال به Measurement را بررسی کن.",
+      "repo_url": "https://github.com/parsasohrab1/-ApexAsset-AI",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "JGGC-D-26-01307",
+      "title": "co2",
+      "journal": "International Journal of Greenhouse Gas Control",
+      "date": "2026-12-22",
+      "class": "rejected_quality",
+      "reason": "کیفیت پژوهشی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. ادعای ذخیره‌سازی را به اعتبارسنجی و داده واقعی محدود کن.",
+      "repo_url": "https://github.com/parsasohrab1/co2-storage",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02677",
+      "title": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?",
+      "journal": "Nuclear Engineering and Technology",
+      "date": "2026-12-19",
+      "class": "rejected_quality",
+      "reason": "کیفیت فنی و جزئیات روش ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. ارزیابی پژوهشی در شبیه‌ساز مستقل؛ بدون ادعای کاربرد عملیاتی.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "APEN-D-26-33166",
+      "title": "Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims",
+      "journal": "Applied Energy",
+      "date": "2026-12-20",
+      "class": "rejected_journal_fit",
+      "reason": "اولویت/تناسب سردبیری ناکافی.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. پیش‌نویس JLPPI را کنترل کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "COMPHY-D-26-01713",
+      "title": "Reproducible Quantum Device Benchmarking from Real IBM Calibration Snapshots in Aer Noise-Model Operational Replay",
+      "journal": "Computer Physics Communications",
+      "date": "2026-12-19",
+      "class": "rejected_quality",
+      "reason": "کیفیت و نوآوری ناکافی؛ کنترل فایل و متادیتا.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. replay شبیه‌سازی را از آزمایش سخت‌افزار جدا کن.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "HYDROL90703",
+      "title": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",
+      "journal": "Journal of Hydrology",
+      "date": "2026-12-19",
+      "class": "rejected_quality",
+      "reason": "اهمیت علمی ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک حوضه مستقل و تحلیل رژیم جریان؛ WRENG-8097 تداخل بررسی شود.",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "EGY-D-26-31147",
+      "title": "Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines",
+      "journal": "Energy",
+      "date": "2026-12-20",
+      "class": "rejected_quality",
+      "reason": "نوآوری تعریف نشده و تناسب ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده تراز واقعی و مقایسه تصمیم‌گیری.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "IJPHARM-D-26-08207",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "journal": "International Journal of Pharmaceutics",
+      "date": "2026-12-20",
+      "class": "rejected_unspecified",
+      "reason": "رد بدون علت اختصاصی در متن نامه.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "EGY-D-26-31148",
+      "title": "How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs",
+      "journal": "Energy",
+      "date": "2026-12-20",
+      "class": "rejected_quality",
+      "reason": "نوآوری تعریف نشده و تناسب ناکافی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک چاه و میدان مستقل.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "JFUE-D-26-16198",
+      "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "journal": "Fuel (active)",
+      "date": "2026-12-19",
+      "class": "rejected_journal_fit",
+      "reason": "عدم تناسب حوزه و استاندارد علمی ناکافی.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. اعتبارسنجی زمانی و پیش‌نویس Fuel Processing Technology بررسی شود.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "EPSR-D-26-12785",
+      "title": "QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case",
+      "journal": "Electric Power Systems Research",
+      "date": "2026-12-19",
+      "class": "rejected_journal_fit",
+      "reason": "عدم تناسب با نیازهای نشر.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
+      "repo_url": "https://github.com/parsasohrab1/articles-qgrid-part",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "IJMEDI-D-26-07707",
+      "title": "smart-triage-JMIRMedInform",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-18",
+      "class": "rejected_quality",
+      "reason": "داده و برچسب مصنوعی و کاستی گزارش علمی.",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. کنترل تداخل IBM/IMU قبل از اقدام.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47916",
+      "title": "Position-dependent bias limits randomness extraction in public bit sequences from nine IBM quantum computers",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "https://github.com/parsasohrab1/articles-qrng-audit",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47921",
+      "title": "Intelligent Analysis of Diagnostic-Kit qPCR Curves: Software Validation in a Simulated Relevant Environment with Honest Limits on Clinical TRL",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47920",
+      "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47919",
+      "title": "INEsCape: An Open-Source AI Platform for Esophageal Cancer Risk Prediction and Clinical Decision Support, with a Pre-Registered Retrospective Validation of its Prognostic Module",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47918",
+      "title": "ReadmitCal: Are 30-Day Readmission Models for Patients with Diabetes Already Calibrated? A Negative Result on 69990 Patients",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "https://github.com/parsasohrab1/articles-readmitcal-diabetes",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47917",
+      "title": "Log Zonation by Change-Point Segmentation for Drilling and Completion Data: A Neutral Result on Eight SEG 2016 Wells",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "GEOEN47922",
+      "title": "Stereochemistry-Aware Representations for Predicting Lipid-Nanoparticle Transfection: A Preliminary Study on Cis/Trans Lipids",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-18",
+      "class": "rejected_unspecified",
+      "reason": "رد؛ علت اختصاصی در پیوست/پرتال است.",
+      "action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "repo_url": "https://github.com/parsasohrab1/barekat-gen-therapy",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "JPDC-D-26-02860",
+      "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "journal": "Journal of Parallel and Distributed Computing",
+      "date": "2026-12-23",
+      "class": "receipt_confirmed",
+      "reason": "تأیید انتساب سردبیر در ۲۳ دسامبر.",
+      "action": "پیگیری داوری؛ بدون ارسال دوباره.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
+    },
+    {
+      "reg": "EPSR-D-26-13246",
+      "title": "Multi-Scale Reliability of Conformal Recalibration for Day-Ahead Electricity Load Prediction Intervals: An Empirical Study of Eleven Updating Rules",
+      "journal": "Electric Power Systems Research",
+      "date": "2026-12-28",
+      "class": "receipt_confirmed",
+      "reason": "تأیید ارسال و پیام پیگیری ۲۸ دسامبر.",
+      "action": "پیگیری داوری؛ بدون ارسال دوباره.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28"
     }
   ],
   "caution": [
@@ -955,6 +1390,91 @@
       "thread_id": "1a2847adf061c034",
       "required_action": "Update corresponding-author account and manuscript/cover-letter email to the declared PetroPalaToos institutional address; then rebuild/review and resubmit in same submission. Manuscript ID not yet assigned in acknowledgement.",
       "status": "open"
+    },
+    {
+      "id": "WRENG-8097-2026-12-28",
+      "type": "clarification_sent",
+      "date": "2026-12-28",
+      "deadline": "2026-12-30",
+      "status": "awaiting_response",
+      "required_action": "Editorial office asked to identify exact prior ASCE manuscript. Do not approve/resubmit until exclusive host and prior ID are verified."
+    }
+  ],
+  "unassigned_records": [
+    {
+      "reg": "",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "journal": "Waste Management",
+      "date": "2026-12-27",
+      "class": "returned_for_author_corrections",
+      "reason": "ایمیل سازمانی یا توجیه واقعی، شماره پیوسته خطوط و صفحات.",
+      "action": "اصلاح فایل و فرم EM، بازسازی PDF؛ ابتدا وضعیت Cleaner Waste Systems بررسی شود.",
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-waste",
+      "deadline": "2027-01-13",
+      "source": "publisher email verified 2026-12-28",
+      "record_id": "audit-journal-title-10",
+      "kind": "return",
+      "portal": "https://www.editorialmanager.com/wm/"
+    },
+    {
+      "reg": "",
+      "title": "Windowed Poisson Scan Statistics and Wilson-Interval Antibiograms for Early Warning of Hospital-Acquired Infection Clusters",
+      "journal": "International Journal of Infectious Diseases",
+      "date": "2026-12-24",
+      "class": "returned_for_author_corrections",
+      "reason": "یادآوری نسخه اصلاحی؛ PDF نیازمند تأیید در ۲۶ دسامبر.",
+      "action": "بررسی ارسال هم‌خانواده به Journal of Hospital Infection؛ حفظ یک مقصد، تعیین اصلاحات دقیق و تأیید PDF فقط پس از حل تداخل.",
+      "repo_url": "",
+      "deadline": "2027-01-14",
+      "source": "publisher email verified 2026-12-28",
+      "record_id": "USER-REG-HAI-SENTINEL-2026-12-12",
+      "kind": "return",
+      "portal": "https://www.editorialmanager.com/theijid/"
+    },
+    {
+      "reg": "",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "journal": "Chemical Engineering Research and Design",
+      "date": "2026-12-21",
+      "class": "returned_for_author_corrections",
+      "reason": "یادآوری اصلاح اولیه با مهلت سه روزه.",
+      "action": "مهلت نامه ۲۱ دسامبر گذشته؛ بررسی وضعیت زنده و انتقال‌های هم‌خانواده CEJ Advances / EFA پیش از اقدام.",
+      "repo_url": "",
+      "deadline": "2026-12-24",
+      "source": "publisher email verified 2026-12-28",
+      "record_id": "audit-journal-title-36",
+      "kind": "return",
+      "portal": "https://www.editorialmanager.com/cherd/"
+    },
+    {
+      "reg": "",
+      "title": "Efficiency Lower-Bound Decision Support for Hydraulic Pumps: UCI Test-Rig Validation with OPSD Heat-Pump and Centrifugal-Pump External Checks",
+      "journal": "Applied Energy",
+      "date": "2026-12-19",
+      "class": "rejected_journal_fit",
+      "reason": "اولویت سردبیری ناکافی؛ رد قبل از داوری.",
+      "action": "تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. جزئیات فنی در پرتال و اعتبار واقعی داده پمپ بررسی شود.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28",
+      "record_id": "audit-journal-title-37",
+      "kind": "scope",
+      "portal": "https://www.editorialmanager.com/apen/"
+    },
+    {
+      "reg": "",
+      "title": "Windowed Poisson Scan Statistics and Wilson-Interval Antibiograms for Early Warning of Hospital-Acquired Infection Clusters: Design, Statistical Formulation, and Reproducible Synthetic-Data Evaluation",
+      "journal": "Journal of Hospital Infection",
+      "date": "2026-12-26",
+      "class": "receipt_confirmed",
+      "reason": "تأیید دریافت در ۲۶ دسامبر؛ شماره پرونده در متن نامه نیست.",
+      "action": "بررسی نسخه و وضعیت IJID پیش از هر اقدام؛ یک مقصد انحصاری لازم است.",
+      "repo_url": "",
+      "deadline": "",
+      "source": "publisher email verified 2026-12-28",
+      "record_id": "audit-jhi-hai-sentinel-2026-12-26",
+      "kind": "active",
+      "portal": "https://www.editorialmanager.com/jhi/"
     }
   ]
 }

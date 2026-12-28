@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T12:35+03:30",
+  "updated": "2026-12-28",
   "email": "oil.ms.sohrabi@gmail.com",
-  "note": "Incremental verified editorial decision/author-correction audit. Excludes the 55 awaiting-peer-review records from changes. Added WRENG-8096/8097 and updated WRENG-8084 and HEENG-7366 author-correction evidence; exact-title duplicate holds recorded separately.",
+  "note": "Incremental verified editorial decision/author-correction audit. Excludes the 55 awaiting-peer-review records from changes. Added WRENG-8096/8097 and updated WRENG-8084 and HEENG-7366 author-correction evidence; exact-title duplicate holds recorded separately. | 28 Dec incremental publisher audit; no raw correspondence added.",
   "evidence": [
     {
       "reg": "MUTATE-PASS-2026-12-12",
@@ -1099,6 +1099,536 @@
       "date": "2026-12-18",
       "note": "Reminder confirms existing submission Sent Back to Author; deadline two weeks from 2026-12-18 = 2027-01-01. Exact itemized correction checklist must be retrieved in portal Correspondence. Same exact title also appears as HEENG-7369, WRENG-8097 and HYDROL91215; hold upload/resubmission until records and versions are reconciled.",
       "gmail_thread_id": "1a287c8fa29147be"
+    },
+    {
+      "reg": "JPROCONT-D-26-01476",
+      "subject": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "اهمیت علمی ناکافی؛ عنوان متادیتا حاوی متن بازسازی فایل است. | اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است. عنوان و متادیتا پاک‌سازی شود.",
+      "from": "publisher_email_audit",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records"
+    },
+    {
+      "reg": "ANUCENE-D-26-02409",
+      "subject": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "رد بدون علت اختصاصی در متن نامه. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer"
+    },
+    {
+      "reg": "WRENG-8084",
+      "subject": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…",
+      "bucket": "author_corrections",
+      "stage": "author_corrections",
+      "date": "2026-12-28",
+      "note": "تطبیق دقیق statement دسترسی داده‌ها با فرم ASCE. | تطبیق متن و فیلد، بررسی همپوشانی WRENG-8096/LeakGraph و IMU/CMPB؛ ورود امن پرتال لازم است.",
+      "from": "publisher_email_audit",
+      "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation…"
+    },
+    {
+      "reg": "WRENG-8097",
+      "subject": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "bucket": "author_corrections",
+      "stage": "author_corrections",
+      "date": "2026-12-28",
+      "note": "اظهار سابقه ارسال قبلی ASCE الزامی است. | پاسخ Yes و شماره قطعی قبلی پس از تأیید؛ بررسی HEENG-7366/7369 و HYDROL91215؛ منع ارسال همزمان. ایمیل درخواست شماره و ژورنال قبلی در ۲۸ دسامبر ارسال شد؛ منتظر پاسخ.",
+      "from": "publisher_email_audit",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges"
+    },
+    {
+      "reg": "IJMEDI-D-26-07925",
+      "subject": "Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "رد بدون دلیل اختصاصی. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. عنوان/نام ژورنال مقصد در متادیتا کنترل شود.",
+      "from": "publisher_email_audit",
+      "title": "Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet"
+    },
+    {
+      "reg": "IJMEDI-D-26-07922",
+      "subject": "Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "رد بدون دلیل اختصاصی. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA"
+    },
+    {
+      "reg": "IJMEDI-D-26-07808",
+      "subject": "Diagnostic Triage Ranking with Conformal Abstention: Real UCI Acute Inflammations and External Heart Disease Replay",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "رد بدون دلیل اختصاصی. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Diagnostic Triage Ranking with Conformal Abstention: Real UCI Acute Inflammations and External Heart Disease Replay"
+    },
+    {
+      "reg": "IJMEDI-D-26-07110",
+      "subject": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts for Hospital Pharmacy and University Drug-Supply Networks",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-28",
+      "note": "رد بدون دلیل اختصاصی. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts for Hospital Pharmacy and University Drug-Supply Networks"
+    },
+    {
+      "reg": "CMPB-D-26-10842",
+      "subject": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-27",
+      "note": "نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096.",
+      "from": "publisher_email_audit",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target"
+    },
+    {
+      "reg": "CMPB-D-26-10841",
+      "subject": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-27",
+      "note": "نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort.",
+      "from": "publisher_email_audit",
+      "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification"
+    },
+    {
+      "reg": "CBAC-D-26-10266",
+      "subject": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage when Whole Lipid Components Are Held Out",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-26",
+      "note": "اهمیت علمی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک component واقعی؛ JMGM پیش‌نویس انتقال تکمیل نشده.",
+      "from": "publisher_email_audit",
+      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage when Whole Lipid Components Are Held Out"
+    },
+    {
+      "reg": "JRESS-D-26-10855",
+      "subject": "Conformal Near-Failure Alerts for Equipment Telemetry: A Domain-Transfer Study of MedEQM Methods on NASA C-MAPSS and UCI AI4I Benchmarks",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "پرونده از ژورنال حذف شده و بررسی نمی‌شود. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
+      "from": "publisher_email_audit",
+      "title": "Conformal Near-Failure Alerts for Equipment Telemetry: A Domain-Transfer Study of MedEQM Methods on NASA C-MAPSS and UCI AI4I Benchmarks"
+    },
+    {
+      "reg": "JRESS-D-26-10570",
+      "subject": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "پرونده از ژورنال حذف شده و بررسی نمی‌شود. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
+      "from": "publisher_email_audit",
+      "title": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels"
+    },
+    {
+      "reg": "JRESS-D-26-10569",
+      "subject": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "پرونده از ژورنال حذف شده و بررسی نمی‌شود. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
+      "from": "publisher_email_audit",
+      "title": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation"
+    },
+    {
+      "reg": "JFUE-D-26-16932",
+      "subject": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "استاندارد علمی ناکافی؛ نسخه اصلاحی در Fuel بررسی نمی‌شود. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده مخزنی واقعی، اعتبارسنجی مستقل؛ Fuel را برای همین نسخه تکرار نکن.",
+      "from": "publisher_email_audit",
+      "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study"
+    },
+    {
+      "reg": "JFUE-D-26-16563",
+      "subject": "gasturbine-fuel",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "استاندارد علمی ناکافی؛ بررسی دستی قبل از اقدام مجدد لازم است. | توقف ارسال و بررسی دستی صحت علمی، داده و مستندات قبل از هر بازنویسی.",
+      "from": "publisher_email_audit",
+      "title": "gasturbine-fuel"
+    },
+    {
+      "reg": "CIBM-D-26-08742",
+      "subject": "TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک بیمار/مرکز، اعتبارسنجی خارجی حقیقی و تست سخت‌افزار؛ BSPC draft.",
+      "from": "publisher_email_audit",
+      "title": "TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets"
+    },
+    {
+      "reg": "CIBM-D-26-08629",
+      "subject": "Post-Hoc Calibration and Conformal Reliability Alerts on Real Clinical Tables: Heart Disease and an Independent WDBC Operational Replay",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft.",
+      "from": "publisher_email_audit",
+      "title": "Post-Hoc Calibration and Conformal Reliability Alerts on Real Clinical Tables: Heart Disease and an Independent WDBC Operational Replay"
+    },
+    {
+      "reg": "CIBM-D-26-08576",
+      "subject": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-24",
+      "note": "نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده طولی بیمار با مجوز و ارزیابی خارج از نمونه؛ IMU ممنوع.",
+      "from": "publisher_email_audit",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks"
+    },
+    {
+      "reg": "APEN-D-26-33173",
+      "subject": "Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-23",
+      "note": "اولویت و اهمیت/نوآوری علمی ناکافی. | اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است. سنجش کربن و تصمیم‌گیری در کارخانه واقعی هنوز انجام نشده.",
+      "from": "publisher_email_audit",
+      "title": "Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset"
+    },
+    {
+      "reg": "ANUCENE-D-26-02335",
+      "subject": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-23",
+      "note": "کیفیت و تناسب ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. محدود به غربال علمی، بدون ادعای کاربری عملیاتی.",
+      "from": "publisher_email_audit",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer"
+    },
+    {
+      "reg": "AIIM-D-26-08798",
+      "subject": "Smart Triage: a rule-based Emergency Severity Index decision-support and short-horizon arrival-forecasting laboratory prototype evaluated on synthetic emergency department data",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-22",
+      "note": "نوآوری روش‌شناختی/نظری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن.",
+      "from": "publisher_email_audit",
+      "title": "Smart Triage: a rule-based Emergency Severity Index decision-support and short-horizon arrival-forecasting laboratory prototype evaluated on synthetic emergency department data"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02660",
+      "subject": "Ad Hoc withdraw emailed",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-22",
+      "note": "اهمیت علمی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تحلیل علمی محدود به شبیه‌سازی؛ بدون ادعای محیط واقعی.",
+      "from": "publisher_email_audit",
+      "title": "Ad Hoc withdraw emailed"
+    },
+    {
+      "reg": "NED-D-26-02057",
+      "subject": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "عمق علمی و ارتباط با مسئله راکتور کافی نیست. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. مقاله پیش از انتقال نیازمند بازبینی علمی است؛ انتقال تکمیل نشده.",
+      "from": "publisher_email_audit",
+      "title": "How Soon Can an Operator Display Show a Certified Accident Diagnosis, and Do Open-Set Scores Flag an Unseen Accident Type? Simulated PWR Data"
+    },
+    {
+      "reg": "IJMEDI-D-26-07924",
+      "subject": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "عدم تناسب حوزه. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. شماره هم‌عنوان 07921 را بررسی کن.",
+      "from": "publisher_email_audit",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype"
+    },
+    {
+      "reg": "JPROCONT-D-26-01403",
+      "subject": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "اهمیت علمی ناکافی؛ PID معمول و ارزیابی محدود. | اصلاح فنی مستند انجام شد؛ برای TRL5 و ارسال مجدد، اعتبارسنجی مستقل در محیط مرتبط و بازبینی مقاله لازم است.",
+      "from": "publisher_email_audit",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records"
+    },
+    {
+      "reg": "COMNET-D-26-10915",
+      "subject": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "نتایج زودهنگام و ارزش علمی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. JPDC-D-26-02860 دارای تأیید سردبیر است؛ ارسال جدید ممنوع.",
+      "from": "publisher_email_audit",
+      "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation"
+    },
+    {
+      "reg": "NEURI-D-26-00422",
+      "subject": "NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "رد داوران؛ متن جزئیات در پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment"
+    },
+    {
+      "reg": "IJMEDI-D-26-07921",
+      "subject": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "عدم تناسب حوزه. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. شماره هم‌عنوان 07924 را بررسی کن.",
+      "from": "publisher_email_audit",
+      "title": "Short-Horizon Ranking of FDA Drug-Shortage Resolution Risk on Public openFDA Timelines: A Reproducible Informatics Prototype"
+    },
+    {
+      "reg": "MEAS-D-26-26460",
+      "subject": "Empty Sets as Out-of-Envelope Alarms: Conformal Diagnosis of Hydraulic Components on a Public Test Rig — and Why Coverage Fails Under Operating-State Shift",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-22",
+      "note": "کیفیت علمی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. متادیتای عنوان را پاک‌سازی کن.",
+      "from": "publisher_email_audit",
+      "title": "Empty Sets as Out-of-Envelope Alarms: Conformal Diagnosis of Hydraulic Components on a Public Test Rig — and Why Coverage Fails Under Operating-State Shift"
+    },
+    {
+      "reg": "JCLEPRO-D-26-43484",
+      "subject": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-23",
+      "note": "ارسال در این مجله قابل بررسی نیست؛ پیشنهاد انتقال. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. Waste Management برگشتی و Cleaner Waste Systems پیش‌نویس؛ بررسی تداخل.",
+      "from": "publisher_email_audit",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test"
+    },
+    {
+      "reg": "AIIM-D-26-08566",
+      "subject": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-21",
+      "note": "نوآوری روش‌شناختی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده خرابی واقعی مستقل در تجهیز؛ انتقال به Measurement را بررسی کن.",
+      "from": "publisher_email_audit",
+      "title": "A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data"
+    },
+    {
+      "reg": "JGGC-D-26-01307",
+      "subject": "co2",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-22",
+      "note": "کیفیت پژوهشی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. ادعای ذخیره‌سازی را به اعتبارسنجی و داده واقعی محدود کن.",
+      "from": "publisher_email_audit",
+      "title": "co2"
+    },
+    {
+      "reg": "NETJOURNAL-D-26-02677",
+      "subject": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-19",
+      "note": "کیفیت فنی و جزئیات روش ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. ارزیابی پژوهشی در شبیه‌ساز مستقل؛ بدون ادعای کاربرد عملیاتی.",
+      "from": "publisher_email_audit",
+      "title": "Open-Set Identification of Nuclear Plant Accidents: How Reliably Are Unknown Accident Types Detected in Simulator Data?"
+    },
+    {
+      "reg": "APEN-D-26-33166",
+      "subject": "Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-20",
+      "note": "اولویت/تناسب سردبیری ناکافی. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. پیش‌نویس JLPPI را کنترل کن.",
+      "from": "publisher_email_audit",
+      "title": "Auditable risk-based inspection screening software on public PHMSA hazardous-liquid incident records: data-quality gates, risk-matrix enrichment, and replay fidelity without API 581 conformance claims"
+    },
+    {
+      "reg": "COMPHY-D-26-01713",
+      "subject": "Reproducible Quantum Device Benchmarking from Real IBM Calibration Snapshots in Aer Noise-Model Operational Replay",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-19",
+      "note": "کیفیت و نوآوری ناکافی؛ کنترل فایل و متادیتا. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. replay شبیه‌سازی را از آزمایش سخت‌افزار جدا کن.",
+      "from": "publisher_email_audit",
+      "title": "Reproducible Quantum Device Benchmarking from Real IBM Calibration Snapshots in Aer Noise-Model Operational Replay"
+    },
+    {
+      "reg": "HYDROL90703",
+      "subject": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-19",
+      "note": "اهمیت علمی ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک حوضه مستقل و تحلیل رژیم جریان؛ WRENG-8097 تداخل بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "HydroGate: Why Hard Hydrograph-State Gating Fails Against a Global Streamflow Model — A Multi-Gauge USGS Benchmark with Soft and Soft–Global Ablations"
+    },
+    {
+      "reg": "EGY-D-26-31147",
+      "subject": "Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-20",
+      "note": "نوآوری تعریف نشده و تناسب ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده تراز واقعی و مقایسه تصمیم‌گیری.",
+      "from": "publisher_email_audit",
+      "title": "Forecast-Driven Gas Balancing Decision Support on Public ENTSOG Physical Flows: Netherlands Transmission Proxy with Held-Out Dispatch Baselines"
+    },
+    {
+      "reg": "IJPHARM-D-26-08207",
+      "subject": "Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-20",
+      "note": "رد بدون علت اختصاصی در متن نامه. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Polymer-Engineered Delivery Systems for mRNA Therapeutics: Design, Characterization, and Biomedical Application"
+    },
+    {
+      "reg": "EGY-D-26-31148",
+      "subject": "How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-20",
+      "note": "نوآوری تعریف نشده و تناسب ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک چاه و میدان مستقل.",
+      "from": "publisher_email_audit",
+      "title": "How Reliable Are Conformal Rate-of-Penetration Intervals? Leave-One-Well-Out Coverage and Low-ROP Alerts on USROP and Utah FORGE Public Logs"
+    },
+    {
+      "reg": "JFUE-D-26-16198",
+      "subject": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-19",
+      "note": "عدم تناسب حوزه و استاندارد علمی ناکافی. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار. اعتبارسنجی زمانی و پیش‌نویس Fuel Processing Technology بررسی شود.",
+      "from": "publisher_email_audit",
+      "title": "Short-term forecasting of United States propane supply to market: point accuracy, interval coverage and the reliability of model selection"
+    },
+    {
+      "reg": "EPSR-D-26-12785",
+      "subject": "QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-19",
+      "note": "عدم تناسب با نیازهای نشر. | تطبیق حوزه، بررسی مسیر بدون APC و نبود ارسال فعال؛ بدون ارسال خودکار.",
+      "from": "publisher_email_audit",
+      "title": "QAOA for Splitting a Power Network into Two Islands: A Comparison with Greedy and Spectral Partitioning on the IEEE 14-Bus Case"
+    },
+    {
+      "reg": "IJMEDI-D-26-07707",
+      "subject": "smart-triage-JMIRMedInform",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "داده و برچسب مصنوعی و کاستی گزارش علمی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. کنترل تداخل IBM/IMU قبل از اقدام.",
+      "from": "publisher_email_audit",
+      "title": "smart-triage-JMIRMedInform"
+    },
+    {
+      "reg": "IJMEDI-D-26-07763",
+      "subject": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "ارزیابی محدود، فقدان آزمون انتهابه‌انتها و نوآوری ناکافی. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تست FHIR/interoperability، صحت داده، کارایی و کاربری محیط واقعی، مسیر بدون APC.",
+      "from": "publisher_email_audit",
+      "title": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits"
+    },
+    {
+      "reg": "GEOEN47916",
+      "subject": "Position-dependent bias limits randomness extraction in public bit sequences from nine IBM quantum computers",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "Position-dependent bias limits randomness extraction in public bit sequences from nine IBM quantum computers"
+    },
+    {
+      "reg": "GEOEN47921",
+      "subject": "Intelligent Analysis of Diagnostic-Kit qPCR Curves: Software Validation in a Simulated Relevant Environment with Honest Limits on Clinical TRL",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "Intelligent Analysis of Diagnostic-Kit qPCR Curves: Software Validation in a Simulated Relevant Environment with Honest Limits on Clinical TRL"
+    },
+    {
+      "reg": "GEOEN47920",
+      "subject": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study"
+    },
+    {
+      "reg": "GEOEN47919",
+      "subject": "INEsCape: An Open-Source AI Platform for Esophageal Cancer Risk Prediction and Clinical Decision Support, with a Pre-Registered Retrospective Validation of its Prognostic Module",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "INEsCape: An Open-Source AI Platform for Esophageal Cancer Risk Prediction and Clinical Decision Support, with a Pre-Registered Retrospective Validation of its Prognostic Module"
+    },
+    {
+      "reg": "GEOEN47918",
+      "subject": "ReadmitCal: Are 30-Day Readmission Models for Patients with Diabetes Already Calibrated? A Negative Result on 69990 Patients",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "ReadmitCal: Are 30-Day Readmission Models for Patients with Diabetes Already Calibrated? A Negative Result on 69990 Patients"
+    },
+    {
+      "reg": "GEOEN47917",
+      "subject": "Log Zonation by Change-Point Segmentation for Drilling and Completion Data: A Neutral Result on Eight SEG 2016 Wells",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "Log Zonation by Change-Point Segmentation for Drilling and Completion Data: A Neutral Result on Eight SEG 2016 Wells"
+    },
+    {
+      "reg": "GEOEN47922",
+      "subject": "Stereochemistry-Aware Representations for Predicting Lipid-Nanoparticle Transfection: A Preliminary Study on Cis/Trans Lipids",
+      "bucket": "rejected",
+      "stage": "rejected_revive",
+      "date": "2026-12-18",
+      "note": "رد؛ علت اختصاصی در پیوست/پرتال است. | علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "from": "publisher_email_audit",
+      "title": "Stereochemistry-Aware Representations for Predicting Lipid-Nanoparticle Transfection: A Preliminary Study on Cis/Trans Lipids"
+    },
+    {
+      "reg": "JPDC-D-26-02860",
+      "subject": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation",
+      "bucket": "registered",
+      "stage": "registered_do_not_resubmit",
+      "date": "2026-12-23",
+      "note": "تأیید انتساب سردبیر در ۲۳ دسامبر. | پیگیری داوری؛ بدون ارسال دوباره.",
+      "from": "publisher_email_audit",
+      "title": "Adaptive Multi-Criteria Data Routing for Heterogeneous Oil and Gas Field Telecom Networks: An Empirical Evaluation"
+    },
+    {
+      "reg": "EPSR-D-26-13246",
+      "subject": "Multi-Scale Reliability of Conformal Recalibration for Day-Ahead Electricity Load Prediction Intervals: An Empirical Study of Eleven Updating Rules",
+      "bucket": "registered",
+      "stage": "registered_do_not_resubmit",
+      "date": "2026-12-28",
+      "note": "تأیید ارسال و پیام پیگیری ۲۸ دسامبر. | پیگیری داوری؛ بدون ارسال دوباره.",
+      "from": "publisher_email_audit",
+      "title": "Multi-Scale Reliability of Conformal Recalibration for Day-Ahead Electricity Load Prediction Intervals: An Empirical Study of Eleven Updating Rules"
     }
   ]
 }

@@ -1145,11 +1145,11 @@ def build_rows(
 
     # Also collapse duplicate titles without regs when title matches a reg row.
     # Do not spill portal_mutates across title merges (different host/manuscript).
-    titled = {_key_title(r.get("title") or ""): r for r in by_reg.values() if r.get("title")}
+    titled = {(_key_title(r.get("title") or ""), _norm(r.get("journal")).lower()): r for r in by_reg.values() if r.get("title")}
     kept_orphans = []
     for row in orphans:
-        tk = _key_title(row.get("title") or "")
-        if tk and tk in titled:
+        tk = (_key_title(row.get("title") or ""), _norm(row.get("journal")).lower())
+        if tk[0] and tk in titled:
             _merge_row(titled[tk], row, merge_portal_mutates=False)
         else:
             kept_orphans.append(row)
@@ -1165,9 +1165,24 @@ def build_rows(
         for item in (manual_audit.get("items") or [])
         if _clean_reg(item.get("reg"))
     }
+    # Receipt/correction emails without an assigned manuscript number are tracked
+    # by an explicit local record key, never by an invented submission ID.
+    unassigned_by_id = {}
+    for item in manual_audit.get("unassigned_records") or []:
+        rid = item.get("record_id")
+        if not rid:
+            continue
+        row = next((r for r in final_rows if r.get("id") == rid), None)
+        if row is None:
+            row = _article_skeleton(rid)
+            row.update(title=item.get("title"), journal=item.get("journal"),
+                       journal_url=item.get("portal"), performer=DEFAULT_AUTHOR,
+                       original_performer=DEFAULT_AUTHOR, sources=["publisher_email_audit"])
+            final_rows.append(row)
+        unassigned_by_id[rid] = item
     for row in final_rows:
         key = _clean_reg(row.get("reg") or row.get("id")).upper()
-        item = audit_by_reg.get(key)
+        item = audit_by_reg.get(key) or unassigned_by_id.get(row.get("id"))
         if not item:
             continue
         decision_class = _norm(item.get("class"))
@@ -1193,7 +1208,12 @@ def build_rows(
         row["followup_submission_id"] = item.get("followup_submission_id") or ""
         row["followup_status"] = item.get("followup_status") or ""
         row["followup_date"] = item.get("followup_date") or ""
-        if item.get("transfer_recommendation_accepted"):
+        if decision_class == "receipt_confirmed":
+            row["article_status"] = STATUS_REGISTERED_REVIEW
+            row["next_action"] = next_action
+            row["action_owner_stage"] = f"{DEFAULT_AUTHOR} / receipt confirmed"
+            row["handled"] = HANDLED_YES
+        elif item.get("transfer_recommendation_accepted"):
             row["article_status"] = STATUS_TRANSFERRED
             row["linked_current_reg"] = item.get("followup_submission_id") or ""
             row["next_action"] = next_action
@@ -1224,7 +1244,14 @@ def build_rows(
             row["next_action"] = next_action
             row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / technical and editorial remediation"
             row["correction_owner"] = CORRECTION_EXECUTOR
-        # Directly verified product evidence is carried through registry rebuilds.\n        for field in ("repo_url", "trl_confidence", "trl_evidence", "data_status", "data_evidence"):\n            if item.get(field):\n                row[field] = item[field]\n        if item.get("title"):\n            row["title"] = item.get("title")
+        # Directly verified product evidence survives later registry rebuilds.
+        for field in ("repo_url", "trl", "trl_confidence", "trl_evidence", "data_status", "data_evidence"):
+            if item.get(field):
+                row[field] = item[field]
+        if item.get("deadline"):
+            row["correction_due"] = item["deadline"]
+        if item.get("title"):
+            row["title"] = item["title"]
         if item.get("journal"):
             row["journal"] = item.get("journal")
         if item.get("followup_submission_id"):
