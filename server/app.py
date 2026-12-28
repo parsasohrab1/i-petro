@@ -70,18 +70,29 @@ def publish(event: dict):
 _fails: dict = {}
 
 
-# failed logins allowed in 10 minutes: for one address+email, for one address (password spraying), for one email
+# Ordinary typos are limited to five attempts per two minutes; retain longer
+# aggregate IP/account limits to resist distributed guessing and password spraying.
 LIMITS = {"pair": 5, "ip": 20, "email": 30, "reg": 8}
+WINDOW_SECONDS = {"pair": 120, "ip": 600, "email": 600, "reg": 600}
 
 
-def _throttled(key):
-    now = time.time()
-    hits = [t for t in _fails.get(key, []) if now - t < 600]
+def _retry_after(key, now=None):
+    import math
+    now = time.time() if now is None else now
+    window = WINDOW_SECONDS[key[0]]
+    limit = LIMITS[key[0]]
+    hits = sorted(t for t in _fails.get(key, []) if now - t < window)
     if hits:
         _fails[key] = hits
     else:
         _fails.pop(key, None)
-    return len(hits) >= LIMITS[key[0]]
+    if len(hits) < limit:
+        return 0
+    return max(1, math.ceil(hits[len(hits) - limit] + window - now))
+
+
+def _throttled(key):
+    return _retry_after(key) > 0
 
 
 def _session_user(request: Request):
@@ -140,8 +151,9 @@ async def login(request: Request, response: Response):
     email = str(body.get("email", "")).strip().lower()
     ip = audit.client_ip(request)
     keys = [("pair", ip, email), ("ip", ip), ("email", email)]
-    if any([_throttled(k) for k in keys]):
-        raise HTTPException(429, "too many attempts, try again in 10 minutes")
+    retry_after = max(_retry_after(k) for k in keys)
+    if retry_after:
+        raise HTTPException(429, "too many attempts", headers={"Retry-After": str(retry_after)})
     with db.pool().connection() as c:
         row = c.execute("SELECT id, pw_hash FROM users WHERE lower(email) = %s AND active", (email,)).fetchone()
         ok = security.verify_password(str(body.get("password", "")), row[1] if row else security.hash_password("x"))

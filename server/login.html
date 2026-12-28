@@ -34,7 +34,13 @@ document.getElementById("f").addEventListener("submit", async function (ev) {
       headers: { "Content-Type": "application/json", "X-Requested-With": "ppt" },
       body: JSON.stringify({ email: document.getElementById("e").value, password: document.getElementById("p").value }) });
     if (r.ok) { location.href = "/"; return; }
-    err.textContent = r.status === 429 ? "تلاش‌های ناموفق زیاد بود؛ ۱۰ دقیقه بعد دوباره امتحان کنید." : "ایمیل یا رمز عبور درست نیست.";
+    if (r.status === 429) {
+      const remaining = Math.max(1, Number(r.headers.get("Retry-After")) || 120);
+      const time = remaining >= 60 ? Math.ceil(remaining / 60).toLocaleString("fa-IR") + " دقیقه" : remaining.toLocaleString("fa-IR") + " ثانیه";
+      err.textContent = "تلاش‌های ناموفق زیاد بود؛ حدود " + time + " دیگر امتحان کنید.";
+    } else {
+      err.textContent = "ایمیل یا رمز عبور درست نیست.";
+    }
   } catch (e) { err.textContent = "اتصال به سرور برقرار نشد."; }
   b.disabled = false;
 });

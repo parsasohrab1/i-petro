@@ -479,3 +479,24 @@ def test_invitation_delivery_queue(env, monkeypatch):
     assert invitation_mailer.mark_sent(email,claim["claim_id"],"gmail-test-id")
     info=next(x for x in boss.get("/api/users").json()["invitations"] if x["email"]==email)
     assert info["delivery"]=="sent" and info["channel"]=="gmail" and info["delivered_at"]
+
+def test_short_login_retry_preserves_aggregate_security(env, monkeypatch):
+    import importlib
+    module=importlib.import_module("server.app")
+    from fastapi.testclient import TestClient
+    clock=1000000.0
+    monkeypatch.setattr(module,"_fails",{})
+    pair=("pair","test-ip","test@example.test")
+    ip=("ip","test-ip")
+    module._fails[pair]=[clock]*5
+    assert module._retry_after(pair,now=clock)==120
+    assert module._retry_after(pair,now=clock+119)==1
+    assert module._retry_after(pair,now=clock+120)==0
+    module._fails[ip]=[clock]*20
+    assert module._retry_after(ip,now=clock+120)==480
+    anon=TestClient(module.app)
+    data={"email":"test-retry@example.test", "password":"wrong"}
+    for _ in range(5):
+        assert anon.post("/api/login",json=data,headers=H).status_code==401
+    r=anon.post("/api/login",json=data,headers=H)
+    assert r.status_code==429 and 1<=int(r.headers["Retry-After"])<=120
