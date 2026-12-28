@@ -27,6 +27,24 @@
         "commit": "f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
         "verified_trl_ceiling": 4,
         "remaining_gate": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority."
+      },
+      {
+        "product": "Smart Triage",
+        "commit": "8d2529f692e642fa4980a50bddc8d021475f22a9",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool."
+      },
+      {
+        "product": "OmicsGuard",
+        "commit": "e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment."
+      },
+      {
+        "product": "TeleCare-AI",
+        "commit": "e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed."
       }
     ]
   },

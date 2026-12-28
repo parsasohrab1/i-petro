@@ -787,12 +787,17 @@
       "date": "2026-12-27",
       "class": "rejected_novelty",
       "reason": "Within scope but rejected for insufficient novelty.",
-      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort.",
+      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort. | 220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment. No new journal submission.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "Measured benchmark, TRL4 ceiling; no relevant clinical environment validation. https://github.com/parsasohrab1/articles-OmicsGuard/commit/e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+      "data_status": "واقعی",
+      "data_evidence": "220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
     },
     {
       "reg": "CMPB-D-26-10842",
@@ -801,7 +806,7 @@
       "date": "2026-12-27",
       "class": "rejected_novelty",
       "reason": "Within scope but rejected for insufficient novelty.",
-      "action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096.",
+      "action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096. | Official real physical leak-testbed metadata and file SHA available; Hydrophone download HTTP 403, no numerical data acquired or trained model. Authorized archive needed. https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-",
@@ -862,12 +867,17 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "IMU transfer is incomplete but journal is red-listed; do not approve there. Upgrade real-data validation; select eligible subscription venue after checking duplicate routes. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده طولی بیمار با مجوز و ارزیابی خارج از نمونه؛ IMU ممنوع.",
+      "action": "IMU transfer is incomplete but journal is red-listed; do not approve there. Upgrade real-data validation; select eligible subscription venue after checking duplicate routes. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده طولی بیمار با مجوز و ارزیابی خارج از نمونه؛ IMU ممنوع. | 13,531 original glucose code rows / 70 patient files; 14 independent test patients and 2,838 next-record forecasts; MAE 57.56 vs persistence 69.82 mg/dL; 2 tests and 2 artifact reloads passed. Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed. No new journal submission.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/inno-medical-telecare",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "Measured benchmark, TRL4 ceiling; no relevant clinical environment validation. https://github.com/parsasohrab1/inno-medical-telecare/commit/e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+      "data_status": "واقعی",
+      "data_evidence": "13,531 original glucose code rows / 70 patient files; 14 independent test patients and 2,838 next-record forecasts; MAE 57.56 vs persistence 69.82 mg/dL; 2 tests and 2 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
     },
     {
       "reg": "JFUE-D-26-16932",
@@ -995,10 +1005,15 @@
       "date": "2026-12-22",
       "class": "rejected_quality",
       "reason": "نوآوری روش‌شناختی/نظری ناکافی.",
-      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن.",
-      "repo_url": "",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن. | 222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool. No new journal submission.",
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-triage",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "Measured benchmark, TRL4 ceiling; no relevant clinical environment validation. https://github.com/parsasohrab1/inno-medical-triage/commit/8d2529f692e642fa4980a50bddc8d021475f22a9",
+      "data_status": "واقعی",
+      "data_evidence": "222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
     },
     {
       "reg": "NETJOURNAL-D-26-02660",
@@ -1240,10 +1255,15 @@
       "date": "2026-12-18",
       "class": "rejected_quality",
       "reason": "داده و برچسب مصنوعی و کاستی گزارش علمی.",
-      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. کنترل تداخل IBM/IMU قبل از اقدام.",
-      "repo_url": "",
+      "action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. کنترل تداخل IBM/IMU قبل از اقدام. | 222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool. No new journal submission.",
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-triage",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "trl": 4,
+      "trl_confidence": "benchmark_ceiling",
+      "trl_evidence": "Measured benchmark, TRL4 ceiling; no relevant clinical environment validation. https://github.com/parsasohrab1/inno-medical-triage/commit/8d2529f692e642fa4980a50bddc8d021475f22a9",
+      "data_status": "واقعی",
+      "data_evidence": "222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
     },
     {
       "reg": "GEOEN47916",
@@ -1407,6 +1427,38 @@
       "action": "بررسی وضعیت پرونده‌ها و حوزه ژورنال؛ ارسال جدید فقط پس از بررسی انحصار و مسیر بدون APC.",
       "repo_url": "",
       "source": "verified full historical publisher decision"
+    },
+    {
+      "reg": "GEOEN48048",
+      "title": "Soft-sensor prediction intervals for public refining-process quality variables: debutanizer butane and SRU SO2 benchmarks with split conformal calibration",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-28",
+      "class": "rejected_scope_rebranding",
+      "reason": "Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
+      "action": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Computers & Chemical Engineering؛ Subscription; publisher states no publication fee. Check actual manuscript, match product repository and confirm no duplicate active filing; strengthen process-monitoring comparisons and candidate journal scope; no new submission yet.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "proposed_journal": "Computers & Chemical Engineering",
+      "publishing": "Subscription; publisher states no publication fee",
+      "journal_source": "https://www.sciencedirect.com/science/journal/00981354",
+      "source": "Verified full editorial decision. No submission."
+    },
+    {
+      "reg": "GEOEN48047",
+      "title": "Conformal Soft-Sensor Screening of Multi-Field Oil Production KPIs on Public UK NSTA PPRS Data",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-28",
+      "class": "rejected_scope_rebranding",
+      "reason": "Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
+      "action": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Petroleum Research؛ Open access; publisher explicitly fully waives APC for submissions before 31 December 2033, verify at submission. Match product repository, check manuscript versions/active host, verify fee waiver and field-level validation prior to any submission.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "",
+      "proposed_journal": "Petroleum Research",
+      "publishing": "Open access; publisher explicitly fully waives APC for submissions before 31 December 2033, verify at submission",
+      "journal_source": "https://www.keaipublishing.com/en/journals/petroleum-research/open-access/",
+      "source": "Verified full editorial decision. No submission."
     }
   ],
   "caution": [
