@@ -11,7 +11,7 @@
     "asoc_rejected": "ASOC-D-26-22354",
     "note": " | [2026-12-12 23:07 Asia/Tehran] ASOC rejected; JSTARS pack refreshed under articles-manuscripts/journal-change/aquiferguard-jstars. No Gmail ScholarOne confirmation found in this pass — user must verify portal before second submit."
   },
-  "updated": "2026-12-12T20:27+00:00",
+  "updated": "2026-12-28",
   "registered": [
     {
       "id": "APEN-D-26-31176",
@@ -564,9 +564,9 @@
       "journal": "Fuel",
       "pack": "gasturbine-fuel-upload/برای-ثبت",
       "title": "gasturbine-fuel",
-      "status": "registered_do_not_resubmit",
+      "status": "rejected_gmail_2026-12-24",
       "submitted_local": "2026-12-12T16:07",
-      "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+      "gmail_reconcile": "2026-12-24"
     },
     {
       "id": "COMPTC-D-26-03411",
@@ -627,18 +627,18 @@
       "journal": "Computer Methods and Programs in Biomedicine",
       "pack": "omicsguard",
       "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification",
-      "status": "registered_do_not_resubmit",
+      "status": "rejected_gmail_2026-12-27",
       "submitted_local": "2026-12-12T15:32",
-      "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+      "gmail_reconcile": "2026-12-27"
     },
     {
       "id": "CMPB-D-26-10842",
       "journal": "Computer Methods and Programs in Biomedicine",
       "pack": "leakgraph-upload/برای-ثبت",
       "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
-      "status": "registered_do_not_resubmit",
+      "status": "rejected_gmail_2026-12-27",
       "submitted_local": "2026-12-12T15:43",
-      "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+      "gmail_reconcile": "2026-12-27"
     },
     {
       "id": "JMGM-D-26-03651",
@@ -658,6 +658,150 @@
       "submitted_local": "2026-12-12T15:18",
       "note": "Springer Submission ID; RSID rs-12084564",
       "gmail_reconcile": "2026-12-12 17:54 Asia/Tehran"
+    },
+    {
+      "id": "JPROCONT-D-26-01476",
+      "journal": "Journal of Process Control",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "ANUCENE-D-26-02409",
+      "journal": "Annals of Nuclear Energy",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "IJMEDI-D-26-07925",
+      "journal": "International Journal of Medical Informatics",
+      "title": "Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "IJMEDI-D-26-07922",
+      "journal": "International Journal of Medical Informatics",
+      "title": "Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "IJMEDI-D-26-07808",
+      "journal": "International Journal of Medical Informatics",
+      "title": "Diagnostic Triage Ranking with Conformal Abstention: Real UCI Acute Inflammations and External Heart Disease Replay",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "IJMEDI-D-26-07110",
+      "journal": "International Journal of Medical Informatics",
+      "title": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts for Hospital Pharmacy and University Drug-Supply Networks",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "GEOEN48038",
+      "journal": "Geoenergy Science and Engineering",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "status": "rejected_gmail_2026-12-28",
+      "gmail_reconcile": "2026-12-28",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "CBAC-D-26-10266",
+      "journal": "Computational Biology and Chemistry",
+      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage when Whole Lipid Components Are Held Out",
+      "status": "rejected_gmail_2026-12-26",
+      "gmail_reconcile": "2026-12-26",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "CIBM-D-26-08742",
+      "journal": "Computers in Biology and Medicine",
+      "title": "TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "CIBM-D-26-08629",
+      "journal": "Computers in Biology and Medicine",
+      "title": "Post-Hoc Calibration and Conformal Reliability Alerts on Real Clinical Tables: Heart Disease and an Independent WDBC Operational Replay",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "CIBM-D-26-08576",
+      "journal": "Computers in Biology and Medicine",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "JFUE-D-26-16932",
+      "journal": "Fuel",
+      "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "APEN-D-26-33173",
+      "journal": "Applied Energy",
+      "title": "Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset",
+      "status": "rejected_gmail_2026-12-23",
+      "gmail_reconcile": "2026-12-23",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "ANUCENE-D-26-02335",
+      "journal": "Annals of Nuclear Energy",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "status": "rejected_gmail_2026-12-23",
+      "gmail_reconcile": "2026-12-23",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "JCLEPRO-D-26-43484",
+      "journal": "Journal of Cleaner Production",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "status": "rejected_gmail_2026-12-23",
+      "gmail_reconcile": "2026-12-23",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "JRESS-D-26-10569",
+      "journal": "Reliability Engineering & System Safety",
+      "title": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "JRESS-D-26-10570",
+      "journal": "Reliability Engineering & System Safety",
+      "title": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
+    },
+    {
+      "id": "JRESS-D-26-10855",
+      "journal": "Reliability Engineering & System Safety",
+      "title": "Conformal Near-Failure Alerts for Equipment Telemetry: A Domain-Transfer Study of MedEQM Methods on NASA C-MAPSS and UCI AI4I Benchmarks",
+      "status": "rejected_gmail_2026-12-24",
+      "gmail_reconcile": "2026-12-24",
+      "note": "Verified editorial decision, not a new submission."
     }
   ],
   "report_fa": "پاس پورتال ۱۲ دسامبر: CO2/Gas/UAVGuard/HydroGuard/Fuel/LoadRecal-ENB/EAAI/HydroGate با ادیتور یا Submitted. HVAC ENB-10852 و NOx ENB-10855 رد پورتال. ControlTune هنوز JGGC-01308 With Editor. NPP: 02604 رد؛ 02660 Submitted کاورلتر؛ NED Waiting Approval. IJEPES/JMGM Sent Back تأیید شد.\n\n[Dec-12 Asia/Tehran] AI-agent corrections synced from slices A–D. Executor=AI agent (Cursor). Ready=29 · Do-not-resubmit=19 · Portal-blocked=14. No portal Submit. ControlTune JPC draft untouched for final Submit.\n\n[Dec-12 Asia/Tehran] AI-agent corrections synced from slices A–D. Executor=AI agent (Cursor). Ready=29 · Do-not-resubmit=19 · Portal-blocked=14. No portal Submit. ControlTune JPC draft untouched for final Submit.\n\n[2026-12-12 15:11 Asia/Tehran] User registered 10 packs (ثبت توسط کاربر 2026-12-12). Gmail IDs attached where found: ward-census=—, tumour=BIB-26-3308, persian-discharge=CMPB-D-26-10836, barekat-genomics=—, gridguard=—, claimsguard=JBI-26-4826, smart-triage=IJMEDI-D-26-07707, hai-sentinel=—, ilift=GEOEN47914, mrna=COREL-D-26-07813. Do not resubmit.\n\n[2026-12-12 17:54 Asia/Tehran] Gmail registered-articles-list reconcile: flipped 11 rejected MS#; appended/updated 28 new confirmations.\n\n[2026-12-12 17:54 Asia/Tehran] Gmail registered-articles-list reconcile: flipped 11 rejected MS#; appended/updated 28 new confirmations.\n\n[2026-12-12 23:07 Asia/Tehran] Journal-change scan: ASOC AquiferGuard rejected→JSTARS pack; ControlTune remains must-change (JGGC→JPC); 13 packs under journal-change/. No portal mutate. Laptop worker offline.",

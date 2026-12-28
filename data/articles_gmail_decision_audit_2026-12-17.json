@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:15:00+03:30",
+  "updated": "2026-12-28",
   "scope": "Incremental verified editorial decision audit. Full-text decisions reviewed for 2026-11-24 to 2026-12-17. This is not a complete review of every matching Gmail thread.",
   "source_account": "oil.ms.sohrabi@gmail.com",
   "search_context": {
@@ -323,11 +323,11 @@
       "reg": "WRENG-8097",
       "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
       "journal": "Journal of Water Resources Planning and Management (ASCE)",
-      "date": "2026-12-15",
+      "date": "2026-12-28",
       "class": "returned_for_author_corrections",
-      "reason": "Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
+      "reason": "New correction requests Yes for prior ASCE submission and exact prior declined manuscript number. Earlier requirements remain applicable unless portal confirms completion: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
       "transfer": false,
-      "action": "Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission.",
+      "action": "Identify correct prior ASCE record and verify final materials. Keep duplicate-route hold until exclusive destination determined; prior reminder deadline 2026-12-30. Earlier checklist: Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission.",
       "gmail_decision_thread_id": "1a278c927afe11c3",
       "gmail_reminder_thread_id": "1a27d78abff2e019",
       "related_records": [
@@ -335,7 +335,9 @@
         "HEENG-7369",
         "HYDROL91215"
       ],
-      "decision_is_rejection": false
+      "decision_is_rejection": false,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow"
     },
     {
       "reg": "BAE-D-26-11187",
@@ -476,16 +478,17 @@
       "reg": "WRENG-8084",
       "title": "Pressure-Residual Alarms on the BattLeDIM L-Town Simulation, and the Coverage Cost of Recalibrating a Graph Localiser",
       "journal": "Journal of Water Resources Planning and Management (ASCE)",
-      "date": "2026-12-10",
+      "date": "2026-12-28",
       "class": "returned_for_author_corrections",
-      "reason": "Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
+      "reason": "New correction requests matching manuscript and portal Data Availability Statement. Earlier requirements remain applicable unless portal confirms completion: Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
       "transfer": false,
-      "action": "Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record.",
+      "action": "Open same record, verify actual manuscript statement, match portal selection without inventing access claims, rebuild and inspect PDF; confirm author metadata. No final approval without checks. Earlier checklist: Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record.",
       "gmail_decision_thread_id": "1a2609d08181ad68",
       "gmail_reminder_thread_id": "1a287c9cfea0fb02",
       "reminder_date": "2026-12-18",
       "deadline": "2026-12-25",
-      "decision_is_rejection": false
+      "decision_is_rejection": false,
+      "transfer_recommendation_accepted": false
     },
     {
       "reg": "ENVSOFT-D-26-04512",
@@ -667,6 +670,248 @@
       "followup_status": "returned_for_author_corrections_not_rejected",
       "followup_date": "2026-12-16",
       "followup_email_thread_id": "1a28011fa5e617b8"
+    },
+    {
+      "reg": "JPROCONT-D-26-01476",
+      "title": "How Often Does Uncertainty-Aware PI Tuning Change the Outcome? A Loop-by-Loop Audit on Public Process Identification Records",
+      "journal": "Journal of Process Control",
+      "date": "2026-12-28",
+      "class": "rejected_novelty",
+      "reason": "Insufficient scientific contribution in process systems/control; established techniques on known processes not sufficient. Submission title contains reconstruction boilerplate.",
+      "action": "Offline measured-data benchmark now trained and tested; complete independent loops and closed-loop comparisons before rebuilding pack. Correct title metadata; no unchanged resubmission.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-ControlTune",
+      "data_status": "real data: offline training completed",
+      "data_evidence": "DaISy 97-002; 4,000 measurements; 4 tests passed",
+      "trl_confidence": "unverified",
+      "trl_evidence": "TRL 5 unverified: needs relevant-environment and closed-loop evidence",
+      "product_commit": "25c3c77b7b1d1d15fef0d814134e5ec58ae19e31"
+    },
+    {
+      "reg": "ANUCENE-D-26-02409",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "journal": "Annals of Nuclear Energy",
+      "date": "2026-12-28",
+      "class": "rejected_unspecified",
+      "reason": "New final rejection supersedes editor assignment the same day. No specific comments.",
+      "action": "Review prior decision ANUCENE-D-26-02335 and check record overlap; no resubmission until scope and scientific limitations addressed.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "IJMEDI-D-26-07925",
+      "title": "Seasonal-Baseline Outpatient ILI Alerts with Conformal False-Alarm Control on CDC FluView ILINet",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-28",
+      "class": "rejected_unspecified",
+      "reason": "Rejected by editorial decision without a specific scientific rationale.",
+      "action": "Assess scientific evidence and fit; check whether proposed subscription destination is unique before any transfer. Remove target-journal text from title metadata.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "IJMEDI-D-26-07922",
+      "title": "Automated Scoring and Concept-Aware Feedback for Clinical Vignette Practice on Public MedQA and PubMedQA",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-28",
+      "class": "rejected_unspecified",
+      "reason": "Rejected without a specific scientific rationale.",
+      "action": "Review full record and novelty; no automatic transfer.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "IJMEDI-D-26-07808",
+      "title": "Diagnostic Triage Ranking with Conformal Abstention: Real UCI Acute Inflammations and External Heart Disease Replay",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-28",
+      "class": "rejected_unspecified",
+      "reason": "Rejected without a specific scientific rationale.",
+      "action": "Review full record and evidence; no automatic transfer.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "IJMEDI-D-26-07110",
+      "title": "Harmonic Regression Forecasting with FIFO Expiry and Shortage Alerts for Hospital Pharmacy and University Drug-Supply Networks",
+      "journal": "International Journal of Medical Informatics",
+      "date": "2026-12-28",
+      "class": "rejected_unspecified",
+      "reason": "Rejected without a specific scientific rationale.",
+      "action": "Review novelty and external validation; no automatic transfer.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "GEOEN48038",
+      "title": "Field-grouped sets for historical enhanced-oil-recovery families",
+      "journal": "Geoenergy Science and Engineering",
+      "date": "2026-12-28",
+      "class": "rejected_scope_rebranding",
+      "reason": "Scope changed with journal rebranding; no technical defect stated.",
+      "action": "Do not resubmit to red-listed journal. Reconcile previous records and eligible subscription destinations.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/iEOR"
+    },
+    {
+      "reg": "CMPB-D-26-10841",
+      "title": "OmicsGuard: A Multi-Omics Integration Framework for Cancer Biomarker Discovery and Patient Stratification",
+      "journal": "Computer Methods and Programs in Biomedicine",
+      "date": "2026-12-27",
+      "class": "rejected_novelty",
+      "reason": "Within scope but rejected for insufficient novelty.",
+      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard"
+    },
+    {
+      "reg": "CMPB-D-26-10842",
+      "title": "Leak Alarms on the BattLeDIM L-Town Simulated Benchmark: A Conformal Threshold Does Not Hold Its False-Alarm Target",
+      "journal": "Computer Methods and Programs in Biomedicine",
+      "date": "2026-12-27",
+      "class": "rejected_novelty",
+      "reason": "Within scope but rejected for insufficient novelty.",
+      "action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false,
+      "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-"
+    },
+    {
+      "reg": "CBAC-D-26-10266",
+      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage when Whole Lipid Components Are Held Out",
+      "journal": "Computational Biology and Chemistry",
+      "date": "2026-12-26",
+      "class": "rejected_quality",
+      "reason": "Insufficient scientific significance; no detailed reviewer comments.",
+      "action": "Review existing JMGM transferred but incomplete route; strengthen contribution and evidence before approval.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "CIBM-D-26-08742",
+      "title": "TinyML FLAIR Patch Screening for Multiple Sclerosis Lesion Presence on Public MRI: Held-Out ISBI Validation, External MSLesSeg Transfer, and Microcontroller Size-Latency Budgets",
+      "journal": "Computers in Biology and Medicine",
+      "date": "2026-12-24",
+      "class": "rejected_novelty",
+      "reason": "Insufficient novelty highlighted.",
+      "action": "BSPC transfer requires author action. Strengthen patient-level external validation and actual device evidence, check uniqueness, then complete destination.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "CIBM-D-26-08629",
+      "title": "Post-Hoc Calibration and Conformal Reliability Alerts on Real Clinical Tables: Heart Disease and an Independent WDBC Operational Replay",
+      "journal": "Computers in Biology and Medicine",
+      "date": "2026-12-24",
+      "class": "rejected_novelty",
+      "reason": "Insufficient novelty highlighted.",
+      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "CIBM-D-26-08576",
+      "title": "TeleCare-AI: A Rule- and Trend-Based Remote Monitoring Framework for Chronic Disease Self-Management in Resource-Constrained Primary Care Networks",
+      "journal": "Computers in Biology and Medicine",
+      "date": "2026-12-24",
+      "class": "rejected_novelty",
+      "reason": "Insufficient novelty highlighted.",
+      "action": "IMU transfer is incomplete but journal is red-listed; do not approve there. Upgrade real-data validation; select eligible subscription venue after checking duplicate routes.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "JFUE-D-26-16932",
+      "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
+      "journal": "Fuel",
+      "date": "2026-12-24",
+      "class": "rejected_quality",
+      "reason": "Overall manuscript below journal standard; revised version will not be considered by this journal.",
+      "action": "Do not resubmit to Fuel for this record; obtain measured field evidence and validate model assumptions before retargeting.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "JFUE-D-26-16563",
+      "title": "gasturbine-fuel",
+      "journal": "Fuel",
+      "date": "2026-12-24",
+      "class": "rejected_quality_integrity_hold",
+      "reason": "Quality below journal standard; editor flagged potential ethics concerns without details.",
+      "action": "HOLD all resubmissions until concerns are clarified, provenance and overlap are independently audited, and any issues resolved. No assumption of misconduct.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "APEN-D-26-33173",
+      "title": "Forecast-Driven Carbon-Aware Decision Support for Industrial Facilities: Public Validation on the UCI Steel Industry Energy Consumption Dataset",
+      "journal": "Applied Energy",
+      "date": "2026-12-23",
+      "class": "rejected_novelty",
+      "reason": "Editorial priority rejection; comments identify insufficiently justified novelty/originality/significance.",
+      "action": "Improve scientific design and external industrial validation; rebuild pack only when results are measured.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "ANUCENE-D-26-02335",
+      "title": "Early-Warning Coverage of Public US Reactor Daily Power-Status Series: A Reproducible Anomaly-Screening Benchmark with Temporal Hold-Out and NRC Transfer",
+      "journal": "Annals of Nuclear Energy",
+      "date": "2026-12-23",
+      "class": "rejected_quality_scope",
+      "reason": "Editor cited unclear scope connection and low quality.",
+      "action": "Reconcile same-title later rejection and scientific scope; no new submission until evaluated.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "JCLEPRO-D-26-43484",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "journal": "Journal of Cleaner Production",
+      "date": "2026-12-23",
+      "class": "rejected_journal_fit",
+      "reason": "Declined and Cleaner Waste Systems transfer offered; no specific technical defect in notice.",
+      "action": "Waste Management author-correction notice supersedes any assumption of complete submission; reconcile parallel venue and avoid fee-bearing transfer without explicit choice.",
+      "transfer": true,
+      "transfer_recommendation_accepted": false
+    },
+    {
+      "reg": "JRESS-D-26-10569",
+      "title": "Digital-Twin Drift Monitoring with Conformal Residual Bands on NASA PCoE Battery Ageing Cycles: Leave-One-Cell-Out and Cross-Batch External Validation",
+      "journal": "Reliability Engineering & System Safety",
+      "date": "2026-12-24",
+      "class": "rejected_journal_fit",
+      "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false,
+      "supersedes_alias": "RESS-returned-2026-12-17-1"
+    },
+    {
+      "reg": "JRESS-D-26-10570",
+      "title": "Event-Centered Pump Fault Prognosis on Real Sensor Streams with External Validation on UCI Hydraulic Pump Leakage Labels",
+      "journal": "Reliability Engineering & System Safety",
+      "date": "2026-12-24",
+      "class": "rejected_journal_fit",
+      "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false,
+      "supersedes_alias": "RESS-returned-2026-12-17-2"
+    },
+    {
+      "reg": "JRESS-D-26-10855",
+      "title": "Conformal Near-Failure Alerts for Equipment Telemetry: A Domain-Transfer Study of MedEQM Methods on NASA C-MAPSS and UCI AI4I Benchmarks",
+      "journal": "Reliability Engineering & System Safety",
+      "date": "2026-12-24",
+      "class": "rejected_journal_fit",
+      "reason": "Editor found manuscript inappropriate for the journal and removed the record; no detailed technical rationale.",
+      "action": "Do not attempt corrections in removed record. Audit scientific and journal fit, then select an exclusive eligible destination.",
+      "transfer": false,
+      "transfer_recommendation_accepted": false
     }
   ],
   "caution": [

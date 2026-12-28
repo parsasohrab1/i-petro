@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "policy": "blocked",
   "items": [
     {
@@ -53,6 +53,22 @@
       ],
       "added_by_user": true,
       "added_at": "2026-12-27"
+    },
+    {
+      "journal": "Informatics in Medicine Unlocked",
+      "publisher": "Elsevier",
+      "status": "RED",
+      "decision": "Do not recommend, shortlist, assign or submit new manuscripts to this journal.",
+      "reason_fa": "به درخواست مالک، مسیر مناسب بدون APC در دسترس نیست؛ در فهرست قرمز قرار گیرد.",
+      "added_by_user": true
+    },
+    {
+      "journal": "Chemical Physics Impact",
+      "publisher": "Elsevier",
+      "status": "RED",
+      "decision": "Do not recommend, shortlist, assign or submit new manuscripts to this journal.",
+      "reason_fa": "به درخواست مالک، مسیر مناسب بدون APC در دسترس نیست؛ در فهرست قرمز قرار گیرد.",
+      "added_by_user": true
     }
   ]
 }

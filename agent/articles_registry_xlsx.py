@@ -1224,8 +1224,7 @@ def build_rows(
             row["next_action"] = next_action
             row["action_owner_stage"] = f"{CORRECTION_EXECUTOR} / technical and editorial remediation"
             row["correction_owner"] = CORRECTION_EXECUTOR
-        if item.get("title"):
-            row["title"] = item.get("title")
+        # Directly verified product evidence is carried through registry rebuilds.\n        for field in ("repo_url", "trl_confidence", "trl_evidence", "data_status", "data_evidence"):\n            if item.get(field):\n                row[field] = item[field]\n        if item.get("title"):\n            row["title"] = item.get("title")
         if item.get("journal"):
             row["journal"] = item.get("journal")
         if item.get("followup_submission_id"):
@@ -1233,7 +1232,7 @@ def build_rows(
         if item.get("transfer_recommendation_accepted"):
             row["handled"] = HANDLED_YES
 
-    final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
+    # Verified decisions may supersede legacy placeholder IDs; only explicit,\n    # exact aliases supplied by the manual audit are removed.\n    superseded_aliases = {\n        _clean_reg(item.get("supersedes_alias")).upper()\n        for item in audit_by_reg.values() if item.get("supersedes_alias")\n    }\n    final_rows = [r for r in final_rows if _clean_reg(r.get("reg")).upper() not in superseded_aliases]\n\n    final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
     return final_rows
 
 
