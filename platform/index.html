@@ -2841,10 +2841,25 @@ D --> E[ثبت شماره در سیستم کارفرما]
 E --> F[جلسه‌ی پیرو و اقدام بعدی]</pre></div>
 <div class="card"><h3>فرایند روزانه‌ی هر عضو</h3><pre class="mermaid">flowchart LR
 A[ثبت ورود] --> B[انجام تسک‌ها] --> C[ثبت خروج] --> D[گزارش عملکرد] --> E[نمره‌ی Claude]</pre></div></div>`;
+function ownerAddUser(){
+  if(!S.me.isOwner) return;
+  openForm({title:"افزودن کاربر جدید",fields:[
+    {k:"name",label:"نام و نام خانوادگی"},
+    {k:"email",label:"ایمیل ورود",type:"email",dir:"ltr"},
+    {k:"password",label:"رمز اولیه (حداقل ۱۰ کاراکتر)",type:"password",dir:"ltr"}
+  ],onSave:async v=>{
+    if(!v.name||!v.email||v.password.length<10){toast("نام، ایمیل و رمز حداقل ۱۰ کاراکتری لازم است.");return false;}
+    try{
+      const r=await fetch("/api/users",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Requested-With":"ppt"},body:JSON.stringify(v)});
+      if(!r.ok){toast(r.status===409?"این ایمیل قبلاً ثبت شده است.":r.status===403?"افزودن کاربر فقط با ورود امن مالک امکان‌پذیر است.":"ایجاد حساب انجام نشد؛ اطلاعات را بررسی کنید.");return false;}
+      toast("حساب کاربر ایجاد شد؛ کاربر پس از ورود مشخصات خود را تکمیل می‌کند.");return true;
+    }catch(e){toast("ارتباط با سرور برقرار نشد.");return false;}
+  }});
+}
 VIEWS["bpms.members"] = () => {
   const me=myMember();
-  return `<div class="toolbar"><button class="btn" data-act="register">${me?"ویرایش مشخصات من":"ثبت‌نام در سامانه"}</button>${isAdmin()?`<button class="btn ghost" data-act="company">مشخصات شرکت، لوگو و امضای مدیرعامل</button>`:""}</div>
-   <p class="note">هر عضو با حساب claude.ai خود وارد می‌شود و فقط مشخصات خودش را ویرایش می‌کند. تصویر امضا برای امضای الکترونیک نامه‌ها استفاده می‌شود. برای اعلان موبایل، شناسه‌ی چت تلگرام را وارد کنید.</p>`+
+  return `<div class="toolbar">${!S.me.isOwner?`<button class="btn" data-act="register">${me?"ویرایش مشخصات من":"ثبت‌نام در سامانه"}</button>`:""}${S.me.isOwner?`<button class="btn" data-act="owner-add-user">افزودن کاربر جدید</button>`:""}${isAdmin()?`<button class="btn ghost" data-act="company">مشخصات شرکت، لوگو و امضای مدیرعامل</button>`:""}</div>
+   <p class="note">هر عضو با حساب خود وارد می‌شود و مشخصات خودش را تکمیل می‌کند. تصویر امضا برای امضای الکترونیک نامه‌ها استفاده می‌شود. برای اعلان موبایل، شناسه‌ی چت تلگرام را وارد کنید.</p>`+
    table(["نام","نقش","تیم","نوع همکاری","روزهای حضور","امضا"], S.members.map(m=>`<tr>${td("نام",esc(m.full_name),"t")}${td("نقش",esc(ROLES[m.role]||"—"))}${td("تیم",esc(TEAMS[m.team]||"—"))}${td("نوع",esc(STAFF[m.staff_type]||"—"))}${td("روزها",esc((m.office_days||[]).map(d=>(WEEKDAYS.find(w=>w[0]===d)||[])[1]).join("، ")))}${td("امضا",m.signature_asset?`<img src="${esc(blobUrl(m.signature_asset))}" alt="امضا" style="max-height:34px">`:'<span class="meta">ثبت نشده</span>')}</tr>`),"هنوز عضوی ثبت‌نام نکرده است.");
 };
 
@@ -7108,6 +7123,7 @@ document.addEventListener("click", async e => {
     case "iq-view": iqOwnerView(b.dataset.m); break;
     case "iq-reload": loadMind(); toast("در حال به‌روزرسانی نتایج…"); break;
     case "register": registerForm(); break;
+    case "owner-add-user": ownerAddUser(); break;
     case "print-sheet": printSheet(b.dataset.sel); break;
     case "cv-docx": await downloadCv(); break;
     case "sup-cv": await downloadSupCv(b.dataset.id,Number(b.dataset.j)); break;

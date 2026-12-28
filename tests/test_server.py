@@ -298,3 +298,25 @@ def test_task_pool_endpoints_require_csrf(env):
     assert ann.post("/api/tasks/pool", json={"title": "No CSRF"}).status_code == 403
     assert ann.post("/api/tasks/create", json={"title": "No CSRF"}).status_code == 403
     assert ann.post("/api/tasks/claim", json={"source": "pool", "id": "x"}).status_code == 403
+
+
+def test_owner_creates_member_account(env):
+    from fastapi.testclient import TestClient
+    from server.app import app
+    boss, adm, ann = (client_as(env, u) for u in ("boss", "adm", "ann"))
+    data = {"name": "New Member", "email": "new-member@example.test", "password": "correct-horse-2"}
+    assert TestClient(app).post("/api/users", json=data, headers=H).status_code == 401
+    assert adm.post("/api/users", json=data, headers=H).status_code == 403
+    assert ann.post("/api/users", json=data, headers=H).status_code == 403
+    assert boss.post("/api/users", json=data).status_code == 403
+    assert boss.post("/api/users", json={**data, "password": "short"}, headers=H).status_code == 400
+    assert boss.get("/api/me").json()["skipRegister"] is True
+    r = boss.post("/api/users", json=data, headers=H)
+    assert r.status_code == 200, r.text
+    assert boss.get("/api/me").json()["isOwner"] is True
+    assert boss.post("/api/users", json=data, headers=H).status_code == 409
+    new = TestClient(app)
+    assert new.post("/api/login", json={"email": data["email"], "password": data["password"]}, headers=H).status_code == 200
+    me = new.get("/api/me").json()
+    assert me["id"] == r.json()["id"]
+    assert me["role"] == "member" and not me["skipRegister"]

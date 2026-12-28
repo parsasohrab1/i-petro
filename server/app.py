@@ -180,10 +180,43 @@ def _has_member(uid: str) -> bool:
 @app.get("/api/me")
 def me(user=Depends(current_user)):
     # people who already have a member profile are not asked again; a new account still fills the form
-    skip = bool(OPEN_ACCESS and _has_member(user["id"]))
+    skip = bool(user["role"] == "owner" or (OPEN_ACCESS and _has_member(user["id"])))
     return {"id": user["id"], "name": user["name"], "isOwner": user["role"] == "owner",
             "canEdit": user["role"] in ("owner", "admin"), "role": user["role"],
             "skipRegister": skip}
+
+
+@app.post("/api/users")
+async def create_account(request: Request, user=Depends(current_user)):
+    """Create a login account without replacing the owner's session."""
+    csrf(request)
+    if user["role"] != "owner" or OPEN_ACCESS:
+        raise HTTPException(403, "authenticated owner required")
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+        name, email, password = (body.get(k, "") for k in ("name", "email", "password"))
+        if not all(isinstance(v, str) for v in (name, email, password)):
+            raise ValueError
+    except Exception:
+        raise HTTPException(400, "invalid account details")
+    name = " ".join(name.split())
+    email = email.strip().lower()
+    if not (2 <= len(name) <= 80 and re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)
+            and len(email) <= 254 and 10 <= len(password) <= 256):
+        raise HTTPException(400, "valid name, email and password of at least 10 characters required")
+    uid = "u_" + secrets.token_hex(8)
+    with db.pool().connection() as c:
+        row = c.execute(
+            "INSERT INTO users (id, email, name, pw_hash, role) VALUES (%s, %s, %s, %s, 'member') "
+            "ON CONFLICT (email) DO NOTHING RETURNING id",
+            (uid, email, name, security.hash_password(password)),
+        ).fetchone()
+        if not row:
+            raise HTTPException(409, "email already registered")
+        audit.record(c, user["id"], "create_user", uid, audit.client_ip(request))
+    return {"id": uid, "name": name, "email": email}
 
 
 def _people():
