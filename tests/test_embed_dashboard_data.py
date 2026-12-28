@@ -20,7 +20,9 @@ def test_build_covers_every_embedded_section():
         assert f in t
     assert len(t["description"]) <= 401                     # trim policy: 400 + ellipsis
     assert len(snap["art_registry"]["list"]) > 0
-    assert len(snap["product_trl"]["products"]) == 23
+    authoritative = json.loads((ROOT / "data/product_trl5_dashboard.json").read_text(encoding="utf-8"))["products"]
+    assert set(snap["product_trl"]["products"]) == set(authoritative)
+    assert len(authoritative) >= 23
     assert "gas_turbine" in snap["product_trl"]["products"]
 
 
