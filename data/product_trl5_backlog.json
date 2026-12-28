@@ -118,13 +118,13 @@
       "data_status": "full_1119_real_instances_verified_and_three_models_trained_customer_validation_pending",
       "datasets": [
         {
-          "name": "Petrobras 3W Dataset 2.0.0 — full verified real-instance cohort",
+          "name": "Petrobras 3W Dataset 2.0.0 — full verified real cohort",
           "url": "https://github.com/petrobras/3W",
-          "fit": "direct",
           "real": true,
+          "fit": "direct",
           "license": "CC BY 4.0",
-          "status": "1119_of_1119_real_instances_verified_and_evaluated",
-          "note": "1119 real Parquet instances (515965508 bytes) match upstream Git blobs at commit ecf94f62529355e07c358bac51edea903ebaa694; 40 physical wells; all nine event classes represented. Full SHA-256 and Git blob manifest: research/s_pet_intellilift/full_dataset_manifest.json. Raw files remain local-only."
+          "status": "integrated",
+          "note": "1119/1,119 real Parquet instances, 515965508 bytes, 40 physical wells; all nine event types present. Exact upstream Git blob verification and SHA-256 hashes in full_dataset_manifest.json. CC BY 4.0; attribute Petrobras. Raw files remain local-only."
         }
       ],
       "benchmark": [
@@ -141,7 +141,588 @@
         "HistGradientBoosting post-onset 9-class event-type classifier",
         "219 trailing-only features from 27 process channels"
       ],
-      "gate": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met."
+      "gate": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met. | Cross-well detection of undesirable well events, early warning with acceptable lead time and false-alarm cost, and reliable event-type triage across offshore production wells; ESP/rod-pump-specific validation remains separate.",
+      "benchmark_result": {
+        "dataset": {
+          "files": 1119,
+          "wells": 40,
+          "sampled_known_rows": 160701,
+          "normal_rows": 81294,
+          "event_rows": 79407,
+          "event_prevalence": 0.49412884798476675,
+          "instance_classes": {
+            "0": 594,
+            "1": 4,
+            "2": 22,
+            "3": 32,
+            "4": 343,
+            "5": 11,
+            "6": 6,
+            "7": 36,
+            "8": 14,
+            "9": 57
+          },
+          "features": 219,
+          "sensor_channels": 27,
+          "sampling": "one row every 3 minutes from source 1 Hz; first 30 minutes are baseline warm-up and excluded; unknown labels excluded",
+          "all_upstream_blobs_verified": true,
+          "bytes": 515965508
+        },
+        "validation": {
+          "scheme": "5-fold GroupKFold by physical well",
+          "fold_count": 5,
+          "grouping": "physical well; no well leakage within folds"
+        },
+        "selected_model": "extra_trees",
+        "models": {
+          "extra_trees": {
+            "average_precision": 0.6935291187700869,
+            "roc_auc": 0.6852859930057318,
+            "threshold_metrics": [
+              {
+                "threshold": 0.3,
+                "precision": 0.5370635394811799,
+                "recall": 0.9735413754454897,
+                "f1": 0.6922439769150522,
+                "balanced_accuracy": 0.5769249426493077,
+                "specificity": 0.1803085098531257,
+                "false_positive_rate": 0.8196914901468743,
+                "tp": 77306,
+                "fp": 66636,
+                "tn": 14658,
+                "fn": 2101
+              },
+              {
+                "threshold": 0.5,
+                "precision": 0.6110282047455604,
+                "recall": 0.7218884984950948,
+                "f1": 0.6618481592878461,
+                "balanced_accuracy": 0.6365057913047718,
+                "specificity": 0.5511230841144488,
+                "false_positive_rate": 0.44887691588555123,
+                "tp": 57323,
+                "fp": 36491,
+                "tn": 44803,
+                "fn": 22084
+              },
+              {
+                "threshold": 0.7,
+                "precision": 0.7473753569075335,
+                "recall": 0.2142632261639402,
+                "f1": 0.3330462357593078,
+                "balanced_accuracy": 0.5717599989407051,
+                "specificity": 0.9292567717174699,
+                "false_positive_rate": 0.07074322828253007,
+                "tp": 17014,
+                "fp": 5751,
+                "tn": 75543,
+                "fn": 62393
+              },
+              {
+                "threshold": 0.9,
+                "precision": 0.9196436943272386,
+                "recall": 0.12351555908169305,
+                "f1": 0.21778133049116263,
+                "balanced_accuracy": 0.5564867878317413,
+                "specificity": 0.9894580165817896,
+                "false_positive_rate": 0.010541983418210447,
+                "tp": 9808,
+                "fp": 857,
+                "tn": 80437,
+                "fn": 69599
+              }
+            ]
+          },
+          "hist_gradient_boosting": {
+            "average_precision": 0.6216097861146815,
+            "roc_auc": 0.6045209310913597,
+            "threshold_metrics": [
+              {
+                "threshold": 0.3,
+                "precision": 0.5581711921010599,
+                "recall": 0.3872832369942196,
+                "f1": 0.4572834806658588,
+                "balanced_accuracy": 0.5439196217937861,
+                "specificity": 0.7005560065933525,
+                "false_positive_rate": 0.29944399340664746,
+                "tp": 30753,
+                "fp": 24343,
+                "tn": 56951,
+                "fn": 48654
+              },
+              {
+                "threshold": 0.5,
+                "precision": 0.5899082761371031,
+                "recall": 0.3539360509778735,
+                "f1": 0.44242424242424244,
+                "balanced_accuracy": 0.5567992553459988,
+                "specificity": 0.759662459714124,
+                "false_positive_rate": 0.24033754028587595,
+                "tp": 28105,
+                "fp": 19538,
+                "tn": 61756,
+                "fn": 51302
+              },
+              {
+                "threshold": 0.7,
+                "precision": 0.651751349854631,
+                "recall": 0.2964222297782311,
+                "f1": 0.40750679524246464,
+                "balanced_accuracy": 0.5708560825374045,
+                "specificity": 0.8452899352965778,
+                "false_positive_rate": 0.15471006470342213,
+                "tp": 23538,
+                "fp": 12577,
+                "tn": 68717,
+                "fn": 55869
+              },
+              {
+                "threshold": 0.9,
+                "precision": 0.6764842988515489,
+                "recall": 0.2010276172125883,
+                "f1": 0.3099491281891965,
+                "balanced_accuracy": 0.5535607739419892,
+                "specificity": 0.9060939306713902,
+                "false_positive_rate": 0.09390606932860973,
+                "tp": 15963,
+                "fp": 7634,
+                "tn": 73660,
+                "fn": 63444
+              }
+            ]
+          }
+        },
+        "event_level_at_threshold_0_70": {
+          "threshold": 0.7,
+          "by_instance_class": {
+            "1": {
+              "instances": 4,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0,
+              "possible_pre_onset_alert_rate": 0
+            },
+            "2": {
+              "instances": 22,
+              "detected_after_onset": 19,
+              "possible_pre_onset_alert": 3,
+              "detection_rate_after_onset": 0.8636363636363636,
+              "possible_pre_onset_alert_rate": 0.13636363636363635
+            },
+            "3": {
+              "instances": 32,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0,
+              "possible_pre_onset_alert_rate": 0
+            },
+            "4": {
+              "instances": 343,
+              "detected_after_onset": 83,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0.24198250728862974,
+              "possible_pre_onset_alert_rate": 0
+            },
+            "5": {
+              "instances": 11,
+              "detected_after_onset": 6,
+              "possible_pre_onset_alert": 5,
+              "detection_rate_after_onset": 0.5454545454545454,
+              "possible_pre_onset_alert_rate": 0.45454545454545453
+            },
+            "6": {
+              "instances": 6,
+              "detected_after_onset": 0,
+              "possible_pre_onset_alert": 0,
+              "detection_rate_after_onset": 0,
+              "possible_pre_onset_alert_rate": 0
+            },
+            "7": {
+              "instances": 36,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.027777777777777776,
+              "possible_pre_onset_alert_rate": 0.027777777777777776
+            },
+            "8": {
+              "instances": 14,
+              "detected_after_onset": 10,
+              "possible_pre_onset_alert": 2,
+              "detection_rate_after_onset": 0.7142857142857143,
+              "possible_pre_onset_alert_rate": 0.14285714285714285
+            },
+            "9": {
+              "instances": 57,
+              "detected_after_onset": 1,
+              "possible_pre_onset_alert": 1,
+              "detection_rate_after_onset": 0.017543859649122806,
+              "possible_pre_onset_alert_rate": 0.017543859649122806
+            }
+          },
+          "normal_instance_false_alarm_rate": 0.13131313131313133,
+          "normal_instances": 594
+        },
+        "early_warning": {
+          "target": "an undesirable event onset within the next 30 minutes",
+          "scope": {
+            "rows": 69904,
+            "positive_rows": 1041,
+            "positive_prevalence": 0.014891851682307163,
+            "event_instances": 107,
+            "normal_instances": 594,
+            "wells": 34,
+            "warmup_samples": 10,
+            "sampling_seconds": 180,
+            "horizon_steps": 10
+          },
+          "average_precision": 0.02064652643433013,
+          "roc_auc": 0.551264254746958,
+          "thresholds": [
+            {
+              "threshold": 0.3,
+              "precision": 0.014969380811975505,
+              "recall": 0.4438040345821326,
+              "f1": 0.02896188565697091,
+              "balanced_accuracy": 0.5011666441589053,
+              "false_positive_rate": 0.4414707462643219,
+              "tp": 462,
+              "fp": 30401,
+              "tn": 38462,
+              "fn": 579
+            },
+            {
+              "threshold": 0.5,
+              "precision": 0.02016491142134052,
+              "recall": 0.2372718539865514,
+              "f1": 0.03717080511662904,
+              "balanced_accuracy": 0.5314918873783882,
+              "false_positive_rate": 0.17428807922977507,
+              "tp": 247,
+              "fp": 12002,
+              "tn": 56861,
+              "fn": 794
+            },
+            {
+              "threshold": 0.7,
+              "precision": 0.024276505280482787,
+              "recall": 0.17002881844380405,
+              "f1": 0.04248679788766203,
+              "balanced_accuracy": 0.5333611266173103,
+              "false_positive_rate": 0.10330656520918345,
+              "tp": 177,
+              "fp": 7114,
+              "tn": 61749,
+              "fn": 864
+            },
+            {
+              "threshold": 0.9,
+              "precision": 0.029534689328503762,
+              "recall": 0.10182516810758886,
+              "f1": 0.045788336933045355,
+              "balanced_accuracy": 0.5256232414460079,
+              "false_positive_rate": 0.05057868521557295,
+              "tp": 106,
+              "fp": 3483,
+              "tn": 65380,
+              "fn": 935
+            }
+          ],
+          "instance_level": {
+            "0.5": {
+              "threshold": 0.5,
+              "event_instances": 107,
+              "event_detection_rate": 0.35514018691588783,
+              "normal_instances": 594,
+              "normal_instance_false_alarm_rate": 0.3771043771043771,
+              "event_instances_with_alarm_before_horizon": 43,
+              "by_event_class": {
+                "1": {
+                  "instances": 4,
+                  "detected": 0,
+                  "detection_rate": 0
+                },
+                "2": {
+                  "instances": 22,
+                  "detected": 9,
+                  "detection_rate": 0.4090909090909091
+                },
+                "5": {
+                  "instances": 11,
+                  "detected": 6,
+                  "detection_rate": 0.5454545454545454
+                },
+                "6": {
+                  "instances": 6,
+                  "detected": 1,
+                  "detection_rate": 0.16666666666666666
+                },
+                "7": {
+                  "instances": 36,
+                  "detected": 14,
+                  "detection_rate": 0.3888888888888889
+                },
+                "8": {
+                  "instances": 14,
+                  "detected": 3,
+                  "detection_rate": 0.21428571428571427
+                },
+                "9": {
+                  "instances": 14,
+                  "detected": 5,
+                  "detection_rate": 0.35714285714285715
+                }
+              }
+            },
+            "0.7": {
+              "threshold": 0.7,
+              "event_instances": 107,
+              "event_detection_rate": 0.205607476635514,
+              "normal_instances": 594,
+              "normal_instance_false_alarm_rate": 0.15993265993265993,
+              "event_instances_with_alarm_before_horizon": 23,
+              "by_event_class": {
+                "1": {
+                  "instances": 4,
+                  "detected": 0,
+                  "detection_rate": 0
+                },
+                "2": {
+                  "instances": 22,
+                  "detected": 3,
+                  "detection_rate": 0.13636363636363635
+                },
+                "5": {
+                  "instances": 11,
+                  "detected": 5,
+                  "detection_rate": 0.45454545454545453
+                },
+                "6": {
+                  "instances": 6,
+                  "detected": 0,
+                  "detection_rate": 0
+                },
+                "7": {
+                  "instances": 36,
+                  "detected": 12,
+                  "detection_rate": 0.3333333333333333
+                },
+                "8": {
+                  "instances": 14,
+                  "detected": 0,
+                  "detection_rate": 0
+                },
+                "9": {
+                  "instances": 14,
+                  "detected": 2,
+                  "detection_rate": 0.14285714285714285
+                }
+              }
+            }
+          }
+        },
+        "event_type": {
+          "scope": {
+            "event_instances": 482,
+            "event_rows": 79407,
+            "event_types_present": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "wells": 33,
+            "sampling": "one row every 3 minutes from source 1 Hz; transient and steady labelled event rows only"
+          },
+          "metrics": {
+            "accuracy": 0.5473195058370169,
+            "macro_f1": 0.33802053719916,
+            "weighted_f1": 0.5744338000956444,
+            "balanced_accuracy": 0.46687442447780725,
+            "top2_accuracy": 0.7839359250443916,
+            "per_class": {
+              "1": {
+                "support_rows": 417,
+                "support_wells": 3,
+                "recall": 0.19184652278177458
+              },
+              "2": {
+                "support_rows": 614,
+                "support_wells": 7,
+                "recall": 0.7882736156351792
+              },
+              "3": {
+                "support_rows": 3174,
+                "support_wells": 2,
+                "recall": 0
+              },
+              "4": {
+                "support_rows": 13737,
+                "support_wells": 7,
+                "recall": 0.020601295770546698
+              },
+              "5": {
+                "support_rows": 1852,
+                "support_wells": 3,
+                "recall": 0.6916846652267818
+              },
+              "6": {
+                "support_rows": 110,
+                "support_wells": 2,
+                "recall": 0
+              },
+              "7": {
+                "support_rows": 37229,
+                "support_wells": 6,
+                "recall": 0.5120470600875662
+              },
+              "8": {
+                "support_rows": 21091,
+                "support_wells": 9,
+                "recall": 0.9999525864112655
+              },
+              "9": {
+                "support_rows": 1183,
+                "support_wells": 7,
+                "recall": 0.9974640743871513
+              }
+            },
+            "confusion_matrix": [
+              [
+                80,
+                53,
+                0,
+                33,
+                0,
+                245,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                484,
+                0,
+                12,
+                0,
+                0,
+                118,
+                0,
+                0
+              ],
+              [
+                1,
+                201,
+                0,
+                88,
+                1721,
+                66,
+                13,
+                0,
+                1084
+              ],
+              [
+                82,
+                4839,
+                329,
+                283,
+                125,
+                805,
+                6671,
+                0,
+                603
+              ],
+              [
+                0,
+                370,
+                34,
+                7,
+                1281,
+                0,
+                4,
+                0,
+                156
+              ],
+              [
+                0,
+                96,
+                0,
+                0,
+                0,
+                0,
+                14,
+                0,
+                0
+              ],
+              [
+                149,
+                1008,
+                78,
+                16693,
+                0,
+                229,
+                19063,
+                0,
+                9
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                21090,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                1180
+              ]
+            ],
+            "confusion_labels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "readiness": "Research benchmark only. No operational approval, no autonomous actuation and no customer-site/ESP/rod-pump validation; declared TRL 4 not independently verified.",
+        "date": "2026-12-28",
+        "metric": "3W: 1,119 فایل واقعی، 40 چاه، 160,701 ردیف؛ AP=0.694، ROC-AUC=0.685؛ هشدار زودرس AP=0.021 و محدودیت انتقال بین چاه.",
+        "trl_claim": null,
+        "why_not": "Full public real cohort now integrated: 1119 files, 40 wells, 27 channels and 160701 sampled labelled rows. ExtraTrees binary detector AP=0.694, ROC-AUC=0.685; at threshold 0.70 precision=74.7%, recall=21.4%, row FPR=7.1%, normal-instance FAR=13.1%. 30-minute warning AP=0.021 (positive prevalence 1.5%) and event-type macro-F1=33.8%; several classes remain poorly detected. No ESP/rod-pump/customer historian or chronological field trial; not approved for operations or TRL 5."
+      },
+      "dashboard_evidence": {
+        "alarm_episode_layer": {
+          "implemented": true,
+          "activation": "2 consecutive samples >= 0.70",
+          "clear": "2 consecutive samples < 0.50",
+          "sampling_seconds": 180,
+          "episode_tracking": true,
+          "tests": "12 IntelliLift tests pass",
+          "evaluation_status": "unit-tested; independent held-out-well false-alarm and missed-event evaluation pending",
+          "operational_approval": false
+        }
+      }
     },
     {
       "id": "apexasset",
@@ -153,18 +734,20 @@
         {
           "name": "NASA IMS bearing run-to-failure",
           "url": "https://ti.arc.nasa.gov/tech/dash/groups/pcoe/prognostic-data-repository/",
-          "fit": "direct",
           "real": true,
-          "status": "feature_table_integrated_raw_signals_not_downloaded",
-          "note": "Four documented IMS failure trajectories are loaded from derived per-snapshot feature tables; raw vibration files are not present locally."
+          "fit": "direct",
+          "license": "Derived features from MIT-licensed source repository; original NASA data provider terms apply",
+          "status": "integrated",
+          "note": "Four documented failure trajectories are included in the 33-bearing cross-dataset evaluation; raw vibration waveforms are not present."
         },
         {
           "name": "XJTU-SY + FEMTO/PRONOSTIA derived feature tables",
           "url": "https://github.com/bhavjeetsinghh/bearing-early-warning-transfer",
-          "fit": "direct",
           "real": true,
-          "status": "downloaded_verified_evaluated_locally",
-          "note": "12 XJTU-SY and 17 FEMTO bearings passed the 120-snapshot filter; 3 short XJTU-SY trajectories excluded. Derived feature tables only; original dataset terms remain applicable."
+          "fit": "direct",
+          "license": "MIT for repository code; original datasets remain under provider terms",
+          "status": "integrated",
+          "note": "12 XJTU-SY and 17 FEMTO bearings evaluated; 3 short XJTU bearings excluded. Feature tables only; pinned commit and SHA-256 manifest recorded."
         }
       ],
       "benchmark": [
@@ -178,7 +761,160 @@
         "cross-bearing and cross-dataset transfer",
         "sustained RMS-ratio early-warning rules"
       ],
-      "gate": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation."
+      "gate": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation. | A reliable, calibrated RUL horizon and low-false-alarm early warning across bearing types and operating conditions, validated on target-asset vibration data.",
+      "benchmark_result": {
+        "transfer_benchmark": {
+          "evaluable_bearings": {
+            "xjtu": 12,
+            "femto": 17,
+            "ims": 4
+          },
+          "series_axes": 62,
+          "leave_one_bearing_out": {
+            "constant_life": {
+              "unsafe_all": 0.8181818181818182,
+              "unsafe_final": 0.8181818181818182,
+              "false_alert": 0.050315089711422074,
+              "mae_h": 56.15456201555449,
+              "rmse_h": 60.47963944727046,
+              "mean_overestimate_h": 27.755995931537598,
+              "mean_underestimate_h": 28.3985660840169,
+              "mean_predicted_rul_h": 30.73504536349953,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 0.18181818181818182,
+              "lower_bound_gap_h": 0
+            },
+            "lower_bound": {
+              "unsafe_all": 0,
+              "unsafe_final": 0,
+              "false_alert": 0.050315089711422074,
+              "mae_h": 31.377615515978828,
+              "rmse_h": 36.25769552140011,
+              "mean_overestimate_h": 0,
+              "mean_underestimate_h": 31.377615515978828,
+              "mean_predicted_rul_h": 0,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 1,
+              "lower_bound_gap_h": 49.15550849236298
+            },
+            "point": {
+              "unsafe_all": 0.8193001607360061,
+              "unsafe_final": 0.8288368248568229,
+              "false_alert": 0.048594640948988584,
+              "mae_h": 67.22611760664492,
+              "rmse_h": 76.07967255143782,
+              "mean_overestimate_h": 42.50200529151454,
+              "mean_underestimate_h": 24.72411231513039,
+              "mean_predicted_rul_h": 49.15550849236298,
+              "mean_true_rul_h": 31.377615515978828,
+              "coverage": 0.18069983926399397,
+              "lower_bound_gap_h": 0
+            }
+          },
+          "leave_one_dataset_out": {
+            "constant_life": {
+              "unsafe_all": 0.6666666666666666,
+              "unsafe_final": 0.6666666666666666,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 150.51032134349757,
+              "rmse_h": 187.89306212846293,
+              "mean_overestimate_h": 32.153689008364104,
+              "mean_underestimate_h": 118.35663233513345,
+              "mean_predicted_rul_h": 37.996207762742614,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 0.3333333333333333,
+              "lower_bound_gap_h": 0
+            },
+            "lower_bound": {
+              "unsafe_all": 0,
+              "unsafe_final": 0,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 124.06332012085556,
+              "rmse_h": 161.6177457325501,
+              "mean_overestimate_h": 0,
+              "mean_underestimate_h": 124.06332012085556,
+              "mean_predicted_rul_h": 0.13583096865640906,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 1,
+              "lower_bound_gap_h": 92.40003871939699
+            },
+            "point": {
+              "unsafe_all": 0.6388279097363212,
+              "unsafe_final": 0.6489021207327107,
+              "false_alert": 0.20155243116578792,
+              "mae_h": 201.362059035697,
+              "rmse_h": 250.32398975192461,
+              "mean_overestimate_h": 84.84938881711923,
+              "mean_underestimate_h": 116.51267021857778,
+              "mean_predicted_rul_h": 92.53586968805341,
+              "mean_true_rul_h": 124.19915108951199,
+              "coverage": 0.36117209026367875,
+              "lower_bound_gap_h": 0
+            }
+          },
+          "early_warning_thresholds": [
+            {
+              "threshold_ratio": 1.2,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.5454545454545454,
+              "miss_rate": 0.12121212121212122,
+              "mean_lead_time_h_detected": 3.2462121212121278
+            },
+            {
+              "threshold_ratio": 1.2,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.6060606060606061,
+              "miss_rate": 0.06060606060606061,
+              "mean_lead_time_h_detected": 3.234090909090916
+            },
+            {
+              "threshold_ratio": 1.5,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.42424242424242425,
+              "false_alarm_rate": 0.3939393939393939,
+              "miss_rate": 0.18181818181818182,
+              "mean_lead_time_h_detected": 1.772321428571427
+            },
+            {
+              "threshold_ratio": 1.5,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.36363636363636365,
+              "false_alarm_rate": 0.5151515151515151,
+              "miss_rate": 0.12121212121212122,
+              "mean_lead_time_h_detected": 1.7880787037037014
+            },
+            {
+              "threshold_ratio": 2,
+              "axis_policy": "all_axes",
+              "n_bearings": 33,
+              "detection_rate": 0.3333333333333333,
+              "false_alarm_rate": 0.30303030303030304,
+              "miss_rate": 0.36363636363636365,
+              "mean_lead_time_h_detected": 1.2141414141414277
+            },
+            {
+              "threshold_ratio": 2,
+              "axis_policy": "any_axis",
+              "n_bearings": 33,
+              "detection_rate": 0.36363636363636365,
+              "false_alarm_rate": 0.42424242424242425,
+              "miss_rate": 0.21212121212121213,
+              "mean_lead_time_h_detected": 1.5585648148148277
+            }
+          ],
+          "readiness": "Research benchmark only; current models fail the operational transfer gate and do not support TRL 5."
+        },
+        "date": "2026-12-28",
+        "metric": "33 یاتاقان در سه دیتاست؛ انتقال RUL و هشدار زودرس هنوز ناکافی؛ نتایج کامل حفظ شده‌اند.",
+        "trl_claim": null,
+        "why_not": "Independent benchmark now covers 33 physical bearings, but leave-one-bearing-out HI point RUL overestimates on 81.9% of points and is worse than the constant-life baseline. The 90% lower bound collapses to zero. RMS-ratio 1.2 produces 60.6% false-alarm bearings; threshold 2.0 with all-axis policy still has 30.3% false alarms and only 33.3% detection. Raw target-asset vibration and operating context are absent."
+      }
     },
     {
       "id": "process_twin",
@@ -190,26 +926,28 @@
         {
           "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
           "url": "https://www.nature.com/articles/s41597-026-08308-7",
-          "fit": "direct",
           "real": true,
-          "status": "downloaded_verified_evaluated_locally",
-          "note": "28 experiments across three scenarios and approximately 630 operating hours. Local archive SHA-256: 8076e5cec0c1137ab0902c305a2603a4c4ec672308db563ff9749a9b9a7a34ec. Raw data and fitted models remain local/ignored; benchmark outputs and reproducible runner are versioned."
+          "fit": "direct",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "28 experiments / three scenarios / approximately 630 hours. Local archive SHA-256 8076e5cec0c1137ab0902c305a2603a4c4ec672308db563ff9749a9b9a7a34ec. Raw archive is excluded from Git; reproducible runner and summary metrics are versioned."
         },
         {
           "name": "Batch distillation anomaly dataset (Zenodo)",
           "url": "https://zenodo.org/records/19520510",
-          "fit": "direct",
           "real": true,
-          "status": "downloaded_verified_evaluated_locally",
-          "note": "Version 1.1.0; 119 experiments, 3 mixtures, 50 mixture/operating-point groups, 695,006 original time points. Eight selected process/metadata archives (162,875,157 bytes) downloaded with MD5 verification; audio/image archives intentionally excluded. Raw files and model bundles remain local-only.",
-          "license": "CC BY 4.0"
+          "fit": "direct",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "Version 1.1.0; 119 experiments, 3 mixtures, 50 operating-point groups, 695,006 original rows. Eight selected process/metadata archives (162,875,157 bytes) downloaded and MD5-verified; audio/image excluded; raw data local-only."
         },
         {
           "name": "HDPE melt-index industrial study (ACS Omega 2026)",
           "url": "https://doi.org/10.1021/acsomega.6c09604",
-          "fit": "direct",
           "real": true,
-          "status": "paper_data_review",
+          "fit": "direct",
+          "license": "بررسی مجوز لازم است",
+          "status": "access_review",
           "note": "Paper reports 400 industrial records and nine process inputs; obtain supplementary/raw data and verify reuse permission."
         }
       ],
@@ -224,7 +962,7 @@
         "Bayesian optimisation with safe constraints",
         "catalyst ageing / operating-time index"
       ],
-      "gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations.",
+      "gate": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations. | Improve cross-mixture fault discrimination and reduce false alarms, then validate on target-unit historian and laboratory quality labels.",
       "benchmark_results": {
         "evaluation": "16 anomalous experiments held out by operating point; no random row split",
         "supervised_model": "StandardScaler + class-balanced SGDClassifier; threshold chosen from group-held-out OOF training folds with 10% false-alarm ceiling",
@@ -644,12 +1382,104 @@
           "status": "external laboratory benchmark only; customer target-unit validation remains outstanding"
         }
       },
-      "next_gate": "Test additional process-context and uncertainty calibration, add event-level metrics and per-mixture thresholds, resolve binary-mixture domain shift, then validate chronologically on target-unit historian and laboratory quality labels with operator review."
+      "next_gate": "Test additional process-context and uncertainty calibration, add event-level metrics and per-mixture thresholds, resolve binary-mixture domain shift, then validate chronologically on target-unit historian and laboratory quality labels with operator review.",
+      "benchmark_result": {
+        "dataset": "TUM continuous distillation mini-plant; 16 held-out anomalous experiments across 3 scenarios",
+        "split": "Leave-one-operating-point-out; no random row split",
+        "supervised_model": "StandardScaler + class-balanced SGDClassifier",
+        "supervised_macro": {
+          "roc_auc": 0.5351,
+          "average_precision": 0.4492,
+          "f1": 0.126,
+          "recall": 0.1202,
+          "false_alarm_rate": 0.0925
+        },
+        "isolation_forest_macro": {
+          "roc_auc": 0.5888,
+          "f1": 0.0965,
+          "recall": 0.1347,
+          "false_alarm_rate": 0.0987
+        },
+        "robust_z_macro": {
+          "roc_auc": 0.5808,
+          "f1": 0.0595,
+          "recall": 0.0504,
+          "false_alarm_rate": 0.0528
+        },
+        "tests": "6 unit tests passed; Python compilation passed",
+        "readiness": "External benchmark only; not ready for operational alarms or TRL 5",
+        "batch_distillation": {
+          "dataset": "Zenodo 19520510 v1.1.0; 119 experiments, 3 mixtures, 50 operating-point groups",
+          "split": "Leave-one-mixture-out; 5-second sampling; process + sensor-uncertainty features; no held-out-mixture rows in training",
+          "selected_research_candidate": "uncertainty_aware",
+          "uncertainty_aware_macro": {
+            "accuracy": 0.7894333526829268,
+            "balanced_accuracy": 0.5714585000527496,
+            "precision": 0.40136177351372027,
+            "recall": 0.253372685305663,
+            "f1": 0.30513936681820475,
+            "false_alarm_rate": 0.11045568520016381,
+            "specificity": 0.8895443147998362,
+            "roc_auc": 0.6340135227853063,
+            "average_precision": 0.3609873296999444
+          },
+          "process_only_macro": {
+            "accuracy": 0.7303279989413619,
+            "balanced_accuracy": 0.6101974151453884,
+            "precision": 0.36181598212350297,
+            "recall": 0.42582832790323016,
+            "f1": 0.3545052087822895,
+            "false_alarm_rate": 0.20543349761245341,
+            "specificity": 0.7945665023875467,
+            "roc_auc": 0.6539064324188734,
+            "average_precision": 0.3599497066829013
+          },
+          "linear_sgd_baseline": {
+            "accuracy": 0.7971961956609177,
+            "balanced_accuracy": 0.5150018233570587,
+            "precision": 0.40308641208862844,
+            "recall": 0.09521270284036738,
+            "f1": 0.10961825514949734,
+            "false_alarm_rate": 0.06520905612625022,
+            "specificity": 0.9347909438737498,
+            "roc_auc": 0.5194046806135129,
+            "average_precision": 0.25238427277198516
+          },
+          "robust_z_baseline": {
+            "accuracy": 0.8120562290184328,
+            "balanced_accuracy": 0.502437117755782,
+            "precision": 0.08627033307513556,
+            "recall": 0.033370786516853934,
+            "f1": 0.048125742681214216,
+            "false_alarm_rate": 0.028496551005289823,
+            "specificity": 0.9715034489947102,
+            "roc_auc": 0.5802486118912534,
+            "average_precision": 0.23793270830071003
+          },
+          "feature_importance_consensus": {
+            "repeated_high_importance_features": [
+              "PDI702",
+              "±ΔPDI702",
+              "PDI702__mean10",
+              "±ΔPDI702__mean10",
+              "T701",
+              "H701"
+            ],
+            "note": "PDI702 and its uncertainty channel appear near the top in all three leave-one-mixture-out folds; importance is predictive association, not causal evidence."
+          },
+          "tradeoff": "Uncertainty features reduce false alarms by 46% but lower recall and F1; binary-mixture transfer remains unacceptable.",
+          "readiness": "External lab-scale benchmark only; not ready for operational alarm use or TRL 5"
+        },
+        "date": "2026-12-28",
+        "metric": "دو بنچمارک واقعی تقطیر پیوسته/ناپیوسته؛ recall و F1 ضعیف و انتقال بین مخلوط‌ها ناکافی؛ نتایج کامل حفظ شده‌اند.",
+        "trl_claim": null,
+        "why_not": "Batch-distillation uncertainty-aware model reduces false alarms to 11.0% (from 20.5% process-only) but F1 falls to 0.305 and recall to 0.253. Binary ethanol/propan-2-ol holdout remains poor (F1 0.013; FAR 18.1%). Continuous-distillation benchmark is weak. No customer historian, lab labels, campaign holdout or operator validation yet."
+      }
     },
     {
       "id": "cbm_dash",
       "declared_trl": 4,
-      "verified_trl": "real benchmark downloaded and modelled; customer-site TRL5 not verified",
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
       "priority": "P1",
       "data_status": "downloaded_and_modelled",
       "datasets": [
@@ -676,6 +1506,15 @@
           "real": true,
           "status": "to_download",
           "note": "Independent bearing condition benchmark."
+        },
+        {
+          "name": "UCI Condition Monitoring of Hydraulic Systems (447)",
+          "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "license": "CC BY 4.0",
+          "note": "Official ZIP 76.6 MB, 2,205 measured 60-second cycles, ten physical sensors, 80 features, group-held-out conditions. 8 classifiers trained. Same test rig, not refinery field data."
         }
       ],
       "benchmark": [
@@ -688,12 +1527,25 @@
         "anomaly detection",
         "explainable maintenance prioritisation"
       ],
-      "gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance."
+      "gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI 447: 2,205 چرخه واقعی، 523 چرخه holdout ترکیب وضعیت؛ 8 مدل؛ balanced accuracy خنک‌کننده 98.96%، نشتی پمپ 99.64%، آکومولاتور 87.63%، شیر 68.93% (فقط 63/273 سالم درست).",
+        "trl_claim": null,
+        "why_not": "تست‌ریگ واحد؛ خطا در شیر، نیاز به داده پالایشگاه، آزمون بین دارایی، هشدار کاذب و پذیرش کاربر؛ نه اثبات RUL و نه TRL5.",
+        "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
+          "trl_claim": 4,
+          "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
+        }
+      }
     },
     {
       "id": "gas_turbine",
       "declared_trl": 4,
-      "verified_trl": "two real datasets downloaded and baselines run; customer-site TRL5 not verified",
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
       "priority": "P1",
       "data_status": "downloaded_and_modelled",
       "datasets": [
@@ -703,7 +1555,7 @@
           "fit": "direct",
           "real": true,
           "status": "integrated",
-          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine."
+          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine. Re-downloaded official ZIP; verified hashes for all five years; calibration 2014, test 2015; CO improves, NOx fails baseline."
         },
         {
           "name": "UCI Micro Gas Turbine Electrical Energy (ID 994)",
@@ -725,7 +1577,20 @@
         "transient lag-aware power model",
         "future RUL only after failure-history data"
       ],
-      "gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL."
+      "gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI 551: 36,733 رکورد واقعی؛ آزمون سال 2015 (7,384 ردیف)، 6 مدل؛ CO ExtraTrees MAE=0.876 mg/m³ vs baseline=1.690، R²=0.575؛ NOx MAE=12.282 vs baseline=11.372، R²=-0.466، پوشش 83.23%؛ NOx رد برای استفاده عملیاتی.",
+        "trl_claim": null,
+        "why_not": "NOx تعمیم ضعیف و خطای کالیبراسیون دارد؛ داده خطا/تعمیرات و historian مشتری، آزمون دوقلو و RUL لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
+          "trl_claim": 4,
+          "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
+        }
+      }
     },
     {
       "id": "terminals",
@@ -757,7 +1622,7 @@
     {
       "id": "iems",
       "declared_trl": 5,
-      "verified_trl": "real CCPP benchmark downloaded and modelled; customer-site energy verification not established",
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
       "priority": "P2",
       "data_status": "downloaded_and_modelled",
       "datasets": [
@@ -776,6 +1641,15 @@
           "real": true,
           "status": "integrated",
           "note": "Emissions/performance proxy, not a complete plant energy ledger."
+        },
+        {
+          "name": "UCI Steel Industry Energy Consumption (851)",
+          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "license": "CC BY 4.0",
+          "note": "35,040 measured 15-minute records, official CSV downloaded and SHA-256 verified; research benchmark with 3 trained models. Not target-mill historian; no measured carbon savings. Raw file and weights local/reproducible."
         }
       ],
       "benchmark": [
@@ -788,7 +1662,20 @@
         "carbon factor accounting",
         "safe constrained optimisation"
       ],
-      "gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings."
+      "gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI 851: 35,040 رکورد اندازه‌گیری‌شده؛ ۱٬۴۶۴ ساعت آزمون زمانی Nov–Dec 2018؛ ExtraTrees MAE=19.59 kWh در برابر persistence ساعت قبل 41.12 و هفته قبل 48.19؛ RMSE=39.04 kWh؛ پوشش تجربی بازه 95% برابر 96.86% (نیم‌عرض 111.92 kWh)؛ recall پیک 0.60.",
+        "trl_claim": null,
+        "why_not": "یک کارخانه و یک سال تاریخی، فاقد شدت کربن زمان‌مند و سنجش صرفه‌جویی واقعی؛ اعتبارسنجی محیط مرتبط باقی است.",
+        "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UCI Combined Cycle Power Plant (9,568 real observations), 80/20 random holdout (no timestamp): HistGradientBoosting R²=0.9656, RMSE=3.1587, MAE=2.2967; ExtraTrees R²=0.9632, RMSE=3.2669, MAE=2.3522.",
+          "trl_claim": 4,
+          "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
+        }
+      }
     },
     {
       "id": "hvac",
@@ -1366,7 +2253,8 @@
           "note": "UCI 294 downloaded and baseline trained; useful real combined-cycle performance proxy only, not a refinery energy accounting dataset."
         }
       ],
-      "gate": "Actual furnace fuel, flue gas, steam and production meters from one unit."
+      "gate": "Actual furnace fuel, flue gas, steam and production meters from one unit.",
+      "verified_trl": "Not independently verified in this audit"
     },
     {
       "id": "petromind360",
@@ -1379,17 +2267,18 @@
           "url": "https://www.kaggle.com/datasets/averkij/tennessee-eastman-process-simulation-dataset",
           "fit": "simulation_benchmark",
           "real": false,
-          "status": "reference",
+          "status": "available_synthetic",
           "note": "Simulation benchmark only; each of nine modules needs a distinct real dataset."
         }
       ],
-      "gate": "Separate evidence per module; do not assign one overall TRL5 from a single module."
+      "gate": "Separate evidence per module; do not assign one overall TRL5 from a single module.",
+      "verified_trl": "Not independently verified in this audit"
     },
     {
       "id": "steelmind_ai",
       "name": "SteelMind AI",
       "declared_trl": 4,
-      "data_status": "real_steel_plant_data_required",
+      "data_status": "shared_real_energy_benchmark_only",
       "datasets": [
         {
           "name": "UCI AI4I 2020 Predictive Maintenance",
@@ -1398,9 +2287,26 @@
           "real": false,
           "status": "benchmark_only",
           "note": "Synthetic industrial sensor benchmark; not real steel-plant data."
+        },
+        {
+          "name": "UCI Steel Industry Energy Consumption (851)",
+          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "license": "CC BY 4.0",
+          "note": "35,040 measured 15-minute records, official CSV downloaded and SHA-256 verified; research benchmark with 3 trained models. Not target-mill historian; no measured carbon savings. Raw file and weights local/reproducible. Shared iEMS benchmark only; standalone SteelMind repository not established."
         }
       ],
-      "gate": "Real mill historian, vibration, maintenance and production-quality data."
+      "gate": "Real mill historian, vibration, maintenance and production-quality data.",
+      "verified_trl": "Shared real energy benchmark only; independent product TRL5 unverified",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI 851: 35,040 رکورد اندازه‌گیری‌شده؛ ۱٬۴۶۴ ساعت آزمون زمانی Nov–Dec 2018؛ ExtraTrees MAE=19.59 kWh در برابر persistence ساعت قبل 41.12 و هفته قبل 48.19؛ RMSE=39.04 kWh؛ پوشش تجربی بازه 95% برابر 96.86% (نیم‌عرض 111.92 kWh)؛ recall پیک 0.60. (شاهد مشترک iEMS، نه آموزش مستقل SteelMind).",
+        "trl_claim": null,
+        "why_not": "ریپوی مستقل SteelMind احراز نشده؛ داده انرژی برای کاربرد فولاد مرتبط است اما داده تولید، نگهداری، کیفیت و اعتبارسنجی کارخانه لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d"
+      }
     },
     {
       "id": "i_drill",
@@ -1417,7 +2323,448 @@
           "note": "Real well logs/seismic; not complete drilling operations or bit/BHA failure labels."
         }
       ],
-      "gate": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation."
+      "gate": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation.",
+      "verified_trl": "Not independently verified in this audit"
+    },
+    {
+      "id": "controltune",
+      "name": "ControlTune",
+      "declared_trl": null,
+      "verified_trl": "TRL4 ceiling — measured public/lab benchmark, TRL5 not verified",
+      "priority": "P1",
+      "data_status": "existing_real_benchmark_training_reported",
+      "datasets": [
+        {
+          "name": "KU Leuven DaISy laboratory dryer",
+          "url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+          "real": true,
+          "fit": "partial",
+          "status": "integrated",
+          "note": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured.",
+          "license": "Check source terms before redistribution"
+        }
+      ],
+      "gate": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "DaISy: هزار نمونه واقعی، 191 آزمون؛ RMSE=0.03762 در برابر 0.20602؛ اعتبارسنجی حلقه کنترل مستقل لازم است.",
+        "trl_claim": null,
+        "why_not": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "measured_dryer_benchmark": {
+          "product": "ControlTune",
+          "repo": "https://github.com/parsasohrab1/articles-ControlTune",
+          "branch": "trl5-mature",
+          "commit": "c1403f692d54d80a21d128b621d376d89e43be9f",
+          "data": {
+            "source": "KU Leuven DaISy laboratory dryer",
+            "rows": 1000,
+            "provenance": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
+          },
+          "metrics": {
+            "test_predictions": 191,
+            "arx_order": 8,
+            "delay": 2,
+            "rmse": 0.0376176,
+            "baseline_rmse": 0.2060187,
+            "rmse_improvement_pct": 81.74,
+            "free_run_rmse": 0.0990019
+          },
+          "tests": "5 targeted + 2 smoke passed",
+          "verified_trl_ceiling": 4,
+          "gap": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "clincal",
+      "name": "ClinCal — clinical calibration research",
+      "declared_trl": null,
+      "verified_trl": "TRL4 ceiling; TRL5 not verified",
+      "priority": "P1",
+      "data_status": "existing_real_benchmark_training_reported",
+      "datasets": [
+        {
+          "name": "UCI Heart Disease (four processed sites)",
+          "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed.",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "gate": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI Heart Disease: 920 رکورد چهار مرکز؛ baseline intercept در Brier بهتر از مدل shrunk؛ برتری مدل پیشنهادی تأیید نشد.",
+        "trl_claim": null,
+        "why_not": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "cross_site_benchmark": {
+          "product": "ClinCal",
+          "repo": "https://github.com/parsasohrab1/articles-ClinCal",
+          "branch": "main",
+          "commit": "f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+          "data": {
+            "source": "UCI Heart Disease (four processed sites)",
+            "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+            "doi": "10.24432/C52P4X",
+            "rows": 920,
+            "license": "CC BY 4.0",
+            "provenance": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
+          },
+          "metrics": {
+            "macro_brier_20": {
+              "none": {
+                "brier": 0.16767710389380483,
+                "log_loss": 0.5135393965701114,
+                "auc": 0.7989356980080107
+              },
+              "intercept": {
+                "brier": 0.13319899221522205,
+                "log_loss": 0.42823102246580175,
+                "auc": 0.7989356980080107
+              },
+              "platt": {
+                "brier": 0.1416521810607965,
+                "log_loss": 0.5538810518119842,
+                "auc": 0.7617863286166894
+              },
+              "shrunk": {
+                "brier": 0.14606328591257095,
+                "log_loss": 0.46069089101378613,
+                "auc": 0.7989356980080107
+              }
+            },
+            "macro_brier_50": {
+              "none": {
+                "brier": 0.16743752355369995,
+                "log_loss": 0.5127787312328453,
+                "auc": 0.7905997447483193
+              },
+              "intercept": {
+                "brier": 0.12903212537810588,
+                "log_loss": 0.41997893842799083,
+                "auc": 0.7905997447483193
+              },
+              "platt": {
+                "brier": 0.12977678052952868,
+                "log_loss": 0.43079974279525113,
+                "auc": 0.7785693665958953
+              },
+              "shrunk": {
+                "brier": 0.13401325696309754,
+                "log_loss": 0.42947803526003275,
+                "auc": 0.7905997447483193
+              }
+            },
+            "site_counts": {
+              "cleveland": 303,
+              "hungarian": 294,
+              "switzerland": 123,
+              "va": 200
+            },
+            "repetitions_attempted": 100
+          },
+          "tests": "3 unittest tests and 4 existing test functions passed directly; four trained artifacts reloaded. pytest unavailable.",
+          "verified_trl_ceiling": 4,
+          "gap": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "smart_triage",
+      "name": "Smart Triage",
+      "declared_trl": null,
+      "verified_trl": "TRL4 ceiling; TRL5 not verified",
+      "priority": "P1",
+      "data_status": "existing_real_benchmark_training_reported",
+      "datasets": [
+        {
+          "name": "MIMIC-IV-ED Demo v2.2 (real retrospective ED encounters)",
+          "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed.",
+          "license": "ODbL 1.0"
+        }
+      ],
+      "gate": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "MIMIC-IV-ED Demo: 222 مراجعه/64 بیمار؛ AUROC=0.680، Brier=0.228 در برابر 0.254؛ singleton 18.84%.",
+        "trl_claim": null,
+        "why_not": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-medical-triage/commit/8d2529f692e642fa4980a50bddc8d021475f22a9",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "real_benchmark": {
+          "k": "triage",
+          "product": "Smart Triage",
+          "source": "MIMIC-IV-ED Demo v2.2 (real retrospective ED encounters)",
+          "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+          "doi": "10.13026/jzz5-vs76",
+          "rows": 222,
+          "license": "ODbL 1.0",
+          "metrics": {
+            "logistic_auroc": 0.6798676748582231,
+            "logistic_average_precision": 0.7362931999702316,
+            "logistic_brier": 0.2283260403557991,
+            "training_prevalence_baseline_brier": 0.2544521379273781,
+            "balanced_accuracy_at_0_5": 0.6206521739130435,
+            "missing_o2sat_stress_auroc": 0.6206049149338374,
+            "missing_o2sat_stress_brier": 0.30537815774204824,
+            "nominal_group_coverage": 0.9,
+            "observed_visit_coverage": 0.9710144927536232,
+            "observed_patient_all_visits_coverage": 0.9107142857142857,
+            "mean_set_size": 1.8115942028985508,
+            "singleton_fraction": 0.18840579710144928,
+            "empty_fraction": 0
+          },
+          "tests": "3 unit tests; five trained artifact reloads passed",
+          "gap": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+          "reg": [
+            "AIIM-D-26-08798",
+            "IJMEDI-D-26-07707"
+          ],
+          "repo": "https://github.com/parsasohrab1/inno-medical-triage",
+          "commit": "8d2529f692e642fa4980a50bddc8d021475f22a9",
+          "branch": "main",
+          "data": {
+            "source": "MIMIC-IV-ED Demo v2.2 (real retrospective ED encounters)",
+            "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+            "doi": "10.13026/jzz5-vs76",
+            "rows": 222,
+            "license": "ODbL 1.0",
+            "provenance": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+          },
+          "verified_trl_ceiling": 4,
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "omicsguard",
+      "name": "OmicsGuard",
+      "declared_trl": null,
+      "verified_trl": "TRL4 ceiling; TRL5 not verified",
+      "priority": "P1",
+      "data_status": "existing_real_benchmark_training_reported",
+      "datasets": [
+        {
+          "name": "mixOmics breast.TCGA real curated expression subset (150 train/70 holdout)",
+          "url": "https://rdrr.io/bioc/mixOmics/man/breast.TCGA.html",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed.",
+          "license": "Source tutorial attribution; raw not redistributed"
+        }
+      ],
+      "gate": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "TCGA 220 نمونه؛ 70 آزمون؛ accuracy mRNA-only 97.14% در برابر fusion 94.29%.",
+        "trl_claim": null,
+        "why_not": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-OmicsGuard/commit/e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "real_benchmark": {
+          "k": "omics",
+          "product": "OmicsGuard",
+          "source": "mixOmics breast.TCGA real curated expression subset (150 train/70 holdout)",
+          "url": "https://rdrr.io/bioc/mixOmics/man/breast.TCGA.html",
+          "rows": 220,
+          "license": "Source tutorial attribution; raw not redistributed",
+          "metrics": {
+            "test_n": 70,
+            "models": {
+              "mrna": {
+                "test_accuracy": 0.9714285714285714,
+                "test_balanced_accuracy": 0.9603174603174603,
+                "test_macro_f1": 0.963365559208912
+              },
+              "mirna": {
+                "test_accuracy": 0.9142857142857143,
+                "test_balanced_accuracy": 0.9015873015873016,
+                "test_macro_f1": 0.894450335807706
+              },
+              "common_fusion": {
+                "test_accuracy": 0.9428571428571428,
+                "test_balanced_accuracy": 0.9206349206349206,
+                "test_macro_f1": 0.9264550264550264
+              },
+              "three_blocks_missing_protein": {
+                "test_accuracy": 0.9428571428571428,
+                "test_balanced_accuracy": 0.9126984126984127,
+                "test_macro_f1": 0.9268892372801494
+              },
+              "three_blocks_dropout": {
+                "test_accuracy": 0.9428571428571428,
+                "test_balanced_accuracy": 0.9206349206349206,
+                "test_macro_f1": 0.9264550264550264
+              }
+            }
+          },
+          "tests": "2 protocol tests and five artifact reloads passed",
+          "gap": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+          "reg": [
+            "CMPB-D-26-10841"
+          ],
+          "repo": "https://github.com/parsasohrab1/articles-OmicsGuard",
+          "commit": "e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+          "branch": "main",
+          "data": {
+            "source": "mixOmics breast.TCGA real curated expression subset (150 train/70 holdout)",
+            "url": "https://rdrr.io/bioc/mixOmics/man/breast.TCGA.html",
+            "doi": null,
+            "rows": 220,
+            "license": "Source tutorial attribution; raw not redistributed",
+            "provenance": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+          },
+          "verified_trl_ceiling": 4,
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "telecare",
+      "name": "TeleCare-AI",
+      "declared_trl": null,
+      "verified_trl": "TRL4 ceiling; TRL5 not verified",
+      "priority": "P1",
+      "data_status": "existing_real_benchmark_training_reported",
+      "datasets": [
+        {
+          "name": "UCI Diabetes, AIM 1994 longitudinal patient logs",
+          "url": "https://archive.ics.uci.edu/dataset/34/diabetes",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed.",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "gate": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "UCI Diabetes: 13,531 رکورد، 70 بیمار، 14 بیمار آزمون؛ MAE=57.56 در برابر persistence=69.82 mg/dL؛ خطا هنوز بالا.",
+        "trl_claim": null,
+        "why_not": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-medical-telecare/commit/e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "real_benchmark": {
+          "k": "telecare",
+          "product": "TeleCare-AI",
+          "source": "UCI Diabetes, AIM 1994 longitudinal patient logs",
+          "url": "https://archive.ics.uci.edu/dataset/34/diabetes",
+          "doi": "10.24432/C5T59G",
+          "rows": 13531,
+          "license": "CC BY 4.0",
+          "metrics": {
+            "patients": 70,
+            "train": {
+              "patients": 42,
+              "windows": 7739
+            },
+            "validation": {
+              "patients": 14,
+              "windows": 2729
+            },
+            "test": {
+              "patients": 14,
+              "windows": 2838
+            },
+            "selected": "hgb",
+            "test_metrics": {
+              "selected": {
+                "mae_mg_dl": 57.55530159790097,
+                "rmse_mg_dl": 73.60953394486494
+              },
+              "persistence": {
+                "mae_mg_dl": 69.8185341789993,
+                "rmse_mg_dl": 96.25018967975964
+              },
+              "mean_last3": {
+                "mae_mg_dl": 60.02255109231854,
+                "rmse_mg_dl": 80.56552909835261
+              }
+            }
+          },
+          "tests": "2 protocol tests and two artifact reloads passed",
+          "gap": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+          "reg": [
+            "CIBM-D-26-08576"
+          ],
+          "repo": "https://github.com/parsasohrab1/inno-medical-telecare",
+          "commit": "e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+          "branch": "main",
+          "data": {
+            "source": "UCI Diabetes, AIM 1994 longitudinal patient logs",
+            "url": "https://archive.ics.uci.edu/dataset/34/diabetes",
+            "doi": "10.24432/C5T59G",
+            "rows": 13531,
+            "license": "CC BY 4.0",
+            "provenance": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+          },
+          "verified_trl_ceiling": 4,
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "leakgraph",
+      "name": "LeakGraph",
+      "declared_trl": null,
+      "verified_trl": "Not verified; real testbed acquisition blocked",
+      "priority": "P1",
+      "data_status": "real_data_download_blocked",
+      "datasets": [
+        {
+          "name": "Physical leak testbed",
+          "url": "https://data.mendeley.com/datasets/tbrnp6vrnj/1",
+          "real": true,
+          "fit": "relevant lab only",
+          "status": "metadata_only_download_blocked",
+          "note": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+          "license": "Check source terms before redistribution"
+        }
+      ],
+      "gate": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
+        "trl_claim": null,
+        "why_not": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
+      "dashboard_evidence": {
+        "real_benchmark_access": {
+          "product": "LeakGraph",
+          "repo": "https://github.com/parsasohrab1/articles-LeakGraph-",
+          "commit": "56d75d77dabf4b412d9eef7f1596499af2198daf",
+          "source": "https://data.mendeley.com/datasets/tbrnp6vrnj/1",
+          "doi": "10.17632/tbrnp6vrnj.1",
+          "status": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+          "verified_trl_ceiling": null
+        }
+      }
     }
   ],
   "global_benchmarks": [

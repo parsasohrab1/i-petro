@@ -29,6 +29,8 @@ status_map = {
     "downloaded_verified_evaluated_locally": "integrated",
     "feature_table_integrated_raw_signals_not_downloaded": "integrated",
     "failed": "failed",
+    "metadata_only_download_blocked": "failed",
+    "downloaded_trained_tested": "integrated",
 }
 fit_map = {"simulation_benchmark": "indirect", "integration_only": "indirect", "benchmark": "indirect"}
 for p in src["products"] + src.get("portfolio_extensions", []):
@@ -78,7 +80,8 @@ for p in src["products"] + src.get("portfolio_extensions", []):
         "verified_trl": p.get("verified_trl", "Not independently verified"),
         "blocker": p.get("gate", ""),
         "sources": sources,
-        "result": result
+        "result": result,
+        **p.get("dashboard_evidence", {})
     }
 ( ROOT / "data/product_trl5_dashboard.json" ).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print("products:", len(out["products"]), "sources:", sum(len(x["sources"]) for x in out["products"].values()))

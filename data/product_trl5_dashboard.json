@@ -5,6 +5,8 @@
     "ogim": {
       "name": "OGIM – پایش هوشمند میادین نفت و گاز",
       "need": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot.",
+      "declared_trl": 5,
+      "verified_trl": "not independently verified",
       "blocker": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot.",
       "sources": [
         {
@@ -17,13 +19,13 @@
           "note": "Real field subsurface/production data; validate schema, licence and relevance before using. Not a substitute for Maroon/NISOC historian data."
         }
       ],
-      "result": {},
-      "declared_trl": 5,
-      "verified_trl": "not independently verified"
+      "result": {}
     },
     "fidps": {
       "name": "FIDPS / FCDD – پیشگیری از آسیب سازند",
       "need": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot.",
+      "declared_trl": 4,
+      "verified_trl": "4 or lower pending raw formation-damage evidence",
       "blocker": "Raw coreflood or field damage labels, well-level holdout, petrophysical validation and relevant-environment pilot.",
       "sources": [
         {
@@ -45,24 +47,14 @@
           "note": "Search papers and request supplementary/coreflood measurements; licence and reuse rights vary."
         }
       ],
-      "result": {},
-      "declared_trl": 4,
-      "verified_trl": "4 or lower pending raw formation-damage evidence"
+      "result": {}
     },
     "ilift": {
       "name": "IntelliLift – مدیریت هوشمند فرازآوری مصنوعی",
-      "need": "Cross-well detection of undesirable well events, early warning with acceptable lead time and false-alarm cost, and reliable event-type triage across offshore production wells; ESP/rod-pump-specific validation remains separate.",
-      "blocker": "Full public real cohort now integrated: 1119 files, 40 wells, 27 channels and 160701 sampled labelled rows. ExtraTrees binary detector AP=0.694, ROC-AUC=0.685; at threshold 0.70 precision=74.7%, recall=21.4%, row FPR=7.1%, normal-instance FAR=13.1%. 30-minute warning AP=0.021 (positive prevalence 1.5%) and event-type macro-F1=33.8%; several classes remain poorly detected. No ESP/rod-pump/customer historian or chronological field trial; not approved for operations or TRL 5.",
-      "alarm_episode_layer": {
-        "implemented": true,
-        "activation": "2 consecutive samples >= 0.70",
-        "clear": "2 consecutive samples < 0.50",
-        "sampling_seconds": 180,
-        "episode_tracking": true,
-        "tests": "12 IntelliLift tests pass",
-        "evaluation_status": "unit-tested; independent held-out-well false-alarm and missed-event evaluation pending",
-        "operational_approval": false
-      },
+      "need": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met. | Cross-well detection of undesirable well events, early warning with acceptable lead time and false-alarm cost, and reliable event-type triage across offshore production wells; ESP/rod-pump-specific validation remains separate.",
+      "declared_trl": 4,
+      "verified_trl": "Full public 3W real-cohort research benchmark completed; TRL 4 remains unverified in a customer-relevant environment; no ESP/rod-pump/customer-site validation.",
+      "blocker": "Pre-register a chronological/held-out-well test not reused during development; obtain target-asset historian and lift-system context for ESP/rod-pump/gas-lift; measure alarm cost with operators; then run a monitored customer pilot. No autonomous intervention before acceptance criteria are met. | Cross-well detection of undesirable well events, early warning with acceptable lead time and false-alarm cost, and reliable event-type triage across offshore production wells; ESP/rod-pump-specific validation remains separate.",
       "sources": [
         {
           "name": "Petrobras 3W Dataset 2.0.0 — full verified real cohort",
@@ -70,7 +62,7 @@
           "real": true,
           "fit": "direct",
           "license": "CC BY 4.0",
-          "status": "full_1119_real_instances_integrated_exact_upstream_blob_verified",
+          "status": "integrated",
           "note": "1119/1,119 real Parquet instances, 515965508 bytes, 40 physical wells; all nine event types present. Exact upstream Git blob verification and SHA-256 hashes in full_dataset_manifest.json. CC BY 4.0; attribute Petrobras. Raw files remain local-only."
         }
       ],
@@ -637,15 +629,29 @@
             ]
           }
         },
-        "readiness": "Research benchmark only. No operational approval, no autonomous actuation and no customer-site/ESP/rod-pump validation; declared TRL 4 not independently verified."
+        "readiness": "Research benchmark only. No operational approval, no autonomous actuation and no customer-site/ESP/rod-pump validation; declared TRL 4 not independently verified.",
+        "date": "2026-12-28",
+        "metric": "3W: 1,119 فایل واقعی، 40 چاه، 160,701 ردیف؛ AP=0.694، ROC-AUC=0.685؛ هشدار زودرس AP=0.021 و محدودیت انتقال بین چاه.",
+        "trl_claim": null,
+        "why_not": "Full public real cohort now integrated: 1119 files, 40 wells, 27 channels and 160701 sampled labelled rows. ExtraTrees binary detector AP=0.694, ROC-AUC=0.685; at threshold 0.70 precision=74.7%, recall=21.4%, row FPR=7.1%, normal-instance FAR=13.1%. 30-minute warning AP=0.021 (positive prevalence 1.5%) and event-type macro-F1=33.8%; several classes remain poorly detected. No ESP/rod-pump/customer historian or chronological field trial; not approved for operations or TRL 5."
       },
-      "declared_trl": 4,
-      "verified_trl": "Full public 3W real-cohort research benchmark completed; TRL 4 remains unverified in a customer-relevant environment; no ESP/rod-pump/customer-site validation."
+      "alarm_episode_layer": {
+        "implemented": true,
+        "activation": "2 consecutive samples >= 0.70",
+        "clear": "2 consecutive samples < 0.50",
+        "sampling_seconds": 180,
+        "episode_tracking": true,
+        "tests": "12 IntelliLift tests pass",
+        "evaluation_status": "unit-tested; independent held-out-well false-alarm and missed-event evaluation pending",
+        "operational_approval": false
+      }
     },
     "apexasset": {
       "name": "ApexAsset AI – دوقلوی دیجیتال چرخه‌ی عمر دارایی",
-      "need": "A reliable, calibrated RUL horizon and low-false-alarm early warning across bearing types and operating conditions, validated on target-asset vibration data.",
-      "blocker": "Independent benchmark now covers 33 physical bearings, but leave-one-bearing-out HI point RUL overestimates on 81.9% of points and is worse than the constant-life baseline. The 90% lower bound collapses to zero. RMS-ratio 1.2 produces 60.6% false-alarm bearings; threshold 2.0 with all-axis policy still has 30.3% false alarms and only 33.3% detection. Raw target-asset vibration and operating context are absent.",
+      "need": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation. | A reliable, calibrated RUL horizon and low-false-alarm early warning across bearing types and operating conditions, validated on target-asset vibration data.",
+      "declared_trl": 3,
+      "verified_trl": "public bearing benchmark integrated; asset-level TRL5 not verified",
+      "blocker": "Improve RUL calibration and early-warning specificity on independent bearing datasets, obtain raw target-asset vibration and operating context, then complete a chronological customer pilot with maintenance workflow validation. | A reliable, calibrated RUL horizon and low-false-alarm early warning across bearing types and operating conditions, validated on target-asset vibration data.",
       "sources": [
         {
           "name": "NASA IMS bearing run-to-failure",
@@ -813,15 +819,19 @@
             }
           ],
           "readiness": "Research benchmark only; current models fail the operational transfer gate and do not support TRL 5."
-        }
-      },
-      "declared_trl": 3,
-      "verified_trl": "public bearing benchmark integrated; asset-level TRL5 not verified"
+        },
+        "date": "2026-12-28",
+        "metric": "33 یاتاقان در سه دیتاست؛ انتقال RUL و هشدار زودرس هنوز ناکافی؛ نتایج کامل حفظ شده‌اند.",
+        "trl_claim": null,
+        "why_not": "Independent benchmark now covers 33 physical bearings, but leave-one-bearing-out HI point RUL overestimates on 81.9% of points and is worse than the constant-life baseline. The 90% lower bound collapses to zero. RMS-ratio 1.2 produces 60.6% false-alarm bearings; threshold 2.0 with all-axis policy still has 30.3% false alarms and only 33.3% detection. Raw target-asset vibration and operating context are absent."
+      }
     },
     "process_twin": {
       "name": "دوقلوی دیجیتال و بهینه‌سازی فرایند پتروشیمی",
-      "need": "Improve cross-mixture fault discrimination and reduce false alarms, then validate on target-unit historian and laboratory quality labels.",
-      "blocker": "Batch-distillation uncertainty-aware model reduces false alarms to 11.0% (from 20.5% process-only) but F1 falls to 0.305 and recall to 0.253. Binary ethanol/propan-2-ol holdout remains poor (F1 0.013; FAR 18.1%). Continuous-distillation benchmark is weak. No customer historian, lab labels, campaign holdout or operator validation yet.",
+      "need": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations. | Improve cross-mixture fault discrimination and reduce false alarms, then validate on target-unit historian and laboratory quality labels.",
+      "declared_trl": 4,
+      "verified_trl": "4 pending target-process historian validation",
+      "blocker": "Raw target-unit historian and laboratory quality labels; chronological validation across campaigns and operator-approved recommendations. | Improve cross-mixture fault discrimination and reduce false alarms, then validate on target-unit historian and laboratory quality labels.",
       "sources": [
         {
           "name": "Continuous distillation mini-plant time series (Scientific Data 2026)",
@@ -937,14 +947,18 @@
           },
           "tradeoff": "Uncertainty features reduce false alarms by 46% but lower recall and F1; binary-mixture transfer remains unacceptable.",
           "readiness": "External lab-scale benchmark only; not ready for operational alarm use or TRL 5"
-        }
-      },
-      "declared_trl": 4,
-      "verified_trl": "4 pending target-process historian validation"
+        },
+        "date": "2026-12-28",
+        "metric": "دو بنچمارک واقعی تقطیر پیوسته/ناپیوسته؛ recall و F1 ضعیف و انتقال بین مخلوط‌ها ناکافی؛ نتایج کامل حفظ شده‌اند.",
+        "trl_claim": null,
+        "why_not": "Batch-distillation uncertainty-aware model reduces false alarms to 11.0% (from 20.5% process-only) but F1 falls to 0.305 and recall to 0.253. Binary ethanol/propan-2-ol holdout remains poor (F1 0.013; FAR 18.1%). Continuous-distillation benchmark is weak. No customer historian, lab labels, campaign holdout or operator validation yet."
+      }
     },
     "cbm_dash": {
       "name": "داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند",
       "need": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "declared_trl": 4,
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
       "blocker": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
       "sources": [
         {
@@ -973,20 +987,36 @@
           "license": "بررسی مجوز لازم است",
           "status": "not_downloaded",
           "note": "Independent bearing condition benchmark."
+        },
+        {
+          "name": "UCI Condition Monitoring of Hydraulic Systems (447)",
+          "url": "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems",
+          "real": true,
+          "fit": "partial",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "Official ZIP 76.6 MB, 2,205 measured 60-second cycles, ten physical sensors, 80 features, group-held-out conditions. 8 classifiers trained. Same test rig, not refinery field data."
         }
       ],
       "result": {
-        "date": "2026-12-27",
-        "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
-        "trl_claim": 4,
-        "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
-      },
-      "declared_trl": 4,
-      "verified_trl": "real benchmark downloaded and modelled; customer-site TRL5 not verified"
+        "date": "2026-12-28",
+        "metric": "UCI 447: 2,205 چرخه واقعی، 523 چرخه holdout ترکیب وضعیت؛ 8 مدل؛ balanced accuracy خنک‌کننده 98.96%، نشتی پمپ 99.64%، آکومولاتور 87.63%، شیر 68.93% (فقط 63/273 سالم درست).",
+        "trl_claim": null,
+        "why_not": "تست‌ریگ واحد؛ خطا در شیر، نیاز به داده پالایشگاه، آزمون بین دارایی، هشدار کاذب و پذیرش کاربر؛ نه اثبات RUL و نه TRL5.",
+        "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
+          "trl_claim": 4,
+          "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
+        }
+      }
     },
     "gas_turbine": {
       "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی",
       "need": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "declared_trl": 4,
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
       "blocker": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
       "sources": [
         {
@@ -996,7 +1026,7 @@
           "fit": "direct",
           "license": "بررسی مجوز لازم است",
           "status": "integrated",
-          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine."
+          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine. Re-downloaded official ZIP; verified hashes for all five years; calibration 2014, test 2015; CO improves, NOx fails baseline."
         },
         {
           "name": "UCI Micro Gas Turbine Electrical Energy (ID 994)",
@@ -1009,17 +1039,24 @@
         }
       ],
       "result": {
-        "date": "2026-12-27",
-        "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
-        "trl_claim": 4,
-        "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
-      },
-      "declared_trl": 4,
-      "verified_trl": "two real datasets downloaded and baselines run; customer-site TRL5 not verified"
+        "date": "2026-12-28",
+        "metric": "UCI 551: 36,733 رکورد واقعی؛ آزمون سال 2015 (7,384 ردیف)، 6 مدل؛ CO ExtraTrees MAE=0.876 mg/m³ vs baseline=1.690، R²=0.575؛ NOx MAE=12.282 vs baseline=11.372، R²=-0.466، پوشش 83.23%؛ NOx رد برای استفاده عملیاتی.",
+        "trl_claim": null,
+        "why_not": "NOx تعمیم ضعیف و خطای کالیبراسیون دارد؛ داده خطا/تعمیرات و historian مشتری، آزمون دوقلو و RUL لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
+          "trl_claim": 4,
+          "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
+        }
+      }
     },
     "terminals": {
       "name": "مدیریت هوشمند ترمینال‌ها و مخازن",
       "need": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 requires evidence audit",
       "blocker": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
       "sources": [
         {
@@ -1032,14 +1069,14 @@
           "note": "Real aggregate inventories and flows; not tank-level telemetry or leak labels."
         }
       ],
-      "result": {},
-      "declared_trl": 5,
-      "verified_trl": "declared TRL5 requires evidence audit"
+      "result": {}
     },
     "iems": {
       "name": "iEMS – مدیریت انرژی، کربن و پایداری",
       "need": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
-      "blocker": "Relevant facility independent validation, carbon measurements and real-world operator/integration evidence.",
+      "declared_trl": 5,
+      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
+      "blocker": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
       "sources": [
         {
           "name": "UCI Combined Cycle Power Plant",
@@ -1060,61 +1097,43 @@
           "note": "Emissions/performance proxy, not a complete plant energy ledger."
         },
         {
-          "name": "UCI Steel Industry Energy Consumption",
+          "name": "UCI Steel Industry Energy Consumption (851)",
           "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
           "real": true,
           "fit": "partial",
-          "status": "downloaded_trained_tested",
-          "note": "Real observed steel consumption; original archive checked in."
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "35,040 measured 15-minute records, official CSV downloaded and SHA-256 verified; research benchmark with 3 trained models. Not target-mill historian; no measured carbon savings. Raw file and weights local/reproducible."
         }
       ],
       "result": {
-        "date": "2026-12-27",
-        "metric": "UCI Combined Cycle Power Plant (9,568 real observations), 80/20 random holdout (no timestamp): HistGradientBoosting R²=0.9656, RMSE=3.1587, MAE=2.2967; ExtraTrees R²=0.9632, RMSE=3.2669, MAE=2.3522.",
-        "trl_claim": 4,
-        "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
-      },
-      "declared_trl": 5,
-      "verified_trl": "TRL4 ceiling — measured public/lab benchmark, TRL5 not verified",
-      "steel_benchmark": {
-        "product": "iEMS Steel",
-        "repo": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System",
-        "commit": "c7eaddc950cb559561b63bf89440f31704de5056",
-        "data": {
-          "source": "UCI Steel Industry Energy Consumption",
-          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
-          "doi": "10.24432/C52G8C",
-          "rows": 35040,
-          "license": "CC BY 4.0",
-          "provenance": "Real observed steel consumption; original archive checked in."
-        },
-        "metrics": {
-          "test_origins": 5852,
-          "mae": 17.1636,
-          "baseline_mae": 31.814,
-          "mae_improvement_pct": 46.05,
-          "rmse": 33.2208,
-          "baseline_rmse": 66.4259,
-          "test_90_interval_coverage_pct": 92.04
-        },
-        "tests": "5 passed",
-        "verified_trl_ceiling": 4,
-        "gap": "Relevant facility independent validation, carbon measurements and real-world operator/integration evidence.",
-        "date": "2026-12-28"
+        "date": "2026-12-28",
+        "metric": "UCI 851: 35,040 رکورد اندازه‌گیری‌شده؛ ۱٬۴۶۴ ساعت آزمون زمانی Nov–Dec 2018؛ ExtraTrees MAE=19.59 kWh در برابر persistence ساعت قبل 41.12 و هفته قبل 48.19؛ RMSE=39.04 kWh؛ پوشش تجربی بازه 95% برابر 96.86% (نیم‌عرض 111.92 kWh)؛ recall پیک 0.60.",
+        "trl_claim": null,
+        "why_not": "یک کارخانه و یک سال تاریخی، فاقد شدت کربن زمان‌مند و سنجش صرفه‌جویی واقعی؛ اعتبارسنجی محیط مرتبط باقی است.",
+        "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d",
+        "previous_result": {
+          "date": "2026-12-27",
+          "metric": "UCI Combined Cycle Power Plant (9,568 real observations), 80/20 random holdout (no timestamp): HistGradientBoosting R²=0.9656, RMSE=3.1587, MAE=2.2967; ExtraTrees R²=0.9632, RMSE=3.2669, MAE=2.3522.",
+          "trl_claim": 4,
+          "why_not": "داده مربوط به نیروگاه سیکل ترکیبی است، نه تراز انرژی پالایشگاه/پتروشیمی؛ داده‌ی زمان‌دار و اندازه‌گیری صرفه‌جویی در سایت مشتری لازم است."
+        }
       }
     },
     "hvac": {
       "name": "بهینه‌سازی مصرف انرژی HVAC",
       "need": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
+      "declared_trl": 3,
+      "verified_trl": "Derived meter data benchmark only; declared TRL3 unchanged; raw re-aggregation and relevant-environment validation pending.",
       "blocker": "Building BMS/BACnet data, independent building holdout, measured energy savings and comfort constraints.",
       "sources": [
         {
           "name": "Fornes measured HVAC meters – derived daily kWh",
           "url": "https://github.com/parsasohrab1/articles-products-dev/tree/main/hvac-opening-hours",
-          "fit": "partial",
           "real": true,
-          "status": "integrated",
+          "fit": "partial",
           "license": "Source: CC BY 4.0 Zenodo records; no data republished",
+          "status": "integrated",
           "note": "Archived daily derived series recovered; SHA-256 bc2901b4195277e7d134ee881ddc087c4f70302b71920cf70732b830c80c5365. Four models fitted; raw meter files not re-downloaded on this run."
         },
         {
@@ -1142,13 +1161,13 @@
         "trl_claim": 3,
         "why_not": "داده مشتق‌شده دو ساختمان و روزهای آزمون محدود؛ بازتولید از داده خام، آزمون مستقل ساختمان، BMS، آسایش و اندازه‌گیری صرفه‌جویی واقعی لازم است.",
         "evidence_url": "https://github.com/parsasohrab1/inno-HVAC-efficiency-10-/tree/1590ce19c8e3b406bcbb77c3d1bf1c4c53930b0d/research/portfolio_hvac"
-      },
-      "declared_trl": 3,
-      "verified_trl": "Derived meter data benchmark only; declared TRL3 unchanged; raw re-aggregation and relevant-environment validation pending."
+      }
     },
     "nuclear": {
       "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی راکتور",
       "need": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control.",
+      "declared_trl": 3,
+      "verified_trl": "3; simulator/operational data access required",
       "blocker": "Licensed validated simulator or authorised plant data, nuclear QA, independent safety review; no autonomous control.",
       "sources": [
         {
@@ -1161,22 +1180,22 @@
           "note": "Benchmark/simulation data; do not describe as real plant operating data."
         }
       ],
-      "result": {},
-      "declared_trl": 3,
-      "verified_trl": "3; simulator/operational data access required"
+      "result": {}
     },
     "neuropredict": {
       "name": "NeuroPredict-AI – ارزیابی خطر آلزایمر و پارکینسون",
       "need": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
+      "declared_trl": 5,
+      "verified_trl": "Declared TRL5 is not independently verified; public voice benchmark is exploratory; actual relevant clinical data and external validation pending.",
       "blocker": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
       "sources": [
         {
           "name": "UCI Parkinsons – public voice classification mirror",
           "url": "https://archive.ics.uci.edu/dataset/174/parkinsons",
-          "fit": "partial",
           "real": true,
-          "status": "integrated",
+          "fit": "partial",
           "license": "Public UCI dataset; source attribution checked; mirror terms to review before redistribution",
+          "status": "integrated",
           "note": "195 recordings, 22 features, 32 observed identifier-prefix groups vs 31 individuals in UCI documentation; mirror SHA-256 a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5. Two group-held-out research models trained; not an MRI or prospective clinical benchmark. Identity inconsistency unresolved."
         },
         {
@@ -1213,13 +1232,13 @@
         "trl_claim": null,
         "why_not": "اختلاف شناسه و تعداد افراد، عدم تطبیق بایت با دانلود مستقیم UCI، حجم کم نمونه، فقدان cohort خارجی و داده MRI/بالینی؛ نه تشخیص بالینی و نه تأیید TRL ۵.",
         "evidence_url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai/tree/5b0bb70128d6fee1105c10525c14b530c05667fa/research/portfolio_neuropredict"
-      },
-      "declared_trl": 5,
-      "verified_trl": "Declared TRL5 is not independently verified; public voice benchmark is exploratory; actual relevant clinical data and external validation pending."
+      }
     },
     "inescape": {
       "name": "پلتفرم هوش مصنوعی تشخیص و درمان سرطان مری",
       "need": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation.",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 not independently verified; clinical evidence audit pending",
       "blocker": "Ethics/IRB and independent clinical cohort; no treatment recommendation claim without prospective clinical validation.",
       "sources": [
         {
@@ -1241,13 +1260,13 @@
           "note": "Proteogenomic research cohort; confirm data-access tier."
         }
       ],
-      "result": {},
-      "declared_trl": 5,
-      "verified_trl": "declared TRL5 not independently verified; clinical evidence audit pending"
+      "result": {}
     },
     "diagkits": {
       "name": "تحلیل هوشمند کیت‌های تشخیصی (qPCR/ELISA)",
       "need": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation.",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 not independently verified; kit/lot-specific validation required",
       "blocker": "Raw instrument curves from multiple reagent lots, reference materials, repeatability/reproducibility and lab validation.",
       "sources": [
         {
@@ -1269,13 +1288,13 @@
           "note": "Reporting/quality framework, not a dataset."
         }
       ],
-      "result": {},
-      "declared_trl": 5,
-      "verified_trl": "declared TRL5 not independently verified; kit/lot-specific validation required"
+      "result": {}
     },
     "healthdata": {
       "name": "تحلیل کلان‌داده‌ی سلامت",
       "need": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance.",
+      "declared_trl": 5,
+      "verified_trl": "declared TRL5 on synthetic data is not evidence of real clinical integration",
       "blocker": "Authorised provider data, privacy/security review, clinical data quality and prospective workflow acceptance.",
       "sources": [
         {
@@ -1306,13 +1325,13 @@
           "note": "Synthetic patients for pipeline integration only; not real-data validation."
         }
       ],
-      "result": {},
-      "declared_trl": 5,
-      "verified_trl": "declared TRL5 on synthetic data is not evidence of real clinical integration"
+      "result": {}
     },
     "pgx": {
       "name": "پلتفرم ژنومیک و فارماکوژنومیک",
       "need": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility.",
+      "declared_trl": 4,
+      "verified_trl": "4 pending real genotype-to-outcome validation",
       "blocker": "Clinical genotype/medication/outcome cohort and expert review; separate population-reference performance from clinical utility.",
       "sources": [
         {
@@ -1343,13 +1362,13 @@
           "note": "Clinical interpretation guidelines, not patient outcome data."
         }
       ],
-      "result": {},
-      "declared_trl": 4,
-      "verified_trl": "4 pending real genotype-to-outcome validation"
+      "result": {}
     },
     "ipind": {
       "name": "IPIND – طراحی هوشمند نانوحامل دارو",
       "need": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier.",
+      "declared_trl": 4,
+      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
       "blocker": "Independent wet-lab transfection/cytotoxicity measurements and repeat experiments; public data alone cannot validate a new nanocarrier.",
       "sources": [
         {
@@ -1376,13 +1395,13 @@
         "metric": "LANTERN AGILE (1,100 formulations): Morgan radius-2/2048-bit, scaffold split (957 train/143 test; 356 train scaffolds/89 test scaffolds; 0 shared): ExtraTrees R²=-0.1099, RMSE=3.4571, MAE=2.9451, Pearson r=0.4228. CisTrans 200/200 exact structures overlap AGILE; not an external test.",
         "trl_claim": 4,
         "why_not": "Baseline does not generalise adequately to held-out scaffolds; upstream PyTorch inference environment is incompatible with this Windows NumPy installation; independent wet-lab data are still required."
-      },
-      "declared_trl": 4,
-      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified"
+      }
     },
     "lnp": {
       "name": "طراحی ناقل ژن (LNP)",
       "need": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches.",
+      "declared_trl": 4,
+      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified",
       "blocker": "New batch/formulation wet-lab test, blinded holdout and reproducibility across assay batches.",
       "sources": [
         {
@@ -1409,13 +1428,13 @@
         "metric": "LANTERN AGILE (1,100 formulations): Morgan radius-2/2048-bit, scaffold split (957 train/143 test; 356 train scaffolds/89 test scaffolds; 0 shared): ExtraTrees R²=-0.1099, RMSE=3.4571, MAE=2.9451, Pearson r=0.4228. CisTrans 200/200 exact structures overlap AGILE; not an external test.",
         "trl_claim": 4,
         "why_not": "Baseline does not generalise adequately to held-out scaffolds; upstream PyTorch inference environment is incompatible with this Windows NumPy installation; independent wet-lab data are still required."
-      },
-      "declared_trl": 4,
-      "verified_trl": "LANTERN public-data benchmark integrated; wet-lab/customer TRL5 not verified"
+      }
     },
     "cart": {
       "name": "طراحی CAR-T و پیش‌بینی ایمنی",
       "need": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice.",
+      "declared_trl": 4,
+      "verified_trl": "4 pending independent CAR-T cohort and lab validation",
       "blocker": "Well-defined cohort labels, ethics-approved validation and specialist review; no treatment advice.",
       "sources": [
         {
@@ -1437,13 +1456,13 @@
           "note": "Trial metadata; not patient-level outcomes dataset."
         }
       ],
-      "result": {},
-      "declared_trl": 4,
-      "verified_trl": "4 pending independent CAR-T cohort and lab validation"
+      "result": {}
     },
     "hqca": {
       "name": "HQCA – کشف داروی ترکیبی کوانتوم-کلاسیک",
       "need": "Prospective or independent assay validation; quantum simulator output is not experimental validation.",
+      "declared_trl": 4,
+      "verified_trl": "real assay benchmark integrated; prospective drug-discovery validation pending",
       "blocker": "Prospective or independent assay validation; quantum simulator output is not experimental validation.",
       "sources": [
         {
@@ -1465,13 +1484,13 @@
           "note": "Independent bioassay validation and assay-specific splits."
         }
       ],
-      "result": {},
-      "declared_trl": 4,
-      "verified_trl": "real assay benchmark integrated; prospective drug-discovery validation pending"
+      "result": {}
     },
     "gas_grid": {
       "name": "بهینه‌سازی عرضه و تقاضای گاز",
       "need": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
+      "declared_trl": 3,
+      "verified_trl": "Offline benchmark completed; declared TRL3 unchanged; no independently verified relevant-environment TRL5.",
       "blocker": "Operator network topology, pressure/flow SCADA, constraints and dispatch engineer validation.",
       "sources": [
         {
@@ -1499,13 +1518,13 @@
         "trl_claim": 3,
         "why_not": "پیش‌بینی آفلاین جریان تجمیعی؛ بایگانی نسخه نهایی جریان، زمان واقعی انتشار را بازنمایی نمی‌کند. SCADA، توپولوژی، فشار/linepack و آزمون محیط مرتبط نیاز است.",
         "evidence_url": "https://github.com/parsasohrab1/Gas-supply-and-demand-optimization-software-system/tree/525d9ddf5c2d820fcbf69fa8e1c7f35a04d24db4/research/portfolio_gas_grid"
-      },
-      "declared_trl": 3,
-      "verified_trl": "Offline benchmark completed; declared TRL3 unchanged; no independently verified relevant-environment TRL5."
+      }
     },
     "dss": {
       "name": "سامانه‌های پشتیبان تصمیم و تحول دیجیتال",
       "need": "Choose one operational use case, collect decision/outcome labels and validate with domain owner.",
+      "declared_trl": 4,
+      "verified_trl": "4; application-specific field validation required",
       "blocker": "Choose one operational use case, collect decision/outcome labels and validate with domain owner.",
       "sources": [
         {
@@ -1527,13 +1546,13 @@
           "note": "Real macro indicators for supply-chain scenario tests."
         }
       ],
-      "result": {},
-      "declared_trl": 4,
-      "verified_trl": "4; application-specific field validation required"
+      "result": {}
     },
     "cellnova_adaptive": {
       "name": "CellNova Adaptive – کالیبراسیون تطبیقی پاسخ دارویی تومور",
       "need": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner.",
+      "declared_trl": 2,
+      "verified_trl": "2; concept and architecture only",
       "blocker": "Paired multi-site samples or carefully labelled public cohorts, independent single-cell validation and wet-lab/clinical research partner.",
       "sources": [
         {
@@ -1564,25 +1583,23 @@
           "note": "Select multi-site or batch-annotated studies; paired technical/biological labels are essential."
         }
       ],
-      "result": {},
-      "declared_trl": 2,
-      "verified_trl": "2; concept and architecture only"
+      "result": {}
     },
     "petro_energy": {
       "name": "PetroEnergy",
       "need": "Actual furnace fuel, flue gas, steam and production meters from one unit.",
-      "blocker": "Actual furnace fuel, flue gas, steam and production meters from one unit.",
       "declared_trl": 4,
       "verified_trl": "Not independently verified in this audit",
+      "blocker": "Actual furnace fuel, flue gas, steam and production meters from one unit.",
       "sources": [
         {
           "name": "UCI Combined Cycle Power Plant",
           "url": "https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant",
-          "fit": "partial",
           "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
           "status": "integrated",
-          "note": "UCI 294 downloaded and baseline trained; useful real combined-cycle performance proxy only, not a refinery energy accounting dataset.",
-          "license": "بررسی مجوز لازم است"
+          "note": "UCI 294 downloaded and baseline trained; useful real combined-cycle performance proxy only, not a refinery energy accounting dataset."
         }
       ],
       "result": {}
@@ -1590,18 +1607,18 @@
     "petromind360": {
       "name": "PetroMind 360",
       "need": "Separate evidence per module; do not assign one overall TRL5 from a single module.",
-      "blocker": "Separate evidence per module; do not assign one overall TRL5 from a single module.",
       "declared_trl": "MVP / module-dependent",
       "verified_trl": "Not independently verified in this audit",
+      "blocker": "Separate evidence per module; do not assign one overall TRL5 from a single module.",
       "sources": [
         {
           "name": "Tennessee Eastman Process",
           "url": "https://www.kaggle.com/datasets/averkij/tennessee-eastman-process-simulation-dataset",
-          "fit": "indirect",
           "real": false,
+          "fit": "indirect",
+          "license": "بررسی مجوز لازم است",
           "status": "excluded",
-          "note": "Simulation benchmark only; each of nine modules needs a distinct real dataset.",
-          "license": "بررسی مجوز لازم است"
+          "note": "Simulation benchmark only; each of nine modules needs a distinct real dataset."
         }
       ],
       "result": {}
@@ -1609,46 +1626,81 @@
     "steelmind_ai": {
       "name": "SteelMind AI",
       "need": "Real mill historian, vibration, maintenance and production-quality data.",
-      "blocker": "Real mill historian, vibration, maintenance and production-quality data.",
       "declared_trl": 4,
-      "verified_trl": "Not independently verified in this audit",
+      "verified_trl": "Shared real energy benchmark only; independent product TRL5 unverified",
+      "blocker": "Real mill historian, vibration, maintenance and production-quality data.",
       "sources": [
         {
           "name": "UCI AI4I 2020 Predictive Maintenance",
           "url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
-          "fit": "partial",
           "real": false,
-          "status": "excluded",
-          "note": "Synthetic industrial sensor benchmark; not real steel-plant data.",
-          "license": "بررسی مجوز لازم است"
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
+          "status": "unverified",
+          "note": "Synthetic industrial sensor benchmark; not real steel-plant data."
+        },
+        {
+          "name": "UCI Steel Industry Energy Consumption (851)",
+          "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+          "real": true,
+          "fit": "partial",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "35,040 measured 15-minute records, official CSV downloaded and SHA-256 verified; research benchmark with 3 trained models. Not target-mill historian; no measured carbon savings. Raw file and weights local/reproducible. Shared iEMS benchmark only; standalone SteelMind repository not established."
         }
       ],
-      "result": {}
+      "result": {
+        "date": "2026-12-28",
+        "metric": "UCI 851: 35,040 رکورد اندازه‌گیری‌شده؛ ۱٬۴۶۴ ساعت آزمون زمانی Nov–Dec 2018؛ ExtraTrees MAE=19.59 kWh در برابر persistence ساعت قبل 41.12 و هفته قبل 48.19؛ RMSE=39.04 kWh؛ پوشش تجربی بازه 95% برابر 96.86% (نیم‌عرض 111.92 kWh)؛ recall پیک 0.60. (شاهد مشترک iEMS، نه آموزش مستقل SteelMind).",
+        "trl_claim": null,
+        "why_not": "ریپوی مستقل SteelMind احراز نشده؛ داده انرژی برای کاربرد فولاد مرتبط است اما داده تولید، نگهداری، کیفیت و اعتبارسنجی کارخانه لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d"
+      }
     },
     "i_drill": {
       "name": "i-Drill",
       "need": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation.",
-      "blocker": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation.",
       "declared_trl": "module-dependent",
       "verified_trl": "Not independently verified in this audit",
+      "blocker": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation.",
       "sources": [
         {
           "name": "FORCE 2020",
           "url": "https://github.com/bolgebrygg/Force-2020-Machine-Learning-competition",
-          "fit": "partial",
           "real": true,
+          "fit": "partial",
+          "license": "بررسی مجوز لازم است",
           "status": "unverified",
-          "note": "Real well logs/seismic; not complete drilling operations or bit/BHA failure labels.",
-          "license": "بررسی مجوز لازم است"
+          "note": "Real well logs/seismic; not complete drilling operations or bit/BHA failure labels."
         }
       ],
       "result": {}
     },
     "controltune": {
       "name": "ControlTune",
+      "need": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "declared_trl": null,
       "verified_trl": "TRL4 ceiling — measured public/lab benchmark, TRL5 not verified",
       "blocker": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
-      "need": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+      "sources": [
+        {
+          "name": "KU Leuven DaISy laboratory dryer",
+          "url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+          "real": true,
+          "fit": "partial",
+          "license": "Check source terms before redistribution",
+          "status": "integrated",
+          "note": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "DaISy: هزار نمونه واقعی، 191 آزمون؛ RMSE=0.03762 در برابر 0.20602؛ اعتبارسنجی حلقه کنترل مستقل لازم است.",
+        "trl_claim": null,
+        "why_not": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "measured_dryer_benchmark": {
         "product": "ControlTune",
         "repo": "https://github.com/parsasohrab1/articles-ControlTune",
@@ -1672,23 +1724,33 @@
         "verified_trl_ceiling": 4,
         "gap": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim.",
         "date": "2026-12-28"
-      },
-      "sources": [
-        {
-          "name": "KU Leuven DaISy laboratory dryer",
-          "url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
-          "real": true,
-          "fit": "partial",
-          "status": "downloaded_trained_tested",
-          "note": "Measured lab dryer; official sources and checksums, archives downloaded locally; not redistributed because redistribution license unverified. Other datasets not treated as measured."
-        }
-      ]
+      }
     },
     "clincal": {
       "name": "ClinCal — clinical calibration research",
+      "need": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "declared_trl": null,
       "verified_trl": "TRL4 ceiling; TRL5 not verified",
       "blocker": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
-      "need": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "sources": [
+        {
+          "name": "UCI Heart Disease (four processed sites)",
+          "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+          "real": true,
+          "fit": "partial",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "UCI Heart Disease: 920 رکورد چهار مرکز؛ baseline intercept در Brier بهتر از مدل shrunk؛ برتری مدل پیشنهادی تأیید نشد.",
+        "trl_claim": null,
+        "why_not": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "cross_site_benchmark": {
         "product": "ClinCal",
         "repo": "https://github.com/parsasohrab1/articles-ClinCal",
@@ -1759,23 +1821,33 @@
         "verified_trl_ceiling": 4,
         "gap": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
         "date": "2026-12-28"
-      },
-      "sources": [
-        {
-          "name": "UCI Heart Disease (four processed sites)",
-          "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
-          "fit": "partial",
-          "real": true,
-          "status": "downloaded_trained_tested",
-          "note": "Four real processed numeric cohorts committed; original full archive downloaded locally but not redistributed."
-        }
-      ]
+      }
     },
     "smart_triage": {
       "name": "Smart Triage",
+      "need": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+      "declared_trl": null,
       "verified_trl": "TRL4 ceiling; TRL5 not verified",
       "blocker": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
-      "need": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+      "sources": [
+        {
+          "name": "MIMIC-IV-ED Demo v2.2 (real retrospective ED encounters)",
+          "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+          "real": true,
+          "fit": "partial",
+          "license": "ODbL 1.0",
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "MIMIC-IV-ED Demo: 222 مراجعه/64 بیمار؛ AUROC=0.680، Brier=0.228 در برابر 0.254؛ singleton 18.84%.",
+        "trl_claim": null,
+        "why_not": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-medical-triage/commit/8d2529f692e642fa4980a50bddc8d021475f22a9",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "real_benchmark": {
         "k": "triage",
         "product": "Smart Triage",
@@ -1818,23 +1890,33 @@
         },
         "verified_trl_ceiling": 4,
         "date": "2026-12-28"
-      },
-      "sources": [
-        {
-          "name": "MIMIC-IV-ED Demo v2.2 (real retrospective ED encounters)",
-          "url": "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
-          "fit": "partial",
-          "real": true,
-          "status": "downloaded_trained_tested",
-          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
-        }
-      ]
+      }
     },
     "omicsguard": {
       "name": "OmicsGuard",
+      "need": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+      "declared_trl": null,
       "verified_trl": "TRL4 ceiling; TRL5 not verified",
       "blocker": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
-      "need": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+      "sources": [
+        {
+          "name": "mixOmics breast.TCGA real curated expression subset (150 train/70 holdout)",
+          "url": "https://rdrr.io/bioc/mixOmics/man/breast.TCGA.html",
+          "real": true,
+          "fit": "partial",
+          "license": "Source tutorial attribution; raw not redistributed",
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "TCGA 220 نمونه؛ 70 آزمون؛ accuracy mRNA-only 97.14% در برابر fusion 94.29%.",
+        "trl_claim": null,
+        "why_not": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-OmicsGuard/commit/e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "real_benchmark": {
         "k": "omics",
         "product": "OmicsGuard",
@@ -1890,23 +1972,33 @@
         },
         "verified_trl_ceiling": 4,
         "date": "2026-12-28"
-      },
-      "sources": [
-        {
-          "name": "mixOmics breast.TCGA real curated expression subset (150 train/70 holdout)",
-          "url": "https://rdrr.io/bioc/mixOmics/man/breast.TCGA.html",
-          "fit": "partial",
-          "real": true,
-          "status": "downloaded_trained_tested",
-          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
-        }
-      ]
+      }
     },
     "telecare": {
       "name": "TeleCare-AI",
+      "need": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+      "declared_trl": null,
       "verified_trl": "TRL4 ceiling; TRL5 not verified",
       "blocker": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
-      "need": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+      "sources": [
+        {
+          "name": "UCI Diabetes, AIM 1994 longitudinal patient logs",
+          "url": "https://archive.ics.uci.edu/dataset/34/diabetes",
+          "real": true,
+          "fit": "partial",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "UCI Diabetes: 13,531 رکورد، 70 بیمار، 14 بیمار آزمون؛ MAE=57.56 در برابر persistence=69.82 mg/dL؛ خطا هنوز بالا.",
+        "trl_claim": null,
+        "why_not": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-medical-telecare/commit/e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "real_benchmark": {
         "k": "telecare",
         "product": "TeleCare-AI",
@@ -1963,23 +2055,33 @@
         },
         "verified_trl_ceiling": 4,
         "date": "2026-12-28"
-      },
-      "sources": [
-        {
-          "name": "UCI Diabetes, AIM 1994 longitudinal patient logs",
-          "url": "https://archive.ics.uci.edu/dataset/34/diabetes",
-          "fit": "partial",
-          "real": true,
-          "status": "downloaded_trained_tested",
-          "note": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
-        }
-      ]
+      }
     },
     "leakgraph": {
       "name": "LeakGraph",
+      "need": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+      "declared_trl": null,
       "verified_trl": "Not verified; real testbed acquisition blocked",
       "blocker": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
-      "need": "Authorized physical testbed archive, group holdout and utility environment validation",
+      "sources": [
+        {
+          "name": "Physical leak testbed",
+          "url": "https://data.mendeley.com/datasets/tbrnp6vrnj/1",
+          "real": true,
+          "fit": "relevant lab only",
+          "license": "Check source terms before redistribution",
+          "status": "failed",
+          "note": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed."
+        }
+      ],
+      "result": {
+        "date": "2026-12-28",
+        "metric": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
+        "trl_claim": null,
+        "why_not": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
+        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+      },
       "real_benchmark_access": {
         "product": "LeakGraph",
         "repo": "https://github.com/parsasohrab1/articles-LeakGraph-",
@@ -1988,17 +2090,7 @@
         "doi": "10.17632/tbrnp6vrnj.1",
         "status": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
         "verified_trl_ceiling": null
-      },
-      "sources": [
-        {
-          "name": "Physical leak testbed",
-          "url": "https://data.mendeley.com/datasets/tbrnp6vrnj/1",
-          "real": true,
-          "fit": "relevant lab only",
-          "status": "metadata_only_download_blocked",
-          "note": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed."
-        }
-      ]
+      }
     }
   }
 }

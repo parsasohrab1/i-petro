@@ -13,3 +13,14 @@
 - بررسی: `python -m unittest discover -s tests -p test_product_article_coverage.py` و syntax check هر script داشبورد.
 
 داده‌های ماشین‌خوان: `data/product_article_coverage.json` و `data/product_trl5_backlog.json`. هیچ وضعیت پورتال یا مقاله ارسال‌شده با این ممیزی تغییر نکرده است.
+
+## ادامه توسعه — 2026-12-28
+
+- ۱۷ مدل جدید با داده واقعی در سه مخزن محصول آموزش و فایل‌های مدل در محیط تحقیقاتی محلی خوانده شدند. سه مجموعه رسمی UCI (فولاد 35,040، توربین 36,733، هیدرولیک 2,205) دانلود و بررسی شدند؛ داده و وزن‌ها به Git ارسال نشده‌اند، کد/هش/نتیجه/دستور بازتولید ثبت شده‌اند.
+- iEMS: https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d
+- توربین: https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc
+- CBM: https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611
+- بسته اصلاح APEN-D-26-33173 در مخزن مقالات: https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f (ثبت جدید یا ارسال نشده). SteelMind فقط شاهد مشترک انرژی iEMS دارد؛ ریپوی مستقل احراز نشده. شمارش مدل بین محصول تکرار نشده است.
+- ضعف‌های اصلی: NOx از baseline ضعیف‌تر، مدل شیر سالم را اغلب غلط طبقه‌بندی می‌کند، پیش‌بینی پیک فولاد recall=0.60 دارد؛ هیچ TRL5 جدید تأییدشده نیست. وضعیت پنج پیشنهاد قبلی حفظ شده است. اعتبارسنجی محیط مرتبط و نصب عملیاتی هنوز انجام نشده‌اند.
+
+همگام‌سازی تکمیلی: head رجیستری مقالات ۲۳۱ ردیفی و داشبورد ۳۳ محصول بررسی شد؛ ControlTune، ClinCal، Smart Triage، OmicsGuard، TeleCare-AI و LeakGraph به پوشش اضافه شدند. هر شش پرونده مقاله موجود دارند، پنج پیشنهاد قبلی بدون تغییر در وضعیت ارسال محفوظ‌اند. پنج مورد دارای شواهد قبلی واقعی (آموزش تازه این مرحله نیست)، LeakGraph با مانع دانلود HTTP 403 بدون آموزش واقعی. شواهد مفصل هم‌زمان iLift، ApexAsset و Process Twin حفظ شد.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "audit_date": "2026-12-28",
-  "scope_note": "۲۳ محصول کاتالوگ نسخه‌شده + چهار بسته توسعه مستقل. خود i-Petro محصول مشمول TRL نیست. وضعیت زنده و محصولات افزوده‌شده محلی، به علت آفلاین بودن میزبان، مستقلاً بررسی نشده‌اند.",
-  "article_registry_updated": "2026-12-28T14:00+00:00",
-  "article_registry_count": 174,
-  "source_note": "رجیستری ۱۷۴ ردیفی، ایمیل‌های هدفمند برای OGIM/NeuroPredict/CAR-T/SteelMind، PR 152 i-Drill. ثبت/سابقه ارسال به معنی پذیرش یا فعال بودن نیست. موارد فاقد پیوند قطعی، پیشنهاد مشروط هستند؛ از ارسال و تکرار خودکار جلوگیری شود.",
+  "scope_note": "۲۳ محصول کاتالوگ نسخه‌شده + ۱۰ بسته توسعه مستقل/مبتنی بر شواهد داشبورد (۳۳). خود i-Petro محصول مشمول TRL نیست. وضعیت زنده و محصولات افزوده‌شده محلی مستقل از Git احراز نشده‌اند.",
+  "article_registry_updated": "2026-12-28T19:39+00:00",
+  "article_registry_count": 231,
+  "source_note": "رجیستری ۱۷۴ ردیفی، ایمیل‌های هدفمند برای OGIM/NeuroPredict/CAR-T/SteelMind، PR 152 i-Drill. ثبت/سابقه ارسال به معنی پذیرش یا فعال بودن نیست. موارد فاقد پیوند قطعی، پیشنهاد مشروط هستند؛ از ارسال و تکرار خودکار جلوگیری شود. | بازبینی تکمیلی رجیستری ۲۳۱ ردیفی: شش محصول تازه داشبورد با پرونده‌های موجود تطبیق یافتند؛ پنج پیشنهاد قبلی با جستجوی دقیق عنوان/ریپو بدون ثبت قطعی باقی ماندند.",
   "products": [
     {
       "id": "ogim",
@@ -105,12 +105,12 @@
       "repo": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft",
       "article_state": "no_verified_record",
       "record_ids": [],
-      "next_action": "مقاله‌های RESS درباره پمپ/باتری مرتبط‌اند ولی پیوند قطعی به این محصول احراز نشد. بررسی عدم هم‌پوشانی پیش از ثبت.",
+      "next_action": "پیشنهاد مقاله حفظ شد؛ ارزیابی UCI 447 اضافه شد؛ لازم است داده مستقل دارایی و اصلاح مدل شیر تکمیل شود.",
       "proposal": {
         "title": "Cross-Platform Condition Monitoring of Rotating Machinery: A Leakage-Aware Evaluation on Real Industrial Sensor Streams",
         "question": "آیا مدل تشخیص وضعیت پس از جداسازی دارایی و پلتفرم اندازه‌گیری تعمیم می‌یابد؟",
-        "method": "UTK-ASL + داده مستقل CWRU/Paderborn؛ asset-wise holdout، baseline، Macro-F1، false alarms، عدم قطعیت.",
-        "gate": "دریافت و هم‌ترازی داده مستقل، ارزیابی بین دارایی، بررسی نوآوری و عدم هم‌پوشانی با مقالات RESS.",
+        "method": "UTK-ASL + داده مستقل CWRU/Paderborn؛ asset-wise holdout، baseline، Macro-F1، false alarms، عدم قطعیت.؛ شواهد جدید UCI 447، holdout ترکیب شرایط و تحلیل confusion matrix؛ تعمیم بین دارایی هنوز موردنیاز است.",
+        "gate": "دریافت و هم‌ترازی داده مستقل، ارزیابی بین دارایی، بررسی نوآوری و عدم هم‌پوشانی با مقالات RESS. مدل شیر 68.93% balanced accuracy و نرخ خطای سالم بالا؛ اصلاح پیش از ثبت.",
         "status": "proposed_not_submitted",
         "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
         "auto_submit": false
@@ -120,7 +120,9 @@
       "trl5_verified_this_audit": false,
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "real benchmark downloaded and modelled; customer-site TRL5 not verified",
-      "trl_gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance."
+      "trl_gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "new_evidence": "داده واقعی UCI از تست‌ریگ؛ ۸ مدل و آزمون ترکیب وضعیت؛ شواهد پیشین UTK محفوظ.",
+      "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611"
     },
     {
       "id": "gas_turbine",
@@ -133,13 +135,15 @@
         "ENB-D-26-10855",
         "s_mimar"
       ],
-      "next_action": "مقاله آلایندگی/پایش موجود؛ رفع ضعف تعمیم NOx و تعیین وضعیت دقیق مقصد.",
+      "next_action": "رفع drift و کالیبراسیون NOx با داده مستقل؛ مقاله‌های موجود بدون ارسال مجدد؛ شواهد: https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
       "trl_declared": 4,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "two real datasets downloaded and baselines run; customer-site TRL5 not verified",
-      "trl_gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL."
+      "trl_gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "new_evidence": "پنج CSV رسمی UCI با هش و ۶ مدل جدید؛ CO بهتر از baseline، NOx ناکافی.",
+      "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc"
     },
     {
       "id": "terminals",
@@ -167,15 +171,19 @@
       "article_state": "submitted",
       "record_ids": [
         "JCLEPRO-D-26-42982",
-        "applied_energy_elsevier"
+        "applied_energy_elsevier",
+        "APEN-D-26-33173"
       ],
-      "next_action": "مقاله انرژی/کربن قبلاً ثبت/رد شده؛ پیگیری بسته ارتقایافته با داده صنعتی.",
+      "next_action": "بسته اصلاح علمی مقاله APEN-D-26-33173 آماده بازبینی است؛ هنوز ارسال نشده: https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f",
       "trl_declared": 5,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "real CCPP benchmark downloaded and modelled; customer-site energy verification not established",
-      "trl_gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings."
+      "trl_gate": "Calibrated plant meters, fuel/steam/electricity boundaries, verified baseline and measured savings.",
+      "new_evidence": "داده رسمی UCI و ۳ مدل جدید در محیط تحقیقاتی؛ بسته اصلاح APEN-D-26-33173: https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f",
+      "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d",
+      "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f"
     },
     {
       "id": "hvac",
@@ -509,13 +517,16 @@
       "record_ids": [
         "APEN-D-26-33173"
       ],
-      "next_action": "ثبت و تصمیم رد Applied Energy در ایمیل بررسی شد. مقاله کربن/انرژی فولاد موجود؛ انتساب مستقیم به ریپو محصول باید تکمیل شود.",
+      "next_action": "APEN-D-26-33173 به iEMS در رجیستری نگاشت شده؛ بسته اصلاح موجود https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f؛ ارتباط با SteelMind در حد شاهد مشترک انرژی و نه مالکیت ریپو.",
       "trl_declared": 4,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
-      "data_status": "real_steel_plant_data_required",
+      "data_status": "shared_real_energy_benchmark_only",
       "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
-      "trl_gate": "Real mill historian, vibration, maintenance and production-quality data."
+      "trl_gate": "Real mill historian, vibration, maintenance and production-quality data.",
+      "new_evidence": "شاهد واقعی انرژی مشترک iEMS؛ این سه مدل برای SteelMind جداگانه شمرده نمی‌شوند؛ ریپوی مستقل و داده‌های تولید/ارتعاش هنوز احراز نشده.",
+      "evidence_url": "https://github.com/parsasohrab1/khalij-Intelligent-Energy-Carbon-and-Sustainability-Management-System/commit/a57ee04febf8a16bae92201506656991a736796d",
+      "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/18dea71fd6ad8f838232727f94fda76b1fab2a5f"
     },
     {
       "id": "i_drill",
@@ -534,6 +545,120 @@
       "data_status": "well_data_required",
       "prior_evidence": "سطح ادعاشده، مستقلاً تأیید نشده",
       "trl_gate": "WITSML drilling time series, mud logging, bit/BHA runs and offset-well validation."
+    },
+    {
+      "id": "controltune",
+      "name": "ControlTune",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/articles-ControlTune",
+      "article_state": "submitted",
+      "record_ids": [
+        "JPROCONT-D-26-01476",
+        "JPROCONT-D-26-01403",
+        "JGGC-D-26-01308"
+      ],
+      "next_action": "رفع کمبود نوآوری، آزمون حلقه‌های مستقل؛ رفع تداخل پرونده‌ها پیش از ثبت مجدد.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "existing_real_benchmark_training_reported",
+      "prior_evidence": "DaISy: هزار نمونه واقعی، 191 آزمون؛ RMSE=0.03762 در برابر 0.20602؛ اعتبارسنجی حلقه کنترل مستقل لازم است.",
+      "evidence_url": "https://github.com/parsasohrab1/articles-ControlTune/commit/c1403f692d54d80a21d128b621d376d89e43be9f",
+      "trl_gate": "Independent operating loops and closed-loop controlled relevant environment validation; no full TRL5 claim."
+    },
+    {
+      "id": "clincal",
+      "name": "ClinCal — clinical calibration research",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/articles-ClinCal",
+      "article_state": "submitted",
+      "record_ids": [
+        "CIBM-D-26-08629"
+      ],
+      "next_action": "اعتبارسنجی بالینی مستقل و مقایسه منصفانه؛ بررسی انتقال موجود بدون تداخل.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "existing_real_benchmark_training_reported",
+      "prior_evidence": "UCI Heart Disease: 920 رکورد چهار مرکز؛ baseline intercept در Brier بهتر از مدل shrunk؛ برتری مدل پیشنهادی تأیید نشد.",
+      "evidence_url": "https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
+      "trl_gate": "Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority."
+    },
+    {
+      "id": "smart_triage",
+      "name": "Smart Triage",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/inno-medical-triage",
+      "article_state": "submitted",
+      "record_ids": [
+        "AIIM-D-26-08798",
+        "IJMEDI-D-26-07707"
+      ],
+      "next_action": "اعتبارسنجی خارج مرکز و ایمنی گردش‌کار بالینی؛ کنترل ارسال همزمان و ژورنال‌های موجود.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "existing_real_benchmark_training_reported",
+      "prior_evidence": "MIMIC-IV-ED Demo: 222 مراجعه/64 بیمار؛ AUROC=0.680، Brier=0.228 در برابر 0.254؛ singleton 18.84%.",
+      "evidence_url": "https://github.com/parsasohrab1/inno-medical-triage/commit/8d2529f692e642fa4980a50bddc8d021475f22a9",
+      "trl_gate": "Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool."
+    },
+    {
+      "id": "omicsguard",
+      "name": "OmicsGuard",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/articles-OmicsGuard",
+      "article_state": "submitted",
+      "record_ids": [
+        "CMPB-D-26-10841",
+        "CIBM-D-26-08575"
+      ],
+      "next_action": "تعمیم مستقل چندمرکزی و اثبات ارزش fusion؛ رفع تداخل ثبت قبلی.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "existing_real_benchmark_training_reported",
+      "prior_evidence": "TCGA 220 نمونه؛ 70 آزمون؛ accuracy mRNA-only 97.14% در برابر fusion 94.29%.",
+      "evidence_url": "https://github.com/parsasohrab1/articles-OmicsGuard/commit/e8b27b9ecb175ac1f11bda292cf5424460b70c28",
+      "trl_gate": "mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment."
+    },
+    {
+      "id": "telecare",
+      "name": "TeleCare-AI",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/inno-medical-telecare",
+      "article_state": "submitted",
+      "record_ids": [
+        "CIBM-D-26-08576",
+        "AIIM-D-26-07903"
+      ],
+      "next_action": "آزمون مستقل گردش‌کار پایش خانگی؛ بررسی مجله غیر APC و فهرست قرمز، بدون ارسال خودکار.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "existing_real_benchmark_training_reported",
+      "prior_evidence": "UCI Diabetes: 13,531 رکورد، 70 بیمار، 14 بیمار آزمون؛ MAE=57.56 در برابر persistence=69.82 mg/dL؛ خطا هنوز بالا.",
+      "evidence_url": "https://github.com/parsasohrab1/inno-medical-telecare/commit/e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
+      "trl_gate": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed."
+    },
+    {
+      "id": "leakgraph",
+      "name": "LeakGraph",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/articles-LeakGraph-",
+      "article_state": "submitted",
+      "record_ids": [
+        "WRENG-8084",
+        "CMPB-D-26-10842"
+      ],
+      "next_action": "دسترسی قانونی آرشیو یا مجموعه واقعی معادل، آزمون مستقل utility؛ رسیدگی به اصلاحات WRENG و کنترل تداخل.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "real_data_download_blocked",
+      "prior_evidence": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
+      "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
+      "trl_gate": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed."
     }
   ]
 }
