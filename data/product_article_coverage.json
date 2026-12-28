@@ -4,7 +4,7 @@
   "scope_note": "۲۳ محصول کاتالوگ نسخه‌شده + ۱۰ بسته توسعه مستقل/مبتنی بر شواهد داشبورد (۳۳). خود i-Petro محصول مشمول TRL نیست. وضعیت زنده و محصولات افزوده‌شده محلی مستقل از Git احراز نشده‌اند.",
   "article_registry_updated": "2026-12-28T19:39+00:00",
   "article_registry_count": 231,
-  "source_note": "رجیستری ۱۷۴ ردیفی، ایمیل‌های هدفمند برای OGIM/NeuroPredict/CAR-T/SteelMind، PR 152 i-Drill. ثبت/سابقه ارسال به معنی پذیرش یا فعال بودن نیست. موارد فاقد پیوند قطعی، پیشنهاد مشروط هستند؛ از ارسال و تکرار خودکار جلوگیری شود. | بازبینی تکمیلی رجیستری ۲۳۱ ردیفی: شش محصول تازه داشبورد با پرونده‌های موجود تطبیق یافتند؛ پنج پیشنهاد قبلی با جستجوی دقیق عنوان/ریپو بدون ثبت قطعی باقی ماندند.",
+  "source_note": "رجیستری ۱۷۴ ردیفی، ایمیل‌های هدفمند برای OGIM/NeuroPredict/CAR-T/SteelMind، PR 152 i-Drill. ثبت/سابقه ارسال به معنی پذیرش یا فعال بودن نیست. موارد فاقد پیوند قطعی، پیشنهاد مشروط هستند؛ از ارسال و تکرار خودکار جلوگیری شود. | بازبینی تکمیلی رجیستری ۲۳۱ ردیفی: شش محصول تازه داشبورد با پرونده‌های موجود تطبیق یافتند؛ پنج پیشنهاد قبلی با جستجوی دقیق عنوان/ریپو بدون ثبت قطعی باقی ماندند. | به‌روزرسانی تکمیلی: LeakGraph با داده جایگزین WDSEventDB رفع مانع دریافت، NOx و شیر CBM بازآموزی، بدون تغییر وضعیت ارسال یا ادعای TRL5.",
   "products": [
     {
       "id": "ogim",
@@ -105,12 +105,12 @@
       "repo": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft",
       "article_state": "no_verified_record",
       "record_ids": [],
-      "next_action": "پیشنهاد مقاله حفظ شد؛ ارزیابی UCI 447 اضافه شد؛ لازم است داده مستقل دارایی و اصلاح مدل شیر تکمیل شود.",
+      "next_action": "پیشنهاد مقاله حفظ شد؛ ارزیابی فاز چرخه و نتایج جدید اضافه شدند؛ هنوز آزمون تجهیز مستقل و عدم هم‌پوشانی مقاله ضروری است؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
       "proposal": {
         "title": "Cross-Platform Condition Monitoring of Rotating Machinery: A Leakage-Aware Evaluation on Real Industrial Sensor Streams",
         "question": "آیا مدل تشخیص وضعیت پس از جداسازی دارایی و پلتفرم اندازه‌گیری تعمیم می‌یابد؟",
-        "method": "UTK-ASL + داده مستقل CWRU/Paderborn؛ asset-wise holdout، baseline، Macro-F1، false alarms، عدم قطعیت.؛ شواهد جدید UCI 447، holdout ترکیب شرایط و تحلیل confusion matrix؛ تعمیم بین دارایی هنوز موردنیاز است.",
-        "gate": "دریافت و هم‌ترازی داده مستقل، ارزیابی بین دارایی، بررسی نوآوری و عدم هم‌پوشانی با مقالات RESS. مدل شیر 68.93% balanced accuracy و نرخ خطای سالم بالا؛ اصلاح پیش از ثبت.",
+        "method": "UTK-ASL + داده مستقل CWRU/Paderborn؛ asset-wise holdout، baseline، Macro-F1، false alarms، عدم قطعیت.؛ شواهد جدید UCI 447، holdout ترکیب شرایط و تحلیل confusion matrix؛ تعمیم بین دارایی هنوز موردنیاز است.؛ ویژگی‌های فاز چرخه ۱۴ کانال، تحلیل ۵۲۳ چرخه و آزمون مستقل آینده.",
+        "gate": "ارزیابی بین دارایی/تجهیز مستقل، داده میدان، پذیرش کاربر، بررسی نوآوری و عدم هم‌پوشانی با مقالات RESS؛ ۱۰۰٪ در آزمون گذشته‌نگر یک تست‌ریگ دلیل TRL5 یا کاربرد عملی نیست.",
         "status": "proposed_not_submitted",
         "publishing": "پس از تأیید علمی: ژورنال معتبر دارای مسیر Subscription یا بدون APC؛ کنترل فهرست قرمز و تناسب دامنه.",
         "auto_submit": false
@@ -120,9 +120,10 @@
       "trl5_verified_this_audit": false,
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "real benchmark downloaded and modelled; customer-site TRL5 not verified",
-      "trl_gate": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
-      "new_evidence": "داده واقعی UCI از تست‌ریگ؛ ۸ مدل و آزمون ترکیب وضعیت؛ شواهد پیشین UTK محفوظ.",
-      "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611"
+      "trl_gate": "New independent rig/asset and target refinery historian, sensor feasibility, monitored alarm burden, full-cycle and operator acceptance validation. Perfect same-rig retrospective result is not field validation or TRL5.",
+      "new_evidence": "۴ مدل جدید، ۴ کانال فشار واقعی اضافه شد؛ وزن HGB در Git؛ آرشیو اصلی بزرگ در فضای تحقیقاتی محلی باقی ماند.",
+      "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2bda7e88cd9557b6833bdb7a98af627a08b2fc84",
+      "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
     },
     {
       "id": "gas_turbine",
@@ -135,15 +136,16 @@
         "ENB-D-26-10855",
         "s_mimar"
       ],
-      "next_action": "رفع drift و کالیبراسیون NOx با داده مستقل؛ مقاله‌های موجود بدون ارسال مجدد؛ شواهد: https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
+      "next_action": "اعتبارسنجی دوره/سایت تازه و کالیبراسیون بازه‌ها؛ مقاله‌های موجود ENB-D-26-10855 و s_mimar بدون ارسال مجدد؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
       "trl_declared": 4,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "two real datasets downloaded and baselines run; customer-site TRL5 not verified",
-      "trl_gate": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
-      "new_evidence": "پنج CSV رسمی UCI با هش و ۶ مدل جدید؛ CO بهتر از baseline، NOx ناکافی.",
-      "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc"
+      "trl_gate": "Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
+      "new_evidence": "۵ مدل NOx و وزن منتخب ثبت شد؛ بهبود متاثر از بازآموزی با داده سال جدیدتر است؛ خطای بایاس هنوز زیاد؛ نیاز به آزمون مستقل.",
+      "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
+      "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
     },
     {
       "id": "terminals",
@@ -651,14 +653,16 @@
         "WRENG-8084",
         "CMPB-D-26-10842"
       ],
-      "next_action": "دسترسی قانونی آرشیو یا مجموعه واقعی معادل، آزمون مستقل utility؛ رسیدگی به اصلاحات WRENG و کنترل تداخل.",
+      "next_action": "داده واقعی جایگزین دریافت و مدل ارزیابی شد؛ تکمیل برچسب مکان‌یابی/توپولوژی و آزمون شبکه مستقل؛ اصلاحات فنی WRENG-8084 و کنترل تداخل ارسال محفوظ؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
       "trl_declared": null,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
-      "data_status": "real_data_download_blocked",
+      "data_status": "downloaded_and_modelled",
       "prior_evidence": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
-      "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
-      "trl_gate": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed."
+      "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
+      "trl_gate": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
+      "new_evidence": "مجموعه واقعی جایگزین رسمی، checksum تأییدشده، ۳ مدل؛ اصل آرشیو و وزن منتخب در مخزن محصول ثبت شد.",
+      "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
     }
   ]
 }

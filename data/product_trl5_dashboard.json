@@ -956,10 +956,10 @@
     },
     "cbm_dash": {
       "name": "داشبورد نگهداری مبتنی بر وضعیت و پالایشگاه هوشمند",
-      "need": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "need": "New independent rig/asset and target refinery historian, sensor feasibility, monitored alarm burden, full-cycle and operator acceptance validation. Perfect same-rig retrospective result is not field validation or TRL5.",
       "declared_trl": 4,
-      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
-      "blocker": "Real plant sensor integration, asset-specific thresholds, false-alarm burden and maintenance-team acceptance.",
+      "verified_trl": "Real-data research candidate evaluated; relevant-environment TRL5 not independently verified",
+      "blocker": "New independent rig/asset and target refinery historian, sensor feasibility, monitored alarm burden, full-cycle and operator acceptance validation. Perfect same-rig retrospective result is not field validation or TRL5.",
       "sources": [
         {
           "name": "UTK-ASL dual-platform motor vibration dataset (2026)",
@@ -995,29 +995,37 @@
           "fit": "partial",
           "license": "CC BY 4.0",
           "status": "integrated",
-          "note": "Official ZIP 76.6 MB, 2,205 measured 60-second cycles, ten physical sensors, 80 features, group-held-out conditions. 8 classifiers trained. Same test rig, not refinery field data."
+          "note": "Official ZIP 76.6 MB, 2,205 measured 60-second cycles, ten physical sensors, 80 features, group-held-out conditions. 8 classifiers trained. Same test rig, not refinery field data. Subsequent PS3–PS6 extracted from same official archive; 14 physical channels and 588 phase-aware features. Four new models, selected HGB committed. Same earlier test group, not independent confirmation."
         }
       ],
       "result": {
         "date": "2026-12-28",
-        "metric": "UCI 447: 2,205 چرخه واقعی، 523 چرخه holdout ترکیب وضعیت؛ 8 مدل؛ balanced accuracy خنک‌کننده 98.96%، نشتی پمپ 99.64%، آکومولاتور 87.63%، شیر 68.93% (فقط 63/273 سالم درست).",
+        "metric": "UCI 447: 2,205 چرخه واقعی، 14 سنسور، 588 ویژگی فاز؛ ۴ مدل جدید؛ HGB روی همان 523 چرخه holdout قبلی balanced accuracy=100% (پیشین 68.93%)، healthy=273/273 vs 63/273. ارزیابی گذشته‌نگر همان تست‌ریگ؛ سایر نتایج قبلی محفوظ. وزن منتخب در Git.",
         "trl_claim": null,
-        "why_not": "تست‌ریگ واحد؛ خطا در شیر، نیاز به داده پالایشگاه، آزمون بین دارایی، هشدار کاذب و پذیرش کاربر؛ نه اثبات RUL و نه TRL5.",
-        "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611",
+        "why_not": "New independent rig/asset and target refinery historian, sensor feasibility, monitored alarm burden, full-cycle and operator acceptance validation. Perfect same-rig retrospective result is not field validation or TRL5.",
+        "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2bda7e88cd9557b6833bdb7a98af627a08b2fc84",
         "previous_result": {
-          "date": "2026-12-27",
-          "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
-          "trl_claim": 4,
-          "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
-        }
+          "date": "2026-12-28",
+          "metric": "UCI 447: 2,205 چرخه واقعی، 523 چرخه holdout ترکیب وضعیت؛ 8 مدل؛ balanced accuracy خنک‌کننده 98.96%، نشتی پمپ 99.64%، آکومولاتور 87.63%، شیر 68.93% (فقط 63/273 سالم درست).",
+          "trl_claim": null,
+          "why_not": "تست‌ریگ واحد؛ خطا در شیر، نیاز به داده پالایشگاه، آزمون بین دارایی، هشدار کاذب و پذیرش کاربر؛ نه اثبات RUL و نه TRL5.",
+          "evidence_url": "https://github.com/parsasohrab1/inno---inteligent---ref---park-naft/commit/2570932f813c1bbe0af50ebbe6f55d63c3f9d611",
+          "previous_result": {
+            "date": "2026-12-27",
+            "metric": "UTK-ASL System1 واقعی، 21,099 ردیف قابل استفاده، 6 وضعیت؛ تقسیم زمانی 70/30 در هر وضعیت (6,407 آزمون): ExtraTrees accuracy=0.9671 و macro-F1=0.9710؛ HistGradientBoosting accuracy=0.9674 و macro-F1=0.9694؛ baseline پرتکرار accuracy=0.2858 و macro-F1=0.0741.",
+            "trl_claim": 4,
+            "why_not": "داده مربوط به یک موتور تست‌بنچ و مدت‌های کوتاه است؛ تعمیم بین دارایی‌ها، RUL و پایلوت مشتری اثبات نشده‌اند."
+          }
+        },
+        "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
       }
     },
     "gas_turbine": {
       "name": "دوقلوی دیجیتال و نگهداری پیش‌بینانه‌ی توربین گازی",
-      "need": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "need": "Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
       "declared_trl": 4,
-      "verified_trl": "New real-data research benchmark completed; relevant-environment TRL5 remains unverified",
-      "blocker": "Customer Mark VIe/Historian data, component fault/maintenance labels and site pilot; current public datasets do not support verified RUL.",
+      "verified_trl": "Real-data research candidate evaluated; relevant-environment TRL5 not independently verified",
+      "blocker": "Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
       "sources": [
         {
           "name": "UCI Gas Turbine CO/NOx (ID 551)",
@@ -1026,7 +1034,7 @@
           "fit": "direct",
           "license": "بررسی مجوز لازم است",
           "status": "integrated",
-          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine. Re-downloaded official ZIP; verified hashes for all five years; calibration 2014, test 2015; CO improves, NOx fails baseline."
+          "note": "36,733 hourly records from a real Turkish gas turbine, 2011-2015; local files and SHA256 hashes in research-data/uci-551-gas-turbine. Re-downloaded official ZIP; verified hashes for all five years; calibration 2014, test 2015; CO improves, NOx fails baseline. Later NOx remediation: rolling validation and updated 2014 labels; 2015 retrospective result improved; original ZIP and selected model committed in research/portfolio_nox_adaptation."
         },
         {
           "name": "UCI Micro Gas Turbine Electrical Energy (ID 994)",
@@ -1040,16 +1048,24 @@
       ],
       "result": {
         "date": "2026-12-28",
-        "metric": "UCI 551: 36,733 رکورد واقعی؛ آزمون سال 2015 (7,384 ردیف)، 6 مدل؛ CO ExtraTrees MAE=0.876 mg/m³ vs baseline=1.690، R²=0.575؛ NOx MAE=12.282 vs baseline=11.372، R²=-0.466، پوشش 83.23%؛ NOx رد برای استفاده عملیاتی.",
+        "metric": "UCI 551: 36,733 رکورد واقعی؛ ۵ راهبرد NOx؛ انتخاب recent-only HGB بر اساس 2013/2014، آزمون گذشته‌نگر 2015: MAE=7.083 mg/m³ در برابر 12.282 مدل قبلی و 8.184 baseline جدید؛ R²=0.305؛ bias=+4.952. CO پیشین MAE=0.876. مدل منتخب و آرشیو اصلی UCI در Git.",
         "trl_claim": null,
-        "why_not": "NOx تعمیم ضعیف و خطای کالیبراسیون دارد؛ داده خطا/تعمیرات و historian مشتری، آزمون دوقلو و RUL لازم است.",
-        "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
+        "why_not": "Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
+        "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
         "previous_result": {
-          "date": "2026-12-27",
-          "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
-          "trl_claim": 4,
-          "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
-        }
+          "date": "2026-12-28",
+          "metric": "UCI 551: 36,733 رکورد واقعی؛ آزمون سال 2015 (7,384 ردیف)، 6 مدل؛ CO ExtraTrees MAE=0.876 mg/m³ vs baseline=1.690، R²=0.575؛ NOx MAE=12.282 vs baseline=11.372، R²=-0.466، پوشش 83.23%؛ NOx رد برای استفاده عملیاتی.",
+          "trl_claim": null,
+          "why_not": "NOx تعمیم ضعیف و خطای کالیبراسیون دارد؛ داده خطا/تعمیرات و historian مشتری، آزمون دوقلو و RUL لازم است.",
+          "evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/eb5069e8c8d19462ea8c1fb4ad530bd1cd9e5dbc",
+          "previous_result": {
+            "date": "2026-12-27",
+            "metric": "UCI 551، split زمانی 2011–2013 train و 2014–2015 test (14,542 ردیف): TEY HistGradientBoosting R²=0.9866, MAE=1.346, RMSE=1.733؛ CO ExtraTrees کوچک‌شده R²=0.6036, MAE=0.797, RMSE=1.378؛ NOX ExtraTrees کوچک‌شده R²=-0.3014, MAE=10.800, RMSE=12.066. UCI 994 میکروتوربین: R²=0.7864, MAE=215.96, RMSE=373.73.",
+            "trl_claim": 4,
+            "why_not": "مدل TEY امیدوارکننده است؛ NOX در holdout زمانی ضعیف است؛ داده‌ی run-to-failure و پایلوت مشتری برای TRL 5 وجود ندارد."
+          }
+        },
+        "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
       }
     },
     "terminals": {
@@ -2059,10 +2075,10 @@
     },
     "leakgraph": {
       "name": "LeakGraph",
-      "need": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+      "need": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
       "declared_trl": null,
-      "verified_trl": "Not verified; real testbed acquisition blocked",
-      "blocker": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+      "verified_trl": "Real-data research candidate evaluated; relevant-environment TRL5 not independently verified",
+      "blocker": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
       "sources": [
         {
           "name": "Physical leak testbed",
@@ -2072,15 +2088,32 @@
           "license": "Check source terms before redistribution",
           "status": "failed",
           "note": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed."
+        },
+        {
+          "name": "WDSEventDB (Lehigh University, Zenodo 17547955)",
+          "url": "https://zenodo.org/records/17547955",
+          "real": true,
+          "fit": "partial",
+          "license": "CC BY 4.0",
+          "status": "integrated",
+          "note": "25,165 measured testbed rows, three leakage runs, official checksum-matched ZIP and selected ExtraTrees in product repo; no utility field or graph localization evidence."
         }
       ],
       "result": {
         "date": "2026-12-28",
-        "metric": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
+        "metric": "WDSEventDB Lehigh: 25,165 ردیف اندازه‌گیری‌شده، 4,108 ردیف سه آزمایش نشتی؛ 3 مدل؛ آزمون جداگانه LeakEvent3 با 1,355 ردیف: ExtraTrees balanced accuracy=84.54%، F1=0.82459، AUROC=0.98345، recall=72.27%، FPR=3.19%. 193 مثبت از دست رفته؛ مدل و آرشیو رسمی در Git.",
         "trl_claim": null,
-        "why_not": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
-        "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
-        "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+        "why_not": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
+        "previous_result": {
+          "date": "2026-12-28",
+          "metric": "متادیتای تست‌ریگ واقعی اخذ شد؛ دانلود عددی HTTP 403؛ آموزش مدل واقعی هنوز انجام نشده.",
+          "trl_claim": null,
+          "why_not": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+          "evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
+          "reported_by": "Existing concurrent dashboard evidence; not newly trained this turn"
+        },
+        "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
       },
       "real_benchmark_access": {
         "product": "LeakGraph",
@@ -2088,8 +2121,29 @@
         "commit": "56d75d77dabf4b412d9eef7f1596499af2198daf",
         "source": "https://data.mendeley.com/datasets/tbrnp6vrnj/1",
         "doi": "10.17632/tbrnp6vrnj.1",
-        "status": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed.",
+        "status": "Official metadata acquired; Hydrophone archive returned HTTP 403; no numerical dataset acquired or model trained. Authorized archive needed. (Original Mendeley source only; alternative WDSEventDB successfully acquired.)",
         "verified_trl_ceiling": null
+      },
+      "real_benchmark": {
+        "source": "WDSEventDB",
+        "repo": "https://github.com/parsasohrab1/articles-LeakGraph-",
+        "commit": "af79d15e9b980c2f92ed53e78c581e4045244fb9",
+        "data": {
+          "rows": 25165,
+          "leakage_workbook_rows": 4108,
+          "license": "CC BY 4.0",
+          "doi": "10.5281/zenodo.17547955",
+          "archive_path": "research/portfolio_leakgraph/data/WDSEventDB.zip",
+          "model_path": "research/portfolio_leakgraph/models/extra_trees.joblib"
+        },
+        "metrics": {
+          "balanced_accuracy": 0.8454173425426892,
+          "recall": 0.7227011494252874,
+          "false_positive_rate": 0.03186646433990895,
+          "roc_auc": 0.9834497584288281
+        },
+        "gap": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
+        "date": "2026-12-28"
       }
     }
   }

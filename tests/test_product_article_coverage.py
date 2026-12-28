@@ -36,6 +36,19 @@ class PortfolioCoverageTest(unittest.TestCase):
             self.assertTrue(dash[key]["result"]["metric"])
             self.assertNotEqual(dash[key]["result"]["trl_claim"], 5)
             self.assertTrue(dash[key]["result"]["evidence_url"])
+    def test_new_research_evidence(self):
+        rows = read("data/product_article_coverage.json")["products"]
+        p = {x["id"]: x for x in rows}
+        self.assertEqual(len([x for x in rows if "proposal" in x]), 5)
+        self.assertEqual(p["leakgraph"]["data_status"], "downloaded_and_modelled")
+        self.assertIn("WRENG-8084", p["leakgraph"]["record_ids"])
+        self.assertFalse(p["cbm_dash"]["proposal"]["auto_submit"])
+        dash = read("data/product_trl5_dashboard.json")["products"]
+        self.assertTrue(any("WDSEventDB" in s["name"] and s["status"] == "integrated" for s in dash["leakgraph"]["sources"]))
+        self.assertIn("previous_result", dash["gas_turbine"]["result"])
+        self.assertIn("previous_result", dash["cbm_dash"]["result"])
+        reg = read("data/articles_registry_rows.json")["rows"]
+        self.assertTrue(any(x.get("reg")=="WRENG-8084" and x.get("product_research_evidence_url") for x in reg))
     def test_dashboard_links_to_proposals(self):
         html = (ROOT / "platform/index.html").read_text(encoding="utf-8")
         self.assertIn('VIEWS["articles.coverage"]', html)
