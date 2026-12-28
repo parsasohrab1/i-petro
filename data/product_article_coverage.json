@@ -231,9 +231,11 @@
       "trl_declared": 5,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
-      "data_status": "public_and_controlled_cohorts",
-      "prior_evidence": "declared TRL5 not independently verified; clinical validation pending",
-      "trl_gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner."
+      "data_status": "voice_public_mirror_group_benchmark_trained_identity_discrepancy_unresolved",
+      "prior_evidence": "Declared TRL5 is not independently verified; public voice benchmark is exploratory; actual relevant clinical data and external validation pending.",
+      "trl_gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
+      "new_evidence": "195 رکورد صوتی عمومی؛ 2 مدل گروه‌بندی‌شده، اختلاف 32 گروه شناسه با 31 فرد مستند نیازمند حل. فایل‌های نام‌گذاری‌شده real در data/synthetic/research_inspired تا احراز منشأ واقعی محسوب نمی‌شوند.",
+      "evidence_url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai/tree/5b0bb70128d6fee1105c10525c14b530c05667fa/research/portfolio_neuropredict"
     },
     {
       "id": "inescape",

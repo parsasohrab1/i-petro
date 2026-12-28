@@ -32,7 +32,7 @@ class PortfolioCoverageTest(unittest.TestCase):
         dash = read("data/product_trl5_dashboard.json")["products"]
         coverage = read("data/product_article_coverage.json")["products"]
         self.assertEqual(set(dash), {x["id"] for x in coverage})
-        for key in ("hvac", "gas_grid"):
+        for key in ("hvac", "gas_grid", "neuropredict"):
             self.assertTrue(dash[key]["result"]["metric"])
             self.assertNotEqual(dash[key]["result"]["trl_claim"], 5)
             self.assertTrue(dash[key]["result"]["evidence_url"])

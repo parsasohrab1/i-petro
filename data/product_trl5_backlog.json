@@ -834,10 +834,19 @@
     {
       "id": "neuropredict",
       "declared_trl": 5,
-      "verified_trl": "declared TRL5 not independently verified; clinical validation pending",
+      "verified_trl": "Declared TRL5 is not independently verified; public voice benchmark is exploratory; actual relevant clinical data and external validation pending.",
       "priority": "P2",
-      "data_status": "public_and_controlled_cohorts",
+      "data_status": "voice_public_mirror_group_benchmark_trained_identity_discrepancy_unresolved",
       "datasets": [
+        {
+          "name": "UCI Parkinsons – public voice classification mirror",
+          "url": "https://archive.ics.uci.edu/dataset/174/parkinsons",
+          "fit": "partial",
+          "real": true,
+          "status": "integrated",
+          "license": "Public UCI dataset; source attribution checked; mirror terms to review before redistribution",
+          "note": "195 recordings, 22 features, 32 observed identifier-prefix groups vs 31 individuals in UCI documentation; mirror SHA-256 a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5. Two group-held-out research models trained; not an MRI or prospective clinical benchmark. Identity inconsistency unresolved."
+        },
         {
           "name": "OASIS brain MRI",
           "url": "https://www.oasis-brains.org/",
@@ -872,7 +881,14 @@
         "calibrated risk prediction",
         "OOD detection"
       ],
-      "gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner."
+      "gate": "Ethics-approved cohort, independent external validation, subgroup calibration and clinical research partner.",
+      "benchmark_result": {
+        "date": "2026-12-28",
+        "metric": "195 رکورد صوتی و 22 ویژگی در دیتاست UCI Parkinsons (نسخه mirror)؛ 32 گروه شناسه در فایل در برابر 31 فرد در توضیح UCI. ارزیابی leave-one-identifier-prefix-group-out: Logistic balanced accuracy=0.6667, AUC=0.7031؛ ExtraTrees balanced accuracy=0.6458, AUC=0.7500؛ baseline balanced accuracy=0.5. دو مدل پژوهشی آموزش یافتند.",
+        "trl_claim": null,
+        "why_not": "اختلاف شناسه و تعداد افراد، عدم تطبیق بایت با دانلود مستقیم UCI، حجم کم نمونه، فقدان cohort خارجی و داده MRI/بالینی؛ نه تشخیص بالینی و نه تأیید TRL ۵.",
+        "evidence_url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai/tree/5b0bb70128d6fee1105c10525c14b530c05667fa/research/portfolio_neuropredict"
+      }
     },
     {
       "id": "inescape",
