@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:39+00:00",
+  "updated": "2026-12-28T20:08+00:00",
   "count": 231,
   "status_counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
@@ -490,9 +490,9 @@
       "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-",
       "trl": "",
       "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts | TRL5 not verified. Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
-      "data_status": "هر دو",
-      "data_evidence": "insufficient local evidence | Product research evidence, not manuscript re-submission: WDSEventDB Lehigh: 25,165 ردیف اندازه‌گیری‌شده، 4,108 ردیف سه آزمایش نشتی؛ 3 مدل؛ آزمون جداگانه LeakEvent3 با 1,355 ردیف: ExtraTrees balanced accuracy=84.54%، F1=0.82459، AUROC=0.98345، recall=72.27%، FPR=3.19%. 193 مثبت از دست رفته؛ مدل و آرشیو رسمی در Git. https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
       "journal_url": "https://www.editorialmanager.com/JRNWRENG/",
       "performer": "Mohammad Parsa Sohrabi",
@@ -500,7 +500,7 @@
       "correction_outcome": "returned_for_author_corrections: New correction requests matching manuscript and portal Data Availability Statement. Earlier requirements remain applicable unless portal confirms completion: Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
       "portal_action_exact": "https://www.editorialmanager.com/JRNWRENG/ → Submissions Sent Back to Author → WRENG-8084 → Correspondence → Edit submission; upload corrected DOCX, Build PDF, inspect and approve in same record.",
       "remaining_gaps": "New correction requests matching manuscript and portal Data Availability Statement. Earlier requirements remain applicable unless portal confirms completion: Returned before editor assignment. Required: continuous line numbering; double-spaced single-column layout; add a separate Data Availability Statement matching portal question; add author-name and affiliation byline on page 1. The assignment email lists two author entries — “Mohammad Sohrabi” and “Mohammad Parsa Sohrabi” — both with highly overlapping contributor roles; confirm whether these are a duplicated self-entry or distinct authors before editing metadata/byline.",
-      "next_action": "Open same record, verify actual manuscript statement, match portal selection without inventing access claims, rebuild and inspect PDF; confirm author metadata. No final approval without checks. Earlier checklist: Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record. | تطبیق متن و فیلد، بررسی همپوشانی WRENG-8096/LeakGraph و IMU/CMPB؛ ورود امن پرتال لازم است. | داده واقعی جایگزین دریافت و مدل ارزیابی شد؛ تکمیل برچسب مکان‌یابی/توپولوژی و آزمون شبکه مستقل؛ اصلاحات فنی WRENG-8084 و کنترل تداخل ارسال محفوظ؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
+      "next_action": "Open same record, verify actual manuscript statement, match portal selection without inventing access claims, rebuild and inspect PDF; confirm author metadata. No final approval without checks. Earlier checklist: Complete the existing WRENG-8084 Sent Back record by the final-reminder deadline 2026-12-25. Verify the two similar author entries with the author before changing authorship; do not silently delete/merge a contributor. Check Data Availability Statement against portal response, rebuild/inspect the existing PDF, and submit only in the same record. | تطبیق متن و فیلد، بررسی همپوشانی WRENG-8096/LeakGraph و IMU/CMPB؛ ورود امن پرتال لازم است.",
       "action_owner_stage": "AI agent (Cursor) / author_corrections",
       "last_status_change": "2026-12-28",
       "evidence_id": "WRENG-8084",
@@ -529,9 +529,7 @@
       ],
       "pending": [
         "WRENG-8084: Sent Back corrections → resubmit (WRENG-8084)"
-      ],
-      "product_research_evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
-      "article_evidence_pack_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+      ]
     },
     {
       "id": "EGYR-D-26-05442",
@@ -3257,9 +3255,9 @@
       "repo_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine",
       "trl": "",
       "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts | TRL5 not verified. Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
-      "data_status": "واقعی",
-      "data_evidence": "insufficient local evidence | Product research evidence, not manuscript re-submission: UCI 551: 36,733 رکورد واقعی؛ ۵ راهبرد NOx؛ انتخاب recent-only HGB بر اساس 2013/2014، آزمون گذشته‌نگر 2015: MAE=7.083 mg/m³ در برابر 12.282 مدل قبلی و 8.184 baseline جدید؛ R²=0.305؛ bias=+4.952. CO پیشین MAE=0.876. مدل منتخب و آرشیو اصلی UCI در Git. https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "در انتظار ثبت",
       "journal_url": "https://ima.org.uk/29258/14th-ima-international-conference-on-modelling-in-industrial-maintenance-and-reliability-mimar2027",
       "performer": "Mohammad Parsa Sohrabi",
@@ -3267,7 +3265,7 @@
       "correction_outcome": null,
       "portal_action_exact": null,
       "remaining_gaps": null,
-      "next_action": "تکمیل ثبت / ارسال مجدد | اعتبارسنجی دوره/سایت تازه و کالیبراسیون بازه‌ها؛ مقاله‌های موجود ENB-D-26-10855 و s_mimar بدون ارسال مجدد؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
+      "next_action": "تکمیل ثبت / ارسال مجدد",
       "action_owner_stage": "Mohammad Parsa Sohrabi / —",
       "last_status_change": "",
       "evidence_id": "s_mimar",
@@ -3290,9 +3288,7 @@
       "sources": [
         "article_registry"
       ],
-      "pending": [],
-      "product_research_evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
-      "article_evidence_pack_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+      "pending": []
     },
     {
       "id": "intellisys_2027_ml",
@@ -6563,9 +6559,9 @@
       "repo_url": "",
       "trl": "",
       "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts | TRL5 not verified. Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
-      "data_status": "واقعی",
-      "data_evidence": "insufficient local evidence | Product research evidence, not manuscript re-submission: UCI 551: 36,733 رکورد واقعی؛ ۵ راهبرد NOx؛ انتخاب recent-only HGB بر اساس 2013/2014، آزمون گذشته‌نگر 2015: MAE=7.083 mg/m³ در برابر 12.282 مدل قبلی و 8.184 baseline جدید؛ R²=0.305؛ bias=+4.952. CO پیشین MAE=0.876. مدل منتخب و آرشیو اصلی UCI در Git. https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "journal_url": "https://www.editorialmanager.com/enb/",
       "performer": "Mohammad Parsa Sohrabi",
@@ -6573,7 +6569,7 @@
       "correction_outcome": "ready to register",
       "portal_action_exact": "",
       "remaining_gaps": "Clean MEAS Incomplete duplicates; avoid dual host",
-      "next_action": "ready to register · Fuel · gaps: Clean MEAS Incomplete duplicates; avoid dual host | اعتبارسنجی دوره/سایت تازه و کالیبراسیون بازه‌ها؛ مقاله‌های موجود ENB-D-26-10855 و s_mimar بدون ارسال مجدد؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
+      "next_action": "ready to register · Fuel · gaps: Clean MEAS Incomplete duplicates; avoid dual host",
       "action_owner_stage": "AI agent (Cursor) / Completed - Reject",
       "last_status_change": "2026-12-12",
       "evidence_id": "ENB-D-26-10855",
@@ -6598,9 +6594,7 @@
         "portal",
         "email"
       ],
-      "pending": [],
-      "product_research_evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
-      "article_evidence_pack_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+      "pending": []
     },
     {
       "id": "COMNET-D-26-10915",
@@ -8235,9 +8229,9 @@
       "repo_url": "",
       "trl": "",
       "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts | TRL5 not verified. Independent new year/site for NOx drift and uncertainty calibration; customer Historian, fault/maintenance labels and monitored site pilot remain required. Previously inspected 2015 is not fresh validation; no regulatory/RUL claim.",
-      "data_status": "واقعی",
-      "data_evidence": "insufficient local evidence | Product research evidence, not manuscript re-submission: UCI 551: 36,733 رکورد واقعی؛ ۵ راهبرد NOx؛ انتخاب recent-only HGB بر اساس 2013/2014، آزمون گذشته‌نگر 2015: MAE=7.083 mg/m³ در برابر 12.282 مدل قبلی و 8.184 baseline جدید؛ R²=0.305؛ bias=+4.952. CO پیشین MAE=0.876. مدل منتخب و آرشیو اصلی UCI در Git. https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "journal_url": "https://www.editorialmanager.com/jfue/",
       "performer": "Mohammad Parsa Sohrabi",
@@ -8245,7 +8239,7 @@
       "correction_outcome": "rejected_quality_integrity_hold: Quality below journal standard; editor flagged potential ethics concerns without details.",
       "portal_action_exact": "",
       "remaining_gaps": "Quality below journal standard; editor flagged potential ethics concerns without details.",
-      "next_action": "HOLD all resubmissions until concerns are clarified, provenance and overlap are independently audited, and any issues resolved. No assumption of misconduct. | توقف ارسال و بررسی دستی صحت علمی، داده و مستندات قبل از هر بازنویسی. | اعتبارسنجی دوره/سایت تازه و کالیبراسیون بازه‌ها؛ مقاله‌های موجود ENB-D-26-10855 و s_mimar بدون ارسال مجدد؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
+      "next_action": "HOLD all resubmissions until concerns are clarified, provenance and overlap are independently audited, and any issues resolved. No assumption of misconduct. | توقف ارسال و بررسی دستی صحت علمی، داده و مستندات قبل از هر بازنویسی.",
       "action_owner_stage": "AI agent (Cursor) / rejected_revive",
       "last_status_change": "2026-12-24",
       "evidence_id": "JFUE-D-26-16563",
@@ -8270,9 +8264,7 @@
         "email",
         "gmail_decision_audit_2026-12-17"
       ],
-      "pending": [],
-      "product_research_evidence_url": "https://github.com/parsasohrab1/digital-twine-gas-turbine/commit/e0b76ef1aa8278dbf9adef36603276a4c0d98eb1",
-      "article_evidence_pack_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+      "pending": []
     },
     {
       "id": "ENB-D-26-10504",
@@ -9276,9 +9268,9 @@
       "repo_url": "https://github.com/parsasohrab1/articles-LeakGraph-",
       "trl": "",
       "trl_confidence": "unverified",
-      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts | TRL5 not verified. Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
-      "data_status": "هر دو",
-      "data_evidence": "insufficient local evidence | Product research evidence, not manuscript re-submission: WDSEventDB Lehigh: 25,165 ردیف اندازه‌گیری‌شده، 4,108 ردیف سه آزمایش نشتی؛ 3 مدل؛ آزمون جداگانه LeakEvent3 با 1,355 ردیف: ExtraTrees balanced accuracy=84.54%، F1=0.82459، AUROC=0.98345، recall=72.27%، FPR=3.19%. 193 مثبت از دست رفته؛ مدل و آرشیو رسمی در Git. https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
+      "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
+      "data_status": "",
+      "data_evidence": "insufficient local evidence",
       "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "journal_url": "",
       "performer": "Mohammad Parsa Sohrabi",
@@ -9286,7 +9278,7 @@
       "correction_outcome": "rejected_novelty: Within scope but rejected for insufficient novelty.",
       "portal_action_exact": "",
       "remaining_gaps": "Within scope but rejected for insufficient novelty.",
-      "next_action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096. | Official real physical leak-testbed metadata and file SHA available; Hydrophone download HTTP 403, no numerical data acquired or trained model. Authorized archive needed. https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf | داده واقعی جایگزین دریافت و مدل ارزیابی شد؛ تکمیل برچسب مکان‌یابی/توپولوژی و آزمون شبکه مستقل؛ اصلاحات فنی WRENG-8084 و کنترل تداخل ارسال محفوظ؛ بسته شواهد https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223",
+      "next_action": "Strengthen algorithmic comparison and independent measured utility-data validation; reconcile WRENG-8096 and IMU route before resubmission. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده شبیه‌سازی را واقعی قلمداد نکن؛ بررسی تداخل WRENG-8084/8096. | Official real physical leak-testbed metadata and file SHA available; Hydrophone download HTTP 403, no numerical data acquired or trained model. Authorized archive needed. https://github.com/parsasohrab1/articles-LeakGraph-/commit/56d75d77dabf4b412d9eef7f1596499af2198daf",
       "action_owner_stage": "AI agent (Cursor) / rejected_revive",
       "last_status_change": "2026-12-27",
       "evidence_id": "CMPB-D-26-10842",
@@ -9311,9 +9303,7 @@
         "email",
         "gmail_decision_audit_2026-12-17"
       ],
-      "pending": [],
-      "product_research_evidence_url": "https://github.com/parsasohrab1/articles-LeakGraph-/commit/af79d15e9b980c2f92ed53e78c581e4045244fb9",
-      "article_evidence_pack_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+      "pending": []
     },
     {
       "id": "CMPB-D-26-10841",
