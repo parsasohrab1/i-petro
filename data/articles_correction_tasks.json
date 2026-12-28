@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T20:08+00:00",
+  "updated": "2026-12-28T20:09+00:00",
   "source": "articles_daily_correction_sync",
   "rule": "ai_agent_executes_corrections_original_performer_historical",
   "correction_executor": "AI agent (Cursor)",
@@ -798,10 +798,10 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "تکمیل Sent Back / اصلاح و ارسال مجدد",
       "opened_for": "تکمیل Sent Back / اصلاح و ارسال مجدد",
-      "next_step": "returned_for_author_corrections: Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.",
+      "next_step": "ایمیل 2026-12-26 Energy Reports برای همین عنوان: PDF ساخته شده و منتظر تایید نویسنده بوده است؛ شماره پرونده در متن ایمیل درج نشده، باید با پرونده EGYR-D-26-05441 در پورتال تطبیق داده شود. هنوز تایید یا ارسال مجدد احراز نشده است. اصلاحات نویسندگی، ایمیل سازمانی، قالب و تأیید هم‌نویسندگان را بررسی کنید؛ نسخه جدید مستند را قبل از تأیید PDF تطبیق دهید: https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3؛ ارسال جدید موازی ممنوع.",
       "correction_outcome": "returned_for_author_corrections: Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.",
       "portal_action_exact": "",
-      "remaining_gaps": "Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.",
+      "remaining_gaps": "Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm.; ایمیل 2026-12-26 Energy Reports برای همین عنوان: PDF ساخته شده و منتظر تایید نویسنده بوده است؛ شماره پرونده در متن ایمیل درج نشده، باید با پرونده EGYR-D-26-05441 در پورتال تطبیق داده شود. هنوز تایید یا ارسال مجدد احراز نشده است.",
       "target_journal": "Energy Reports",
       "pack_path": "",
       "evidence_id": "EGYR-D-26-05441",
@@ -816,7 +816,9 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T20:49+00:00",
-      "updated": "2026-12-28T20:08+00:00"
+      "updated": "2026-12-28T20:09+00:00",
+      "research_evidence_url": "https://github.com/parsasohrab1/inno-terminals-tanks/commit/d60c61cdb47ae930409da8f8564f24ab0e6a5013",
+      "revision_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
     },
     {
       "id": "art_corr_jpse-inventory",
@@ -829,10 +831,10 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "ارتقای فنی تا TRL5 و ثبت مجدد",
       "opened_for": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "already registered / do not resubmit",
-      "correction_outcome": "rejected_quality_priority: Reviewers recommend rejection; editor says the paper does not meet the level of academic quality and broad interest selected from the journal's high submission volume. No specific technical reviewer defect was included in the retrieved email.",
+      "next_step": "آموزش و ارزیابی آفلاین انجام شد: https://github.com/parsasohrab1/inno-terminals-tanks/commit/d60c61cdb47ae930409da8f8564f24ab0e6a5013؛ متن پیشنهادی اصلاح: https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3. پرونده JPSE رد شده و نباید مجدداً ارسال شود؛ مسیر جاری Energy Reports را تطبیق دهید. منبع تجمیعی EIA و منطقه زیرمجموعه کشور است؛ اعتبارسنجی حسگر/فلومتر مستقل مخزن، تراز جرم، عدم قطعیت ابزار، replay و تایید اپراتور برای TRL5 لازم است.",
+      "correction_outcome": "rejected_quality_priority: Reviewers recommend rejection; editor says the paper does not meet the level of academic quality and broad interest selected from the journal's high submission volume. No specific technical reviewer defect was included in the retrieved email.; آزمون زمانی 2023–2026: 1,150 پیش‌بینی در 6 ترکیب وابسته؛ کاهش MAE نسبت به persistence برابر 1.66–15.93%؛ پوشش ثابت 92.19–99.47% و متحرک 86.46–90.62%؛ 5 آزمون موفق.",
       "portal_action_exact": "",
-      "remaining_gaps": "Reviewers recommend rejection; editor says the paper does not meet the level of academic quality and broad interest selected from the journal's high submission volume. No specific technical reviewer defect was included in the retrieved email.",
+      "remaining_gaps": "Reviewers recommend rejection; editor says the paper does not meet the level of academic quality and broad interest selected from the journal's high submission volume. No specific technical reviewer defect was included in the retrieved email.; منبع تجمیعی EIA و منطقه زیرمجموعه کشور است؛ اعتبارسنجی حسگر/فلومتر مستقل مخزن، تراز جرم، عدم قطعیت ابزار، replay و تایید اپراتور برای TRL5 لازم است.",
       "target_journal": "Energy Reports (active)",
       "pack_path": "`/workspace/terminals-inventory-conformal`",
       "evidence_id": "JPSE-D-26-00829",
@@ -847,7 +849,9 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2026-12-28T20:08+00:00"
+      "updated": "2026-12-28T20:09+00:00",
+      "research_evidence_url": "https://github.com/parsasohrab1/inno-terminals-tanks/commit/d60c61cdb47ae930409da8f8564f24ab0e6a5013",
+      "revision_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
     },
     {
       "id": "art_corr_MSSP26-9853",

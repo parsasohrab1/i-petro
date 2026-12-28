@@ -23,7 +23,8 @@
     ],
     "rebuild_conflicts_note": "Legacy source conflicts were observed during offline registry rebuild. Five were reconciled using full older decision letters; 13 remain for exact source/portal reconciliation; do not infer fresh active or rejected status from the rebuild alone. Proposed different hosts/drafts are not submitted manuscripts.",
     "continuation_full_decisions": 2,
-    "continuation_scope_note": "Two new editorial scope rejections verified; exact-title Gmail search found only receipt/rejection/transfer recommendation, not current portal state."
+    "continuation_scope_note": "Two new editorial scope rejections verified; exact-title Gmail search found only receipt/rejection/transfer recommendation, not current portal state.",
+    "inventory_continuation": "Exact-title Gmail check, latest PDF approval notice read; archival EIA real aggregate benchmark; no portal change or author approval"
   },
   "email_action": {
     "manuscript": "WRENG-8097",
@@ -885,6 +886,18 @@
       "due": "",
       "source": "Full publisher decision checked in Gmail; exact-title search located receipt/rejection/transfer recommendation only; no new host confirmed.",
       "audit_key": "GEOEN48047"
+    },
+    {
+      "reg": "EGYR-D-26-05441",
+      "journal": "Energy Reports",
+      "title": "Conformal Forecast Intervals for Crude-Oil Inventories",
+      "kind": "author_action",
+      "reason": "ایمیل 2026-12-26 Energy Reports برای همین عنوان: PDF ساخته شده و منتظر تایید نویسنده بوده است؛ شماره پرونده در متن ایمیل درج نشده، باید با پرونده EGYR-D-26-05441 در پورتال تطبیق داده شود. هنوز تایید یا ارسال مجدد احراز نشده است.",
+      "action": "ایمیل 2026-12-26 Energy Reports برای همین عنوان: PDF ساخته شده و منتظر تایید نویسنده بوده است؛ شماره پرونده در متن ایمیل درج نشده، باید با پرونده EGYR-D-26-05441 در پورتال تطبیق داده شود. هنوز تایید یا ارسال مجدد احراز نشده است. اصلاحات نویسندگی، ایمیل سازمانی، قالب و تأیید هم‌نویسندگان را بررسی کنید؛ نسخه جدید مستند را قبل از تأیید PDF تطبیق دهید: https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3؛ ارسال جدید موازی ممنوع.",
+      "repo": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "date": "2026-12-26",
+      "source": "publisher email exact-title match; current portal status not verified",
+      "audit_key": "EGYR-D-26-05441-PDF-2026-12-26"
     }
   ],
   "validated_products": [
@@ -1158,6 +1171,44 @@
         "provenance": "Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
       },
       "verified_trl_ceiling": 4
+    },
+    {
+      "product": "Terminals inventory forecasting",
+      "repo": "https://github.com/parsasohrab1/inno-terminals-tanks",
+      "branch": "main",
+      "commit": "d60c61cdb47ae930409da8f8564f24ab0e6a5013",
+      "data": {
+        "source": "EIA WCESTUS1 and WCESTP31 archived weekly aggregate stocks",
+        "rows": 4215,
+        "contiguous_rows": 4180,
+        "license": "EIA public domain",
+        "provenance": "Data4ThePeople/spr-exchange archived API snapshots dated October 2026; source blob hashes and normalized SHA-256 manifest; official EIA spot check."
+      },
+      "metrics": {
+        "test_forecasts": 1150,
+        "series_horizons": 6,
+        "mae_reduction_pct_range": [
+          1.66,
+          15.93
+        ],
+        "fixed_coverage_pct_range": [
+          92.19,
+          99.47
+        ],
+        "rolling_coverage_pct_range": [
+          86.46,
+          90.62
+        ],
+        "minimum_annual_rolling_coverage_pct": 60
+      },
+      "tests": "5 unittest tests passed; all 6 artifacts reload and reproduce MAE",
+      "verified_trl_ceiling": 4,
+      "gap": "منبع تجمیعی EIA و منطقه زیرمجموعه کشور است؛ اعتبارسنجی حسگر/فلومتر مستقل مخزن، تراز جرم، عدم قطعیت ابزار، replay و تایید اپراتور برای TRL5 لازم است.",
+      "reg": [
+        "JPSE-D-26-00829",
+        "EGYR-D-26-05441"
+      ],
+      "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
     }
   ],
   "data_access_blockers": [

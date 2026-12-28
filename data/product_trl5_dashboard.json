@@ -1072,20 +1072,45 @@
       "name": "مدیریت هوشمند ترمینال‌ها و مخازن",
       "need": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
       "declared_trl": 5,
-      "verified_trl": "declared TRL5 requires evidence audit",
+      "verified_trl": "4-level offline aggregate inventory module evidence; site-specific product TRL5 unverified",
       "blocker": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
       "sources": [
         {
           "name": "EIA petroleum stocks and movements",
           "url": "https://www.eia.gov/petroleum/data.php",
+          "fit": "partial",
+          "real": true,
+          "status": "partially_integrated",
+          "note": "Real aggregate inventories and flows; not tank-level telemetry or leak labels.",
+          "license": "بررسی مجوز لازم است"
+        },
+        {
+          "name": "EIA weekly commercial crude stocks (WCESTUS1)",
+          "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1",
           "real": true,
           "fit": "partial",
-          "license": "بررسی مجوز لازم است",
-          "status": "unverified",
-          "note": "Real aggregate inventories and flows; not tank-level telemetry or leak labels."
+          "license": "EIA public domain",
+          "status": "integrated",
+          "note": "2,297 archived published observations; 2,262 contiguous, 35 early observations excluded without imputation; source mirror SHA and normalized CSV SHA-256 verified; official 2025-01-03 spot check."
+        },
+        {
+          "name": "EIA Gulf Coast PADD 3 commercial crude stocks (WCESTP31)",
+          "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTP31",
+          "real": true,
+          "fit": "partial",
+          "license": "EIA public domain",
+          "status": "integrated",
+          "note": "1,918 archived weekly observations; PADD 3 is included in national totals and is not an independent external cohort."
         }
       ],
-      "result": {}
+      "result": {
+        "date": "2026-12-28",
+        "metric": "آزمون زمانی 2023–2026: 1,150 پیش‌بینی در 6 ترکیب وابسته؛ کاهش MAE نسبت به persistence برابر 1.66–15.93%؛ پوشش ثابت 92.19–99.47% و متحرک 86.46–90.62%؛ 5 آزمون موفق.",
+        "trl_claim": 4,
+        "why_not": "منبع تجمیعی EIA و منطقه زیرمجموعه کشور است؛ اعتبارسنجی حسگر/فلومتر مستقل مخزن، تراز جرم، عدم قطعیت ابزار، replay و تایید اپراتور برای TRL5 لازم است.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-terminals-tanks/commit/d60c61cdb47ae930409da8f8564f24ab0e6a5013",
+        "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
+      }
     },
     "iems": {
       "name": "iEMS – مدیریت انرژی، کربن و پایداری",

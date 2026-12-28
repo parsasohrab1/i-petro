@@ -157,13 +157,16 @@
         "EGYR-D-26-05441",
         "JPSE-D-26-00829"
       ],
-      "next_action": "اصلاح همان پرونده؛ داده عملیاتی واقعی مخزن لازم است.",
+      "next_action": "ایمیل 2026-12-26 Energy Reports برای همین عنوان: PDF ساخته شده و منتظر تایید نویسنده بوده است؛ شماره پرونده در متن ایمیل درج نشده، باید با پرونده EGYR-D-26-05441 در پورتال تطبیق داده شود. هنوز تایید یا ارسال مجدد احراز نشده است. اصلاحات نویسندگی، ایمیل سازمانی، قالب و تأیید هم‌نویسندگان را بررسی کنید؛ نسخه جدید مستند را قبل از تأیید PDF تطبیق دهید: https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3؛ ارسال جدید موازی ممنوع.",
       "trl_declared": 5,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
-      "data_status": "external_context_only",
-      "prior_evidence": "declared TRL5 requires evidence audit",
-      "trl_gate": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off."
+      "data_status": "downloaded_and_modelled_aggregate_proxy_only",
+      "prior_evidence": "offline research component at most TRL4; declared product TRL5 unverified",
+      "trl_gate": "Tank gauge and flow-meter time series, calibrated measurement uncertainty, controlled reconciliation/leak test and operator sign-off.",
+      "new_evidence": "EIA: 4,215 رکورد هفتگی منتشرشده، 4,180 رکورد پیوسته قابل مدل‌سازی؛ 6 مدل Ridge آموزش و بازخوانی شد؛ داده تجمیعی ملی/منطقه‌ای (نه حسگر مخزن). آزمون زمانی 2023–2026: 1,150 پیش‌بینی در 6 ترکیب وابسته؛ کاهش MAE نسبت به persistence برابر 1.66–15.93%؛ پوشش ثابت 92.19–99.47% و متحرک 86.46–90.62%؛ 5 آزمون موفق.",
+      "evidence_url": "https://github.com/parsasohrab1/inno-terminals-tanks/commit/d60c61cdb47ae930409da8f8564f24ab0e6a5013",
+      "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
     },
     {
       "id": "iems",
