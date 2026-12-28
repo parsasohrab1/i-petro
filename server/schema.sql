@@ -60,3 +60,9 @@ CREATE TABLE IF NOT EXISTS user_invitations (
   expires timestamptz NOT NULL,
   created_by text NOT NULL
 );
+
+-- Delivery status records submission to the mail provider, not inbox receipt.
+ALTER TABLE user_invitations ADD COLUMN IF NOT EXISTS delivery_status text NOT NULL DEFAULT 'pending';
+ALTER TABLE user_invitations ADD COLUMN IF NOT EXISTS delivered_at timestamptz;
+ALTER TABLE user_invitations ADD COLUMN IF NOT EXISTS delivery_channel text;
+ALTER TABLE user_invitations ADD COLUMN IF NOT EXISTS provider_message_id text;

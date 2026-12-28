@@ -42,6 +42,7 @@ services:
       # instant owner alert when a scholarship application is registered; empty keeps a channel off
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      INVITATION_LAN_BASE_URL: ${INVITATION_LAN_BASE_URL:-}
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://${DOMAIN}}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-}

@@ -194,11 +194,11 @@ def owner_accounts(user=Depends(current_user)):
         rows = c.execute("SELECT u.id, u.name, u.email, u.role, u.active, "
                          "EXISTS(SELECT 1 FROM docs WHERE path='members/' || u.id) "
                          "FROM users u WHERE u.id <> 'u_guest' ORDER BY u.created").fetchall()
-        pending = c.execute("SELECT email, expires FROM user_invitations "
+        pending = c.execute("SELECT email, expires, delivery_status, delivered_at, delivery_channel FROM user_invitations "
                             "WHERE expires>now() ORDER BY expires DESC").fetchall()
     return {"accounts": [{"id": i, "name": n, "email": e, "role": r, "active": a, "profile_complete": p}
                          for i,n,e,r,a,p in rows],
-            "invitations": [{"email":e,"expires":x.isoformat()} for e,x in pending]}
+            "invitations": [{"email": e, "expires": x.isoformat(), "delivery": d, "delivered_at": at.isoformat() if at else None, "channel": channel} for e,x,d,at,channel in pending]}
 
 
 @app.post("/api/users")
@@ -252,7 +252,8 @@ async def invite_account(request: Request, user=Depends(current_user)):
             raise HTTPException(409, "email already registered")
         c.execute("INSERT INTO user_invitations (email, token_hash, expires, created_by) "
                   "VALUES (%s, %s, now() + interval '72 hours', %s) ON CONFLICT (email) DO UPDATE SET "
-                  "token_hash=EXCLUDED.token_hash, expires=EXCLUDED.expires, created_by=EXCLUDED.created_by",
+                  "token_hash=EXCLUDED.token_hash, expires=EXCLUDED.expires, created_by=EXCLUDED.created_by, "
+                  "delivery_status='pending', delivered_at=NULL, delivery_channel=NULL, provider_message_id=NULL",
                   (email, security.token_hash(token), user["id"]))
         audit.record(c, user["id"], "invite_user", None, audit.client_ip(request))
     # The token lives in the URL fragment so the web server never logs it.
@@ -265,8 +266,23 @@ async def invite_account(request: Request, user=Depends(current_user)):
                   and not url.username and not url.password and not url.path and not url.query and not url.fragment)
     except ValueError:
         public = False
-    link = base + path if public else path
-    delivery = await asyncio.to_thread(alerts.send_invitation, email, link) if public else "public_url_required"
+    # Explicit LAN option is for a trusted private network only. Never infer an address from the Host header.
+    lan_base = os.environ.get("INVITATION_LAN_BASE_URL", "").rstrip("/")
+    from ipaddress import ip_address, ip_network
+    try:
+        lan = urlsplit(lan_base)
+        ip = ip_address(lan.hostname or "")
+        private_lan = (lan.scheme in ("http", "https") and ip.version == 4
+                       and any(ip in ip_network(n) for n in ("10.0.0.0/8","172.16.0.0/12","192.168.0.0/16"))
+                       and not lan.username and not lan.password and not lan.path and not lan.query and not lan.fragment)
+    except ValueError:
+        private_lan = False
+    link = (base if public else lan_base if private_lan else "") + path
+    delivery = await asyncio.to_thread(alerts.send_invitation, email, link) if public or private_lan else "public_url_required"
+    with db.pool().connection() as c:
+        c.execute("UPDATE user_invitations SET delivery_status=%s, delivered_at=CASE WHEN %s='sent' THEN now() ELSE NULL END, "
+                  "delivery_channel=CASE WHEN %s='sent' THEN 'smtp' ELSE NULL END WHERE token_hash=%s",
+                  (delivery, delivery, delivery, security.token_hash(token)))
     return {"delivery": delivery, "link": link, "expires_hours": 72}
 
 

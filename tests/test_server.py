@@ -461,3 +461,21 @@ def test_owner_account_directory(env):
     acct=next(a for a in data["accounts"] if a["email"]==new["email"])
     assert acct["active"] and acct["role"]=="member" and not acct["profile_complete"]
     assert "pw_hash" not in acct and "password" not in acct
+
+def test_invitation_delivery_queue(env, monkeypatch):
+    from server import invitation_mailer
+    boss=client_as(env,"boss")
+    monkeypatch.delenv("PUBLIC_BASE_URL", raising=False)
+    monkeypatch.delenv("INVITATION_LAN_BASE_URL", raising=False)
+    email="queue-member@example.test"
+    r=boss.post("/api/users/invite",json={"email":email},headers=H)
+    assert r.status_code==200
+    assert any(x["email"]==email for x in invitation_mailer.list_pending())
+    monkeypatch.setattr(invitation_mailer,"check_lan",lambda base:base)
+    claim=invitation_mailer.claim(email,"http://10.0.0.1:8088")
+    assert claim["link"].startswith("http://10.0.0.1:8088/invite#")
+    assert not any(x["email"]==email for x in invitation_mailer.list_pending())
+    with pytest.raises(ValueError): invitation_mailer.claim(email,"http://10.0.0.1:8088")
+    assert invitation_mailer.mark_sent(email,claim["claim_id"],"gmail-test-id")
+    info=next(x for x in boss.get("/api/users").json()["invitations"] if x["email"]==email)
+    assert info["delivery"]=="sent" and info["channel"]=="gmail" and info["delivered_at"]
