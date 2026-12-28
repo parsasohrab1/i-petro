@@ -31,6 +31,8 @@ services:
     cap_drop: [ALL]
     environment:
       DATABASE_URL: postgresql://ipetro:${POSTGRES_PASSWORD}@db:5432/ipetro
+      # Public deployment must always require email/password; never enable name-picker mode.
+      OPEN_ACCESS: "0"
       COOKIE_SECURE: ${COOKIE_SECURE:-1}
       SESSION_DAYS: ${SESSION_DAYS:-14}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
@@ -71,3 +73,4 @@ networks:
 
 volumes:
   pgdata:
+

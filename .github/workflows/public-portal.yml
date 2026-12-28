@@ -1,0 +1,35 @@
+name: Publish i-Petro member portal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public-portal/**'
+      - '.github/workflows/public-portal.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: ipetro-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test and render isolated public portal
+        env:
+          IPETRO_PUBLIC_ORIGIN: ${{ vars.IPETRO_PUBLIC_ORIGIN || 'https://ipetro.petropala.com' }}
+        run: |
+          python -m unittest discover -s public-portal -p 'test_*.py'
+          python public-portal/build.py --origin "$IPETRO_PUBLIC_ORIGIN" --output _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
