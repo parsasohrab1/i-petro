@@ -1,0 +1,31 @@
+name: Windows CMD launcher checks
+on:
+  push:
+    paths:
+      - 'tools/ipetro.cmd'
+      - 'tools/ipetro.ps1'
+      - '.github/workflows/windows-launcher.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse with Windows PowerShell
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD 'tools/ipetro.ps1'), [ref]$tokens, [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) { $errors | Format-List; exit 1 }
+          Write-Host "PowerShell syntax OK"
+      - name: Check CMD rejects unknown command without Docker
+        shell: cmd
+        run: |
+          call tools\ipetro.cmd invalid
+          if not errorlevel 1 exit /b 1
+          exit /b 0
