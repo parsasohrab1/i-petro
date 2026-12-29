@@ -85,3 +85,57 @@ def test_closed_or_skipped_opportunities_are_not_counted_as_expired(monkeypatch)
         "deadline",
         eligible_statuses={"open", "upcoming"},
     )
+
+
+def test_triage_reuses_newest_trusted_bot_and_updates_only_changed_rows(monkeypatch):
+    title = "[i-Petro Owner Triage] Unresolved task assignments"
+    report = {"owner_escalations": [{"id": "a", "category": "c", "reason": "r"}]}
+    calls = []
+    issues = []
+    def api(method, path, payload=None):
+        calls.append((method, path, payload))
+        if method == "GET":
+            return issues
+        if method == "POST":
+            return {"number": 7}
+        return {}
+    monkeypatch.setattr(monitor, "api", api)
+    assert monitor.ensure_owner_escalation_issue(report) == 7
+    body = calls[-1][2]["body"]
+    bot = {"title": title, "user": {"login": "github-actions[bot]"},
+           "assignees": [{"login": monitor.OWNER_LOGIN}], "body": body, "number": 7}
+    issues.extend([dict(bot, number=6), bot, dict(bot, number=9, user={"login": "spoof"})])
+    calls.clear()
+    assert monitor.ensure_owner_escalation_issue(report) == 7
+    assert [c[0] for c in calls] == ["GET"]
+    report["owner_escalations"].append({"id": "b", "category": "c", "reason": "r"})
+    assert monitor.ensure_owner_escalation_issue(report) == 7
+    assert calls[-1][0:2] == ("PATCH", "/issues/7")
+    assert "| b | c | r |" in calls[-1][2]["body"]
+
+
+def test_digest_marker_and_legacy_match_only_trusted_author():
+    day = "2026-12-29"
+    marker = monitor.digest_marker(day)
+    spoof = {"user": {"login": "untrusted"}, "body": marker}
+    valid = {"user": {"login": "github-actions[bot]"}, "body": marker + "\nsummary"}
+    legacy = dict(valid, body=f"## گزارش پایش روزانه i-Petro — {day}\nsummary")
+    assert monitor.find_daily_digest([spoof], day) is None
+    assert monitor.find_daily_digest([spoof, valid], day) == valid
+    assert monitor.find_daily_digest([legacy], day) == legacy
+
+
+def test_watermark_survives_reset_and_does_not_replace_newer_state(tmp_path, monkeypatch):
+    import json
+    state = tmp_path / "state.json"
+    saved = tmp_path / "saved.json"
+    monkeypatch.setattr(monitor, "STATE_PATH", state)
+    state.write_text(json.dumps({"last_notification_date": "2026-12-23", "last_report": {"old": True}}))
+    saved.write_text(json.dumps({"last_notification_date": "2026-12-29", "last_notification_at": "2026-12-29T03:00:00Z"}))
+    monitor.restore_notification_state(saved)
+    recovered = json.loads(state.read_text())
+    assert recovered["last_notification_date"] == "2026-12-29"
+    assert "last_report" not in recovered
+    state.write_text(json.dumps({"last_notification_date": "2026-12-30"}))
+    monitor.restore_notification_state(saved)
+    assert json.loads(state.read_text())["last_notification_date"] == "2026-12-30"

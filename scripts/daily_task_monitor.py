@@ -283,19 +283,51 @@ def api(method, path, payload=None):
 
 
 OWNER_TRIAGE_MARKER = "<!-- ipetro-owner-triage:v1 -->"
+TRUSTED_MONITOR_AUTHORS = {OWNER_LOGIN, "github-actions[bot]"}
+
+
+def paginated(path):
+    """Read all pages so an older canonical issue or digest is not missed."""
+    page = 1
+    delimiter = "&" if "?" in path else "?"
+    while True:
+        items = api("GET", f"{path}{delimiter}per_page=100&page={page}")
+        if not isinstance(items, list):
+            raise RuntimeError("Unexpected GitHub list response")
+        yield from items
+        if len(items) < 100:
+            break
+        page += 1
+
+
+def digest_marker(day):
+    return f"<!-- ipetro-daily-digest:v1:{day} -->"
+
+
+def find_daily_digest(comments, day):
+    """Trust the exact generated marker, or the legacy generated heading, from known authors."""
+    legacy = f"## گزارش پایش روزانه i-Petro — {day}"
+    for item in comments:
+        if (item.get("user") or {}).get("login") not in TRUSTED_MONITOR_AUTHORS:
+            continue
+        first = (item.get("body") or "").splitlines()[:1]
+        if first in ([digest_marker(day)], [legacy]):
+            return item
+    return None
 
 
 def find_owner_escalation_issue(issues, title):
-    """Only reuse the issue created by the owner; public titles alone are not trusted."""
-    for item in issues if isinstance(issues, list) else []:
+    """Reuse the newest verified owner/bot issue; public titles alone are not trusted."""
+    matches = []
+    for item in issues or []:
         if item.get("title") != title or item.get("pull_request"):
             continue
         author = (item.get("user") or {}).get("login")
         assignees = {x.get("login") for x in item.get("assignees", []) if isinstance(x, dict)}
         body = item.get("body") or ""
-        if author == OWNER_LOGIN and OWNER_LOGIN in assignees and OWNER_TRIAGE_MARKER in body:
-            return item
-    return None
+        if author in TRUSTED_MONITOR_AUTHORS and OWNER_LOGIN in assignees and body.startswith(OWNER_TRIAGE_MARKER + "\n"):
+            matches.append(item)
+    return max(matches, key=lambda x: x.get("number", 0), default=None)
 
 
 def ensure_owner_escalation_issue(report):
@@ -304,7 +336,7 @@ def ensure_owner_escalation_issue(report):
     if not escalations:
         return None
     title = "[i-Petro Owner Triage] Unresolved task assignments"
-    open_issues = api("GET", "/issues?state=open&per_page=100")
+    open_issues = paginated("/issues?state=open")
     existing = find_owner_escalation_issue(open_issues, title)
     rows = [
         OWNER_TRIAGE_MARKER,
@@ -313,12 +345,20 @@ def ensure_owner_escalation_issue(report):
         "| شناسه تسک | بخش | اقدام پیشنهادی |",
         "|---|---|---|",
     ]
-    for item in escalations[:100]:
+    for item in sorted(escalations[:100], key=lambda x: x["id"]):
         rows.append(f"| {item['id']} | {item['category']} | {item['reason']} |")
     rows += ["", "قاعده مقالات: اصلاح با مهرشاد؛ ثبت و پیگیری با امیر طاها. اگر حساب/دسترسی قابل تطبیق نیست، مالک باید مسئول را تعیین یا دسترسی را اصلاح کند."]
     body = "\n".join(rows)
     if existing:
-        api("POST", f"/issues/{existing['number']}/comments", {"body": "به‌روزرسانی پایش روزانه:\n\n" + body})
+        old_lines = (existing.get("body") or "").splitlines()
+        new_rows = rows[5:-2]
+        old_rows = [line for line in old_lines[5:] if line.startswith("| ")]
+        if sorted(old_rows) != sorted(new_rows):
+            # Replace only the generated table, leaving any other owner notes intact.
+            if old_lines[:5] != rows[:5] or old_lines[5:5 + len(old_rows)] != old_rows:
+                raise RuntimeError("Unexpected owner triage body layout; manual review required")
+            revised = "\n".join(old_lines[:5] + new_rows + old_lines[5 + len(old_rows):])
+            api("PATCH", f"/issues/{existing['number']}", {"body": revised})
         return existing["number"]
     created = api("POST", "/issues", {
         "title": title,
@@ -372,6 +412,7 @@ def render_comment(report):
     if report["by_owner"].get(OWNER_LOGIN, 0) or not mentions:
         mentions.append("@parsasohrab1")
     lines = [
+        digest_marker(TODAY.isoformat()),
         f"## گزارش پایش روزانه i-Petro — {TODAY.isoformat()}",
         "",
         "**مسئولان پیگیری:** " + " · ".join(mentions),
@@ -424,6 +465,20 @@ def render_comment(report):
     return "\n".join(lines)
 
 
+def restore_notification_state(saved_path):
+    """Preserve the newest successful watermark across generated snapshot retry resets."""
+    saved = load_json(Path(saved_path), {})
+    current = load_json(STATE_PATH, {})
+    if saved.get("last_notification_date", "") > current.get("last_notification_date", ""):
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps({**current, **saved}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        # A recovered comment carries no report snapshot; do not retain an older report.
+        if "last_report" not in saved and "last_report" in current:
+            current.update(saved)
+            current.pop("last_report", None)
+            STATE_PATH.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     report = collect_report()
     print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -431,25 +486,29 @@ def main():
         print(render_comment(report))
         return
     if os.getenv("TASK_MONITOR_STATUS_ONLY") == "1":
+        saved = os.getenv("TASK_MONITOR_SAVED_STATE")
+        if saved:
+            restore_notification_state(saved)
         write_automation_status(report)
         print("Status-only mode: snapshot refreshed; no notifications or issues were changed.")
         return
     write_automation_status(report)
     state = load_json(STATE_PATH, {})
     today = TODAY.isoformat()
-    if state.get("last_notification_date") == today:
-        print("Notification already sent today; skipping duplicate GitHub comment.")
-        return
     owner_issue = ensure_owner_escalation_issue(report)
     if owner_issue:
         print(f"Owner triage task is open/updated: issue #{owner_issue}")
-    comment = render_comment(report)
-    api("POST", f"/issues/{ISSUE_NUMBER}/comments", {"body": comment})
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    state.update({
-        "last_notification_date": today,
-        "last_notification_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "last_report": {
+    if state.get("last_notification_date", "") >= today:
+        print("Notification already sent today; skipping duplicate GitHub comment.")
+        return
+    existing = find_daily_digest(paginated(f"/issues/{ISSUE_NUMBER}/comments"), today)
+    if existing:
+        print("Verified existing daily digest; recovering notification watermark.")
+        state.pop("last_report", None)  # today's report is not necessarily the posted report
+        posted = existing
+    else:
+        posted = api("POST", f"/issues/{ISSUE_NUMBER}/comments", {"body": render_comment(report)})
+        state["last_report"] = {
             "task_open": report["task_open"],
             "by_owner": report["by_owner"],
             "by_tab": report["by_tab"],
@@ -457,10 +516,14 @@ def main():
             "article_report_updated": report["article_report_updated"],
             "events_expired": report["events_expired"],
             "tenders_expired": report["tenders_expired"],
-        },
+        }
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    state.update({
+        "last_notification_date": today,
+        "last_notification_at": posted.get("created_at") or datetime.now(timezone.utc).isoformat(timespec="seconds"),
     })
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Posted daily digest to issue #{ISSUE_NUMBER}.")
+    print(f"Daily digest verified on issue #{ISSUE_NUMBER}.")
 
 
 if __name__ == "__main__":
