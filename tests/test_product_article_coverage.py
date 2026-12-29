@@ -49,6 +49,18 @@ class PortfolioCoverageTest(unittest.TestCase):
         self.assertIn("previous_result", dash["cbm_dash"]["result"])
         reg = read("data/articles_registry_rows.json")["rows"]
         self.assertTrue(any(x.get("reg")=="WRENG-8084" and x.get("product_research_evidence_url") for x in reg))
+    def test_rebuild_keeps_explicit_product_research_links(self):
+        from agent.articles_registry_xlsx import _link_product_research_evidence
+        coverage = read("data/product_article_coverage.json")
+        rows = [{"reg": "WRENG-8084", "article_status": "unchanged"},
+                {"reg": "CMPB-D-26-10842"},
+                {"reg": "UNRELATED"}]
+        _link_product_research_evidence(rows, coverage)
+        leak = next(p for p in coverage["products"] if p["id"] == "leakgraph")
+        self.assertEqual(rows[0]["product_research_evidence_url"], leak["evidence_url"])
+        self.assertEqual(rows[1]["product_research_evidence_url"], leak["evidence_url"])
+        self.assertEqual(rows[0]["article_status"], "unchanged")
+        self.assertNotIn("product_research_evidence_url", rows[2])
     def test_dashboard_links_to_proposals(self):
         html = (ROOT / "platform/index.html").read_text(encoding="utf-8")
         self.assertIn('VIEWS["articles.coverage"]', html)

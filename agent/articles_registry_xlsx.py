@@ -729,6 +729,23 @@ def _article_skeleton(article_id: str) -> dict:
     }
 
 
+def _link_product_research_evidence(rows: list[dict], coverage: dict) -> None:
+    """Link explicitly mapped research evidence, without changing submission status."""
+    links: dict[str, set[str]] = {}
+    for product in coverage.get("products") or []:
+        evidence = _norm(product.get("evidence_url"))
+        if not evidence or not product.get("article_evidence_url"):
+            continue
+        for record_id in product.get("record_ids") or []:
+            reg = _clean_reg(record_id).upper()
+            if reg:
+                links.setdefault(reg, set()).add(evidence)
+    for row in rows:
+        candidates = links.get(_clean_reg(row.get("reg")).upper(), set())
+        if len(candidates) == 1:
+            row["product_research_evidence_url"] = next(iter(candidates))
+
+
 def build_rows(
     *,
     portal_snapshot_path: Optional[Path] = None,
@@ -1269,6 +1286,7 @@ def build_rows(
         if str(row.get("reg") or row.get("id")) in conflict_ids:
             note = "تطبیق منابع قدیمی/پرتال لازم است؛ وضعیت قطعی جدید از بازسازی به تنهایی استنباط نشود."
             row["pending"] = list(dict.fromkeys([*(row.get("pending") or []), note]))
+    _link_product_research_evidence(final_rows, _load(DATA_DIR / "product_article_coverage.json", {}))
     final_rows.sort(key=lambda r: (_norm(r.get("article_status")), _norm(r.get("title")).lower()))
     return final_rows
 
@@ -1465,6 +1483,8 @@ def write_rows_json(rows: list[dict], path: Path | None = None) -> Path:
                 "title": r.get("title"),
                 "journal": r.get("journal"),
                 "repo_url": r.get("repo_url"),
+                **({"product_research_evidence_url": r["product_research_evidence_url"]}
+                   if r.get("product_research_evidence_url") else {}),
                 "trl": r.get("trl"),
                 "trl_confidence": r.get("trl_confidence"),
                 "trl_evidence": r.get("trl_evidence"),

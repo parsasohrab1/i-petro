@@ -66,6 +66,8 @@ def task_category(task):
         return "سرمایه‌گذاران"
     if typ == "event":
         return "رویدادها"
+    if typ == "competition":
+        return "مسابقات هوش مصنوعی"
     return "سایر وظایف"
 
 
