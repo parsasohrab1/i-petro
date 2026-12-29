@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: rebuild-article-manuscripts
+  cancel-in-progress: false
+
 jobs:
   rebuild:
     if: github.actor != 'github-actions[bot]'
@@ -28,20 +32,47 @@ jobs:
           python-version: "3.12"
       - name: Install document builder
         run: pip install python-docx
-      - name: Validate builder syntax
-        run: python -m py_compile scripts/build_article_word_files.py scripts/generate_unique_manuscripts.py
-      - name: Regenerate clean artifact manuscripts
-        run: python scripts/generate_unique_manuscripts.py
-      - name: Rebuild article Word files and registry
-        run: python scripts/build_article_word_files.py
-      - name: Commit generated submission files
+      - name: Regenerate and commit manuscript files from current main
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add outputs/manuscripts/artifacts outputs/article_word_files data/articles_export platform/index.html
-          if git diff --cached --quiet; then
-            echo "No generated manuscript changes."
-          else
-            git commit -m "Rebuild standardized article manuscript Word files"
-            git push origin main
-          fi
+          # Generate against the latest source; never rebase generated binaries.
+          tmp="$(mktemp -d)"
+          cleanup() {
+            if [ -e "$tmp/work/.git" ]; then
+              git worktree remove --force "$tmp/work"
+            fi
+            rmdir "$tmp"
+          }
+          trap cleanup EXIT
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            base="$(git rev-parse FETCH_HEAD)"
+            git worktree add --detach "$tmp/work" "$base"
+            (
+              cd "$tmp/work"
+              python -m py_compile scripts/build_article_word_files.py scripts/generate_unique_manuscripts.py
+              python scripts/generate_unique_manuscripts.py
+              python scripts/build_article_word_files.py
+              git add outputs/manuscripts/artifacts outputs/article_word_files data/articles_export platform/index.html
+              if ! git diff --cached --quiet; then
+                git commit -m "Rebuild standardized article manuscript Word files"
+              fi
+            )
+            if git -C "$tmp/work" push origin HEAD:refs/heads/main; then
+              echo "Manuscript registry synchronized successfully."
+              exit 0
+            fi
+            git fetch --no-tags origin main
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then
+              echo "Manuscript registry push failed without a concurrent main update."
+              exit 1
+            fi
+            git worktree remove --force "$tmp/work"
+            echo "main moved during attempt $attempt; regenerating against latest main."
+            sleep "$((attempt * 2))"
+          done
+          echo "Unable to update manuscript registry after four concurrent main changes."
+          exit 1
