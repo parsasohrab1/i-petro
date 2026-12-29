@@ -666,6 +666,23 @@
       "trl_gate": "Need measured graph/topology and localization labels, independent network and operator-approved false-alarm/episode validation. WDSEventDB is one testbed with three leakage runs; original Hydrophone archive remains inaccessible but alternative measured data acquired. No field validation or TRL5 claim.",
       "new_evidence": "مجموعه واقعی جایگزین رسمی، checksum تأییدشده، ۳ مدل؛ اصل آرشیو و وزن منتخب در مخزن محصول ثبت شد.",
       "article_evidence_url": "https://github.com/parsasohrab1/articles-products-dev/commit/f03f3b943407521888914d98ef7ec0f74db1d223"
+    },
+    {
+      "id": "mrto_marjan",
+      "name": "MRTO – بهینه‌ساز تیوب ریفورمر و عملیات متانول مرجان",
+      "scope": "extension",
+      "repo": "https://github.com/parsasohrab1/inno-marjan-petrochemical",
+      "article_state": "related_only",
+      "record_ids": [],
+      "next_action": "مقاله Generic Methods مربوط به ریپوی آپادانا است؛ ارتباط مقاله با MRTO مرجان تأیید نشده. پیش از هر پیشنهاد ثبت، عنوان و مخزن مقاله بررسی شود؛ کارت محصول مستقل است.",
+      "trl_declared": null,
+      "trl_target": 5,
+      "trl5_verified_this_audit": false,
+      "data_status": "airfoil_proxy_integrated_target_plant_data_pending",
+      "prior_evidence": "در اجرای شبانه پیشین مسیر NumPy 2 شکست می‌خورد؛ فایل‌های ناقص مدل قابل انتشار نبود.",
+      "evidence_url": "https://github.com/parsasohrab1/inno-marjan-petrochemical/actions/runs/52504078711",
+      "trl_gate": "مجوز و داده‌های واقعی historian واحد متانول هدف، داده‌های خرابی تیوب/برچسب کاتالیست و شرایط بهره‌برداری لازم است؛ سپس split زمانی بدون نشت، خط مبنا، آزمون مستقل در محیط مرتبط و تأیید کارشناس. مدل فعلی فقط مصنوعی و proxy صنعتی است؛ TRL 5 احراز نشده.",
+      "new_evidence": "رفع ناسازگاری NumPy 2 در مسیر Airfoil؛ 1,503 ردیف proxy واقعی، 107 تست در هر دو workflow، پوشش 76.28%، AUC=0.994 و Accuracy=0.940 برای مدل مشعل آفلاین؛ 4,000 ردیف مصنوعی/0 واقعی برای بهینه‌سازی. گیت SRS روی داده‌های مصنوعی و proxy گذشت."
     }
   ]
 }

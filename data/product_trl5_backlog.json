@@ -2846,6 +2846,60 @@
           "date": "2026-12-28"
         }
       }
+    },
+    {
+      "id": "mrto_marjan",
+      "name": "MRTO – بهینه‌ساز تیوب ریفورمر و عملیات متانول مرجان",
+      "repo": "https://github.com/parsasohrab1/inno-marjan-petrochemical",
+      "declared_trl": null,
+      "verified_trl": "Offline synthetic + industrial proxy evidence only; relevant-environment TRL5 not independently verified",
+      "priority": "P1",
+      "data_status": "airfoil_proxy_integrated_target_plant_data_pending",
+      "datasets": [
+        {
+          "name": "UCI Airfoil Self-Noise",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00291/airfoil_self_noise.dat",
+          "real": true,
+          "fit": "indirect",
+          "status": "integrated",
+          "license": "شرایط منبع قبل از بازنشر بررسی شود",
+          "note": "1,503 ردیف اندازه‌گیری آکوستیک، تبدیل به proxy مشعل؛ برچسب مشتق‌شده و نه خطای مشعل واحد متانول."
+        },
+        {
+          "name": "UCI CCPP",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00294/CCPP.zip",
+          "real": true,
+          "fit": "indirect",
+          "status": "failed",
+          "license": "شرایط منبع بررسی شود",
+          "note": "CI فایل ODS را نخواند؛ بهینه‌سازی 4,000 ردیف مصنوعی و صفر واقعی."
+        },
+        {
+          "name": "UCI Gas Turbine CO/NOx",
+          "url": "https://archive.ics.uci.edu/static/public/551/gas+turbines+co+and+nox+emission+data+set.zip",
+          "real": true,
+          "fit": "indirect",
+          "status": "failed",
+          "license": "شرایط منبع بررسی شود",
+          "note": "HTTP 404 در CI؛ داده دریافت نشد."
+        }
+      ],
+      "models": [
+        "temperature map regression",
+        "tube RUL and classification",
+        "steam/carbon optimization",
+        "burner and catalyst models"
+      ],
+      "gate": "مجوز و داده‌های واقعی historian واحد متانول هدف، داده‌های خرابی تیوب/برچسب کاتالیست و شرایط بهره‌برداری لازم است؛ سپس split زمانی بدون نشت، خط مبنا، آزمون مستقل در محیط مرتبط و تأیید کارشناس. مدل فعلی فقط مصنوعی و proxy صنعتی است؛ TRL 5 احراز نشده.",
+      "benchmark_result": {
+        "date": "2026-12-29",
+        "metric": "رفع ناسازگاری NumPy 2 در مسیر Airfoil؛ 1,503 ردیف proxy واقعی، 107 تست در هر دو workflow، پوشش 76.28%، AUC=0.994 و Accuracy=0.940 برای مدل مشعل آفلاین؛ 4,000 ردیف مصنوعی/0 واقعی برای بهینه‌سازی. گیت SRS روی داده‌های مصنوعی و proxy گذشت.",
+        "trl_claim": null,
+        "why_not": "مجوز و داده‌های واقعی historian واحد متانول هدف، داده‌های خرابی تیوب/برچسب کاتالیست و شرایط بهره‌برداری لازم است؛ سپس split زمانی بدون نشت، خط مبنا، آزمون مستقل در محیط مرتبط و تأیید کارشناس. مدل فعلی فقط مصنوعی و proxy صنعتی است؛ TRL 5 احراز نشده.",
+        "evidence_url": "https://github.com/parsasohrab1/inno-marjan-petrochemical/actions/runs/52504078711",
+        "ci_url": "https://github.com/parsasohrab1/inno-marjan-petrochemical/actions/runs/52504078683",
+        "product_commit": "https://github.com/parsasohrab1/inno-marjan-petrochemical/commit/0b9982d9d9b90596a898a9b7e608a598951433a2"
+      }
     }
   ],
   "global_benchmarks": [
