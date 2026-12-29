@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18",
-  "count": 37,
+  "updated": "2026-12-29",
+  "count": 31,
   "list": [
     {
       "id": "s_iqim",
@@ -64,11 +64,7 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 165,
       "manuscript_file": "outputs/article_word_files/s_icmhi__ipind.docx",
-      "manuscript_words": 1713,
-      "status": "sent",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "ثبت توسط کاربر 2026-12-12",
-      "journal": "BMC Genomics"
+      "manuscript_words": 1713
     },
     {
       "id": "s_isie",
@@ -113,16 +109,10 @@
       "product_name": "FIDPS / FCDD – Formation damage prevention",
       "repo_url": "https://github.com/parsasohrab1/FIDPS---Intelligent-Formation-Integrity-damage-prevention-system-/tree/article-submission-content",
       "status_key": "ms",
-      "status_fa": "چکیده پذیرفته شد؛ متن کامل/Extended Abstract تا ۳۱ دسامبر ۲۰۲۶",
+      "status_fa": "ثبت منواسکریپت",
       "abstract_words": 242,
       "manuscript_file": "outputs/article_word_files/s_iai__fidps.docx",
-      "manuscript_words": 1621,
-      "email_update_fa": "ایمیل ۲۳ نوامبر ۲۰۲۶: پذیرش چکیده برای ارائه IAI2027 در محور Industrial AI & Digitalisation؛ پذیرش متن کامل هنوز صادر نشده است.",
-      "next_action_fa": "ارسال Full Paper یا Extended Abstract تا ۳۱ دسامبر ۲۰۲۶؛ ثبت‌نام ارائه‌دهنده تا ۳۰ مارس ۲۰۲۷.",
-      "status": "sent",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "ثبت توسط کاربر 2026-12-12",
-      "journal": "International Journal of Infectious Diseases"
+      "manuscript_words": 1621
     },
     {
       "id": "s_iqicsa",
@@ -170,11 +160,7 @@
       "status_fa": "ثبت خلاصه",
       "abstract_words": 164,
       "manuscript_file": "",
-      "manuscript_words": 0,
-      "status": "sent",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "ثبت توسط کاربر 2026-12-12",
-      "journal": "BMC Genomics"
+      "manuscript_words": 0
     },
     {
       "id": "s_quantics",
@@ -206,11 +192,7 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 150,
       "manuscript_file": "outputs/article_word_files/s_jimg__pgx.docx",
-      "manuscript_words": 1516,
-      "status": "sent",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "ثبت توسط کاربر 2026-12-12",
-      "journal": "BMC Genomics"
+      "manuscript_words": 1516
     },
     {
       "id": "s_icqe",
@@ -271,12 +253,10 @@
       "product_name": "Smart terminals & tanks",
       "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks/tree/article-submission-content",
       "status_key": "ms",
-      "status_fa": "رد شده در ۷ دسامبر ۲۰۲۶؛ انتخاب مقصد جایگزین",
+      "status_fa": "ثبت منواسکریپت",
       "abstract_words": 157,
       "manuscript_file": "outputs/article_word_files/s_jpse__terminals.docx",
-      "manuscript_words": 1768,
-      "email_update_fa": "ایمیل Editorial Manager در ۷ دسامبر ۲۰۲۶: داوران انتشار را توصیه نکردند و مقاله رد شد.",
-      "next_action_fa": "بازبینی نظر سردبیر/داور و انتخاب ژورنال جایگزین؛ ثبت مجدد بدون بازنویسی و تطبیق فایل‌ها انجام نشود."
+      "manuscript_words": 1768
     },
     {
       "id": "s_mie",
@@ -324,18 +304,12 @@
       "status_fa": "ثبت منواسکریپت",
       "abstract_words": 233,
       "manuscript_file": "outputs/article_word_files/s_pet__ilift.docx",
-      "manuscript_words": 2198,
-      "status": "sent",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "ثبت توسط کاربر 2026-12-12",
-      "journal": "Journal of Petroleum Science and Engineering",
-      "reg": "GEOEN47914",
-      "manuscript_id": "GEOEN47914"
+      "manuscript_words": 2198
     },
     {
       "id": "s_ps",
       "kind": "seed",
-      "venue": "Petroleum Science (KeAi)",
+      "venue": "Petroleum Science (KeAi) — historical target only",
       "deadline": "",
       "url": "https://www.keaipublishing.com/en/journals/petroleum-science/news/petroleum-science-latest-impact-factor-announced-61/",
       "title": "Soft Sensing of Melt Index in Multi-Grade Polyethylene Production: Benchmarking against the Last-Laboratory-Value Baseline",
@@ -367,15 +341,15 @@
     {
       "id": "intellisys_2027_ml",
       "kind": "artifact",
-      "venue": "Journal of Intelligent & Robotic Systems",
+      "venue": "IntelliSys 2027 Amsterdam ML track",
       "deadline": "",
-      "url": "https://www.editorialmanager.com/jirs/",
+      "url": "https://saiconference.com/IntelliSys",
       "title": "Multi-Mode Adaptive Decision System for UAV Missions: Design and Simulation Study",
       "product_key": "Mili-Multi-Mode-Adaptive-Decision-System",
       "product_name": "Mili Multi-Mode Adaptive Decision System",
       "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
+      "status_key": "ms",
+      "status_fa": "ثبت منواسکریپت",
       "abstract_words": 101,
       "manuscript_file": "outputs/article_word_files/intellisys_2027_ml__mili-multi-mode-adaptive-decision-system.docx",
       "manuscript_words": 1310
@@ -383,15 +357,15 @@
     {
       "id": "global_energy_show_2027",
       "kind": "artifact",
-      "venue": "Journal of Petroleum Exploration and Production Technology",
+      "venue": "Global Energy Show 2027 Calgary",
       "deadline": "",
-      "url": "https://www.editorialmanager.com/pept/",
+      "url": "https://www.globalenergyshow.com/",
       "title": "AI-Based Optimization of Gas, Chemical, and Steam Injection for Enhanced Oil Recovery: Reservoir Simulation Design Study",
       "product_key": "iEOR",
       "product_name": "Intelligent Enhanced Oil Recovery System",
       "repo_url": "https://github.com/parsasohrab1/iEOR",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
+      "status_key": "ms",
+      "status_fa": "ثبت منواسکریپت",
       "abstract_words": 97,
       "manuscript_file": "outputs/article_word_files/global_energy_show_2027__ieor.docx",
       "manuscript_words": 1132
@@ -415,15 +389,15 @@
     {
       "id": "p_gs",
       "kind": "paper",
-      "venue": "Journal of Medical Systems",
+      "venue": "Global Summit on Allied, Digital Health & Healthcare Innovation 2027",
       "deadline": "",
-      "url": "https://www.editorialmanager.com/jmeds/",
+      "url": "",
       "title": "NeuroPredict-AI: An Explainable Multimodal Clinical Decision Support Framework for Neurodegenerative Disease Risk Assessment",
-      "product_key": "neuropredict",
-      "product_name": "NeuroPredict-AI",
-      "repo_url": "https://github.com/parsasohrab1/NPA---Neuro-Predict-Ai",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
+      "product_key": "",
+      "product_name": "—",
+      "repo_url": "",
+      "status_key": "abs",
+      "status_fa": "ثبت خلاصه",
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
@@ -479,15 +453,15 @@
     {
       "id": "p_isct",
       "kind": "paper",
-      "venue": "Cytotherapy",
+      "venue": "ISCT 2027 Annual Meeting",
       "deadline": "2027-01-14",
-      "url": "https://www.editorialmanager.com/jcty/",
+      "url": "",
       "title": "An Explainable Platform for Designing and Simulating Personalized CAR-T Cell Therapies",
-      "product_key": "cart",
-      "product_name": "CAR-T Design & Safety Prediction",
-      "repo_url": "https://github.com/parsasohrab1/barekat-Advanced-Cell-Therapy-Products",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
+      "product_key": "",
+      "product_name": "—",
+      "repo_url": "",
+      "status_key": "abs",
+      "status_fa": "ثبت خلاصه",
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
@@ -523,153 +497,6 @@
       "abstract_words": 0,
       "manuscript_file": "",
       "manuscript_words": 0
-    },
-    {
-      "id": "adwr-streamflow",
-      "kind": "artifact",
-      "venue": "Journal of Hydrologic Engineering (ASCE)",
-      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
-      "product_key": "hydrogate",
-      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
-      "url": "https://ascelibrary.org/journal/jhyeff"
-    },
-    {
-      "id": "stratguard-reliability",
-      "kind": "artifact",
-      "venue": "Petroleum Geoscience",
-      "title": "How Reliable Are Conformal Facies Sets? Well-by-Well Coverage and Certified Reservoir-Fraction Bounds on SEG 2016 and FORCE 2020 Well Logs",
-      "product_key": "stratguard",
-      "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
-      "status_key": "pack_ready",
-      "status_fa": "پک آماده ثبت",
-      "url": "https://www.editorialmanager.com/pg/"
-    },
-    {
-      "id": "ogpi1_00190010",
-      "kind": "conference_submission",
-      "venue": "کنفرانس ملی فناوری‌های نوظهور و هوشمندسازی در صنعت نفت، گاز و پتروشیمی – دانشگاه شهید چمران اهواز",
-      "url": "https://ogpi.scu.ac.ir",
-      "title": "Design and Development of an Intelligent Multi-Field Monitoring and Management System for Oil and Gas Operations Using Microservices Architecture and Digital Twin: A Demonstration Deployment for Marun Field",
-      "product_key": "i-petro",
-      "product_name": "i-Petro – AI market intelligence and event monitoring",
-      "repo_url": "https://github.com/parsasohrab1/i-petro",
-      "status_key": "abs",
-      "status_fa": "ثبت مقاله در کنفرانس؛ پذیرش نهایی اعلام نشده",
-      "status": "submitted",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "Gmail confirmation 2026-10-27; paper code ogpi1-00190010. Organizer explicitly states this is submission confirmation, not acceptance."
-    },
-    {
-      "id": "ogpi1_00190011",
-      "kind": "conference_submission",
-      "venue": "کنفرانس ملی فناوری‌های نوظهور و هوشمندسازی در صنعت نفت، گاز و پتروشیمی – دانشگاه شهید چمران اهواز",
-      "url": "https://ogpi.scu.ac.ir",
-      "title": "Design of an AI- and Digital-Twin-Based Intelligent Monitoring System for Oil and Gas Fields: Industrial Research Need for Real SCADA/Historian Integration and Field Validation",
-      "product_key": "i-petro",
-      "product_name": "i-Petro – AI market intelligence and event monitoring",
-      "repo_url": "https://github.com/parsasohrab1/i-petro",
-      "status_key": "abs",
-      "status_fa": "ثبت مقاله در کنفرانس؛ پذیرش نهایی اعلام نشده",
-      "status": "submitted",
-      "registration_status": "registered_do_not_resubmit",
-      "note": "Gmail confirmation 2026-10-28; paper code ogpi1-00190011. Organizer explicitly states this is submission confirmation, not acceptance."
-    },
-    {
-      "id": "khsh-dm-1011",
-      "kind": "conference_submission",
-      "venue": "سومین همایش ملی توسعه فناوری‌های هوش مصنوعی و داده‌کاوی در علوم زیستی و مهندسی پزشکی",
-      "venue_url": "https://conf.khsh.iau.ir/dm2026",
-      "submission_code": "1011",
-      "title_fa": "ارزیابی مقایسه‌ای آشکارسازهای انحراف فصلی برای هشدار سندرمیک بیماری شبه‌آنفلوآنزا روی دادهٔ عمومی FluView: پروتکل‌های زمانی-جغرافیایی و شکاف انتقال منطقۀی",
-      "date_registered": "2026-12-15",
-      "status": "submitted_received_for_initial_check",
-      "status_fa": "دریافت توسط دبیرخانه؛ پس از بررسی اولیه برای داوری ارسال می‌شود؛ پذیرش نهایی اعلام نشده",
-      "note": "Gmail confirmation from Khomeinishahr.conf.dm@iau.ir dated 2026-12-15. Account membership confirmation dated 2026-12-15 states registration on 1405/09/24. This is a medical/biomedical AI conference submission in Iran."
-    },
-    {
-      "id": "medlife-ml-2027-3437",
-      "kind": "conference_submission",
-      "venue": "اولین کنگره بین‌المللی علوم میان‌رشته‌ای MedLife 2027",
-      "venue_url": "https://vijename.roshd.ir/fa/ai/%D8%B1%D9%88%DB%8C%D8%AF%D8%A7%D8%AF/%D8%A7%D9%88%D9%84%DB%8C%D9%86-%DA%A9%D9%86%DA%AF%D8%B1%D9%87-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C-%D8%B9%D9%84%D9%88%D9%85-%D9%85%DB%8C%D8%A7%D9%86-%D8%B1%D8%B4%D8%AA%D9%87-%D8%A7%DB%8C-medlife-2027",
-      "submission_code": "ML-2027-3437",
-      "title_fa": null,
-      "date_registered": "2026-12-18",
-      "status": "registered_confirmed_by_user",
-      "status_fa": "ثبت مقاله طبق اعلام کاربر؛ عنوان مقاله و تاریخ دقیق ثبت نیازمند تکمیل؛ ثبت مجدد انجام نشود",
-      "note": "User supplied tracking code ML-2027-3437 and stated the paper is registered at the MedLife 2027 congress. Title was not provided; do not infer."
     }
-  ],
-  "user_registered_10_dec12": {
-    "note": "ثبت توسط کاربر 2026-12-12",
-    "count": 10,
-    "items": [
-      {
-        "slug": "ward-census",
-        "journal": "BMC Health Services Research",
-        "reg": null,
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "tumour",
-        "journal": "Briefings in Bioinformatics",
-        "reg": "BIB-26-3308",
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "persian-discharge",
-        "journal": "Computer Methods and Programs in Biomedicine",
-        "reg": "CMPB-D-26-10836",
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "barekat-genomics",
-        "journal": "BMC Genomics",
-        "reg": null,
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "gridguard",
-        "journal": "IEEE Access",
-        "reg": null,
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "claimsguard",
-        "journal": "Journal of Biomedical Informatics",
-        "reg": "JBI-26-4826",
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "smart-triage",
-        "journal": "International Journal of Medical Informatics",
-        "reg": "IJMEDI-D-26-07707",
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "hai-sentinel",
-        "journal": "International Journal of Infectious Diseases",
-        "reg": null,
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "ilift",
-        "journal": "Journal of Petroleum Science and Engineering",
-        "reg": "GEOEN47914",
-        "status": "registered_do_not_resubmit"
-      },
-      {
-        "slug": "mrna",
-        "journal": "Journal of Controlled Release",
-        "reg": "COREL-D-26-07813",
-        "status": "registered_do_not_resubmit"
-      }
-    ]
-  },
-  "status_board": {
-    "registered_do_not_resubmit_added": 10,
-    "note": "ثبت توسط کاربر 2026-12-12",
-    "updated": "2026-12-12 15:11 Asia/Tehran"
-  }
+  ]
 }
