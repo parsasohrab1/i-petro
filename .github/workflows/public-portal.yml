@@ -20,7 +20,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test and render isolated public portal
         env:
           IPETRO_PUBLIC_ORIGIN: ${{ vars.IPETRO_PUBLIC_ORIGIN || 'https://ipetro.petropala.com' }}
