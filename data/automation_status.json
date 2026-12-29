@@ -1,19 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T16:40:20+00:00",
+  "generated_at": "2026-12-29T03:55:16+00:00",
   "timezone": "UTC",
   "overall": "warning",
   "tasks": {
-    "total": 191,
-    "open": 157,
-    "due_7d": 0,
+    "total": 214,
+    "open": 180,
+    "due_7d": 12,
     "overdue": 21,
     "by_tab": {
-      "مقالات": 131,
-      "بورسیه": 26
+      "مقالات": 135,
+      "بورسیه": 29,
+      "رویدادها": 12,
+      "مسابقات هوش مصنوعی": 4
     },
     "by_owner": {
-      "parsasohrab1": 131,
+      "parsasohrab1": 154,
       "Parsel-Official": 26
     }
   },
@@ -22,15 +24,15 @@
       "records": 189,
       "worklist_open": 0,
       "report_updated": "2026-12-28T14:00+00:00",
-      "report_age_hours": 2.7,
+      "report_age_hours": 13.9,
       "tracker_run_at": "2026-12-28T14:00:34+00:00",
-      "tracker_age_hours": 2.7,
+      "tracker_age_hours": 13.9,
       "stale": false
     },
     "scholarships": {
-      "records": 99,
-      "active_or_rolling": 62,
-      "due_30d": 14,
+      "records": 102,
+      "active_or_rolling": 65,
+      "due_30d": 16,
       "expired": 37
     },
     "iran_projects": {
@@ -42,13 +44,13 @@
       "active": 26
     },
     "events": {
-      "records": 56,
-      "active": 43,
+      "records": 67,
+      "active": 54,
       "expired_or_ended": 13
     },
     "competitions": {
-      "records": 42,
-      "active": 11,
+      "records": 46,
+      "active": 14,
       "expired_or_closed_deadline": 8
     },
     "investors": {
