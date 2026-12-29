@@ -31,23 +31,48 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install project dependencies
-        run: pip install -r requirements.txt
-
-      - name: Rebuild Persian article workbook and registry JSON
-        run: python -m agent.articles_registry_xlsx --no-audit-lock
-
-      - name: Commit generated registry files to main
+      - name: Rebuild and commit registry from current main
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "articles-registry-builder"
           git config user.email "actions@users.noreply.github.com"
-          git add exports/articles/latest.xlsx data/articles_registry_rows.json data/articles_correction_tasks.json
-          if git diff --cached --quiet; then
-            echo "No generated registry changes."
-            exit 0
-          fi
-          git commit -m "Rebuild Articles registry workbook from audited decisions"
-          # Checkout is already pinned to the triggering main commit. Stage only
-          # workbook/registry outputs, keep unrelated generated files out, and
-          # push directly (no local pull/rebase against uncommitted outputs).
-          git push origin main
+          # Each attempt uses a fresh detached checkout of the latest main.
+          # Never rebase generated binaries or force-push over newer inputs.
+          tmp="$(mktemp -d)"
+          cleanup() {
+            if [ -e "$tmp/work/.git" ]; then
+              git worktree remove --force "$tmp/work"
+            fi
+            rmdir "$tmp"
+          }
+          trap cleanup EXIT
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            base="$(git rev-parse FETCH_HEAD)"
+            git worktree add --detach "$tmp/work" "$base"
+            (
+              cd "$tmp/work"
+              pip install -r requirements.txt
+              python -m agent.articles_registry_xlsx --no-audit-lock
+              git add exports/articles/latest.xlsx data/articles_registry_rows.json data/articles_correction_tasks.json
+              if ! git diff --cached --quiet; then
+                git commit -m "Rebuild Articles registry workbook from audited decisions"
+              fi
+            )
+            if git -C "$tmp/work" push origin HEAD:refs/heads/main; then
+              echo "Registry synchronized successfully."
+              exit 0
+            fi
+            # Rebuild from new inputs only if another writer moved main.
+            git fetch --no-tags origin main
+            if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then
+              echo "Registry push failed without a concurrent main update."
+              exit 1
+            fi
+            git worktree remove --force "$tmp/work"
+            echo "main moved during attempt $attempt; regenerating against latest main."
+            sleep "$((attempt * 2))"
+          done
+          echo "Unable to update registry after four concurrent main changes."
+          exit 1
