@@ -327,3 +327,6 @@ def test_waste_management_number_keeps_only_existing_correction_task(tmp_path):
         assert active[0]["due"] == "2027-01-13"
         historical = [t for t in result["tasks"] if t.get("reg") == "JCLEPRO-D-26-43484"]
         assert len(historical) == 1 and historical[0]["status_en"] == "done"
+        corr.apply_tasks_to_rows(rows, result["tasks"])
+        assert jcp["article_status"] == reg.STATUS_EDITORIAL_REJECT
+        assert wm["article_status"] == reg.STATUS_RETURNED_AUTHOR

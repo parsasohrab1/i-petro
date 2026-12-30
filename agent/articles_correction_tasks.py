@@ -788,7 +788,10 @@ def apply_tasks_to_rows(rows: list[dict], tasks: list[dict] | None = None) -> li
         # User-registered / do-not-resubmit outcomes must show as under-review,
         # even when the revive path still carries a historical tech-reject label.
         outcome_l = _norm(row.get("correction_outcome")).lower()
-        if "already registered" in outcome_l or "do not resubmit" in outcome_l:
+        # A closed historical rejection blocks duplicate submission, but is not
+        # evidence of registration or review at the rejected journal.
+        historical_rejection = t.get("closed_reason") == "historical_rejected_do_not_resubmit"
+        if not historical_rejection and ("already registered" in outcome_l or "do not resubmit" in outcome_l):
             row["article_status"] = STATUS_REGISTERED_REVIEW
             row["handled"] = "انجام‌شده"
             if t.get("target_journal"):
