@@ -360,3 +360,25 @@ def test_energy_reports_numbered_returns_and_historical_venue_hold(tmp_path):
         assert len(enb) == 1 and enb[0]["status_en"] == "open"
         assert enb[0]["required_action"] == "بررسی علمی مستقل (بدون ارسال مجدد)"
         assert byreg["ENB-D-26-10504"]["article_status"] == reg.STATUS_TECH_REJECT
+
+
+def test_omicsguard_historical_aliases_stay_closed(tmp_path):
+    from agent import articles_correction_tasks as corr
+
+    task_path = tmp_path / "corrections.json"
+    task_path.write_bytes((reg.DATA_DIR / "articles_correction_tasks.json").read_bytes())
+    ids = {"omicsguard", "pr-2026-011017", "CMPB-D-26-10841", "CIBM-D-26-08575"}
+    for _ in range(2):
+        rows = [r for r in reg.build_rows() if r.get("id") in ids]
+        assert len(rows) == 4
+        result = corr.sync_correction_tasks(rows, path=task_path, audit_lock=True, write_platform_export=False)
+        corr.apply_tasks_to_rows(rows, result["tasks"])
+        byid = {r["id"]: r for r in rows}
+        tasks = {t["article_id"]: t for t in result["tasks"] if t["article_id"] in ids}
+        for key in ("omicsguard", "pr-2026-011017"):
+            assert tasks[key]["status_en"] == "done"
+            assert tasks[key]["closed_reason"] == "historical_rejected_do_not_resubmit"
+            assert byid[key]["article_status"] != reg.STATUS_REGISTERED_REVIEW
+        assert tasks["CMPB-D-26-10841"]["status_en"] == "open"
+        assert tasks["CMPB-D-26-10841"]["due"] == "2027-01-04"
+        assert tasks["CIBM-D-26-08575"]["status_en"] == "open"

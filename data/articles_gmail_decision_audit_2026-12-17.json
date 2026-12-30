@@ -414,7 +414,7 @@
       "class": "rejected_duplicate",
       "reason": "Rejected at editorial stage because the manuscript appeared to be under simultaneous consideration at another journal, contrary to journal policy. Transfer reminder exists but does not resolve exclusivity.",
       "transfer": true,
-      "action": "Do not transfer/resubmit until the other journal's status is closed and exclusivity is confirmed.",
+      "action": "JPR pr-2026-011017 scope rejection 2026-12-09; CMPB receipt 2026-12-12 and novelty rejection 2026-12-27; CIBM receipt/rejection 2026-12-14 for apparent concurrent consideration. CMPB is a plausible overlapping record, not identified by CIBM. Dec 30 CMPB transfer reminder only; no completed transfer or new receipt verified. Live portal statuses unverified. Confirm all exact live venue statuses and exclusivity; no new filing before independent evidence review.",
       "gmail_decision_thread_id": "1a27573ed0af1e59",
       "gmail_transfer_thread_id": "1a284e6f880eacef"
     },
@@ -791,7 +791,7 @@
       "date": "2026-12-27",
       "class": "rejected_novelty",
       "reason": "Within scope but rejected for insufficient novelty.",
-      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort. | 220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment. No new journal submission.",
+      "action": "Implement robust real multi-omics cohort integration with independent patient-level validation and comparisons; no new submission yet. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده‌های چنداُمیک واقعی و آزمون خارجی cohort. | 220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. mRNA-only outperforms multi-omics fusion; upstream preprocessing independence unknown, original holdout from same source, not independent hospital. No validated biomarker claim. Require external multi-center data and relevant environment. No new journal submission. | JPR pr-2026-011017 scope rejection 2026-12-09; CMPB receipt 2026-12-12 and novelty rejection 2026-12-27; CIBM receipt/rejection 2026-12-14 for apparent concurrent consideration. CMPB is a plausible overlapping record, not identified by CIBM. Dec 30 CMPB transfer reminder only; no completed transfer or new receipt verified. Live portal statuses unverified. Confirm all exact live venue statuses and exclusivity; no new filing before independent evidence review.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard",
@@ -801,7 +801,9 @@
       "trl_confidence": "benchmark_ceiling",
       "trl_evidence": "Measured benchmark, TRL4 ceiling; no relevant clinical environment validation. https://github.com/parsasohrab1/articles-OmicsGuard/commit/e8b27b9ecb175ac1f11bda292cf5424460b70c28",
       "data_status": "واقعی",
-      "data_evidence": "220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed."
+      "data_evidence": "220 matched TCGA samples, 150 train/70 holdout; mRNA-only 97.14% accuracy vs common fusion 94.29%; fusion does not win; 2 tests and 5 artifact reloads passed. Official source downloaded locally into product's research workspace; checksum-verified loader, models and aggregate test results committed. Raw individual-level records not redistributed.",
+      "gmail_decision_thread_id": "1a2b884b05808737",
+      "gmail_transfer_thread_id": "1a2c7f78589df1aa"
     },
     {
       "reg": "CMPB-D-26-10842",
