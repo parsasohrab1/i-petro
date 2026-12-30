@@ -7,7 +7,7 @@
     "policy": "Declared TRL values are not upgraded by this plan. A TRL-5 claim requires a relevant-environment validation report, traceable real data, baseline comparison, reproducible model version, and documented limitations. Public benchmark data alone do not prove customer-site TRL 5.",
     "data_root": "research-data/ (local-only; excluded from Git)",
     "evidence_root": "research/<product_module>/",
-    "portfolio_extension_count": 4,
+    "portfolio_extension_count": 12,
     "audit_date": "2026-12-28",
     "latest_verified_benchmarks": [
       {
@@ -2899,6 +2899,68 @@
         "evidence_url": "https://github.com/parsasohrab1/inno-marjan-petrochemical/actions/runs/52504078711",
         "ci_url": "https://github.com/parsasohrab1/inno-marjan-petrochemical/actions/runs/52504078683",
         "product_commit": "https://github.com/parsasohrab1/inno-marjan-petrochemical/commit/0b9982d9d9b90596a898a9b7e608a598951433a2"
+      }
+    },
+    {
+      "id": "weld_mazandaran",
+      "name": "تشخیص عیوب جوش خطوط لوله گاز مازندران (پشتیبان کارشناس NDT)",
+      "repo": "https://github.com/parsasohrab1/sate-mazandaran-gas",
+      "declared_trl": null,
+      "verified_trl": "Synthetic-only smoke evaluation; acceptance gates failed on main; relevant-environment TRL5 not verified",
+      "priority": "P1",
+      "data_status": "synthetic_only_real_weld_data_pending",
+      "datasets": [
+        {
+          "name": "RIAWELC",
+          "url": "https://github.com/stefyste/RIAWELC",
+          "real": true,
+          "fit": "partial",
+          "status": "blocked_pending_license_and_group_audit",
+          "license": "مجوز تصاویر تأیید نشده؛ مجوز مقاله کافی نیست",
+          "note": "گزارش upstream issue #2 از وجود تمام 2,443 patch آزمون در train؛ split اصلی ممنوع برای بنچمارک. نیازمند جداسازی بر اساس رادیوگرافی و کنترل تکرار. چهار کلاس با معیار شش کلاس محصول یکسان نیست.",
+          "evidence_url": "https://github.com/stefyste/RIAWELC/issues/2"
+        },
+        {
+          "name": "GDXray",
+          "url": "https://domingomery.ing.uc.cl/material/gdxray/",
+          "real": true,
+          "fit": "partial",
+          "status": "excluded_commercial",
+          "license": "فقط تحقیق/آموزش؛ استفاده تجاری و بازتوزیع ممنوع",
+          "note": "برای آموزش محصول تجاری استفاده نشود."
+        },
+        {
+          "name": "SWRD",
+          "url": "https://doi.org/10.1007/s10921-025-01186-w",
+          "real": true,
+          "fit": "partial",
+          "status": "pending_license_taxonomy_review",
+          "license": "شرایط مجوز تصاویر نیازمند تأیید",
+          "note": "شش نوع عیب در رادیوگرافی جوش؛ شامل lack of penetration و lack of fusion جداگانه، نه الزاماً شش کلاس محصول؛ کلاس بدون عیب تأیید نشده."
+        },
+        {
+          "name": "WAAM ER70S-6",
+          "url": "https://data.mendeley.com/datasets/ztdbwvdwtt/1",
+          "real": true,
+          "fit": "indirect",
+          "status": "not_selected_domain_mismatch",
+          "license": "CC BY 4.0",
+          "note": "پژوهش آزمایشگاهی WAAM، 18 دیواره و 54 مشاهده، شدت عیب؛ معیار طبقه‌بندی جوش خطوط لوله نیست."
+        }
+      ],
+      "models": [
+        "CustomCNN / convolutional classifiers",
+        "leakage-aware grouping and baseline",
+        "human-reviewed decision support"
+      ],
+      "gate": "داده رادیوگرافی واقعی دارای مجوز، شناسه مستقل جوش/رادیوگرافی، رفع همپوشانی دقیق/نزدیک، تطبیق طبقات با کارشناس NDT و آزمون مستقل در محیط مرتبط لازم است. خروجی فقط پشتیبان کارشناس است؛ هیچ پذیرش میدان یا TRL5 احراز نشده.",
+      "benchmark_result": {
+        "date": "2026-12-30",
+        "metric": "اجرای شبانه main: 600 تصویر مصنوعی، یک epoch؛ Macro-F1=0.05085 و precision کلاس بدون عیب=0؛ گیت smoke رد شد. صفر تصویر واقعی تأییدشده برای این ارزیابی. PR #1 اصلاح smoke/CI در بررسی است؛ ادغام و استقرار تأیید نشده.",
+        "trl_claim": null,
+        "why_not": "داده رادیوگرافی واقعی دارای مجوز، شناسه مستقل جوش/رادیوگرافی، رفع همپوشانی دقیق/نزدیک، تطبیق طبقات با کارشناس NDT و آزمون مستقل در محیط مرتبط لازم است. خروجی فقط پشتیبان کارشناس است؛ هیچ پذیرش میدان یا TRL5 احراز نشده.",
+        "evidence_url": "https://github.com/parsasohrab1/sate-mazandaran-gas/actions/runs/52704279003",
+        "repair_pr": "https://github.com/parsasohrab1/sate-mazandaran-gas/pull/1"
       }
     }
   ],
