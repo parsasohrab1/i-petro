@@ -330,3 +330,33 @@ def test_waste_management_number_keeps_only_existing_correction_task(tmp_path):
         corr.apply_tasks_to_rows(rows, result["tasks"])
         assert jcp["article_status"] == reg.STATUS_EDITORIAL_REJECT
         assert wm["article_status"] == reg.STATUS_RETURNED_AUTHOR
+
+
+def test_energy_reports_numbered_returns_and_historical_venue_hold(tmp_path):
+    """Dec 30 returns concern 05441/05442 only; preserve existing corrections."""
+    from agent import articles_correction_tasks as corr
+
+    task_path = tmp_path / "corrections.json"
+    task_path.write_bytes((reg.DATA_DIR / "articles_correction_tasks.json").read_bytes())
+    ids = {"EGYR-D-26-05441", "EGYR-D-26-05442", "EGYR-D-26-05440", "ENB-D-26-10504"}
+    for _ in range(2):
+        rows = [r for r in reg.build_rows() if r.get("reg") in ids]
+        assert len(rows) == 4
+        byreg = {r["reg"]: r for r in rows}
+        for key in ("EGYR-D-26-05441", "EGYR-D-26-05442"):
+            assert byreg[key]["decision_date"] == "2026-12-30"
+            assert byreg[key]["article_status"] == reg.STATUS_RETURNED_AUTHOR
+        assert byreg["EGYR-D-26-05440"]["decision_date"] == "2026-12-16"
+        assert byreg["ENB-D-26-10504"]["article_status"] == reg.STATUS_TECH_REJECT
+        result = corr.sync_correction_tasks(rows, path=task_path,
+                                            audit_lock=True, write_platform_export=False)
+        corr.apply_tasks_to_rows(rows, result["tasks"])
+        for key in ("EGYR-D-26-05441", "EGYR-D-26-05442"):
+            tasks = [t for t in result["tasks"] if t.get("reg") == key]
+            assert len(tasks) == 1 and tasks[0]["id"] == "art_corr_" + key
+            assert tasks[0]["status_en"] == "open" and tasks[0]["due"] == "2026-12-24"
+            assert byreg[key]["article_status"] == reg.STATUS_RETURNED_AUTHOR
+        enb = [t for t in result["tasks"] if t.get("reg") == "ENB-D-26-10504"]
+        assert len(enb) == 1 and enb[0]["status_en"] == "open"
+        assert enb[0]["required_action"] == "بررسی علمی مستقل (بدون ارسال مجدد)"
+        assert byreg["ENB-D-26-10504"]["article_status"] == reg.STATUS_TECH_REJECT
