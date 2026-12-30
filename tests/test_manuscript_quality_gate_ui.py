@@ -16,11 +16,16 @@ class ManuscriptQualityGateUiTests(unittest.TestCase):
     def test_rollout_is_conservative_and_only_contains_active_tasks(self):
         data = json.loads((ROOT / "data/manuscript_quality_gate_rollout.json").read_text(encoding="utf-8"))
         self.assertEqual(data["default_gate_outcome"], "NOT_ASSESSED")
-        self.assertEqual(len(data["entries"]), 83)
-        self.assertEqual(sum(x["record_type"] == "open_correction_task" for x in data["entries"]), 80)
+        self.assertEqual(len(data["entries"]), 81)
+        self.assertEqual(sum(x["record_type"] == "open_correction_task" for x in data["entries"]), 78)
         self.assertEqual(sum(x["record_type"] == "assigned_doing" for x in data["entries"]), 3)
         self.assertTrue(all(x["gate_outcome"] == "NOT_ASSESSED" for x in data["entries"]))
         self.assertTrue(all(x["record_type"] != "correction_task" for x in data["entries"]))
+        # The two verified, superseded RESS formatting tasks may remain in history,
+        # but must not be queued in the active quality-gate rollout.
+        ids = {x["record_id"] for x in data["entries"]}
+        self.assertTrue(ids.isdisjoint({"art_corr_RESS-returned-2026-12-17-1",
+                                        "art_corr_RESS-returned-2026-12-17-2"}))
 
 if __name__ == "__main__":
     unittest.main()
