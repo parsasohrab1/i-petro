@@ -931,8 +931,8 @@
     },
     {
       "id": "task_paper_geoen47720_transfer_decision",
-      "title": "تصمیم‌گیری انتقال یا ژورنال جدید برای GEOEN47720",
-      "desc": "مقاله‌ی GEOEN47720 (When High Recall Means No Detection: Petrobras 3W) در Geoenergy Science and Engineering رد شد. پیشنهاد انتقال (transfer) Elsevier در ۶ دسامبر ۲۰۲۶ ارسال شده. تصمیم‌گیری: انتقال به ژورنال پیشنهادی یا ارسال به ژورنال دیگر.",
+      "title": "بررسی پیش‌نویس انتقال موجود EAAI برای GEOEN47720",
+      "desc": "مقاله‌ی GEOEN47720 (When High Recall Means No Detection: Petrobras 3W) در Geoenergy Science and Engineering رد شد. پیشنهاد انتقال (transfer) Elsevier در ۶ دسامبر ۲۰۲۶ ارسال شده. تصمیم‌گیری: انتقال به ژورنال پیشنهادی یا ارسال به ژورنال دیگر.\n\n[به‌روزرسانی ۳۰ دسامبر] EAAI: فایل‌ها ۱۸ دسامبر منتقل شده‌اند؛ پیش‌نویس مقصد موجود است، یادآوری ۲۱ دسامبر و انقضا ۱۸ مارس ۲۰۲۷؛ رسید نهایی و وضعیت زنده تأیید نشده. ابتدا همان پرونده را بررسی کنید؛ ثبت تکراری یا بازگشت به GEOEN ممنوع. پیش از هر تأیید، محتوای واقعی پرونده مرتبط GEOEN47914 (پیشنهاد انتقال، نه انتقال تأییدشده) از نظر همپوشانی و دامنه EAAI تطبیق داده شود؛ گزینه Subscription بدون هزینه انتشار در صورت احراز تناسب.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -941,7 +941,7 @@
       "kind": "decision",
       "related_record_id": "paper_geoen47720",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-18",
       "created": "2026-12-07T00:00:00.000000",
       "updated": "2026-12-07T00:00:00.000000"
     },
@@ -2044,8 +2044,8 @@
     },
     {
       "id": "task_paper_eaai_high_recall_complete",
-      "title": "تکمیل ارسال انتقال EAAI (High Recall Petrobras)",
-      "desc": "انتقال GEOEN47720 به EAAI در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a69f9d5a9260 / 1a28a6a96b96f1b1). قواعد اختصار EAAI را رعایت کنید (بدون acronym در عنوان/کلیدواژه).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299dd0e80f4945] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/EAAI",
+      "title": "بررسی و تکمیل مشروط پرونده انتقال موجود EAAI (High Recall Petrobras)",
+      "desc": "انتقال GEOEN47720 به EAAI در ۱۸ دسامبر ۲۰۲۶ ناقص است (msgs 1a28a69f9d5a9260 / 1a28a6a96b96f1b1). قواعد اختصار EAAI را رعایت کنید (بدون acronym در عنوان/کلیدواژه).\n\n[یادآوری ۲۱ دسامبر ۲۰۲۶ — msg 1a299dd0e80f4945] ارسال ناقص است؛ انقضا ۱۸ مارس ۲۰۲۷. پورتال: https://www.editorialmanager.com/EAAI\n\nEAAI: فایل‌ها ۱۸ دسامبر منتقل شده‌اند؛ پیش‌نویس مقصد موجود است، یادآوری ۲۱ دسامبر و انقضا ۱۸ مارس ۲۰۲۷؛ رسید نهایی و وضعیت زنده تأیید نشده. ابتدا همان پرونده را بررسی کنید؛ ثبت تکراری یا بازگشت به GEOEN ممنوع. پیش از هر تأیید، محتوای واقعی پرونده مرتبط GEOEN47914 (پیشنهاد انتقال، نه انتقال تأییدشده) از نظر همپوشانی و دامنه EAAI تطبیق داده شود؛ گزینه Subscription بدون هزینه انتشار در صورت احراز تناسب.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2493,7 +2493,7 @@
     {
       "id": "task_paper_geoen47914_choose_journal",
       "title": "انتخاب ژورنال جدید / انتقال برای GEOEN47914",
-      "desc": "مقاله‌ی GEOEN47914: رد خارج از محدوده ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a299995c6082c2d: https://journalfinder.elsevier.com/transfers/1d36a0d8-097e-3814-8728-4ad85b86dc2c?dgcid=jf:reminder",
+      "desc": "مقاله‌ی GEOEN47914: رد خارج از محدوده ۱۸ دسامبر؛ پیشنهاد انتقال Elsevier.\n\n[یادآوری انتقال ۲۱ دسامبر ۲۰۲۶] msg 1a299995c6082c2d: https://journalfinder.elsevier.com/transfers/1d36a0d8-097e-3814-8728-4ad85b86dc2c?dgcid=jf:reminder\n\nپیشنهاد انتقال فقط؛ پیش از انتخاب یا ثبت، محتوای واقعی را با GEOEN47720/EAAI تطبیق دهید و به GEOEN بازنگردید.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
