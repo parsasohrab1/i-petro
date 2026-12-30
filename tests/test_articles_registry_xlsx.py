@@ -1,4 +1,5 @@
 """Tests for Persian articles registry Excel builder."""
+import json
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -224,6 +225,24 @@ def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
     monkeypatch.setattr(reg, "MANUSCRIPTS", arts)
     monkeypatch.setattr(reg, "EXPORT_DIR", export_dir)
     monkeypatch.setattr(reg, "ROOT", tmp_path)
+
+    # A formerly unnumbered audit record may receive a confirmed number.
+    # Rebuild once with no other source and again with a numbered source.
+    audit = {"unassigned_records": [
+        {"record_id": "audit-confirmed", "reg": "JHI-D-26-01708",
+         "title": "Confirmed Receipt Example", "journal": "Journal of Hospital Infection",
+         "class": "receipt_confirmed", "date": "2026-12-30", "reason": "Publisher assigned number"},
+        {"record_id": "audit-existing", "reg": "JGGC-D-26-01307",
+         "title": "CO2 storage intervals", "journal": "International Journal of Greenhouse Gas Control",
+         "class": "receipt_confirmed", "date": "2026-12-30", "reason": "Publisher assigned number"}
+    ]}
+    (data / "articles_gmail_decision_audit_2026-12-17.json").write_text(json.dumps(audit))
+    rebuilt = reg.build_rows(manuscripts_root=arts)
+    jhi = [r for r in rebuilt if r.get("reg") == "JHI-D-26-01708"]
+    assert len(jhi) == 1 and jhi[0]["id"] == "audit-confirmed"
+    existing = [r for r in rebuilt if r.get("reg") == "JGGC-D-26-01307"]
+    assert len(existing) == 1 and existing[0]["decision_class"] == "receipt_confirmed"
+    assert not any(r["id"] == "audit-existing" for r in rebuilt)
 
     from agent import articles_correction_tasks as corr
 

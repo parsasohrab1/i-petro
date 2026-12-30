@@ -1189,14 +1189,23 @@ def build_rows(
         rid = item.get("record_id")
         if not rid:
             continue
-        row = next((r for r in final_rows if r.get("id") == rid), None)
+        # A later publisher receipt can supply the genuine number while the
+        # audit record keeps its stable local key. Reuse an existing numbered
+        # row when present rather than creating a second submission row.
+        verified_reg = _clean_reg(item.get("reg"))
+        row = next((r for r in final_rows if verified_reg and
+                    _clean_reg(r.get("reg")).upper() == verified_reg.upper()), None)
+        if row is None:
+            row = next((r for r in final_rows if r.get("id") == rid), None)
         if row is None:
             row = _article_skeleton(rid)
             row.update(title=item.get("title"), journal=item.get("journal"),
                        journal_url=item.get("portal"), performer=DEFAULT_AUTHOR,
                        original_performer=DEFAULT_AUTHOR, sources=["publisher_email_audit"])
             final_rows.append(row)
-        unassigned_by_id[rid] = item
+        if verified_reg and not _clean_reg(row.get("reg")):
+            row["reg"] = verified_reg
+        unassigned_by_id[row["id"]] = item
     for row in final_rows:
         key = _clean_reg(row.get("reg") or row.get("id")).upper()
         item = audit_by_reg.get(key) or unassigned_by_id.get(row.get("id"))
