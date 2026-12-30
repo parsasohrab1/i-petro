@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:57:29+00:00",
+  "generated_at": "2026-12-30T10:50:56+00:00",
   "timezone": "UTC",
   "overall": "warning",
   "tasks": {
-    "total": 215,
-    "open": 181,
+    "total": 216,
+    "open": 182,
     "due_7d": 13,
     "overdue": 22,
     "by_tab": {
       "مقالات": 135,
       "بورسیه": 29,
-      "رویدادها": 13,
+      "رویدادها": 14,
       "مسابقات هوش مصنوعی": 4
     },
     "by_owner": {
-      "parsasohrab1": 155,
+      "parsasohrab1": 156,
       "Parsel-Official": 26
     }
   },
@@ -24,9 +24,9 @@
       "records": 189,
       "worklist_open": 0,
       "report_updated": "2026-12-29T13:25+00:00",
-      "report_age_hours": 17.5,
+      "report_age_hours": 21.4,
       "tracker_run_at": "2026-12-29T13:25:04+00:00",
-      "tracker_age_hours": 17.5,
+      "tracker_age_hours": 21.4,
       "stale": false
     },
     "scholarships": {
@@ -44,8 +44,8 @@
       "active": 27
     },
     "events": {
-      "records": 68,
-      "active": 55,
+      "records": 69,
+      "active": 56,
       "expired_or_ended": 13
     },
     "competitions": {
