@@ -322,8 +322,8 @@
     },
     {
       "id": "task_paper_paper_isct",
-      "title": "نهایی‌سازی ارسال مقاله: ISCT",
-      "desc": "ورود به سامانه و تأیید/تکمیل ارسال نهایی مقاله به ISCT\n\nیادداشت: Dear Mr. Mohammad Parsa Sohrabi, Your abstract (ID: 4620070) entitled, &quot;An Explainable Platform for Designing and Simulating Personalized CAR-T Cell Therapies,&quot; has been submitted. Please",
+      "title": "بررسی وضعیت چکیده ارسال‌شده ISCT و اصلاح در صورت نیاز",
+      "desc": "Submitted receipt 2026-10-14; verify current portal status, edit existing abstract only if needed by 2027-01-14 23:59 ET (2027-01-15 04:59 UTC / 08:29 Tehran). Decision Feb 16; withdrawal by Mar 2 (hour unspecified). Accepted abstracts published in Cytotherapy; full registration required for presentation. Embargo through Apr 28 23:59 EDT (Apr 29 03:59 UTC); compare actual overlap/publication timing against separate SoftwareX full-paper PDF-awaiting-approval notice Dec 15 (submission not verified). Do not publish overlapping content; notify ISCT if overlapping material is accepted after abstract deadline and will publish before meeting. https://www.isctglobal.org/isct2027toronto/abstracts/information",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -332,7 +332,7 @@
       "kind": "submit",
       "related_record_id": "paper_isct",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-01-14",
       "created": "2026-11-08T20:11:10.176046",
       "updated": "2026-11-08T20:11:10.176047"
     },
@@ -1846,8 +1846,8 @@
     },
     {
       "id": "task_paper_softwarex_cart_pdf_approve",
-      "title": "تأیید PDF ارسال SoftwareX (پلتفرم CAR-T)",
-      "desc": "یادآوری SoftwareX در ۱۵ دسامبر ۲۰۲۶ ساعت ۰۷:۳۶ UTC: PDF مقاله‌ی 'An Explainable Platform for Designing and Simulating Personalized CAR-T Cell Therapies' منتظر تأیید نویسنده است. مرتبط با چکیده ISCT (paper_isct).",
+      "title": "بررسی هم‌پوشانی SoftwareX با چکیده ISCT پیش از تأیید",
+      "desc": "یادآوری SoftwareX در ۱۵ دسامبر ۲۰۲۶ ساعت ۰۷:۳۶ UTC: PDF مقاله‌ی 'An Explainable Platform for Designing and Simulating Personalized CAR-T Cell Therapies' منتظر تأیید نویسنده است. مرتبط با چکیده ISCT (paper_isct).\nSubmitted receipt 2026-10-14; verify current portal status, edit existing abstract only if needed by 2027-01-14 23:59 ET (2027-01-15 04:59 UTC / 08:29 Tehran). Decision Feb 16; withdrawal by Mar 2 (hour unspecified). Accepted abstracts published in Cytotherapy; full registration required for presentation. Embargo through Apr 28 23:59 EDT (Apr 29 03:59 UTC); compare actual overlap/publication timing against separate SoftwareX full-paper PDF-awaiting-approval notice Dec 15 (submission not verified). Do not publish overlapping content; notify ISCT if overlapping material is accepted after abstract deadline and will publish before meeting. https://www.isctglobal.org/isct2027toronto/abstracts/information",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2988,8 +2988,8 @@
     },
     {
       "id": "task_paper_aiim_08566_choose_journal",
-      "title": "Choose new journal and resubmit (or decline transfer): A Conservative Lower Bound on Remaining Useful Life as an Add-On to an Asset Life-Cycle Digital Twin: Evidence from NASA IMS Bearing Data",
-      "desc": "مقاله‌ی AIIM-D-26-08566 در ۲۱ دسامبر ۲۰۲۶ در Artificial Intelligence In Medicine رد شد (msg 1a2996f0f8717bd1؛ Editor Carlo Combi). ژورنال جدید انتخاب و ارسال مجدد کنید (Journal Finder در نامهٔ رد؛ پیشنهاد انتقال جداگانه در این بازه نیامد).",
+      "title": "Verify existing Measurement transfer draft – AIIM-D-26-08566",
+      "desc": "Original AIIM rejection 2026-12-21 remains historical. Transfer draft to Measurement created 2026-12-26; publisher reminder 2026-12-29 confirms expiry 2027-03-26 (hour unspecified), destination submission unverified. Verify existing draft only; subscription has no publication fee, but scope requires substantive measurement-method contribution. Check manuscript content overlap with separately rejected MSSP26-9853 before any approval or submission. No new entry or automatic submission. https://www.sciencedirect.com/journal/measurement",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2998,7 +2998,7 @@
       "kind": "resubmit",
       "related_record_id": "paper_aiim_08566",
       "related_record_type": "paper",
-      "due": "",
+      "due": "2027-03-26",
       "created": "2026-12-22T04:55:00.000Z",
       "updated": "2026-12-22T04:55:00.000Z"
     },
