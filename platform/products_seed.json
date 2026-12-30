@@ -5,7 +5,7 @@
     {
       "id": "ogim",
       "name": "OGIM – پایش هوشمند میادین نفت و گاز",
-      "trl": 5,
+      "trl": null,
       "client": "شرکت ملی مناطق نفت‌خیز جنوب (استقرار نمایشی میدان مارون)",
       "domains": [
         "oil_gas"
@@ -32,7 +32,9 @@
           "item": "سرور محلی یا ابری برای پایگاه داده‌ی سری زمانی",
           "qty": "۱"
         }
-      ]
+      ],
+      "historical_declared_trl": 5,
+      "trl_evidence_status": "withdrawn; not independently verified"
     },
     {
       "id": "fidps",
