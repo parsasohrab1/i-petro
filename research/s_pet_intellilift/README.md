@@ -112,3 +112,12 @@ python -m research.s_pet_intellilift.predict "<path-to-WELL-parquet>" --activate
 ```
 
 This layer is a noise-control mechanism, not evidence that the underlying detector is operationally acceptable. It has unit-test coverage for activation, clearing, episode numbering, and invalid hysteresis settings. The persistence settings have **not** yet been selected through an independent held-out-well operational-cost evaluation; do not use them for live alarms or automatic control.
+
+
+### Related ESP literature and independent reviewer gate (2026-12-30)
+
+- [SPE-232103-MS](https://doi.org/10.2118/232103-MS), public abstract: ESP failure-mode classification on operational field data, with chronological, grouped-well and rolling evaluation. Grouped splitting alone is not a novelty claim.
+- [SPE-236658-MS](https://doi.org/10.2118/236658-MS), public abstract: case study of 62 ESP-equipped wells and 30-day risk screening; retrospective holdout 290 observations including 11 positive windows. The sensitivity-oriented configuration identified 10 of 11 but reported precision about 5.8% and approximately 16 false alarms per detection. Its well-month risk windows and ratio of false alerts to detections are not comparable to our row-level FPR or instance alarm fraction. Full methods have not been reviewed.
+- The 1,119 real 3W instances are from 40 physical wells, not 1,119 wells and not an ESP-specific cohort. Public 3W research is distinct from verified lift-specific field validation. No superiority or clinical/operational transfer claim follows from the literature.
+
+Reviewer checklist before a new offline test: fix the independent holdout by well and time; freeze feature/model and thresholds using development only. Report row-level FPR with negative-row counts, normal-instance alert fraction with normal-instance counts, deduplicated false alarm episodes per observable well-day (defined exposure and dwell/clear rule), detected events and lead-time distribution with event counts, and recall/uncertainty for rare classes separately. Do not equate any of these denominators. Obtain an operator-approved maximum review burden and minimum rare-event recall before opening the test, leave all unmeasured operational metrics pending, compare to current practice only after data rights and matched event labels are established. This is a proposed review protocol, not a customer pilot, deployed alert, control capability or TRL 5 evidence.
