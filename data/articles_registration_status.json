@@ -664,7 +664,8 @@
       "submitted_local": "2026-12-12T15:32",
       "gmail_reconcile": "2026-12-28",
       "em_status": "Editorial rejection",
-      "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard"
+      "repo_url": "https://github.com/parsasohrab1/articles-OmicsGuard",
+      "note": "JPR pr-2026-011017 scope rejection 2026-12-09; CMPB receipt 2026-12-12 and novelty rejection 2026-12-27; CIBM receipt/rejection 2026-12-14 for apparent concurrent consideration. CMPB is a plausible overlapping record, not identified by CIBM. Dec 30 CMPB transfer reminder only; no completed transfer or new receipt verified. Live portal statuses unverified."
     },
     {
       "id": "CMPB-D-26-10842",
@@ -1513,26 +1514,6 @@
         "executed_by": "AI agent (Cursor)"
       },
       {
-        "article_id": "omicsguard",
-        "reg": "OMICSGUARD",
-        "journal": "Briefings in Bioinformatics",
-        "outcome": "ready to register",
-        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
-        "portal_action_exact": "",
-        "remaining_gaps": "Optional BMC Bioinformatics alt",
-        "executed_by": "AI agent (Cursor)"
-      },
-      {
-        "article_id": "pr-2026-011017",
-        "reg": "PR-2026-011017",
-        "journal": "Briefings in Bioinformatics",
-        "outcome": "ready to register",
-        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
-        "portal_action_exact": "",
-        "remaining_gaps": "Same as omicsguard",
-        "executed_by": "AI agent (Cursor)"
-      },
-      {
         "article_id": "JMADE-D-26-08860",
         "reg": "JMADE-D-26-08860",
         "journal": "International Journal of Pharmaceutics (Subscription)",
@@ -1759,7 +1740,29 @@
         "mrna": "COREL-D-26-07813"
       },
       "updated": "2026-12-12 15:11 Asia/Tehran"
-    }
+    },
+    "superseded_2026_12_30": [
+      {
+        "article_id": "omicsguard",
+        "reg": "OMICSGUARD",
+        "journal": "Briefings in Bioinformatics",
+        "outcome": "historical rejection / do not resubmit — superseded by numbered CMPB-D-26-10841 evidence review; no active target filing.",
+        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Confirm all exact live venue statuses and exclusivity; no new filing before independent evidence review.",
+        "executed_by": "AI agent (Cursor)"
+      },
+      {
+        "article_id": "pr-2026-011017",
+        "reg": "PR-2026-011017",
+        "journal": "Briefings in Bioinformatics",
+        "outcome": "historical rejection / do not resubmit — superseded by numbered CMPB-D-26-10841 evidence review; no active target filing.",
+        "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`",
+        "portal_action_exact": "",
+        "remaining_gaps": "Confirm all exact live venue statuses and exclusivity; no new filing before independent evidence review.",
+        "executed_by": "AI agent (Cursor)"
+      }
+    ]
   },
   "remaining_packs_shard_c_dec12": {
     "updated": "2026-12-12 15:27 Asia/Tehran",
@@ -1933,7 +1936,8 @@
         "slug": "omicsguard-bib",
         "journal": "CBM",
         "portal": "https://www.editorialmanager.com/cbm/",
-        "pack": "retargeted-q1/omicsguard-bib/برای-ثبت"
+        "pack": "retargeted-q1/omicsguard-bib/برای-ثبت",
+        "status": "historical_superseded_no_active_filing"
       },
       {
         "slug": "hqca-jmgm",

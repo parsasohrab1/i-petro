@@ -568,19 +568,23 @@
         {
           "date": "2026-12-09",
           "event": "Rejected — outside scope; unsolicited review not aligned"
+        },
+        {
+          "date": "2026-12-30",
+          "event": "JPR pr-2026-011017 scope rejection 2026-12-09; CMPB receipt 2026-12-12 and novelty rejection 2026-12-27; CIBM receipt/rejection 2026-12-14 for apparent concurrent consideration. CMPB is a plausible overlapping record, not identified by CIBM. Dec 30 CMPB transfer reminder only; no completed transfer or new receipt verified. Live portal statuses unverified."
         }
       ],
       "final_status": "rejected_jpr",
       "reject_reason": "Out of scope; unsolicited review not fitting JPR priorities",
-      "revive_path": "change_journal_or_convert_to_research_article",
-      "suggested_journal": "Briefings in Bioinformatics OR BMC Bioinformatics (as research/software article, not unsolicited review)",
+      "revive_path": "historical_rejection_superseded",
+      "suggested_journal": "Journal of Proteome Research",
       "technical_upgrade": "Convert to methods/software paper with benchmarks; TRL5 demo",
-      "user_must": "Retarget; do not resubmit JPR as review",
+      "user_must": "Confirm all exact live venue statuses and exclusivity; no new filing before independent evidence review.",
       "deadline": "صف احیا",
-      "correction_outcome": "ready to register",
+      "correction_outcome": "historical rejection / do not resubmit — superseded by numbered CMPB-D-26-10841 evidence review; no active target filing.",
       "correction_executor": "AI agent (Cursor)",
-      "target_journal": "Briefings in Bioinformatics",
-      "pack_path": "`/workspace/omicsguard-upload/برای-ثبت`"
+      "target_journal": "Journal of Proteome Research",
+      "pack_path": ""
     },
     {
       "id": "barekat-crmethods",
