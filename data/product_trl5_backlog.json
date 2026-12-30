@@ -51,10 +51,10 @@
   "products": [
     {
       "id": "ogim",
-      "declared_trl": 5,
+      "declared_trl": null,
       "verified_trl": "not independently verified",
       "priority": "P1",
-      "data_status": "customer_data_required",
+      "data_status": "research_evidence_invalidated",
       "datasets": [
         {
           "name": "Equinor Volve field dataset",
@@ -73,7 +73,19 @@
         "well/field anomaly detection",
         "uncertainty-calibrated decline analysis"
       ],
-      "gate": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot."
+      "gate": "Research-integrity hold: prior target leakage invalidates the historical public-data claim; no independently verified TRL. No customer deployment or external action established.",
+      "historical_declared_trl": 5,
+      "benchmark_result": {
+        "date": "2026-12-30",
+        "metric": "Historical results invalidated; same-period measured target was used in two predictors. No new rerun; historical numerical outputs retained in draft PR for audit only.",
+        "trl_claim": null,
+        "why_not": "Research-integrity hold: prior target leakage invalidates the historical public-data claim; no independently verified TRL. No customer deployment or external action established.",
+        "evidence_url": "https://github.com/parsasohrab1/OGIM---NISOC/pull/13"
+      },
+      "dashboard_evidence": {
+        "historical_declared_trl": 5,
+        "evidence_status": "withdrawn; not independently verified"
+      }
     },
     {
       "id": "fidps",

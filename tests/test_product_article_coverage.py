@@ -61,6 +61,26 @@ class PortfolioCoverageTest(unittest.TestCase):
         self.assertEqual(rows[1]["product_research_evidence_url"], leak["evidence_url"])
         self.assertEqual(rows[0]["article_status"], "unchanged")
         self.assertNotIn("product_research_evidence_url", rows[2])
+    def test_ogim_historical_claim_is_not_a_current_maturity_rating(self):
+        def row(path):
+            return next(p for p in read(path)["products"] if p["id"] == "ogim")
+        seed = row("platform/products_seed.json")
+        backlog = row("data/product_trl5_backlog.json")
+        coverage = row("data/product_article_coverage.json")
+        dashboard = read("data/product_trl5_dashboard.json")["products"]["ogim"]
+        self.assertIsNone(seed["trl"])
+        self.assertIsNone(backlog["declared_trl"])
+        self.assertIsNone(coverage["trl_declared"])
+        self.assertIsNone(dashboard["declared_trl"])
+        for record in (seed, backlog, coverage, dashboard):
+            self.assertEqual(record["historical_declared_trl"], 5)
+        self.assertEqual(dashboard["verified_trl"], "not independently verified")
+        self.assertIsNone(dashboard["result"]["trl_claim"])
+        self.assertEqual(dashboard["result"]["evidence_url"], "https://github.com/parsasohrab1/OGIM---NISOC/pull/13")
+        self.assertEqual(coverage["record_ids"], ["ogpi1-00190010", "ogpi1-00190011"])
+        self.assertFalse(coverage["trl5_verified_this_audit"])
+        self.assertNotIn("proposal", coverage)
+
     def test_dashboard_links_to_proposals(self):
         html = (ROOT / "platform/index.html").read_text(encoding="utf-8")
         self.assertIn('VIEWS["articles.coverage"]', html)

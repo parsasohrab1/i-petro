@@ -17,12 +17,15 @@
         "ogpi1-00190011"
       ],
       "next_action": "ثبت دو مقاله کنفرانسی در ایمیل تأیید شد؛ پذیرش هنوز تأیید نشده است.",
-      "trl_declared": 5,
+      "trl_declared": null,
       "trl_target": 5,
       "trl5_verified_this_audit": false,
-      "data_status": "customer_data_required",
-      "prior_evidence": "not independently verified",
-      "trl_gate": "Historian/SCADA data from target field, asset mapping, operator-reviewed alerts, time-based holdout and field pilot."
+      "data_status": "research_evidence_invalidated",
+      "prior_evidence": "Historical declared TRL 5 withdrawn in draft PR #13: same-period measured target was included in two predictors. Prior results invalidated for unavailable-outcome estimation; no new model or field validation.",
+      "trl_gate": "Research-integrity hold: prior target leakage invalidates the historical public-data claim; no independently verified TRL. No customer deployment or external action established.",
+      "historical_declared_trl": 5,
+      "new_evidence": "Research integrity hold; no new submission or acceptance inferred.",
+      "evidence_url": "https://github.com/parsasohrab1/OGIM---NISOC/pull/13"
     },
     {
       "id": "fidps",
