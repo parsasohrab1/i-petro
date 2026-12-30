@@ -298,3 +298,32 @@ def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
     assert rows_json.exists()
     assert (data / "articles_correction_tasks.json").exists()
     assert info.get("correction_tasks", {}).get("created_this_run", 0) >= 1
+
+
+def test_waste_management_number_keeps_only_existing_correction_task(tmp_path):
+    """The author PDF identifies WM; historical JCP decline must not revive."""
+    from agent import articles_correction_tasks as corr
+
+    task_path = tmp_path / "corrections.json"
+    baseline = reg.DATA_DIR / "articles_correction_tasks.json"
+    task_path.write_bytes(baseline.read_bytes())
+    for _ in range(2):
+        rows = [r for r in reg.build_rows() if r.get("id") in
+                {"audit-journal-title-10", "JCLEPRO-D-26-43484"}
+                or r.get("reg") == "WM-26-5926"]
+        assert len(rows) == 2
+        wm = next(r for r in rows if r["reg"] == "WM-26-5926")
+        assert wm["id"] == "audit-journal-title-10"
+        assert wm["article_status"] == reg.STATUS_RETURNED_AUTHOR
+        assert wm["correction_due"] == "2027-01-13"
+        jcp = next(r for r in rows if r["reg"] == "JCLEPRO-D-26-43484")
+        assert jcp["article_status"] == reg.STATUS_EDITORIAL_REJECT
+        result = corr.sync_correction_tasks(rows, path=task_path,
+                                            audit_lock=True, write_platform_export=False)
+        active = [t for t in result["tasks"] if t.get("reg") == "WM-26-5926"]
+        assert len(active) == 1
+        assert active[0]["id"] == "art_corr_audit-journal-title-10"
+        assert active[0]["status_en"] == "open"
+        assert active[0]["due"] == "2027-01-13"
+        historical = [t for t in result["tasks"] if t.get("reg") == "JCLEPRO-D-26-43484"]
+        assert len(historical) == 1 and historical[0]["status_en"] == "done"
