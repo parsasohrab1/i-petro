@@ -1285,7 +1285,15 @@ def build_rows(
         if item.get("transfer_recommendation_accepted"):
             row["handled"] = HANDLED_YES
 
-    # Verified decisions may supersede legacy placeholder IDs; only explicit,\n    # exact aliases supplied by the manual audit are removed.\n    superseded_aliases = {\n        _clean_reg(item.get("supersedes_alias")).upper()\n        for item in audit_by_reg.values() if item.get("supersedes_alias")\n    }\n    final_rows = [r for r in final_rows if _clean_reg(r.get("reg")).upper() not in superseded_aliases]\n\n    # Keep unresolved historical source discrepancies visible after regeneration.
+    # Verified decisions may supersede legacy placeholder IDs; only explicit,
+    # exact aliases supplied by the manual audit are removed.
+    superseded_aliases = {
+        _clean_reg(item.get("supersedes_alias")).upper()
+        for item in audit_by_reg.values() if item.get("supersedes_alias")
+    }
+    final_rows = [r for r in final_rows if _clean_reg(r.get("reg")).upper() not in superseded_aliases]
+
+    # Keep unresolved historical source discrepancies visible after regeneration.
     conflict_ids = {
         str(reg) for alert in manual_audit.get("operational_alerts", [])
         if alert.get("type") == "source_reconciliation" and alert.get("status") == "open"

@@ -237,6 +237,24 @@ def test_export_registry_writes_xlsx(tmp_path, monkeypatch):
          "class": "receipt_confirmed", "date": "2026-12-30", "reason": "Publisher assigned number"}
     ]}
     (data / "articles_gmail_decision_audit_2026-12-17.json").write_text(json.dumps(audit))
+    # Historical correction receipt must not revive a later numbered removal.
+    audit["items"] = [
+        {"reg": "JGGC-D-26-01307", "class": "rejected_journal_fit",
+         "reason": "Publisher removed numbered record", "supersedes_alias": "LEGACY-RETURN-1"}
+    ]
+    # Use distinct source row to demonstrate explicit alias filtering after synthesis.
+    (data / "articles_email_status.json").write_text(json.dumps({"evidence":[
+        {"reg":"LEGACY-RETURN-1","title":"Old correction receipt","stage":"returned_for_author_corrections"},
+        {"reg":"LEGACY-RETURN-2","title":"Unrelated receipt","stage":"returned_for_author_corrections"}
+    ]}))
+    (data / "articles_gmail_decision_audit_2026-12-17.json").write_text(json.dumps(audit))
+    filtered = reg.build_rows(manuscripts_root=arts)
+    assert not any(r.get("reg") == "LEGACY-RETURN-1" for r in filtered)
+    assert any(r.get("reg") == "LEGACY-RETURN-2" for r in filtered)
+    assert any(r.get("reg") == "JGGC-D-26-01307" for r in filtered)
+    audit.pop("items")
+    (data / "articles_gmail_decision_audit_2026-12-17.json").write_text(json.dumps(audit))
+    (data / "articles_email_status.json").write_text('{"evidence":[]}')
     rebuilt = reg.build_rows(manuscripts_root=arts)
     jhi = [r for r in rebuilt if r.get("reg") == "JHI-D-26-01708"]
     assert len(jhi) == 1 and jhi[0]["id"] == "audit-confirmed"
