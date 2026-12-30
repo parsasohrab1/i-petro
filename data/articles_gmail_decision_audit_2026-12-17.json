@@ -125,8 +125,9 @@
       "class": "returned_for_author_corrections",
       "reason": "Returned before review: abstract must be 100–200 words, manuscript must include complete reference list, pages numbered sequentially.",
       "transfer": false,
-      "action": "Correct abstract, references and page numbering; build and approve the revised PDF in the same submission.",
-      "gmail_decision_thread_id": "1a282583f9771d22"
+      "action": "Superseded by JRESS-D-26-10569: journal removed the numbered submission on 2026-12-24 (verified publisher message 1a2a6b732720d03d); prior 17 Dec formatting request is historical. No same-record correction, PDF build, approval, or resubmission. Separate numbered scope-review task remains open; no scientific work completed.",
+      "gmail_decision_thread_id": "1a282583f9771d22",
+      "superseded_by": "JRESS-D-26-10569"
     },
     {
       "reg": "RESS-returned-2026-12-17-2",
@@ -136,8 +137,9 @@
       "class": "returned_for_author_corrections",
       "reason": "Returned before review: abstract must be 100–200 words, manuscript must include complete reference list, pages numbered sequentially.",
       "transfer": false,
-      "action": "Correct abstract, references and page numbering; build and approve the revised PDF in the same submission.",
-      "gmail_decision_thread_id": "1a282583f9771d22"
+      "action": "Superseded by JRESS-D-26-10570: journal removed the numbered submission on 2026-12-24 (verified publisher message 1a2a6b765558658a); prior 17 Dec formatting request is historical. No same-record correction, PDF build, approval, or resubmission. Separate numbered scope-review task remains open; no scientific work completed.",
+      "gmail_decision_thread_id": "1a282593874ea5ff",
+      "superseded_by": "JRESS-D-26-10570"
     },
     {
       "reg": "EGYR-D-26-05442",
@@ -309,9 +311,9 @@
       "journal": "Journal of Water Resources Planning and Management (ASCE)",
       "date": "2026-12-15",
       "class": "returned_for_author_corrections",
-      "reason": "Returned before editor assignment. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text. Reminder dated 2026-12-16 warns the record will be withdrawn if there is no response within two weeks (deadline 2026-12-30).",
+      "reason": "Returned before editor assignment. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; exact match between byline and Editorial Manager author list/order; no more than 12 main-manuscript figures; insert missing figures called out in the text. Reminder dated 2026-12-16 warns the record will be withdrawn if there is no response within two weeks (estimated warning date 2026-12-30; actual portal status and cutoff hour unverified).",
       "transfer": false,
-      "action": "Keep the existing WRENG-8096 record; do not make a new submission. Hold any resubmission until the same-title CMPB-D-26-10842 and IMU-D-26-01039 records are reconciled and a single exclusive host is selected; then apply every ASCE requirement before rebuild/approval.",
+      "action": "CMPB-D-26-10842 was declined for insufficient novelty on 2026-12-27; transfer was suggested, not confirmed. IMU-D-26-01039 was rejected 2026-12-14. WRENG-8096 live portal status is unverified; the 2026-12-16 two-week withdrawal warning points to approximately 2026-12-30, no cutoff hour or actual withdrawal confirmed. Check current status and compare actual files/other active records (including distinct WRENG-8084) before choosing one exclusive route. User deferred this paper as the next correction, not a withdrawal. No upload, approval or new submission until the author chooses the route and overlap is reconciled.",
       "gmail_decision_thread_id": "1a278c927afe11c3",
       "related_records": [
         "CMPB-D-26-10842",
@@ -967,7 +969,8 @@
       "supersedes_alias": "RESS-returned-2026-12-17-1",
       "repo_url": "",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "gmail_decision_thread_id": "1a2a6b732720d03d"
     },
     {
       "reg": "JRESS-D-26-10570",
@@ -982,7 +985,8 @@
       "supersedes_alias": "RESS-returned-2026-12-17-2",
       "repo_url": "",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "gmail_decision_thread_id": "1a2a6b765558658a"
     },
     {
       "reg": "JRESS-D-26-10855",
