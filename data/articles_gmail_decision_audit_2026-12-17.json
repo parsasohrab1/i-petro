@@ -47,7 +47,7 @@
       "class": "returned_for_author_corrections",
       "reason": "Sent Back to Author confirmed by reminder dated 2026-12-18; the reminder itself does not include itemized correction requirements. Two-week deadline implies 2027-01-01. Exact checklist must be retrieved from the existing portal Correspondence record.",
       "transfer": false,
-      "action": "Complete only the existing HEENG-7366 record after retrieving the portal correction checklist. Hold file upload/resubmission until the exact-title overlap with WRENG-8097, HEENG-7369 and HYDROL91215 is reconciled and one exclusive journal host is selected. Do not create another submission.",
+      "action": "Dec 18: returned for author corrections after earlier editor routing. Verify live status urgently (two-week reminder, about Jan 1; not a confirmed deadline). Check authorship, truthful AI-use explanation, actual cover letter, required author details, formatting and figures. Not proof of a declined submission. Reconcile HEENG-7369 and WRENG-8097 before any action. Hold all submissions.",
       "gmail_reminder_thread_id": "1a287c8fa29147be",
       "reminder_date": "2026-12-18",
       "deadline": "2027-01-01",
@@ -56,7 +56,8 @@
         "HEENG-7369",
         "HYDROL91215"
       ],
-      "decision_is_rejection": false
+      "decision_is_rejection": false,
+      "review_only": "تطبیق شماره قبلی ASCE و وضعیت انحصاری؛ بدون ارسال"
     },
     {
       "reg": "ENVSOFT-D-26-04644",
@@ -334,7 +335,7 @@
       "class": "returned_for_author_corrections",
       "reason": "New correction requests Yes for prior ASCE submission and exact prior declined manuscript number. Earlier requirements remain applicable unless portal confirms completion: Returned before assignment to editor. Required: continuous line numbering; double-spaced single-column format; standardized Data Availability Statement matching portal response; disclose prior ASCE submission by answering Yes and entering the prior manuscript ID; embed all figures called out in the text.",
       "transfer": false,
-      "action": "Identify correct prior ASCE record and verify final materials. Keep duplicate-route hold until exclusive destination determined; prior reminder deadline 2026-12-30. Earlier checklist: Same-title records also exist as HEENG-7366, HEENG-7369 and HYDROL91215. Do not continue/re-submit WRENG-8097 or accept any transfer until the author identifies one exclusive active journal and the manuscript versions/statuses are compared. Keep existing record ID; no duplicate submission. | پاسخ Yes و شماره قطعی قبلی پس از تأیید؛ بررسی HEENG-7366/7369 و HYDROL91215؛ منع ارسال همزمان. ایمیل درخواست شماره و ژورنال قبلی در ۲۸ دسامبر ارسال شد؛ منتظر پاسخ.",
+      "action": "Prior declined ASCE ID required. Inquiry sent Dec 28; reminder Dec 29 is not an answer (~Jan 12 withdrawal risk; verify portal). HEENG-7366 author return and HEENG-7369 historical editor assignment do not prove a decline. HYDROL91215 declined Dec 31 for novelty, but is not ASCE. Hold all submissions.",
       "gmail_decision_thread_id": "1a278c927afe11c3",
       "gmail_reminder_thread_id": "1a27d78abff2e019",
       "related_records": [
@@ -346,7 +347,8 @@
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
       "deadline": "2026-12-30",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "review_only": "تطبیق شماره قبلی ASCE و وضعیت انحصاری؛ بدون ارسال"
     },
     {
       "reg": "BAE-D-26-11187",
@@ -826,12 +828,14 @@
       "date": "2026-12-26",
       "class": "rejected_quality",
       "reason": "Insufficient scientific significance; no detailed reviewer comments.",
-      "action": "Review existing JMGM transferred but incomplete route; strengthen contribution and evidence before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک component واقعی؛ JMGM پیش‌نویس انتقال تکمیل نشده.",
+      "action": "JMGM: incomplete transfer draft started 2026-12-26; expires 2027-03-26 per 29 December reminder. Check current status and disclosure requirements separately from poster DK0011-A. No final receipt, approval, or parallel submission assumed.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/N---Barekat---IPIND---Intelligent-Platform-for-Integrated-Nanocarrier-Design",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "review_only": "بازبینی پرونده مستقل ژورنال و انحصار؛ بدون ارسال",
+      "transfer_draft_expires": "2027-03-26"
     },
     {
       "reg": "CIBM-D-26-08742",
@@ -840,12 +844,16 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "BSPC transfer requires author action. Strengthen patient-level external validation and actual device evidence, check uniqueness, then complete destination. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک بیمار/مرکز، اعتبارسنجی خارجی حقیقی و تست سخت‌افزار؛ BSPC draft.",
+      "action": "BSPC transfer requires author action. Strengthen patient-level external validation and actual device evidence, check uniqueness, hold destination approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک بیمار/مرکز، اعتبارسنجی خارجی حقیقی و تست سخت‌افزار؛ BSPC draft. | نامه ۳۰ دسامبر: فایل‌ها ۲۷ دسامبر به BSPC منتقل شده‌اند؛ پرونده مقصد در Sent Back to Author و ارسال نهایی تأیید نشده؛ انقضا ۲۷ مارس ۲۰۲۷؛ شماره مقصد نامشخص. رد مبدأ محفوظ است.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "",
       "deadline": "",
-      "source": "publisher email verified 2026-12-28"
+      "source": "publisher email verified 2026-12-28",
+      "followup_status": "transferred_destination_incomplete",
+      "followup_date": "2026-12-27",
+      "transfer_draft_expires": "2027-03-27",
+      "review_only": "بررسی علمی و انحصار پیش‌نویس BSPC؛ بدون تأیید ارسال"
     },
     {
       "reg": "CIBM-D-26-08629",
@@ -854,7 +862,7 @@
       "date": "2026-12-24",
       "class": "rejected_novelty",
       "reason": "Insufficient novelty highlighted.",
-      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft. | آزمون واقعی چهار سایت انجام شد؛ مدل ساده intercept برتری میانگین دارد. Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority.",
+      "action": "BSPC transfer requires author action. Strengthen external evaluation and comparisons; resolve exclusive destination before approval. | تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. تفکیک خارجی جمعیت، مقایسه calibration و bootstrap؛ BSPC draft. | آزمون واقعی چهار سایت انجام شد؛ مدل ساده intercept برتری میانگین دارد. Prospective independent clinical workflow / relevant-environment validation with governance; simple intercept baseline is superior on macro Brier, so no claimed superiority. | نامه ۳۰ دسامبر: فایل‌ها ۲۷ دسامبر به BSPC منتقل شده‌اند؛ پرونده مقصد در Sent Back to Author و ارسال نهایی تأیید نشده؛ انقضا ۲۷ مارس ۲۰۲۷؛ شماره مقصد نامشخص. رد مبدأ محفوظ است.",
       "transfer": true,
       "transfer_recommendation_accepted": false,
       "repo_url": "https://github.com/parsasohrab1/articles-ClinCal",
@@ -864,7 +872,11 @@
       "trl_confidence": "benchmark_ceiling",
       "trl_evidence": "TRL4 ceiling; clinical relevant-environment validation absent. https://github.com/parsasohrab1/articles-ClinCal/commit/f4dbcdd946b2e185d911ab3c7041a22ac72ea9dc",
       "data_status": "واقعی",
-      "data_evidence": "920 real records, four held-out cohorts, four trained model artifacts; Brier 20 labels: unchanged 0.16768, intercept 0.13320, shrunk 0.14606; 50 labels: 0.16744/0.12903/0.13401. Seven tests passed incl. four directly executed existing test functions. No general superiority/TRL5."
+      "data_evidence": "920 real records, four held-out cohorts, four trained model artifacts; Brier 20 labels: unchanged 0.16768, intercept 0.13320, shrunk 0.14606; 50 labels: 0.16744/0.12903/0.13401. Seven tests passed incl. four directly executed existing test functions. No general superiority/TRL5.",
+      "followup_status": "transferred_destination_incomplete",
+      "followup_date": "2026-12-27",
+      "transfer_draft_expires": "2027-03-27",
+      "review_only": "بررسی علمی و انحصار پیش‌نویس BSPC؛ بدون تأیید ارسال"
     },
     {
       "reg": "CIBM-D-26-08576",
@@ -1617,6 +1629,110 @@
       "record_id": "audit-jhi-hai-sentinel-2026-12-26",
       "kind": "active",
       "portal": "https://www.editorialmanager.com/jhi/"
+    },
+    {
+      "record_id": "s_icmhi",
+      "reg": "DK0011-A",
+      "title": "Applicability Domain of Lipid-Nanoparticle Property Models: Conformal Coverage when Whole Lipid Components Are Held Out",
+      "journal": "ICMHI 2027 – International Conference on Medical and Health Informatics",
+      "date": "2026-12-31",
+      "reason": "DK0011-A: A1 poster abstract only. Conference attendance, payment and publication not confirmed.",
+      "action": "تطبیق نسخه واقعی چکیده با نظر داوران و آماده‌سازی برای بازبینی نویسنده؛ قبل از ۲۵ ژانویه: اطلاعات ثبت‌نام، چکیده نهایی و مدرک پرداخت فقط پس از تأیید. پذیرش پوستر A1 به معنی چاپ، ثبت‌نام یا پذیرش مقاله کامل نیست. بدون ارسال مجدد، حذف یا اقدام در پورتال دیگر.",
+      "portal": "https://icmhi.org/reg.html",
+      "source": "ICMHI abstract receipt 2026-11-06 and acceptance letter 2026-12-31, p. 1. Registration, final abstract and payment proof BEFORE 25 January 2027; time and timezone unspecified.",
+      "deadline": "2027-01-17",
+      "deadline_note": "Internal author review only; not the registration cutoff.",
+      "review_only": "بازبینی چکیده و پوستر؛ بدون ثبت‌نام یا پرداخت",
+      "kind": "conference_abstract",
+      "legacy_note": "Same conference and project. The two local Word variants share 71 paragraphs, but their titles differ. Preserve originals; neither file is evidence of the exact submitted text.",
+      "class": "poster_abstract_accepted"
+    },
+    {
+      "record_id": "HYDROL91215",
+      "reg": "HYDROL91215",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "journal": "Journal of Hydrology",
+      "date": "2026-12-31",
+      "reason": "۳۱ دسامبر 04:13 UTC؛ در Scope، نوآوری کافی نیست.",
+      "action": "تقویت سهم علمی و اعتبارسنجی مستقل؛ بررسی WRENG-8097 و HEENG-7366/7369، بدون ارسال جدید تا تعیین مسیر انحصاری.",
+      "portal": "https://www.editorialmanager.com/hydrol/",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "rejected_novelty",
+      "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "review_only": "بررسی شواهد و انحصار؛ بدون ارسال"
+    },
+    {
+      "record_id": "HYDROL91221",
+      "reg": "HYDROL91221",
+      "title": "Urban High-Flow Early Warning with Conformal Alerts: Multi-Basin USGS NWIS Operational Replay",
+      "journal": "Journal of Hydrology",
+      "date": "2026-12-31",
+      "reason": "۳۱ دسامبر 04:14 UTC؛ رد سردبیری؛ نظر اختصاصی ارائه نشده، علت فنی یا Scope احراز نشده.",
+      "action": "بررسی نامه/پرتال و تناسب علمی، تطبیق پرونده‌های هم‌خانواده پیش از انتخاب مقصد.",
+      "portal": "https://www.editorialmanager.com/hydrol/",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "rejected_unspecified",
+      "review_only": "بررسی شواهد و انحصار؛ بدون ارسال"
+    },
+    {
+      "record_id": "s_mie",
+      "reg": "600",
+      "title": "ReadmitCal: Are 30-Day Readmission Models for Patients with Diabetes Already Calibrated? A Negative Result on 69,990 Patients",
+      "journal": "MIE 2027 – Medical Informatics Europe",
+      "date": "2026-12-31",
+      "reason": "۳۱ دسامبر 04:28 UTC؛ شکاف پژوهشی نامشخص، یک دیتاست و دو مدل، محدودیت ECE، منابع و قالب ناکافی.",
+      "action": "بازاجرای research/s_mie_readmitcal تعداد بیماران را تأیید کرد، نه تطبیق دقیق ECE. بررسی مشترک 600 و 574: بازتولید research/s_mie_readmitcal (69,990 بیمار، 10 بذر)، تطبیق نسخه کد، هش داده، انتخاب گروه و تقسیم بیماران؛ مقایسه مدل دست‌نخورده، Brier، شیب و عرض از مبدأ، نمودار کالیبراسیون و عدم قطعیت در سطح بیمار. UCI فاقد شناسه مرکز و تاریخ صریح است؛ بدون داده مستقل فقط ارزیابی داخلی، بدون ارسال.",
+      "portal": "https://mie2027.efmi.org/call-for-papers",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "rejected_novelty",
+      "repo_url": "https://github.com/parsasohrab1/articles-readmitcal-diabetes",
+      "review_only": "ممیزی بازتولید ReadmitCal؛ بدون ارسال",
+      "data_evidence": "UCI retrospective replay of research/s_mie_readmitcal: cohort count 69,990 reproduced, raw ECE values did not exactly match stored results. Train-only sensitivity audit: https://github.com/parsasohrab1/articles-readmitcal-diabetes/pull/2 ; no independent clinical/site/time validation."
+    },
+    {
+      "record_id": "mie-2027-574",
+      "reg": "574",
+      "title": "ReadmitCal: A Reproducible Benchmark for Calibration Auditing in 30-Day Diabetes Readmission Risk Models",
+      "journal": "MIE 2027 – Medical Informatics Europe",
+      "date": "2026-12-31",
+      "reason": "۳۱ دسامبر 04:28 UTC؛ فقط داده مصنوعی، بازتولید نشدن اعداد README، اعتبارسنجی دوری، نبود عدم‌قطعیت و مقایسه ابزارها.",
+      "action": "رد نسخه مصنوعی محفوظ؛ پیگیری علمی فقط در MIE 600، بدون بازنویسی یا ارسال مستقل.",
+      "portal": "https://mie2027.efmi.org/call-for-papers",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "rejected_quality",
+      "repo_url": "https://github.com/parsasohrab1/articles-readmitcal-diabetes",
+      "covered_by": "s_mie"
+    },
+    {
+      "record_id": "audit-clwas-healthcare-waste-2026-12-30",
+      "reg": "",
+      "title": "Public-Data Compliance Scoring for Healthcare Waste Streams: Held-Out Eurostat W05 Evaluation and NHS ERIC Site-Level External Test",
+      "journal": "Cleaner Waste Systems",
+      "date": "2026-12-30",
+      "reason": "ارسال ناقص؛ هنوز Submit نشده، شماره پرونده اعلام نشده.",
+      "action": "نامه ۳۰ دسامبر: تکمیل ظرف ۶۰ روز (موعد محاسباتی ۲۸ فوریه ۲۰۲۷؛ مهلت دقیق پرتال احراز نشده). قبل از تکمیل، پرونده‌های هم‌عنوان و هزینه بررسی شود. بدون ارسال همزمان یا پرداخت. مسیر WM-26-5926 جداگانه است.",
+      "portal": "https://www.editorialmanager.com/CLWAS/",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "incomplete_submission",
+      "repo_url": "https://github.com/parsasohrab1/inno-medical-waste"
+    },
+    {
+      "record_id": "audit-ceja-reformer-2026-12-30",
+      "reg": "",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "journal": "Chemical Engineering Journal Advances",
+      "date": "2026-12-30",
+      "reason": "ارسال ناقص؛ هنوز Submit نشده، شماره پرونده اعلام نشده.",
+      "action": "نامه ۳۰ دسامبر: تکمیل ظرف ۶۰ روز (موعد محاسباتی ۲۸ فوریه ۲۰۲۷؛ مهلت دقیق پرتال احراز نشده). قبل از تکمیل، پرونده‌های هم‌عنوان و هزینه بررسی شود. بدون ارسال همزمان یا پرداخت.",
+      "portal": "https://www.editorialmanager.com/CEJA/",
+      "source": "Verified editorial correspondence, 2026-12-31",
+      "trl_confidence": "unverified",
+      "class": "incomplete_submission"
     }
   ]
 }
