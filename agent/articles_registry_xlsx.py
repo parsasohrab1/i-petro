@@ -62,7 +62,9 @@ STATUS_EDITORIAL_REJECT = "رد سردبیری / عدم تناسب یا اولو
 STATUS_REJECTED_UNSPECIFIED = "رد شده؛ علت اختصاصی نیازمند بررسی"
 STATUS_TRANSFER_PENDING = "پیشنهاد انتقال؛ تصمیم نویسنده لازم است"
 STATUS_TRANSFERRED = "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد"
+STATUS_POSTER = "چکیده پذیرفته‌شده برای ارائه پوستر"
 STATUS_VALUES = (
+    STATUS_POSTER,
     STATUS_REGISTERED_REVIEW,
     STATUS_AWAITING_REG,
     STATUS_CHANGE_JOURNAL,
@@ -102,6 +104,7 @@ HANDLED_YES = "انجام‌شده"
 HANDLED_NO = "انجام‌نشده"
 
 STATUS_FILLS = {
+    STATUS_POSTER: PatternFill("solid", fgColor="D9EAD3"),
     STATUS_REGISTERED_REVIEW: PatternFill("solid", fgColor="C6EFCE"),
     STATUS_AWAITING_REG: PatternFill("solid", fgColor="FFF2CC"),
     STATUS_CHANGE_JOURNAL: PatternFill("solid", fgColor="FCE4D6"),
@@ -1234,7 +1237,21 @@ def build_rows(
         row["followup_submission_id"] = item.get("followup_submission_id") or ""
         row["followup_status"] = item.get("followup_status") or ""
         row["followup_date"] = item.get("followup_date") or ""
-        if decision_class == "receipt_confirmed":
+        # Keep audit-only holds through task mirroring; a draft is not a filing.
+        if item.get("review_only"):
+            row["_review_only"] = item["review_only"]
+        if item.get("covered_by"):
+            row["_covered_by"] = item["covered_by"]
+        if decision_class == "poster_abstract_accepted":
+            # A poster decision supersedes draft-only / cross-journal portal hints.
+            row.update(article_status=STATUS_POSTER, journal_url=item["portal"],
+                       portal_mutates=[], pending=[], portal_action_exact="", next_action=next_action,
+                       action_owner_stage="Poster abstract / author review")
+        elif decision_class == "incomplete_submission":
+            row["article_status"] = STATUS_AWAITING_REG
+            row["action_owner_stage"] = "Incomplete Submission"
+            row["next_action"] = next_action
+        elif decision_class == "receipt_confirmed":
             row["article_status"] = STATUS_REGISTERED_REVIEW
             row["next_action"] = next_action
             row["action_owner_stage"] = f"{DEFAULT_AUTHOR} / receipt confirmed"

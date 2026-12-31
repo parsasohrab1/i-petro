@@ -129,6 +129,10 @@ def needs_correction_task(row: dict) -> bool:
     Otherwise trust classified registered/review — do not open from inherited sent-back noise.
     True sent-back/transfer rows classify as awaiting and still get tasks.
     """
+    if row.get("_covered_by"):
+        return False
+    if row.get("_review_only"):
+        return True
     if is_registered_clean(row):
         return False
     if portal_mutates_for(row):
@@ -333,6 +337,11 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
         # A completed transfer supersedes stale technical/resubmission wording on
         # the historical source task; the active follow-up ID is now authoritative.
         next_step = next_step_for(row, action)
+    # A verified hold takes precedence over stale instructions from prior exports.
+    if row.get("_review_only"):
+        action = opened_for = row["_review_only"]
+        next_step = row["next_action"]
+        portal_action = "Review only; no submission, transfer, withdrawal or payment."
     task = {
         "id": tid,
         "article_id": article_id,
@@ -365,6 +374,9 @@ def build_task_from_row(row: dict, *, existing: Optional[dict] = None) -> dict:
         "created": (existing or {}).get("created") or now,
         "updated": now,
     }
+    if row.get("decision_class") == "poster_abstract_accepted":
+        task["due"] = row.get("correction_due") or task["due"]
+        task["stage"] = row["article_status"]
     if status == TASK_DONE and existing and existing.get("status") != TASK_DONE:
         task["closed_at"] = now
         task["closed_reason"] = (
