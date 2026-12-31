@@ -91,9 +91,13 @@
       "class": "rejected_novelty",
       "reason": "Editor explicitly says lack of sufficient novelty; the submission is within scope but does not meet required standards/priority. Separate transfer invitation exists.",
       "transfer": true,
-      "action": "Need a defensible novelty delta and independent plant/material validation before choosing destination.",
+      "action": "CEJ-D-26-67548 rejected Dec 17. Files transferred to CEJ Advances Dec 20; Dec 23 transfer reminder says Mar 20, 2027 expiry. Dec 30 destination notice explicitly says not submitted and warns of removal in 60 days (~Feb 28, 2027). Do not rely on the later date or assume identical draft IDs. Verify CHERD and EFA first; no parallel submission or approval.",
       "gmail_decision_thread_id": "1a282b6a25b33f52",
-      "gmail_transfer_thread_id": "1a282b614ad629cc"
+      "gmail_transfer_thread_id": "1a282b614ad629cc",
+      "review_only": "بررسی علمی و تطبیق انتقال ناقص؛ بدون ارسال",
+      "followup_status": "transferred_destination_incomplete",
+      "followup_date": "2026-12-20",
+      "transfer_draft_expires": "2027-03-20"
     },
     {
       "reg": "JCLEPRO-D-26-42982",
@@ -1520,8 +1524,10 @@
       "deadline": "2026-12-24",
       "portal": "https://www.editorialmanager.com/cherd/",
       "thread_id": "1a2847adf061c034",
-      "required_action": "Update corresponding-author account and manuscript/cover-letter email to the declared PetroPalaToos institutional address; then rebuild/review and resubmit in same submission. Manuscript ID not yet assigned in acknowledgement.",
-      "status": "open"
+      "required_action": "CHERD: check Being Processed, Sent Back to Author and Waiting for Author Approval by exact title, dates and PDF. Dec 24 was the prior warning, not verified closure. Verify actual affiliation and an active institutional address on the corresponding author account, manuscript and cover letter. Reconcile CEJA and EFA first. The historical EIGN package is superseded; do not use it. No upload, approval, deletion, new filing or payment.",
+      "status": "open",
+      "latest_evidence": "Unnumbered receipts Dec 14 and Dec 20 (09:11 UTC); institutional email correction Dec 17. Dec 21 reminder 06:45 UTC warned of removal after three days; PDF ready for author approval 08:31 UTC. No confirmed amended filing, reference number or withdrawal. These signals do not establish how many portal records exist.",
+      "record_id": "audit-journal-title-36"
     },
     {
       "id": "WRENG-8097-2026-12-28",
@@ -1591,14 +1597,17 @@
       "journal": "Chemical Engineering Research and Design",
       "date": "2026-12-21",
       "class": "returned_for_author_corrections",
-      "reason": "یادآوری اصلاح اولیه با مهلت سه روزه.",
-      "action": "مهلت نامه ۲۱ دسامبر گذشته؛ بررسی وضعیت زنده و انتقال‌های هم‌خانواده CEJ Advances / EFA پیش از اقدام.",
+      "reason": "Unnumbered receipts Dec 14 and Dec 20 (09:11 UTC); institutional email correction Dec 17. Dec 21 reminder 06:45 UTC warned of removal after three days; PDF ready for author approval 08:31 UTC. No confirmed amended filing, reference number or withdrawal. These signals do not establish how many portal records exist.",
+      "action": "CHERD: check Being Processed, Sent Back to Author and Waiting for Author Approval by exact title, dates and PDF. Dec 24 was the prior warning, not verified closure. Verify actual affiliation and an active institutional address on the corresponding author account, manuscript and cover letter. Reconcile CEJA and EFA first. The historical EIGN package is superseded; do not use it. No upload, approval, deletion, new filing or payment.",
       "repo_url": "",
       "deadline": "2026-12-24",
-      "source": "publisher email verified 2026-12-28",
+      "source": "Publisher notices Dec 14, 17, 20 and 21; checked Dec 31. Login required for live status.",
       "record_id": "audit-journal-title-36",
       "kind": "return",
-      "portal": "https://www.editorialmanager.com/cherd/"
+      "portal": "https://www.editorialmanager.com/cherd/",
+      "review_only": "فقط بررسی وضعیت و وابستگی نویسنده؛ بدون تأیید یا ارسال",
+      "followup_status": "pdf_ready_approval_unconfirmed",
+      "followup_date": "2026-12-21"
     },
     {
       "reg": "",
@@ -1728,10 +1737,24 @@
       "journal": "Chemical Engineering Journal Advances",
       "date": "2026-12-30",
       "reason": "ارسال ناقص؛ هنوز Submit نشده، شماره پرونده اعلام نشده.",
-      "action": "نامه ۳۰ دسامبر: تکمیل ظرف ۶۰ روز (موعد محاسباتی ۲۸ فوریه ۲۰۲۷؛ مهلت دقیق پرتال احراز نشده). قبل از تکمیل، پرونده‌های هم‌عنوان و هزینه بررسی شود. بدون ارسال همزمان یا پرداخت.",
+      "action": "CEJ-D-26-67548 rejected Dec 17. Files transferred to CEJ Advances Dec 20; Dec 23 transfer reminder says Mar 20, 2027 expiry. Dec 30 destination notice explicitly says not submitted and warns of removal in 60 days (~Feb 28, 2027). Do not rely on the later date or assume identical draft IDs. Verify CHERD and EFA first; no parallel submission or approval.",
       "portal": "https://www.editorialmanager.com/CEJA/",
       "source": "Verified editorial correspondence, 2026-12-31",
       "trl_confidence": "unverified",
+      "class": "incomplete_submission",
+      "covered_by": "audit-journal-title-36"
+    },
+    {
+      "record_id": "paper_efa_reformer_incomplete",
+      "reg": "",
+      "title": "Predictive Monitoring of Reformer Tube Creep and Methanol Catalyst Degradation: Generic Methods for Natural Gas to Methanol Plants",
+      "journal": "Engineering Failure Analysis",
+      "date": "2026-12-19",
+      "reason": "Incomplete, not submitted; no confirmed number.",
+      "action": "Engineering Failure Analysis: Dec 19 incomplete draft, not submitted. 60-day removal warning (~Feb 17, 2027), not confirmed live. Check against CHERD and CEJA; no approval, deletion or new filing.",
+      "portal": "https://www.editorialmanager.com/EFA/",
+      "source": "Publisher incomplete draft notice Dec 19, checked Dec 31",
+      "covered_by": "audit-journal-title-36",
       "class": "incomplete_submission"
     }
   ]

@@ -2274,8 +2274,8 @@
     },
     {
       "id": "task_paper_cherd_reformer_email",
-      "title": "اصلاح ایمیل سازمانی و ارسال مجدد CHERD (Reformer Creep)",
-      "desc": "نامه ۱۷ دسامبر ۲۰۲۶ (msg 1a2847adf061c034): ایمیل متناظر حساب/نامه را به ایمیل سازمانی تغییر دهید و ظرف حدود یک هفته (~۲۴ دسامبر ۲۰۲۶) مجدداً ارسال و Approve کنید وگرنه draft منقضی می‌شود.",
+      "title": "تطبیق وضعیت پرونده و ایمیل سازمانی CHERD",
+      "desc": "رسیدهای ۱۴ و ۲۰ دسامبر بدون شماره؛ درخواست اصلاح ۱۷ دسامبر و یادآوری سه‌روزه و آماده‌شدن PDF در ۲۱ دسامبر. ۲۴ دسامبر مهلت قبلی بود، نه اثبات بسته‌شدن. فقط بررسی وضعیت و مشخصات نویسنده در پرونده اصلی، متن و نامه. بدون تغییر حساب یا تأیید تا تعیین تکلیف نسخه‌های هم‌عنوان.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2286,7 +2286,7 @@
       "related_record_type": "paper",
       "due": "2026-12-24",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-31T13:47:00+00:00"
     },
     {
       "id": "task_paper_intellisys_2027_register",
@@ -2322,8 +2322,8 @@
     },
     {
       "id": "task_paper_cej_67548_choose_journal",
-      "title": "انتخاب ژورنال جدید / انتقال برای CEJ-D-26-67548",
-      "desc": "مقاله‌ی CEJ-D-26-67548: رد ۱۷ دسامبر؛ پیشنهاد انتقال Elsevier.",
+      "title": "بررسی انتقال ناقص CEJ-D-26-67548 به CEJ Advances",
+      "desc": "رد ۱۷ دسامبر؛ انتقال فایل‌ها در ۲۰ دسامبر و اخطار انقضای ۲۰ مارس. در ۳۰ دسامبر مقصد ارسال را ناقص اعلام کرد؛ امکان حذف حدود ۲۸ فوریه پیش از تاریخ انتقال وجود دارد. فقط تطبیق وضعیت و شناسه‌ها با CHERD و EFA، بدون ارسال.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2334,7 +2334,7 @@
       "related_record_type": "paper",
       "due": "",
       "created": "2026-12-19T04:45:00.000Z",
-      "updated": "2026-12-19T04:45:00.000Z"
+      "updated": "2026-12-31T13:47:00+00:00"
     },
     {
       "id": "task_paper_envsoft_04644_choose_journal",
@@ -2850,8 +2850,8 @@
     },
     {
       "id": "task_paper_efa_reformer_complete",
-      "title": "تکمیل ارسال ناقص Engineering Failure Analysis (Reformer Creep)",
-      "desc": "ارسال ناقص به Engineering Failure Analysis برای Reformer Tube Creep در ۱۹ دسامبر ۲۰۲۶ یادآوری شد (msg 1a28ce2af86d1ab2). تکمیل ظرف حدود ۶۰ روز؛ قبل از Approve با CHERD/CEJ تطبیق exclusivity.",
+      "title": "تطبیق پیش‌نویس ناقص EFA با CHERD و CEJ Advances",
+      "desc": "نسخه ریفرمر ۱۹ دسامبر در EFA ثبت نهایی نشده بود. ۱۷ فوریه تخمین حذف پیش‌نویس است، نه الزام به ارسال. فقط وضعیت را بررسی کنید؛ بدون تأیید، حذف یا ارسال موازی.",
       "assignee": "u_3czIynzDj3Ni9EAS_R637g",
       "assignee_name": "پارسا بابایی",
       "status": "pending",
@@ -2862,7 +2862,7 @@
       "related_record_type": "paper",
       "due": "2027-02-17",
       "created": "2026-12-20T04:45:00.000Z",
-      "updated": "2026-12-20T04:45:00.000Z"
+      "updated": "2026-12-31T13:47:00+00:00"
     },
     {
       "id": "task_sch_ucl_dtep_complete",
