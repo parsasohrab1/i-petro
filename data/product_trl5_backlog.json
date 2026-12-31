@@ -45,6 +45,12 @@
         "commit": "e99d4aa4434c35c118d5cb92573e2b97fbfb46e4",
         "verified_trl_ceiling": 4,
         "remaining_gate": "Historical patient logs with scheduled logical timestamps, large absolute error; no deterioration label or fixed forecast horizon, no clinical deployment. Independent real home-monitoring workflow/safety needed."
+      },
+      {
+        "product": "HydroGate",
+        "commit": "fa88ca676d1f0787cca124b8a91cf2bf1e208e95",
+        "verified_trl_ceiling": 4,
+        "remaining_gate": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال."
       }
     ]
   },

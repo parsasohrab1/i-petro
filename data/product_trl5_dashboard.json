@@ -2277,6 +2277,31 @@
         "evidence_url": "https://github.com/parsasohrab1/sate-mazandaran-gas/actions/runs/52704279003",
         "repair_pr": "https://github.com/parsasohrab1/sate-mazandaran-gas/pull/1"
       }
+    },
+    "hydrogate": {
+      "name": "HydroGate – پیش‌بینی جریان رودخانه",
+      "need": "ارزیابی پایلوت و هشدار جریان شدید",
+      "declared_trl": 4,
+      "verified_trl": "4 (public-data benchmark ceiling)",
+      "blocker": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+      "sources": [
+        {
+          "name": "USGS Daily Water Data",
+          "url": "https://api.waterdata.usgs.gov/",
+          "real": true,
+          "fit": "public benchmark",
+          "license": "USGS public measurements",
+          "status": "downloaded and integrated",
+          "note": "USGS daily 00060/00003: 29,494 approved new readings / 6 sites (5 complete); 7 development + 5 held-out gauges, 10,178 train, 7,616 calibration, 21,840 test origins; external normalized MAE 0.7051 vs persistence 0.8628; 94.18% pooled coverage; 5 protocol tests passed. https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95"
+        }
+      ],
+      "result": {
+        "date": "2026-12-31",
+        "metric": "Heldout normalized MAE 0.7051 vs 0.8628; coverage 94.18%; high-flow classifier below persistence",
+        "trl_claim": 4,
+        "why_not": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+        "evidence_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95"
+      }
     }
   }
 }

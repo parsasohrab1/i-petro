@@ -3720,12 +3720,12 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "بررسی شواهد و انحصار؛ بدون ارسال",
       "opened_for": "بررسی شواهد و انحصار؛ بدون ارسال",
-      "next_step": "تقویت سهم علمی و اعتبارسنجی مستقل؛ بررسی WRENG-8097 و HEENG-7366/7369، بدون ارسال جدید تا تعیین مسیر انحصاری.",
-      "correction_outcome": "rejected_novelty: ۳۱ دسامبر 04:13 UTC؛ در Scope، نوآوری کافی نیست.",
-      "portal_action_exact": "Review only; no submission, transfer, withdrawal or payment.",
-      "remaining_gaps": "۳۱ دسامبر 04:13 UTC؛ در Scope، نوآوری کافی نیست.",
+      "next_step": "توسعه و آزمون با داده حقیقی انجام شد (سطح شواهد ۴). پیش‌نویس بازنگری: https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d. آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+      "correction_outcome": "Partial research remediation, real-data model and revision draft committed; no final submission.",
+      "portal_action_exact": "Hold pending related ASCE records, complete scientific validation and verify portal",
+      "remaining_gaps": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
       "target_journal": "Journal of Hydrology",
-      "pack_path": "",
+      "pack_path": "hydrogate-streamflow-gating/revision-2026-12-31",
       "evidence_id": "HYDROL91215",
       "stage": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
@@ -3738,7 +3738,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-31T07:55+00:00",
-      "updated": "2026-12-31T17:44+00:00"
+      "updated": "2026-12-31T21:40+03:30"
     },
     {
       "id": "art_corr_loadrecal-ijepes",

@@ -920,6 +920,19 @@
       "date": "2026-12-30",
       "source": "numbered publisher return verified 2026-12-30",
       "audit_key": "EGYR-D-26-05442-RETURN-2026-12-30"
+    },
+    {
+      "reg": "HYDROL91215",
+      "journal": "Journal of Hydrology",
+      "title": "Where Do Conformal Streamflow Forecast Intervals Fail? Gauge-Level and Flow-State Coverage on 120 USGS Gauges",
+      "kind": "technical",
+      "reason": "In scope; insufficient novelty (31 Dec editorial decision).",
+      "action": "توسعه و آزمون با داده حقیقی انجام شد (سطح شواهد ۴). پیش‌نویس بازنگری: https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d. آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+      "repo": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "date": "2026-12-31",
+      "source": "publisher email verified",
+      "audit_key": "HYDROL91215",
+      "trl": 4
     }
   ],
   "validated_products": [
@@ -1231,6 +1244,37 @@
         "EGYR-D-26-05441"
       ],
       "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3"
+    },
+    {
+      "product": "HydroGate",
+      "repo": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
+      "branch": "main",
+      "commit": "fa88ca676d1f0787cca124b8a91cf2bf1e208e95",
+      "data": {
+        "source": "USGS OGC API",
+        "new_approved_rows": 29494,
+        "new_gauges": 6,
+        "held_out_gauges": 5,
+        "development_gauges": 7
+      },
+      "metrics": {
+        "train_origins": 10178,
+        "calibration_origins": 7616,
+        "test_origins": 21840,
+        "heldout_normalized_mae": 0.705091,
+        "persistence": 0.862772,
+        "pooled_coverage": 0.941758,
+        "regime_coverage": 0.929121,
+        "alert_recall": 0.209402,
+        "persistence_recall": 0.260684
+      },
+      "tests": "5 tests passed; compressed snapshot reproduces all summary metrics and site inclusion; CI pending",
+      "verified_trl_ceiling": 4,
+      "gap": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+      "reg": [
+        "HYDROL91215"
+      ],
+      "article_remediation_url": "https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d"
     }
   ],
   "data_access_blockers": [

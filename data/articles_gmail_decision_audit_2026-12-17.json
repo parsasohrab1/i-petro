@@ -1669,13 +1669,18 @@
       "journal": "Journal of Hydrology",
       "date": "2026-12-31",
       "reason": "۳۱ دسامبر 04:13 UTC؛ در Scope، نوآوری کافی نیست.",
-      "action": "تقویت سهم علمی و اعتبارسنجی مستقل؛ بررسی WRENG-8097 و HEENG-7366/7369، بدون ارسال جدید تا تعیین مسیر انحصاری.",
+      "action": "توسعه و آزمون با داده حقیقی انجام شد (سطح شواهد ۴). پیش‌نویس بازنگری: https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d. آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
       "portal": "https://www.editorialmanager.com/hydrol/",
       "source": "Verified editorial correspondence, 2026-12-31",
-      "trl_confidence": "unverified",
+      "trl_confidence": "benchmark_ceiling",
       "class": "rejected_novelty",
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "review_only": "بررسی شواهد و انحصار؛ بدون ارسال"
+      "review_only": "پژوهش تکمیلی انجام شد؛ بررسی شواهد و انحصار قبل از ثبت",
+      "trl": 4,
+      "trl_evidence": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95",
+      "data_status": "واقعی",
+      "data_evidence": "USGS daily 00060/00003: 29,494 approved new readings / 6 sites (5 complete); 7 development + 5 held-out gauges, 10,178 train, 7,616 calibration, 21,840 test origins; external normalized MAE 0.7051 vs persistence 0.8628; 94.18% pooled coverage; 5 protocol tests passed. https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95",
+      "research_revision_url": "https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d"
     },
     {
       "record_id": "HYDROL91221",
