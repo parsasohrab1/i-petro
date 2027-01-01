@@ -2291,7 +2291,7 @@
           "real": true,
           "fit": "public benchmark",
           "license": "USGS public measurements",
-          "status": "downloaded and integrated",
+          "status": "integrated",
           "note": "USGS daily 00060/00003: 29,494 approved new readings / 6 sites (5 complete); 7 development + 5 held-out gauges, 10,178 train, 7,616 calibration, 21,840 test origins; external normalized MAE 0.7051 vs persistence 0.8628; 94.18% pooled coverage; 5 protocol tests passed. https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95"
         }
       ],
