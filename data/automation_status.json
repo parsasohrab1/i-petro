@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T14:32:41+00:00",
+  "generated_at": "2027-01-01T07:57:42+00:00",
   "timezone": "UTC",
   "overall": "warning",
   "tasks": {
     "total": 217,
     "open": 178,
-    "due_7d": 12,
-    "overdue": 22,
+    "due_7d": 14,
+    "overdue": 24,
     "by_tab": {
       "مقالات": 132,
       "بورسیه": 27,
@@ -24,15 +24,15 @@
       "records": 189,
       "worklist_open": 0,
       "report_updated": "2026-12-31T12:57+00:00",
-      "report_age_hours": 1.6,
+      "report_age_hours": 19.0,
       "tracker_run_at": "2026-12-31T12:57:02+00:00",
-      "tracker_age_hours": 1.6,
+      "tracker_age_hours": 19.0,
       "stale": false
     },
     "scholarships": {
       "records": 102,
       "active_or_rolling": 65,
-      "due_30d": 18,
+      "due_30d": 22,
       "expired": 37
     },
     "iran_projects": {
@@ -50,8 +50,8 @@
     },
     "competitions": {
       "records": 46,
-      "active": 14,
-      "expired_or_closed_deadline": 8
+      "active": 13,
+      "expired_or_closed_deadline": 9
     },
     "investors": {
       "records": 74,
