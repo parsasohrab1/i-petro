@@ -705,6 +705,8 @@
     },
     {
       "id": "hydrogate",
+      "station_audit_url": "https://github.com/parsasohrab1/articles-products-dev/blob/f5b42ddf9f039dee5e6b564d49e1d65b18b62333/hydrogate-streamflow-gating/revision-2026-12-31/STATION_AUDIT_2027-01-01.md",
+      "replay_verification_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/4e11f9f5ee37638b7c29c19c77f2121bf2398a9b",
       "name": "HydroGate – پیش‌بینی جریان رودخانه",
       "repo": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
       "scope": "extension",
@@ -722,7 +724,7 @@
       "data_status": "downloaded_and_modelled",
       "prior_evidence": "بازآزمایی تاریخی ۷ ایستگاه توسعه و ۵ ایستگاه مستقل از برازش، نه بازتولید ۱۲۰ ایستگاه. میانه خطای نرمال‌شده ۰٫۷۰۵۱ در برابر ۰٫۸۶۲۸؛ حساسیت هشدار ۰٫۲۰۹۴ در برابر ۰٫۲۶۰۷ و سهم مثبت کاذب ۰٫۰۷۹۸ در برابر ۰٫۰۵۸۷. هشدار عملیاتی تأیید نشده است.",
       "evidence_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow/commit/fa88ca676d1f0787cca124b8a91cf2bf1e208e95",
-      "trl_gate": "آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال."
+      "trl_gate": "دو ایستگاه آزمون (01013500 و 09380000) در فهرست ۱۲۰ ایستگاهی FlowCover هم هستند؛ هیچ‌یک در برازش و کالیبراسیون مدل جدید استفاده نشده‌اند. این آزمون، بازاجرای مقاله ۱۲۰ ایستگاهی نیست. حساسیت هشدار بهتر از تداوم مقدار قبلی نبود. برای TRL5، ارزیابی آینده‌نگر و پایلوت با متخصص هیدرولوژی لازم است. پیش از هر ارسال، نسخه‌ها و وضعیت WRENG-8097 و HEENG-7366/7369 بررسی شوند."
     }
   ]
 }
