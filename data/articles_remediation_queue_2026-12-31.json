@@ -2,16 +2,16 @@
   "date": "2026-12-31",
   "source": "latest i-Petro registry snapshot + verified Gmail publisher messages",
   "total_registry": 230,
-  "queue_count": 191,
+  "queue_count": 193,
   "counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
     "بازگشت برای اصلاحات نویسنده (نه رد علمی)": 10,
     "ثبت شده و باید ژورنال میزبان عوض شود": 2,
-    "ثبت شده و در انتظار داوری": 37,
+    "ثبت شده و در انتظار داوری": 35,
+    "رد شده؛ علت اختصاصی نیازمند بررسی": 20,
     "در انتظار ثبت": 50,
     "رد اداری؛ امکان ارسال پس از رفع الزامات": 1,
     "رد سردبیری / عدم تناسب یا اولویت ژورنال": 30,
-    "رد شده؛ علت اختصاصی نیازمند بررسی": 18,
     "رد فنی / نوآوری / اعتبارسنجی ناکافی": 76,
     "پیشنهاد انتقال؛ تصمیم نویسنده لازم است": 4,
     "چکیده پذیرفته‌شده برای ارائه پوستر": 1
@@ -26,7 +26,7 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
       "repo_url": "https://github.com/parsasohrab1/inno-terminals-tanks",
-      "next_action": "فقط پرونده شماره‌دار EGYR-D-26-05441 را در Sent Back to Author بررسی کنید. Energy Reports کاملاً OA؛ APC فهرست ۳۷۰۰ دلار برای هر مقاله قبل از مالیات؛ معافیت/تخفیف یا پوشش موردی احراز نشده. با ترجیح کاربر به انتشار بدون APC، قبل از هر اصلاح نهایی/تأیید یا پرداخت، وضعیت زنده و هزینه واقعی یا معافیت مستند و انتخاب نویسنده بررسی شود. ارسال جدید، موازی یا پرداخت ممنوع تا تعیین تکلیف. پس از انتخاب مسیر و احراز انحصار، فایل دقیق و فرم EM مطابق الزامات نامه اصلاح، PDF بازسازی و بازبینی شود؛ بدون تأیید نویسنده هیچ ثبت نهایی انجام نشود. مواد پژوهشی https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3 فقط شواهد اصلاح پژوهشی‌اند؛ اثبات بارگذاری/تأیید نیستند.",
+      "next_action": "فقط پرونده شماره‌دار EGYR-D-26-05441 را در Sent Back to Author بررسی کنید. Energy Reports کاملاً OA؛ APC فهرست ۳۷۰۰ دلار برای هر مقاله قبل از مالیات؛ معافیت/تخفیف یا پوشش موردی احراز نشده. با ترجیح کاربر به انتشار بدون APC، قبل از هر اصلاح نهایی/تأیید یا پرداخت، وضعیت زنده و هزینه واقعی یا معافیت مستند و انتخاب نویسنده بررسی شود. ارسال جدید، موازی یا پرداخت ممنوع تا تعیین تکلیف. پس از انتخاب مسیر و احراز انحصار، فایل دقیق و فرم EM مطابق الزامات نامه اصلاح، PDF بازسازی و بازبینی شود؛ بدون تأیید نویسنده هیچ ثبت نهایی انجام نشود. مواد پژوهشی https://github.com/parsasohrab1/articles-products-dev/commit/b3351c5063aaa51be40b8dd47bb8e7de9b3249e3 فقط شواهد اصلاح پژوهشی‌اند؛ اثبات بارگذاری/تأیید نیستند. | 2027-01-02 Gmail 1a2d4fda012349c7: reminder to edit existing Sent Back to Author; no new technical comments or deadline; no proof of resubmission. 2027-01-02: Energy Reports official Insights now lists USD 3780 excluding taxes, not USD 3700; actual fee/waiver unverified. https://www.sciencedirect.com/journal/energy-reports/about/insights",
       "task_id": "art_corr_EGYR-D-26-05441",
       "due": "2026-12-24",
       "portal_hold": "پیش از اقدام: احراز هزینه و انحصار؛ فقط Sent Back to Author → Edit Submission همان پرونده پس از تصمیم نویسنده."
@@ -40,7 +40,7 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
       "repo_url": "https://github.com/parsasohrab1/iEOR",
-      "next_action": "returned_for_author_corrections: Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm. | 2027-01-01: SPE Journal — Reservoir Engineering, conditional traditional subscription candidate without APC (former SPE Reservoir Evaluation & Engineering consolidated January 2024). Source https://onepetro.org/sj/pages/about; current Energy Reports APC USD 3700 excluding tax, waiver unverified https://www.sciencedirect.com/journal/energy-reports/about/insights. Actual manuscript version and independent field validation still required; no new Gmail decision or submission confirmed. Evidence https://github.com/parsasohrab1/articles-products-dev/commit/c6270cf165e9b2c33980a7b3e93820737240b79a",
+      "next_action": "returned_for_author_corrections: Returned to author, not rejected: authorship verification and institutional email/affiliation consistency; single-column, line numbers, embedded tables and figures; all coauthors must confirm. | 2027-01-01: SPE Journal — Reservoir Engineering (conditional traditional no-APC candidate); old SPE Reservoir Evaluation & Engineering merged in 2024. Current Energy Reports list APC USD 3700 excl. taxes, no verified waiver. Same title across GEOEN48038, GEOEN47559 and EGYR-D-26-05440; verify live exclusivity and actual version before any new submission. Evidence: https://github.com/parsasohrab1/articles-products-dev/commit/c6270cf165e9b2c33980a7b3e93820737240b79a. No new Gmail decision or submission confirmed. | 2027-01-02: Energy Reports official Insights now lists USD 3780 excluding taxes, not USD 3700; actual fee/waiver unverified. https://www.sciencedirect.com/journal/energy-reports/about/insights",
       "task_id": "art_corr_EGYR-D-26-05440",
       "due": "2026-12-24",
       "portal_hold": "Hold: same-title EGYR-D-26-05440 (author return) and GEOEN47559 (previous transfer) must be reconciled in live portal; no new filing, transfer, PDF approval or payment until exclusive route and author facts verified."
@@ -96,7 +96,7 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "بازگشت برای اصلاحات نویسنده (نه رد علمی)",
       "repo_url": "https://github.com/parsasohrab1/articles-manuscripts",
-      "next_action": "فقط پرونده شماره‌دار EGYR-D-26-05442 را در Sent Back to Author بررسی کنید. Energy Reports کاملاً OA؛ APC فهرست ۳۷۰۰ دلار برای هر مقاله قبل از مالیات؛ معافیت/تخفیف یا پوشش موردی احراز نشده. با ترجیح کاربر به انتشار بدون APC، قبل از هر اصلاح نهایی/تأیید یا پرداخت، وضعیت زنده و هزینه واقعی یا معافیت مستند و انتخاب نویسنده بررسی شود. ارسال جدید، موازی یا پرداخت ممنوع تا تعیین تکلیف. پس از انتخاب مسیر و احراز انحصار، فایل دقیق و فرم EM مطابق الزامات نامه اصلاح، PDF بازسازی و بازبینی شود؛ بدون تأیید نویسنده هیچ ثبت نهایی انجام نشود.",
+      "next_action": "فقط پرونده شماره‌دار EGYR-D-26-05442 را در Sent Back to Author بررسی کنید. Energy Reports کاملاً OA؛ APC فهرست ۳۷۰۰ دلار برای هر مقاله قبل از مالیات؛ معافیت/تخفیف یا پوشش موردی احراز نشده. با ترجیح کاربر به انتشار بدون APC، قبل از هر اصلاح نهایی/تأیید یا پرداخت، وضعیت زنده و هزینه واقعی یا معافیت مستند و انتخاب نویسنده بررسی شود. ارسال جدید، موازی یا پرداخت ممنوع تا تعیین تکلیف. پس از انتخاب مسیر و احراز انحصار، فایل دقیق و فرم EM مطابق الزامات نامه اصلاح، PDF بازسازی و بازبینی شود؛ بدون تأیید نویسنده هیچ ثبت نهایی انجام نشود. | 2027-01-02 Gmail 1a2d4fda1f659040: reminder to edit existing Sent Back to Author; no new technical comments or deadline; no proof of resubmission. 2027-01-02: Energy Reports official Insights now lists USD 3780 excluding taxes, not USD 3700; actual fee/waiver unverified. https://www.sciencedirect.com/journal/energy-reports/about/insights",
       "task_id": "art_corr_EGYR-D-26-05442",
       "due": "2026-12-24",
       "portal_hold": "پیش از اقدام: احراز هزینه و انحصار؛ فقط Sent Back to Author → Edit Submission همان پرونده پس از تصمیم نویسنده."
@@ -1426,10 +1426,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d2440da0b26e5: prior rejection confirmed for GEOEN47919; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47919",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "GEOEN47921",
@@ -1440,10 +1440,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d244f724d3f0c: prior rejection confirmed for GEOEN47921; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47921",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "GEOEN47917",
@@ -1454,10 +1454,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "https://github.com/parsasohrab1/articles-stratguard-facies",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d242fa597c7d2: prior rejection confirmed for GEOEN47917; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47917",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "GEOEN47920",
@@ -1468,10 +1468,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "https://github.com/parsasohrab1/Mili-Multi-Mode-Adaptive-Decision-System",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d24482ecca983: prior rejection confirmed for GEOEN47920; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47920",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "NEURI-D-26-00422",
@@ -1510,10 +1510,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "https://github.com/parsasohrab1/articles-qrng-audit",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d2421e07f6740: prior rejection confirmed for GEOEN47916; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47916",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "GEOEN47918",
@@ -1524,10 +1524,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "https://github.com/parsasohrab1/articles-readmitcal-diabetes",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d2439b8ac763a: prior rejection confirmed for GEOEN47918; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47918",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "IJMEDI-D-26-07925",
@@ -1552,10 +1552,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
       "repo_url": "https://github.com/parsasohrab1/barekat-gen-therapy",
-      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است.",
+      "next_action": "علت اختصاصی را از پیوست/پرتال بررسی کن؛ پیش از انتخاب مقصد وضعیت ارسال‌های هم‌خانواده و فهرست قرمز بررسی شود. ژورنال در فهرست قرمز است. | 2027-01-01 publisher transfer reminder Gmail 1a2d24567ebb3349: prior rejection confirmed for GEOEN47922; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering.",
       "task_id": "art_corr_GEOEN47922",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     },
     {
       "record_id": "HYDROL91221",
@@ -2532,10 +2532,10 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "repo_url": "https://github.com/parsasohrab1/inno-medical-triage",
-      "next_action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن. | 222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool. No new journal submission.",
+      "next_action": "تعیین محیط مرتبط، دریافت داده واقعی مجاز و تفکیک مستقل؛ مقایسه با baseline قوی، تحلیل عدم‌قطعیت و بازنویسی مقاله؛ بدون ارسال خودکار. داده بالینی دارای مجوز، ارزیابی مستقل؛ IBM/IMU و IJMI را برای تداخل بررسی کن. | 222 visits / 64 patients; 207 labeled visits / 56 labeled patients; patient-disjoint AUROC 0.6799, Brier 0.22833 vs 0.25445 prevalence baseline; patient-all-visits set coverage 91.07%, singleton yield 18.84%; 3 tests and 5 artifact reloads passed. Only 64 total / 56 labeled patients at one center; low singleton yield 18.84%; external clinical validation and relevant-environment safety required. Not a clinical tool. No new journal submission. | 2027-01-02 Gmail 1a2d4da9daaf33b0: IBM incomplete, explicitly not submitted; 60-day reminder (calculated 2027-03-03, portal not verified). Official IBM Insights fully OA USD 2560 excl. tax; waiver not verified https://www.sciencedirect.com/journal/intelligence-based-medicine/about/insights. IMU red-listed; reconcile IJMI and any parallel draft before any filing. Product revised real-data research abstract (not submitted): https://github.com/parsasohrab1/inno-medical-triage/commit/532a861487c852cd20e7d4623af7acbf9da04e39 ; NHAMCS 2022 public-use external-source download attempt DNS failed, no new train/test, TRL4 ceiling. https://github.com/parsasohrab1/articles-products-dev/commit/3cfe3c5c624e7bc60e2f5b7a9f0026c3e093187f",
       "task_id": "art_corr_AIIM-D-26-08798",
       "due": "2027-01-04",
-      "portal_hold": ""
+      "portal_hold": "Hold: IBM incomplete and fully OA, IMU red-listed, reconcile existing paths and fee; no new submission before verified author facts and independent validation."
     },
     {
       "record_id": "IJMEDI-D-26-07707",
@@ -2616,7 +2616,7 @@
       "correction_owner": "AI agent (Cursor)",
       "status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "repo_url": "https://github.com/parsasohrab1/articles-hydrogate-streamflow",
-      "next_action": "توسعه و آزمون با داده حقیقی انجام شد (سطح شواهد ۴). پیش‌نویس بازنگری: https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d. آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال.",
+      "next_action": "توسعه و آزمون با داده حقیقی انجام شد (سطح شواهد ۴). پیش‌نویس بازنگری: https://github.com/parsasohrab1/articles-products-dev/commit/d5a988539fb2c8ab4bcb9dbf996dd8cf244e488d. آزمون جدید ۱۲ ایستگاه جایگزین مطالعه اصلی ۱۲۰ ایستگاه نیست؛ تطبیق ایستگاه‌ها و مقالات هم‌عنوان، اعتبارسنجی پایلوت با متخصص هیدرولوژی و آزمون هشدار جریان زیاد لازم است. طبقه‌بند هشدار از persistence بهتر نیست؛ TRL5 تأیید نشده. انحصار WRENG-8097 و HEENG-7366/7369 قبل از ارسال. | 2027-01-01 station identity audit (read 2027-01-02): 2 of 5 held-out HydroGate sites appeared in earlier FlowCover roster; 3 not listed, descriptive post-hoc subgroup MAE 0.7812 vs 0.9461 persistence; primary five-site result unchanged. Warning recall worse at four, tied at fifth. No new training or TRL5. Check causal interpolation and seven-day target purge in FlowCover before reuse. https://github.com/parsasohrab1/articles-products-dev/commit/f5b42ddf9f039dee5e6b564d49e1d65b18b62333",
       "task_id": "art_corr_HYDROL91215",
       "due": "2027-01-07",
       "portal_hold": "Review only; no submission, transfer, withdrawal or payment."
@@ -2690,6 +2690,34 @@
       "task_id": "art_corr_POTE-D-26-01482",
       "due": "2027-01-06",
       "portal_hold": ""
+    },
+    {
+      "record_id": "GEOEN47915",
+      "reg": "GEOEN47915",
+      "title": "An Integrated Health Informatics Platform for Heterogeneous Clinical Data Integration and Analytics: Architecture, Interoperability Tests, and Honest Limits",
+      "journal": "Geoenergy Science and Engineering",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_owner": "AI agent (Cursor)",
+      "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
+      "repo_url": "",
+      "next_action": "2027-01-01 publisher transfer reminder Gmail 1a2d241123c6f43d: prior rejection confirmed for GEOEN47915; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering. Exact-title match; reconcile CMPB, CMPB Update, SoftwareX and IJMI/IMU records before any submission. Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval.",
+      "task_id": "art_corr_GEOEN47915",
+      "due": "",
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
+    },
+    {
+      "record_id": "ilift-3w-geoen",
+      "reg": "GEOEN47914",
+      "title": "When High Recall Means No Detection: An Audit of a Random-Forest Oil-Well Event Classifier on Petrobras 3W",
+      "journal": "Geoenergy Science and Engineering",
+      "original_performer": "Mohammad Parsa Sohrabi",
+      "correction_owner": "AI agent (Cursor)",
+      "status": "رد شده؛ علت اختصاصی نیازمند بررسی",
+      "repo_url": "https://github.com/parsasohrab1/i-lift---AI-Powered-Artificial-Lift-Management-Dashboard",
+      "next_action": "2027-01-01 publisher transfer reminder Gmail 1a2d23f50ddb8c04: prior rejection confirmed for GEOEN47914; recommendation only, not accepted transfer or submission. Original decision date and specific reason not given; no new filing to Geoenergy Science and Engineering. Publisher title: When High Recall Means No Detection: Conformal Alarm Thresholds for Oil-Well Fault Detection on Real Petrobras 3W Data; registry title differs. Confirm version against original submission and GEOEN47720/EAAI transferred draft. Do not overwrite title or submit. Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval.",
+      "task_id": "art_corr_ilift-3w-geoen",
+      "due": "2026-12-19",
+      "portal_hold": "Hold: verify manuscript version, prior decisions, exclusive active route, suitable subscription venue and author declarations; no new filing, transfer acceptance or PDF approval."
     }
   ]
 }
