@@ -4,12 +4,12 @@
   "rule": "ai_agent_executes_corrections_original_performer_historical",
   "correction_executor": "AI agent (Cursor)",
   "count": 171,
-  "open": 126,
-  "closed": 45,
+  "open": 127,
+  "closed": 44,
   "created_this_run": 0,
-  "updated_this_run": 137,
+  "updated_this_run": 142,
   "closed_this_run": 8,
-  "reopened_this_run": 0,
+  "reopened_this_run": 1,
   "created_by_performer": {},
   "tasks": [
     {
@@ -922,7 +922,7 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
       "opened_for": "رد حوزه‌ای؛ بررسی گزینه مجله",
-      "next_step": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Petroleum Research؛ Open access; publisher explicitly fully waives APC for submissions before 31 December 2033, verify at submission. Match product repository, check manuscript versions/active host, verify fee waiver and field-level validation prior to any submission.",
+      "next_step": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Petroleum Research؛ Open access; publisher explicitly fully waives APC for submissions before 31 December 2033, verify at submission. Match product repository, check manuscript versions/active host, verify fee waiver and field-level validation prior to any submission. | 2026-12-31 publisher transfer reminder Gmail 1a2cd5c62ec9b6ab (read 2027-01-02): recommendation only, not transfer completion. SPE Journal (reservoir engineering/digitalization) is a conditional traditional-publication alternative, subject to manuscript relevance, prior-decision and active-route checks; https://onepetro.org/SJ/pages/about . Petroleum Research was previously proposed as a waived OA route, not subscription; current waiver could not be reverified today.",
       "correction_outcome": "rejected_scope_rebranding: Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
       "portal_action_exact": "",
       "remaining_gaps": "Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
@@ -940,7 +940,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-28",
-      "updated": "2027-01-02T06:55+00:00"
+      "updated": "2027-01-02T06:51+00:00"
     },
     {
       "id": "art_corr_ADVEI-D-26-13719",
@@ -1201,7 +1201,7 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
       "opened_for": "تغییر ژورنال میزبان و ثبت مجدد",
-      "next_step": "rejected_priority: Primary editorial decision: declined before external review because of the journal's high submission volume; no manuscript-specific technical defect was stated. A separate Elsevier transfer invitation is available and remains unaccepted.",
+      "next_step": "rejected_priority: Primary editorial decision: declined before external review because of the journal's high submission volume; no manuscript-specific technical defect was stated. A separate Elsevier transfer invitation is available and remains unaccepted. | 2026-12-31 publisher transfer reminder Gmail 1a2cc930524d09d5 (read 2027-01-02): recommendation only, not transfer completion. Historical editorial priority rejection remains; no new technical decision or destination acceptance.",
       "correction_outcome": "rejected_priority: Primary editorial decision: declined before external review because of the journal's high submission volume; no manuscript-specific technical defect was stated. A separate Elsevier transfer invitation is available and remains unaccepted.",
       "portal_action_exact": "",
       "remaining_gaps": "Primary editorial decision: declined before external review because of the journal's high submission volume; no manuscript-specific technical defect was stated. A separate Elsevier transfer invitation is available and remains unaccepted.",
@@ -1219,7 +1219,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-17T22:07+00:00",
-      "updated": "2027-01-02T06:55+00:00"
+      "updated": "2027-01-02T06:51+00:00"
     },
     {
       "id": "art_corr_s_iqim",
@@ -3379,7 +3379,7 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "تغییر ژورنال میزبان و ثبت مجدد",
       "opened_for": "رد حوزه‌ای؛ بررسی گزینه مجله",
-      "next_step": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Computers & Chemical Engineering؛ Subscription; publisher states no publication fee. Check actual manuscript, match product repository and confirm no duplicate active filing; strengthen process-monitoring comparisons and candidate journal scope; no new submission yet.",
+      "next_step": "فهرست قرمز Geoenergy رعایت شود. پیشنهاد مقصد: Computers & Chemical Engineering؛ Subscription; publisher states no publication fee. Check actual manuscript, match product repository and confirm no duplicate active filing; strengthen process-monitoring comparisons and candidate journal scope; no new submission yet. | 2026-12-31 publisher transfer reminder Gmail 1a2cd5d97a3a6353 (read 2027-01-02): recommendation only, not transfer completion. Existing conditional Computers & Chemical Engineering destination retained; current publisher Insights fetch failed, so fee and scope must be reverified before filing.",
       "correction_outcome": "rejected_scope_rebranding: Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
       "portal_action_exact": "",
       "remaining_gaps": "Publisher explicitly rejected due to rebranded journal scope. Not a scientific-result rejection. User red list applies.",
@@ -3397,7 +3397,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-28",
-      "updated": "2027-01-02T06:55+00:00"
+      "updated": "2027-01-02T06:51+00:00"
     },
     {
       "id": "art_corr_COMPTC-D-26-03411",
@@ -4267,7 +4267,7 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "پایش پورتال / بدون اقدام اصلاحی",
       "opened_for": "ارتقای فنی تا TRL5 و ثبت مجدد",
-      "next_step": "already registered / do not resubmit",
+      "next_step": "2027-01-02: linked JGSE-D-26-02603 is confirmed previously rejected by publisher reminder dated 2026-12-31 (Gmail 1a2cd339ab532f7d). This is not a new APEN decision. Do not treat linked JGSE as currently under review; exact titles/versions and active venue require reconciliation. No new submission.",
       "correction_outcome": "already registered / do not resubmit",
       "portal_action_exact": "",
       "remaining_gaps": "Decline APEN transfers only",
@@ -4285,7 +4285,7 @@
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:29+00:00",
-      "updated": "2027-01-02T06:55+00:00",
+      "updated": "2027-01-02T06:51+00:00",
       "closed_at": "2026-12-12T09:36+00:00",
       "closed_reason": "correction_outcome_registered_do_not_resubmit"
     },
@@ -4300,7 +4300,7 @@
       "original_performer": "Mohammad Parsa Sohrabi",
       "required_action": "تکمیل ثبت / ارسال مجدد",
       "opened_for": "تکمیل ثبت / ارسال مجدد",
-      "next_step": "تکمیل ثبت / ارسال مجدد · مقصد: Gas Science and Engineering · مسیر احیا: none_monitor_plus_decline_apen_transfer",
+      "next_step": "2026-12-31 publisher transfer reminder Gmail 1a2cd339ab532f7d (read 2027-01-02): recommendation only, not transfer completion. Publisher confirms prior rejection at Gas Science and Engineering; exact earlier decision date and reason not supplied. Historical APEN-D-26-31176 linked row still labels JGSE as under review; reconcile distinct ID/title, no new submission or acceptance.",
       "correction_outcome": "transfer_offer: Elsevier transfer invitation following rejection by Gas Science and Engineering; invitation explicitly says transfer is optional and will not complete without author action. The decision reason is not yet confirmed from the editor letter.",
       "portal_action_exact": "",
       "remaining_gaps": "Elsevier transfer invitation following rejection by Gas Science and Engineering; invitation explicitly says transfer is optional and will not complete without author action. The decision reason is not yet confirmed from the editor letter.",
@@ -4310,15 +4310,15 @@
       "stage": "With Editor",
       "article_status": "پیشنهاد انتقال؛ تصمیم نویسنده لازم است",
       "due": "2026-12-19",
-      "status": "بسته",
-      "status_en": "done",
+      "status": "باز",
+      "status_en": "open",
       "kind": "submit",
       "related_record_type": "article",
       "related_record_id": "gas-offtake",
       "source": "articles_daily_correction_sync",
       "executed_by": "AI agent (Cursor)",
       "created": "2026-12-12T08:40+00:00",
-      "updated": "2027-01-02T06:55+00:00",
+      "updated": "2027-01-02T06:51+00:00",
       "closed_at": "2026-12-12T08:41+00:00",
       "closed_reason": "article_registered"
     },
