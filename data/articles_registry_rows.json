@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T06:56+00:00",
+  "updated": "2027-01-02T07:52+00:00",
   "count": 230,
   "status_counts": {
     "انتقال انجام شد؛ ارسال جدید در ژورنال مقصد": 1,
@@ -9545,7 +9545,7 @@
       "trl_confidence": "unverified",
       "trl_evidence": "no TRL.md / paper-draft TRL statement found in local manuscripts",
       "data_status": "",
-      "data_evidence": "UCI retrospective replay of research/s_mie_readmitcal: cohort count 69,990 reproduced, raw ECE values did not exactly match stored results. Train-only sensitivity audit: https://github.com/parsasohrab1/articles-readmitcal-diabetes/pull/2 ; no independent clinical/site/time validation.",
+      "data_evidence": "UCI seed 0, 13,998 test patients. Training-rate reference Brier 0.079329; raw logistic 0.077332, HGB 0.076761. Age gaps exploratory. No external validation or TRL 5. https://github.com/parsasohrab1/articles-readmitcal-diabetes/pull/3 | https://github.com/parsasohrab1/articles-products-dev/blob/d29120915f135c1786feb39ee51d5a5610a32d60/conference-preparation/MIE-2027-ReadmitCal-evidence.md",
       "article_status": "رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "journal_url": "https://mie2027.efmi.org/call-for-papers",
       "performer": "Mohammad Parsa Sohrabi",
@@ -9553,7 +9553,7 @@
       "correction_outcome": "rejected_novelty: ۳۱ دسامبر 04:28 UTC؛ شکاف پژوهشی نامشخص، یک دیتاست و دو مدل، محدودیت ECE، منابع و قالب ناکافی.",
       "portal_action_exact": "Review only; no submission, transfer, withdrawal or payment.",
       "remaining_gaps": "۳۱ دسامبر 04:28 UTC؛ شکاف پژوهشی نامشخص، یک دیتاست و دو مدل، محدودیت ECE، منابع و قالب ناکافی.",
-      "next_action": "بازاجرای research/s_mie_readmitcal تعداد بیماران را تأیید کرد، نه تطبیق دقیق ECE. بررسی مشترک 600 و 574: بازتولید research/s_mie_readmitcal (69,990 بیمار، 10 بذر)، تطبیق نسخه کد، هش داده، انتخاب گروه و تقسیم بیماران؛ مقایسه مدل دست‌نخورده، Brier، شیب و عرض از مبدأ، نمودار کالیبراسیون و عدم قطعیت در سطح بیمار. UCI فاقد شناسه مرکز و تاریخ صریح است؛ بدون داده مستقل فقط ارزیابی داخلی، بدون ارسال.",
+      "next_action": "بازاجرای research/s_mie_readmitcal تعداد بیماران را تأیید کرد، نه تطبیق دقیق ECE. بررسی مشترک 600 و 574: در آزمون داخلی UCI، کاهش نسبی خطای Brier نسبت به نرخ ثابت آموزش برای لجستیک ۲٫۵۲٪ و برای HGB برابر ۳٫۲۴٪ بود. لجستیک در گروه زیر ۵۰ سال به‌طور میانگین ۱٫۲۹ واحد درصد کمتر از مقدار مشاهده‌شده پیش‌بینی کرد. نسخهٔ ارسالی را تطبیق بده و پیش از آزمون مستقل، تعریف بستری مجدد و زمان دسترسی به متغیرها را ثابت کن. بدون ارسال یا انتقال.",
       "action_owner_stage": "AI agent (Cursor) / رد فنی / نوآوری / اعتبارسنجی ناکافی",
       "last_status_change": "2026-12-31",
       "evidence_id": "600",
