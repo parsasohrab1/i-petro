@@ -118,6 +118,8 @@ AI_WORDS = ("هوش مصنوعی", "ai", "machine", "یادگیری", "informati
 
 def priority(s):
     """A/B/C = how realistic and fitting an application is now. A heuristic, not an admission probability."""
+    if s.get("status") == "applied":
+        return "—", scholarships.STATUSES["applied"]
     if scholarships.is_closed(s):
         return "—", "بسته"
     left = scholarships.days_left(s)
@@ -133,6 +135,14 @@ def priority(s):
 
 def _sorted(items):
     return sorted(items, key=lambda s: (s.get("id") != "derby_ai_phd", scholarships.is_closed(s), s.get("deadline") or "9999"))
+
+
+def _due_for_application(items, horizon):
+    pending = (s for s in items if s.get("status") not in {"applied", "skipped"})
+    for s in _sorted(pending):
+        days = scholarships.days_left(s)
+        if days is not None and 0 <= days <= horizon:
+            yield s
 
 
 def opportunities_doc(state):
@@ -155,7 +165,7 @@ def opportunities_doc(state):
 
     d.para("")
     d.h("۲) فرصت‌های فوری (۳۰ روز آینده)")
-    soon = [s for s in _sorted(items) if (scholarships.days_left(s) is not None and 0 <= scholarships.days_left(s) <= 30)]
+    soon = _due_for_application(items, 30)
     d.bullets([f"{s['name']} – {s['country']} – {s['deadline']} ({scholarships.days_left(s)} روز) – {s['url']}" for s in soon]
               or ["موردی نیست."])
 
@@ -186,13 +196,13 @@ def opportunities_doc(state):
 
 
 def todo_doc(state):
-    items = [s for s in state["scholarships"].values() if s.get("status") != "skipped" and not scholarships.is_closed(s)]
-    urgent = [s for s in _sorted(items) if scholarships.days_left(s) is not None and scholarships.days_left(s) <= 45]
+    urgent = _due_for_application(state["scholarships"].values(), 45)
     d = Doc()
     d.para("کارهای لازم برای انجام توسط شما – بورسیه‌ی فول‌فاند", True, 16, (31, 58, 95), 2)
     d.para(f"تاریخ: {date.today().isoformat()} | این فایل هر روز با فهرست فرصت‌ها به‌روز می‌شود. کارهایی که هوش مصنوعی انجام می‌دهد در «بسته‌ی درخواست» آمده است.", False, 9, (90, 90, 90), 8)
 
     d.para(CONTACT_NOTE, True, 10, (180, 40, 30), 6)
+    d.para("راهنمای ثبت‌نام و درخواست توصیه‌نامه فقط برای پرونده‌های ارسال‌نشده است. برای پرونده‌های ارسال‌شده، ابتدا وضعیت پورتال را بررسی کنید.", True)
     d.h("۱) اقدام فوری (مهلت ≤ ۴۵ روز)")
     d.table(["مهلت", "برنامه", "کار شما", "لینک"],
             [(s["deadline"], s["name"], "ثبت‌نام در پورتال رسمی، بارگذاری مدارک، ارسال نهایی؛ درخواست توصیه‌نامه همین هفته", s["url"]) for s in urgent]
